@@ -1,0 +1,43 @@
+[
+  {
+    "id": "2026-11-30#01",
+    "briefing_date": "2026-11-30",
+    "item_status": "fresh",
+    "section": "markets",
+    "headline": "Petrobras studies CCS storage hubs across four Brazilian states and plans to sell storage as a service",
+    "summary": "Petrobras is studying dedicated CO2 storage hubs across four Brazilian states — the Paraná Basin (São Paulo), Espírito Santo, Bahia and Rio de Janeiro — and outlined plans to offer CO2 transport-and-storage as a commercial service to third-party emitters such as cement and steel producers; Espírito Santo is described as the most advanced hub.",
+    "source": "Eixos / clickpetroleoegas",
+    "pub_date": "2026-11-28",
+    "url": "https://en.clickpetroleoegas.com.br/petrobras-studies-carbon-capture-hubs-in-four-states-including-espirito-santo-and-outlines-plan-to-sell-the-service-to-other-industries-mhbb01",
+    "region": "Latin America",
+    "countries": [
+      "Brazil"
+    ],
+    "organisations": [
+      "Petrobras"
+    ],
+    "org_types": [
+      "NOC"
+    ],
+    "instrument_type": "R&D",
+    "value_chain": [
+      "storage",
+      "transport",
+      "whole-chain"
+    ],
+    "amount": null,
+    "currency": null,
+    "amount_aud": null,
+    "commitment_status": "announced",
+    "target_year": null,
+    "capacity_mtpa": null,
+    "co2crc_relevance": "medium",
+    "co2crc_note": "Petrobras's multi-state 'storage-as-a-service' model mirrors the shared-hub commercial approach CO2CRC and Australian hubs (CarbonNet, Bonaparte) are pursuing to monetise third-party CO2 storage.",
+    "sentiment": null,
+    "tags": [],
+    "amount_period_years": null,
+    "funder_type": "private",
+    "amount_basis": "not-ccs-funding",
+    "extractor_note": "Single-source trade coverage; WebFetch date-verification blocked this session, publication date rests on Google Alerts feed metadata (captured 28 Nov 2026 UTC)."
+  }
+]
