@@ -1,0 +1,86 @@
+[
+  {
+    "id": "2026-12-01#01",
+    "briefing_date": "2026-12-01",
+    "item_status": "fresh",
+    "section": "technology",
+    "headline": "BASF positions its CO2-capture technology around INPEX's Kashiwazaki blue-hydrogen/ammonia project",
+    "summary": "A market/analyst note highlights BASF advancing the BASF-JGC 'HiPACT' high-pressure CO2-capture process used in INPEX's clean hydrogen/ammonia demonstration at Kashiwazaki (Niigata, Japan), with vendor claims of up to ~35% lower capture-and-compression cost versus conventional amine systems; the fresh element is commercial/APAC market positioning rather than a new project milestone.",
+    "source": "Yahoo Finance / Zacks",
+    "pub_date": "2026-11-30",
+    "url": "https://finance.yahoo.com/energy/articles/basf-advances-carbon-capture-technology-124700186.html",
+    "region": "APAC",
+    "countries": [
+      "Japan"
+    ],
+    "organisations": [
+      "BASF",
+      "INPEX",
+      "JGC Holdings"
+    ],
+    "org_types": [
+      "other",
+      "NOC",
+      "other"
+    ],
+    "instrument_type": "R&D",
+    "value_chain": [
+      "capture"
+    ],
+    "amount": null,
+    "currency": null,
+    "amount_aud": null,
+    "commitment_status": "na",
+    "target_year": null,
+    "capacity_mtpa": null,
+    "co2crc_relevance": "low",
+    "co2crc_note": "Solvent/high-pressure capture economics for blue-hydrogen gas processing are relevant to Australian LNG/hydrogen-linked capture, but this is a vendor-positioning note, not a new deployment.",
+    "sentiment": null,
+    "tags": [],
+    "amount_period_years": null,
+    "funder_type": "none",
+    "amount_basis": null,
+    "extractor_note": "Source is a Zacks aggregated note surfaced via Yahoo Finance/TradingView; underlying INPEX Kashiwazaki technology selection dates to 2023, so this likely reframes existing news as market commentary. WebFetch re-verification blocked; date is Google-Alerts-feed-derived."
+  },
+  {
+    "id": "2026-12-01#02",
+    "briefing_date": "2026-12-01",
+    "item_status": "fresh",
+    "section": "markets",
+    "headline": "Woodside and Chevron complete their Australian oil, gas and CCS asset swap, lifting Woodside's Angel CCS stake to ~40%",
+    "summary": "The December-2024 asset exchange has closed: Woodside takes Chevron's North West Shelf, NWS Oil and Angel CCS interests (plus up to US$400m cash), while Chevron takes Woodside's Wheatstone and Julimar-Brunello stakes. The swap roughly doubles Woodside's holding in the proposed multi-user Angel CCS hub off Western Australia, firming its position as would-be operator of large-scale offshore CO2 storage.",
+    "source": "Offshore Engineer (oedigital)",
+    "pub_date": "2026-11-30",
+    "url": "https://www.oedigital.com/news/544602-woodside-chevron-complete-australia-oil-and-gas-ccs-asset-swap",
+    "region": "APAC",
+    "countries": [
+      "Australia"
+    ],
+    "organisations": [
+      "Woodside",
+      "Chevron"
+    ],
+    "org_types": [
+      "OG-major",
+      "OG-major"
+    ],
+    "instrument_type": "M&A",
+    "value_chain": [
+      "storage"
+    ],
+    "amount": null,
+    "currency": null,
+    "amount_aud": null,
+    "commitment_status": "committed",
+    "target_year": null,
+    "capacity_mtpa": null,
+    "co2crc_relevance": "high",
+    "co2crc_note": "Consolidation of a would-be multi-user offshore CCS hub (Angel) under a single Australian operator shapes the domestic third-party CO2 storage market CO2CRC's hub partners also target.",
+    "sentiment": null,
+    "tags": [],
+    "amount_period_years": null,
+    "funder_type": "private",
+    "amount_basis": null,
+    "extractor_note": "US$400m is a non-CCS asset-swap balancing payment, deliberately left out of amount per the golden rule on not-ccs-funding. WebFetch re-verification blocked; date is Google-Alerts-feed-derived."
+  }
+]
