@@ -1,0 +1,14 @@
+# CCS briefing — Wed 02 Dec 2026 (partial coverage)
+
+Three fresh, in-window items today across Policy, Technology and Projects. **Coverage note:** this run is **partial coverage**, not a verified quiet day — the cloud session's network policy blocked per-article WebFetch date verification (so item dates are confirmed from the Google Alerts feed metadata and corroborating search snippets rather than read off each page), and the two Outlook-based curated feeds (Shelly Murrell's weekly monitoring and the IEAGHG Weekly News) were unavailable this run. WebSearch and the Google Alerts sampler ran normally. Treat the items below as reported-but-not-page-verified.
+
+## Policy
+- **German nonprofit files legal challenge to the country's carbon capture law** — a German environmental nonprofit has lodged a challenge against Germany's recently enacted carbon-capture and CO₂-transport framework (the Kohlendioxid-Speicherungs- und -Transportgesetz / KSpTG, in force since late November 2025), which treats CO₂ storage and pipeline infrastructure as of "overriding public interest." The move adds a social-licence and legal-risk dimension to Germany's attempt to open sub-seabed and onshore CO₂ storage after more than a decade of restriction (Upstream, 1 Dec 2026 · verification: unverified — page not fetchable this run) [link](https://www.upstreamonline.com/carbon-capture/german-nonprofit-files-challenge-to-carbon-capture-law/2-1-2081769)
+
+## Technology
+- **Provaris Energy's large-scale LCO₂ cargo tank wins DNV Approval in Principle** — ASX-listed Australian developer Provaris Energy's ~25,000 m³ low-pressure liquefied-CO₂ (LCO₂) tank design, being developed with Yinson for CCS shipping supply chains, has received DNV Approval in Principle — a step on the pathway toward full class approval (GASA) for large-volume marine CO₂ transport that underpins cross-border CCS value chains (Cyprus Shipping News, corroborated by Proactive Investors, 1 Dec 2026 · verification: unverified — date from feed metadata + search corroboration) [link](https://cyprusshippingnews.com/2026/12/01/provaris-large-scale-lco%E2%82%82-tank-for-ccs-supply-chains-receives-dnv-approval-in-principle/)
+
+## Projects
+- **Scotland's Acorn CCS project reported to have secured fresh backing** — an industrial-intelligence report dated 1 Dec says the flagship Acorn CCS/hydrogen project at St Fergus has been "saved," reportedly lining up a new principal investor after an earlier developer's withdrawal. *Flagged, not confirmed:* this detail could not be independently verified in this partial-coverage run, and it sits against recent reporting that the UK's provisional £200m Acorn development funding was reprioritised in the Autumn Budget — treat with caution pending a primary source (Industrial Info, 1 Dec 2026 · verification: unverified) [link](https://www.industrialinfo.com/news/article/scotlands-flagship-carbon-capture-project-saved--365125)
+
+— Auto-briefing

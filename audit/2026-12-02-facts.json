@@ -1,0 +1,126 @@
+[
+  {
+    "id": "2026-12-02#01",
+    "briefing_date": "2026-12-02",
+    "item_status": "fresh",
+    "section": "policy",
+    "headline": "German nonprofit files legal challenge to the country's carbon capture law",
+    "summary": "A German environmental nonprofit has lodged a legal challenge against Germany's recently enacted carbon-capture and CO2-transport framework (the KSpTG, in force since late November 2025), which treats CO2 storage and pipeline infrastructure as of 'overriding public interest'. The challenge adds legal and social-licence risk to Germany's push to open sub-seabed and onshore CO2 storage.",
+    "source": "Upstream",
+    "pub_date": "2026-12-01",
+    "url": "https://www.upstreamonline.com/carbon-capture/german-nonprofit-files-challenge-to-carbon-capture-law/2-1-2081769",
+    "region": "Europe-UK",
+    "countries": [
+      "Germany"
+    ],
+    "organisations": [
+      "Upstream"
+    ],
+    "org_types": [
+      "other"
+    ],
+    "instrument_type": "litigation",
+    "value_chain": [
+      "storage",
+      "transport"
+    ],
+    "amount": null,
+    "currency": null,
+    "amount_aud": null,
+    "commitment_status": "na",
+    "target_year": null,
+    "capacity_mtpa": null,
+    "co2crc_relevance": "medium",
+    "co2crc_note": "Legal challenges to national CCS enabling laws are a leading social-licence/regulatory-risk indicator relevant to Australia's own offshore storage framework.",
+    "sentiment": null,
+    "tags": [],
+    "amount_period_years": null,
+    "funder_type": null,
+    "amount_basis": null,
+    "extractor_note": "Page not fetchable this run (partial coverage); date from Google Alerts feed metadata and corroborating search."
+  },
+  {
+    "id": "2026-12-02#02",
+    "briefing_date": "2026-12-02",
+    "item_status": "fresh",
+    "section": "technology",
+    "headline": "Provaris Energy's large-scale LCO2 cargo tank wins DNV Approval in Principle",
+    "summary": "ASX-listed Australian developer Provaris Energy's ~25,000 m3 low-pressure liquefied-CO2 (LCO2) tank design, developed with Yinson for CCS shipping supply chains, has received DNV Approval in Principle, a step toward full class approval (GASA) for large-volume marine CO2 transport underpinning cross-border CCS value chains.",
+    "source": "Cyprus Shipping News / Proactive Investors",
+    "pub_date": "2026-12-01",
+    "url": "https://cyprusshippingnews.com/2026/12/01/provaris-large-scale-lco%E2%82%82-tank-for-ccs-supply-chains-receives-dnv-approval-in-principle/",
+    "region": "APAC",
+    "countries": [
+      "Australia"
+    ],
+    "organisations": [
+      "Provaris Energy",
+      "Yinson",
+      "DNV"
+    ],
+    "org_types": [
+      "developer",
+      "other",
+      "other"
+    ],
+    "instrument_type": "project-milestone",
+    "value_chain": [
+      "transport"
+    ],
+    "amount": null,
+    "currency": null,
+    "amount_aud": null,
+    "commitment_status": "announced",
+    "target_year": null,
+    "capacity_mtpa": null,
+    "co2crc_relevance": "high",
+    "co2crc_note": "Australian developer advancing LCO2 shipping hardware directly relevant to Australia's cross-border CO2 export ambitions (e.g. Bayu-Undan-style chains).",
+    "sentiment": null,
+    "tags": [],
+    "amount_period_years": null,
+    "funder_type": null,
+    "amount_basis": null,
+    "extractor_note": "Page not fetchable this run (partial coverage); date from feed metadata + search corroboration."
+  },
+  {
+    "id": "2026-12-02#03",
+    "briefing_date": "2026-12-02",
+    "item_status": "fresh",
+    "section": "projects",
+    "headline": "Scotland's Acorn CCS project reported to have secured fresh backing",
+    "summary": "An industrial-intelligence report dated 1 Dec says the flagship Acorn CCS/hydrogen project at St Fergus has been 'saved', reportedly lining up a new principal investor after an earlier developer's withdrawal. Not independently confirmed this run and in tension with reports that the UK's provisional GBP200m Acorn development funding was reprioritised in the Autumn Budget.",
+    "source": "Industrial Info",
+    "pub_date": "2026-12-01",
+    "url": "https://www.industrialinfo.com/news/article/scotlands-flagship-carbon-capture-project-saved--365125",
+    "region": "Europe-UK",
+    "countries": [
+      "United Kingdom"
+    ],
+    "organisations": [
+      "Acorn",
+      "Storegga"
+    ],
+    "org_types": [
+      "developer",
+      "developer"
+    ],
+    "instrument_type": "investment",
+    "value_chain": [
+      "whole-chain"
+    ],
+    "amount": null,
+    "currency": null,
+    "amount_aud": null,
+    "commitment_status": "announced",
+    "target_year": null,
+    "capacity_mtpa": null,
+    "co2crc_relevance": "low",
+    "co2crc_note": "UK flagship CCS project viability is a benchmark for CCS investment confidence; low direct Australian relevance.",
+    "sentiment": null,
+    "tags": [],
+    "amount_period_years": null,
+    "funder_type": null,
+    "amount_basis": null,
+    "extractor_note": "Unverified single-source detail; could not WebFetch to confirm the 'new principal investor' claim, which conflicts with other recent reporting."
+  }
+]
