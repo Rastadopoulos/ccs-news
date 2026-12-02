@@ -1,11 +1,38 @@
 [
   {
-    "canonical_url": "https://upstreamonline.com/carbon-capture/german-nonprofit-files-challenge-to-carbon-capture-law/2-1-2081769",
-    "raw_url": "https://www.upstreamonline.com/carbon-capture/german-nonprofit-files-challenge-to-carbon-capture-law/2-1-2081769",
-    "headline": "German nonprofit files challenge to carbon capture law - Upstream Online",
-    "source_domain": "upstreamonline.com",
-    "publication_date": "2026-12-02T00:48:41+00:00",
-    "fuzzy_key": "capture,carbon,challenge,files,german,law,nonprofit,online,upstream",
+    "canonical_url": "https://energyvoice.com/renewables-energy-transition/ccs/607820/equinor-among-the-three-firms-to-win-latest-five-north-sea-ccs-licenses",
+    "raw_url": "https://www.energyvoice.com/renewables-energy-transition/ccs/607820/equinor-among-the-three-firms-to-win-latest-five-north-sea-ccs-licenses/",
+    "headline": "Equinor among the three firms to win latest five North Sea CCS licenses - Energy Voice",
+    "source_domain": "energyvoice.com",
+    "publication_date": "2026-12-02T14:49:51+00:00",
+    "fuzzy_key": "among,ccs,energy,equinor,firms,five,latest,licenses,north,sea,three,voice,win",
+    "found_via": "google_alerts"
+  },
+  {
+    "canonical_url": "https://gurufocus.com/news/9232049/itts-svanehj-supplies-critical-technologies-to-europes-leading-co-storage-projects",
+    "raw_url": "https://www.gurufocus.com/news/9232049/itts-svanehj-supplies-critical-technologies-to-europes-leading-co-storage-projects",
+    "headline": "ITT's Svanehøj Supplies Critical Technologies to Europe's Leading CO₂ Storage Projects",
+    "source_domain": "gurufocus.com",
+    "publication_date": "2026-12-02T12:36:29+00:00",
+    "fuzzy_key": "co,critical,europe,itt,leading,projects,storage,supplies,svaneh,technologies",
+    "found_via": "google_alerts"
+  },
+  {
+    "canonical_url": "https://msci.com/research-and-insights/quick-take/what-could-usd-915-million-buy-in-carbon-credits",
+    "raw_url": "https://www.msci.com/research-and-insights/quick-take/what-could-usd-915-million-buy-in-carbon-credits",
+    "headline": "What Could USD 915 Million Buy in Carbon Credits? - MSCI",
+    "source_domain": "msci.com",
+    "publication_date": "2026-12-02T08:57:42+00:00",
+    "fuzzy_key": "915,buy,carbon,could,credits,million,msci,usd,what",
+    "found_via": "google_alerts"
+  },
+  {
+    "canonical_url": "https://oilfieldtechnology.com/offshore-and-subsea/02122026/uk-ccs-second-carbon-storage-licensing-round-five-awards-handed-out",
+    "raw_url": "https://www.oilfieldtechnology.com/offshore-and-subsea/02122026/uk-ccs-second-carbon-storage-licensing-round-five-awards-handed-out/",
+    "headline": "UK CCS second carbon storage licensing round: five awards handed out",
+    "source_domain": "oilfieldtechnology.com",
+    "publication_date": "2026-12-02T17:55:36+00:00",
+    "fuzzy_key": "awards,carbon,ccs,five,handed,licensing,out,round,second,storage,uk",
     "found_via": "google_alerts"
   },
   {
@@ -27,21 +54,12 @@
     "found_via": "google_alerts"
   },
   {
-    "canonical_url": "https://msci.com/research-and-insights/quick-take/what-could-usd-915-million-buy-in-carbon-credits",
-    "raw_url": "https://www.msci.com/research-and-insights/quick-take/what-could-usd-915-million-buy-in-carbon-credits",
-    "headline": "What Could USD 915 Million Buy in Carbon Credits? - MSCI",
-    "source_domain": "msci.com",
-    "publication_date": "2026-12-02T08:57:42+00:00",
-    "fuzzy_key": "915,buy,carbon,could,credits,million,msci,usd,what",
-    "found_via": "google_alerts"
-  },
-  {
-    "canonical_url": "https://gurufocus.com/news/9232049/itts-svanehj-supplies-critical-technologies-to-europes-leading-co-storage-projects",
-    "raw_url": "https://www.gurufocus.com/news/9232049/itts-svanehj-supplies-critical-technologies-to-europes-leading-co-storage-projects",
-    "headline": "ITT's Svanehøj Supplies Critical Technologies to Europe's Leading CO₂ Storage Projects",
-    "source_domain": "gurufocus.com",
-    "publication_date": "2026-12-02T12:36:29+00:00",
-    "fuzzy_key": "co,critical,europe,itt,leading,projects,storage,supplies,svaneh,technologies",
+    "canonical_url": "https://upstreamonline.com/carbon-capture/german-nonprofit-files-challenge-to-carbon-capture-law/2-1-2081769",
+    "raw_url": "https://www.upstreamonline.com/carbon-capture/german-nonprofit-files-challenge-to-carbon-capture-law/2-1-2081769",
+    "headline": "German nonprofit files challenge to carbon capture law - Upstream Online",
+    "source_domain": "upstreamonline.com",
+    "publication_date": "2026-12-02T00:48:41+00:00",
+    "fuzzy_key": "capture,carbon,challenge,files,german,law,nonprofit,online,upstream",
     "found_via": "google_alerts"
   },
   {
@@ -51,15 +69,6 @@
     "source_domain": "upstreamonline.com",
     "publication_date": "2026-12-02T13:44:41+00:00",
     "fuzzy_key": "awards,carbon,licences,new,online,storage,uk,upstream",
-    "found_via": "google_alerts"
-  },
-  {
-    "canonical_url": "https://energyvoice.com/renewables-energy-transition/ccs/607820/equinor-among-the-three-firms-to-win-latest-five-north-sea-ccs-licenses",
-    "raw_url": "https://www.energyvoice.com/renewables-energy-transition/ccs/607820/equinor-among-the-three-firms-to-win-latest-five-north-sea-ccs-licenses/",
-    "headline": "Equinor among the three firms to win latest five North Sea CCS licenses - Energy Voice",
-    "source_domain": "energyvoice.com",
-    "publication_date": "2026-12-02T14:49:51+00:00",
-    "fuzzy_key": "among,ccs,energy,equinor,firms,five,latest,licenses,north,sea,three,voice,win",
     "found_via": "google_alerts"
   }
 ]
