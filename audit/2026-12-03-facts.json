@@ -1,0 +1,286 @@
+[
+  {
+    "id": "2026-12-03#01",
+    "briefing_date": "2026-12-03",
+    "item_status": "fresh",
+    "section": "projects",
+    "headline": "UK regulator awards five new North Sea carbon storage licences, Equinor among winners",
+    "summary": "The North Sea Transition Authority awarded five new CO2 storage licences in the UK North Sea, with Equinor among three companies winning acreage, expanding the UK's offshore CO2 storage portfolio.",
+    "source": "Reuters; Upstream; Energy Voice",
+    "pub_date": "2026-12-02",
+    "url": "https://www.upstreamonline.com/carbon-capture/uk-awards-5-new-carbon-storage-licences/2-1-2082763",
+    "region": "Europe-UK",
+    "countries": [
+      "United Kingdom",
+      "Norway"
+    ],
+    "organisations": [
+      "North Sea Transition Authority",
+      "Equinor"
+    ],
+    "org_types": [
+      "government",
+      "OG-major"
+    ],
+    "instrument_type": "project-milestone",
+    "value_chain": [
+      "storage"
+    ],
+    "amount": null,
+    "currency": null,
+    "amount_aud": null,
+    "commitment_status": "committed",
+    "target_year": null,
+    "capacity_mtpa": null,
+    "co2crc_relevance": "medium",
+    "co2crc_note": "UK offshore storage licensing rounds are a reference model for Australia's offshore acreage-release approach to CO2 storage.",
+    "sentiment": null,
+    "tags": [],
+    "amount_period_years": null,
+    "funder_type": "none",
+    "amount_basis": null,
+    "extractor_note": null
+  },
+  {
+    "id": "2026-12-03#02",
+    "briefing_date": "2026-12-03",
+    "item_status": "fresh",
+    "section": "markets",
+    "headline": "European Commission unveils first wave of CRCF carbon-removal offtake deals; buyers' coalition to invest over EUR120m in 13 projects",
+    "summary": "The European Commission announced the first coalition of corporate buyers committing to invest over EUR120 million in 13 carbon removal projects across Europe, the inaugural wave of offtake agreements under the Carbon Removal Certification Framework (CRCF).",
+    "source": "European Commission; Carbon Herald",
+    "pub_date": "2026-12-02",
+    "url": "https://carbonherald.com/eu-commission-annouces-historic-first-wave-of-crcf-offtake-agreements/",
+    "region": "Europe-UK",
+    "countries": [
+      "European Union"
+    ],
+    "organisations": [
+      "European Commission"
+    ],
+    "org_types": [
+      "government"
+    ],
+    "instrument_type": "carbon-credit-removal",
+    "value_chain": [
+      "DAC",
+      "BECCS",
+      "whole-chain"
+    ],
+    "amount": 120000000,
+    "currency": "EUR",
+    "amount_aud": null,
+    "commitment_status": "committed",
+    "target_year": null,
+    "capacity_mtpa": null,
+    "co2crc_relevance": "medium",
+    "co2crc_note": "Aggregated corporate demand under CRCF is the EU's attempt to solve the off-taker gap that also constrains CCS/CDR project economics globally.",
+    "sentiment": null,
+    "tags": "private",
+    "amount_period_years": "private-investment",
+    "funder_type": "Coalition of corporate buyers committing >EUR120m across 13 projects; treated as committed private investment.",
+    "amount_basis": null,
+    "extractor_note": null
+  },
+  {
+    "id": "2026-12-03#03",
+    "briefing_date": "2026-12-03",
+    "item_status": "fresh",
+    "section": "policy",
+    "headline": "South Korea to make CCS credits eligible under its emissions trading scheme and expands offset project scope",
+    "summary": "South Korea is moving to let carbon capture and storage generate credits usable under the national Emissions Trading Scheme (K-ETS) and is broadening the scope of eligible offset projects, a demand-side policy lever for CCS economics.",
+    "source": "Asia Economy (Asiae)",
+    "pub_date": "2026-12-02",
+    "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1hLWF4Yy1WeWphOWZ6UWdzNzhndzg1WERCQkV0Q1U3XzJ5ZW5kSGdNRjVrYWJfT3VMMVV3ZWJURGZjQ2ViRlBiLWhVY1R6ZzQ3LVpEWFdSYkRndE9kMUp0VGRRVkhTZW9KaUdmSWdCemxZZVdMOVMxVHZn?oc=5",
+    "region": "APAC",
+    "countries": [
+      "South Korea"
+    ],
+    "organisations": [
+      "Ministry of Environment (South Korea)"
+    ],
+    "org_types": [
+      "government"
+    ],
+    "instrument_type": "policy",
+    "value_chain": [
+      "whole-chain"
+    ],
+    "amount": null,
+    "currency": null,
+    "amount_aud": null,
+    "commitment_status": "na",
+    "target_year": null,
+    "capacity_mtpa": null,
+    "co2crc_relevance": "medium",
+    "co2crc_note": "ETS-linked CCS crediting is a template Australian safeguard-mechanism and ACCU-scheme watchers track for linking storage to carbon-market value.",
+    "sentiment": null,
+    "tags": "none",
+    "amount_period_years": null,
+    "funder_type": "Non-Western policy item; high marginal value as under-covered region.",
+    "amount_basis": null,
+    "extractor_note": null
+  },
+  {
+    "id": "2026-12-03#04",
+    "briefing_date": "2026-12-03",
+    "item_status": "fresh",
+    "section": "technology",
+    "headline": "Mantel captures first CO2 at Kruger pulp-and-paper mill using molten-borate technology",
+    "summary": "Mantel captured its first tonnes of CO2 at Kruger's Wayagamack mill in Trois-Rivieres, Quebec, billed as the world's first carbon capture demonstration in a pulp-and-paper setting, using a high-temperature molten-borate salt process capturing CO2 from hot flue gas.",
+    "source": "Carbon Herald",
+    "pub_date": "2026-12-02",
+    "url": "https://carbonherald.com/mantel-captures-first-tons-of-co2-at-kruger-pulp-and-paper-mill/",
+    "region": "North America",
+    "countries": [
+      "Canada",
+      "United States"
+    ],
+    "organisations": [
+      "Mantel",
+      "Kruger"
+    ],
+    "org_types": [
+      "startup",
+      "other"
+    ],
+    "instrument_type": "project-milestone",
+    "value_chain": [
+      "capture"
+    ],
+    "amount": null,
+    "currency": null,
+    "amount_aud": null,
+    "commitment_status": "spent",
+    "target_year": null,
+    "capacity_mtpa": 0.002,
+    "co2crc_relevance": "medium",
+    "co2crc_note": "Novel high-temperature solvent-free capture chemistry relevant to CO2Tech's interest in next-generation capture for hard-to-abate industrial sources.",
+    "sentiment": null,
+    "tags": "none",
+    "amount_period_years": null,
+    "funder_type": "Demonstration-scale first capture (~1,800-2,000 t/yr); capacity_mtpa approximate (0.002).",
+    "amount_basis": null,
+    "extractor_note": null
+  },
+  {
+    "id": "2026-12-03#05",
+    "briefing_date": "2026-12-03",
+    "item_status": "fresh",
+    "section": "markets",
+    "headline": "Captura closes oversubscribed round taking total over USD20m, adds new investors for direct-ocean-capture scale-up",
+    "summary": "Marine carbon-removal developer Captura closed an oversubscribed funding round bringing its total above USD20 million and adding new investors, backing commercialisation of its Direct Ocean Capture electrodialysis technology.",
+    "source": "Carbon Herald",
+    "pub_date": "2026-12-02",
+    "url": "https://carbonherald.com/oversubscribed-funding-round-brings-captura-over-20m-and-new-investors/",
+    "region": "North America",
+    "countries": [
+      "United States"
+    ],
+    "organisations": [
+      "Captura"
+    ],
+    "org_types": [
+      "startup"
+    ],
+    "instrument_type": "investment",
+    "value_chain": [
+      "marine-CDR"
+    ],
+    "amount": 20000000,
+    "currency": "USD",
+    "amount_aud": null,
+    "commitment_status": "committed",
+    "target_year": null,
+    "capacity_mtpa": null,
+    "co2crc_relevance": "low",
+    "co2crc_note": "Marine CDR is adjacent to CO2CRC's core geological-storage focus but signals continued investor appetite for durable removal pathways.",
+    "sentiment": null,
+    "tags": "private",
+    "amount_period_years": "private-investment",
+    "funder_type": "'Over $20M' total round; recorded as committed private investment.",
+    "amount_basis": null,
+    "extractor_note": null
+  },
+  {
+    "id": "2026-12-03#06",
+    "briefing_date": "2026-12-03",
+    "item_status": "fresh",
+    "section": "policy",
+    "headline": "EU agrees to expand carbon border levy, covering around EUR265bn of imports from 2028",
+    "summary": "The EU agreed to broaden its Carbon Border Adjustment Mechanism (CBAM) to cover around EUR265 billion of imports from 2028, strengthening the carbon-price signal on hard-to-abate imports and, indirectly, the business case for CCS in those sectors.",
+    "source": "Carbon Herald",
+    "pub_date": "2026-12-02",
+    "url": "https://carbonherald.com/eu-agrees-to-expand-carbon-border-levy-to-e265b-in-imports-from-2028/",
+    "region": "Europe-UK",
+    "countries": [
+      "European Union"
+    ],
+    "organisations": [
+      "European Union",
+      "European Commission"
+    ],
+    "org_types": [
+      "government",
+      "government"
+    ],
+    "instrument_type": "policy",
+    "value_chain": [
+      "not-applicable"
+    ],
+    "amount": null,
+    "currency": "EUR",
+    "amount_aud": null,
+    "commitment_status": "na",
+    "target_year": 2028,
+    "capacity_mtpa": null,
+    "co2crc_relevance": "low",
+    "co2crc_note": "Stronger CBAM carbon pricing on steel/cement/aluminium imports indirectly improves the abatement economics that underpin industrial CCS demand.",
+    "sentiment": null,
+    "tags": "none",
+    "amount_period_years": "market-aggregate",
+    "funder_type": "EUR265bn is the value of covered imports (market-aggregate), not a CCS commitment; amount left null.",
+    "amount_basis": null,
+    "extractor_note": null
+  },
+  {
+    "id": "2026-12-03#07",
+    "briefing_date": "2026-12-03",
+    "item_status": "fresh",
+    "section": "media",
+    "headline": "Analysis: wind and solar avoid 65x more CO2 than carbon capture, report finds",
+    "summary": "An analysis reported by The Energy Mix argues renewables avoid roughly 65 times more CO2 per dollar than carbon capture, reviving the cost-effectiveness critique of CCS as a mitigation option.",
+    "source": "The Energy Mix",
+    "pub_date": "2026-12-02",
+    "url": "https://www.theenergymix.com/wind-and-solar-avoid-65x-more-co2than-carbon-capture-new-analysis-finds/",
+    "region": "Global",
+    "countries": [],
+    "organisations": [
+      "The Energy Mix"
+    ],
+    "org_types": [
+      "other"
+    ],
+    "instrument_type": "other",
+    "value_chain": [
+      "whole-chain"
+    ],
+    "amount": null,
+    "currency": null,
+    "amount_aud": null,
+    "commitment_status": "na",
+    "target_year": null,
+    "capacity_mtpa": null,
+    "co2crc_relevance": "medium",
+    "co2crc_note": "Cost-effectiveness critiques feed the social-licence debate CO2CRC must engage when communicating CCS's role alongside renewables.",
+    "sentiment": "negative",
+    "tags": [
+      "NGO",
+      "opinion"
+    ],
+    "amount_period_years": null,
+    "funder_type": "none",
+    "amount_basis": null,
+    "extractor_note": "Social-licence/critique item; sentiment negative."
+  }
+]
