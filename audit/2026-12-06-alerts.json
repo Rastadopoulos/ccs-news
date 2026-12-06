@@ -27,6 +27,33 @@
     "found_via": "google_alerts"
   },
   {
+    "canonical_url": "https://deeside.com/uniper-officially-pulls-the-plug-on-connahs-quay-carbon-capture-power-station-after-government-drops-it-from-hynet",
+    "raw_url": "https://www.deeside.com/uniper-officially-pulls-the-plug-on-connahs-quay-carbon-capture-power-station-after-government-drops-it-from-hynet/",
+    "headline": "Uniper pulls plug on Connah's Quay carbon capture power station after Government drops it ...",
+    "source_domain": "deeside.com",
+    "publication_date": "2026-12-06T02:36:31+00:00",
+    "fuzzy_key": "after,capture,carbon,connah,drops,government,plug,power,pulls,quay,station,uniper",
+    "found_via": "google_alerts"
+  },
+  {
+    "canonical_url": "https://energyvoice.com/renewables-energy-transition/ccs/608022/uniper-connahs-quay",
+    "raw_url": "https://www.energyvoice.com/renewables-energy-transition/ccs/608022/uniper-connahs-quay/",
+    "headline": "Uniper pulls Connah's Quay planning permission after government snub - Energy Voice",
+    "source_domain": "energyvoice.com",
+    "publication_date": "2026-12-06T02:36:31+00:00",
+    "fuzzy_key": "after,connah,energy,government,permission,planning,pulls,quay,snub,uniper,voice",
+    "found_via": "google_alerts"
+  },
+  {
+    "canonical_url": "https://energyvoice.com/renewables-energy-transition/ccs/607904/whats-changed-with-acorn-ccs-and-does-it-make-sense-now",
+    "raw_url": "https://www.energyvoice.com/renewables-energy-transition/ccs/607904/whats-changed-with-acorn-ccs-and-does-it-make-sense-now/",
+    "headline": "What's changed with Acorn CCS and does it make sense now? - Energy Voice",
+    "source_domain": "energyvoice.com",
+    "publication_date": "2026-12-06T02:36:31+00:00",
+    "fuzzy_key": "acorn,ccs,changed,does,energy,make,now,sense,voice,what",
+    "found_via": "google_alerts"
+  },
+  {
     "canonical_url": "https://esgnews.com/bnef-carbon-credit-prices-2040",
     "raw_url": "https://esgnews.com/bnef-carbon-credit-prices-2040/",
     "headline": "BNEF Sees Oversupply Holding Carbon Credit Prices to $29.38 a Ton by 2040 - ESG News",
@@ -150,6 +177,15 @@
     "source_domain": "londondaily.news",
     "publication_date": "2026-12-04T03:03:52+00:00",
     "fuzzy_key": "120,announces,buyers,carbon,coalition,eu,million,more,planned,purchases,removal,than",
+    "found_via": "google_alerts"
+  },
+  {
+    "canonical_url": "https://londoninsider.co.uk/california-ccus-developers-face-dual-compliance-burden-under-sweeping-new-state-proposal",
+    "raw_url": "https://londoninsider.co.uk/california-ccus-developers-face-dual-compliance-burden-under-sweeping-new-state-proposal/",
+    "headline": "California CCUS Developers Face Dual Compliance Burden Under Sweeping New State Proposal",
+    "source_domain": "londoninsider.co.uk",
+    "publication_date": "2026-12-06T03:41:57+00:00",
+    "fuzzy_key": "burden,california,ccus,compliance,developers,dual,face,new,proposal,state,sweeping,under",
     "found_via": "google_alerts"
   },
   {
