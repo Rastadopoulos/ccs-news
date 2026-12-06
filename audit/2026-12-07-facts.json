@@ -1,0 +1,289 @@
+[
+  {
+    "id": "2026-12-07#01",
+    "briefing_date": "2026-12-07",
+    "item_status": "fresh",
+    "section": "projects",
+    "headline": "Uniper withdraws Connah's Quay low-carbon power and CCS project after HyNet exclusion",
+    "summary": "Uniper has written to the UK's DESNZ to withdraw the planning application for its proposed Connah's Quay Low Carbon Power Station — a ~1.1 GW (up to 1.38 GW) gas plant that would have captured up to about 4.7 Mtpa of CO2 — after the project was dropped from the HyNet Track-1 expansion negotiation list a fortnight earlier.",
+    "source": "Energy Voice",
+    "pub_date": "2026-12-06",
+    "url": "https://www.energyvoice.com/renewables-energy-transition/ccs/608022/uniper-connahs-quay/",
+    "region": "Europe-UK",
+    "countries": [
+      "United Kingdom"
+    ],
+    "organisations": [
+      "Uniper",
+      "DESNZ",
+      "HyNet"
+    ],
+    "org_types": [
+      "utility",
+      "government",
+      "other"
+    ],
+    "instrument_type": "project-cancellation",
+    "value_chain": [
+      "capture"
+    ],
+    "amount": null,
+    "currency": null,
+    "amount_aud": null,
+    "commitment_status": "cancelled",
+    "target_year": null,
+    "capacity_mtpa": 4.7,
+    "co2crc_relevance": "low",
+    "co2crc_note": "UK power-sector CCS retrenchment underlines continuing policy and funding risk for gas-plus-capture projects, a dynamic relevant to Australian gas-CCS economics.",
+    "sentiment": null,
+    "tags": [],
+    "amount_period_years": null,
+    "funder_type": null,
+    "amount_basis": null,
+    "extractor_note": null
+  },
+  {
+    "id": "2026-12-07#02",
+    "briefing_date": "2026-12-07",
+    "item_status": "fresh",
+    "section": "projects",
+    "headline": "EnEarth to acquire Storegga's 30% stake and lead-developer role in Scotland's Acorn CCS project",
+    "summary": "Greek CO2-storage specialist EnEarth (originally created by Energean, now independent) has agreed to buy Storegga's 30% working interest and lead-developer status in the Acorn CO2 transport-and-storage project at St Fergus, with Storegga's Acorn team transferring across; completion is expected by end-2026 subject to approvals and a final investment decision is targeted for 2029.",
+    "source": "QCIntel; Blackridge Research",
+    "pub_date": "2026-12-04",
+    "url": "https://www.blackridgeresearch.com/news-releases/enearth-to-acquire-storegga-s-30-percentage-stake-and-lead-developer-role-in-scotland-s-acorn-project",
+    "region": "Europe-UK",
+    "countries": [
+      "United Kingdom",
+      "Greece"
+    ],
+    "organisations": [
+      "EnEarth",
+      "Storegga",
+      "Shell",
+      "Harbour Energy",
+      "North Sea Midstream Partners"
+    ],
+    "org_types": [
+      "developer",
+      "developer",
+      "OG-major",
+      "OG-major",
+      "financier"
+    ],
+    "instrument_type": "M&A",
+    "value_chain": [
+      "transport",
+      "storage"
+    ],
+    "amount": null,
+    "currency": null,
+    "amount_aud": null,
+    "commitment_status": "committed",
+    "target_year": 2029,
+    "capacity_mtpa": null,
+    "co2crc_relevance": "medium",
+    "co2crc_note": "A dedicated storage developer taking lead on a flagship CCS hub is a commercialisation model Australia watches as it builds offshore storage.",
+    "sentiment": null,
+    "tags": [],
+    "amount_period_years": null,
+    "funder_type": "private",
+    "amount_basis": null,
+    "extractor_note": "FT cited an undisclosed sum described as 'tens of millions of pounds'; left amount null per golden rules."
+  },
+  {
+    "id": "2026-12-07#03",
+    "briefing_date": "2026-12-07",
+    "item_status": "fresh",
+    "section": "policy",
+    "headline": "California CCUS developers warn of dual federal-state compliance burden as CARB's SB 905 rules advance",
+    "summary": "At the comment stage of California's proposed SB 905 CCUS regulatory program, developers, carbon-removal firms and the oil industry diverged on the rulebook's strictness — industry warning of duplicative reporting atop federal Class VI requirements while environmental advocates pressed for tighter monitoring and financial-assurance rules.",
+    "source": "Carbon Pulse; E&E News",
+    "pub_date": "2026-12-06",
+    "url": "https://carbon-pulse.com/549412/",
+    "region": "North America",
+    "countries": [
+      "United States"
+    ],
+    "organisations": [
+      "California Air Resources Board"
+    ],
+    "org_types": [
+      "government"
+    ],
+    "instrument_type": "policy",
+    "value_chain": [
+      "whole-chain"
+    ],
+    "amount": null,
+    "currency": null,
+    "amount_aud": null,
+    "commitment_status": "na",
+    "target_year": null,
+    "capacity_mtpa": null,
+    "co2crc_relevance": "low",
+    "co2crc_note": "How a major jurisdiction resolves dual-compliance, MMV and financial-assurance design informs CCS permitting debates relevant to Australian regulators.",
+    "sentiment": null,
+    "tags": [
+      "paywall"
+    ],
+    "amount_period_years": null,
+    "funder_type": null,
+    "amount_basis": null,
+    "extractor_note": null
+  },
+  {
+    "id": "2026-12-07#04",
+    "briefing_date": "2026-12-07",
+    "item_status": "fresh",
+    "section": "markets",
+    "headline": "BloombergNEF sees oversupply holding carbon credit prices near US$29/t to 2040",
+    "summary": "A new BloombergNEF outlook forecasts that persistent oversupply will keep carbon credit prices around US$29.38/tonne by 2040 — a demand-side signal for the economics of removal credits (DAC/BECCS) and CCS-linked offsets.",
+    "source": "ESG News",
+    "pub_date": "2026-12-04",
+    "url": "https://esgnews.com/bnef-carbon-credit-prices-2040/",
+    "region": "Global",
+    "countries": [],
+    "organisations": [
+      "BloombergNEF"
+    ],
+    "org_types": [
+      "other"
+    ],
+    "instrument_type": "carbon-credit-removal",
+    "value_chain": [
+      "not-applicable"
+    ],
+    "amount": null,
+    "currency": null,
+    "amount_aud": null,
+    "commitment_status": "na",
+    "target_year": 2040,
+    "capacity_mtpa": null,
+    "co2crc_relevance": "low",
+    "co2crc_note": "Weak long-run carbon prices pressure the business case for CDR and CCS-linked credits worldwide.",
+    "sentiment": null,
+    "tags": [],
+    "amount_period_years": null,
+    "funder_type": "none",
+    "amount_basis": "market-aggregate",
+    "extractor_note": "US$29.38/t is a forecast price, not a discrete commitment — amount left null per golden rules."
+  },
+  {
+    "id": "2026-12-07#05",
+    "briefing_date": "2026-12-07",
+    "item_status": "fresh",
+    "section": "media",
+    "headline": "In Chiba, world-first carbon capture for steel faces cost and community challenges",
+    "summary": "A Japan Times feature examines Japan's first attempt at carbon capture on steelmaking in Chiba, reporting that high costs and local community concerns weigh on the project's prospects even as it is billed as a world-first for the sector.",
+    "source": "The Japan Times",
+    "pub_date": "2026-12-06",
+    "url": "https://www.japantimes.co.jp/environment/2026/12/06/energy/steel-carbon-capture-project/",
+    "region": "APAC",
+    "countries": [
+      "Japan"
+    ],
+    "organisations": [],
+    "org_types": [],
+    "instrument_type": "other",
+    "value_chain": [
+      "capture"
+    ],
+    "amount": null,
+    "currency": null,
+    "amount_aud": null,
+    "commitment_status": "na",
+    "target_year": null,
+    "capacity_mtpa": null,
+    "co2crc_relevance": "medium",
+    "co2crc_note": "Social-licence and cost barriers for hard-to-abate CCS in Asia bear directly on CO2CRC's regional engagement.",
+    "sentiment": "negative",
+    "tags": [
+      "paywall"
+    ],
+    "amount_period_years": null,
+    "funder_type": null,
+    "amount_basis": null,
+    "extractor_note": null
+  },
+  {
+    "id": "2026-12-07#06",
+    "briefing_date": "2026-12-07",
+    "item_status": "fresh",
+    "section": "media",
+    "headline": "Opinion: ExxonMobil is fighting the very law that could help make carbon capture take off",
+    "summary": "A Carbon Herald opinion piece argues ExxonMobil is lobbying against regulation that could underpin a durable US carbon-capture market, highlighting tensions between oil-major CCS advocacy and their policy positions.",
+    "source": "Carbon Herald",
+    "pub_date": "2026-12-04",
+    "url": "https://carbonherald.com/opinion-exxonmobil-is-fighting-the-very-law-that-could-help-make-carbon-capture-take-off/",
+    "region": "North America",
+    "countries": [
+      "United States"
+    ],
+    "organisations": [
+      "ExxonMobil"
+    ],
+    "org_types": [
+      "OG-major"
+    ],
+    "instrument_type": "other",
+    "value_chain": [
+      "not-applicable"
+    ],
+    "amount": null,
+    "currency": null,
+    "amount_aud": null,
+    "commitment_status": "na",
+    "target_year": null,
+    "capacity_mtpa": null,
+    "co2crc_relevance": "low",
+    "co2crc_note": "Scrutiny of oil-major consistency on CCS policy shapes the public-trust backdrop for the sector.",
+    "sentiment": "negative",
+    "tags": [
+      "opinion"
+    ],
+    "amount_period_years": null,
+    "funder_type": null,
+    "amount_basis": null,
+    "extractor_note": null
+  },
+  {
+    "id": "2026-12-07#07",
+    "briefing_date": "2026-12-07",
+    "item_status": "fresh",
+    "section": "media",
+    "headline": "COP31 marks the end of the carbon capture delusion",
+    "summary": "Oil Change International argues that COP31 outcomes undercut the case for CCS as a climate solution, reviving the critique that carbon capture prolongs fossil-fuel use rather than cutting emissions.",
+    "source": "Oil Change International",
+    "pub_date": "2026-12-04",
+    "url": "https://oilchange.org/blogs/cop31-marks-the-end-of-the-carbon-capture-delusion/",
+    "region": "Global",
+    "countries": [],
+    "organisations": [
+      "Oil Change International"
+    ],
+    "org_types": [
+      "other"
+    ],
+    "instrument_type": "other",
+    "value_chain": [
+      "not-applicable"
+    ],
+    "amount": null,
+    "currency": null,
+    "amount_aud": null,
+    "commitment_status": "na",
+    "target_year": null,
+    "capacity_mtpa": null,
+    "co2crc_relevance": "low",
+    "co2crc_note": "Post-COP31 NGO framing sharpens the social-licence challenge CCS proponents must answer.",
+    "sentiment": "negative",
+    "tags": [
+      "NGO"
+    ],
+    "amount_period_years": null,
+    "funder_type": null,
+    "amount_basis": null,
+    "extractor_note": null
+  }
+]
