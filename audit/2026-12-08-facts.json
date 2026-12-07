@@ -1,0 +1,86 @@
+[
+  {
+    "id": "2026-12-08#01",
+    "briefing_date": "2026-12-08",
+    "item_status": "radar",
+    "section": "technology",
+    "headline": "ABB launches integrated CO2-capture measurement package, positioned around UK's first full-scale waste-to-energy CCS plant (Protos)",
+    "summary": "ABB released a bundled measurement solution (Sensi+ CCUS laser analyser, GCP100 gas chromatograph, ACF5000 CCUS FTIR), with trade coverage tying it to Encyclis/Kanadevia Inova's Protos waste-to-energy CCS facility (~370,000 tpa CO2, routed to HyNet North West). Supplier/measurement item, not a project milestone.",
+    "source": "ABB / AZoCleanTech",
+    "pub_date": "2026-12-06",
+    "url": "https://www.abb.com/global/en/news/133550",
+    "region": "Europe-UK",
+    "countries": [
+      "United Kingdom"
+    ],
+    "organisations": [
+      "ABB",
+      "Encyclis",
+      "Kanadevia Inova"
+    ],
+    "org_types": [
+      "other",
+      "developer",
+      "developer"
+    ],
+    "instrument_type": "R&D",
+    "value_chain": [
+      "capture",
+      "MMV-MRV"
+    ],
+    "amount": null,
+    "currency": null,
+    "amount_aud": null,
+    "commitment_status": "na",
+    "target_year": null,
+    "capacity_mtpa": null,
+    "co2crc_relevance": "low",
+    "co2crc_note": "Measurement/MMV tooling for capture plants is adjacent to CO2CRC's monitoring work, but this is a vendor product launch, not a project or policy signal.",
+    "sentiment": null,
+    "tags": [],
+    "amount_period_years": null,
+    "funder_type": "none",
+    "amount_basis": "not-ccs-funding",
+    "extractor_note": "Radar/near-miss: pub date ~6 Dec just outside 7-8 Dec window; WebFetch blocked so date unverified."
+  },
+  {
+    "id": "2026-12-08#02",
+    "briefing_date": "2026-12-08",
+    "item_status": "radar",
+    "section": "technology",
+    "headline": "MERC white paper: onboard carbon capture works at sea but economics and shore infrastructure remain binding constraints",
+    "summary": "The Maritime Emissions Reduction Centre's 'From Theory to Operational Reality' paper, drawing on Star Bulk and 12 other onboard-CCS pilots, finds capture-system fuel burn can exceed 80% of operating cost and offset a quarter-to-a-third of CO2 captured, with ~7 of 10 tonnes captured counting as a net reduction across two value-chain studies.",
+    "source": "Safety4Sea / Cyprus Shipping News",
+    "pub_date": "2026-12-02",
+    "url": "https://safety4sea.com/merc-onboard-carbon-capture-faces-major-hurdles-despite-successful-trials/",
+    "region": "Global",
+    "countries": [],
+    "organisations": [
+      "Maritime Emissions Reduction Centre",
+      "Star Bulk"
+    ],
+    "org_types": [
+      "research",
+      "other"
+    ],
+    "instrument_type": "R&D",
+    "value_chain": [
+      "capture",
+      "transport"
+    ],
+    "amount": null,
+    "currency": null,
+    "amount_aud": null,
+    "commitment_status": "na",
+    "target_year": null,
+    "capacity_mtpa": null,
+    "co2crc_relevance": "low",
+    "co2crc_note": "Shipping/transport leg of cross-border CCS chains; informs the economics of marine CO2 transport relevant to Australian export pathways.",
+    "sentiment": null,
+    "tags": [],
+    "amount_period_years": null,
+    "funder_type": "none",
+    "amount_basis": "not-ccs-funding",
+    "extractor_note": "Radar/near-miss: pub date 2 Dec, outside 7-8 Dec window; WebFetch blocked so date unverified."
+  }
+]
