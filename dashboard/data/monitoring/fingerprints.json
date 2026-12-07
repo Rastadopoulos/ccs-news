@@ -1,7 +1,7 @@
 {
   "iea-ccus-product": {
     "sha256": "",
-    "retrieved_at": "2026-11-30T01:55:55.984026+00:00",
+    "retrieved_at": "2026-12-07T01:52:34.858210+00:00",
     "http_status": 0,
     "etag": "",
     "last_modified": "",
@@ -10,7 +10,7 @@
   },
   "iea-ccus-explorer-data": {
     "sha256": "445101ae29d6b83a631ed27dcf11644a0e520eb507fe63f6dfff59ca30831d46",
-    "retrieved_at": "2026-11-30T01:55:55.984026+00:00",
+    "retrieved_at": "2026-12-07T01:52:34.858210+00:00",
     "http_status": 200,
     "etag": "0x8DE8B2368A938A2",
     "last_modified": "Thu, 26 Mar 2026 10:35:32 GMT",
@@ -18,17 +18,17 @@
     "error": ""
   },
   "gccsi-publications": {
-    "sha256": "de8f9be5eac31cc5a30a51474ef8d0c0228aeb36ad78b799cf2fa0b5cf724ed8",
-    "retrieved_at": "2026-11-30T01:55:55.984026+00:00",
+    "sha256": "fa0f9e515e8e0acc0b40a7c8900e58008bee95183015481045bdfb8abf074611",
+    "retrieved_at": "2026-12-07T01:52:34.858210+00:00",
     "http_status": 200,
     "etag": "",
-    "last_modified": "Sun, 29 Nov 2026 20:03:19 GMT",
+    "last_modified": "Mon, 07 Dec 2026 00:49:07 GMT",
     "url": "https://www.globalccsinstitute.com/resources/publications-reports-research/",
     "error": ""
   },
   "london-register-zenodo": {
-    "sha256": "c5c41d85b02940bf5b61e17533eb0a79867669359a32299058a2b13008b76ea4",
-    "retrieved_at": "2026-11-30T01:55:55.984026+00:00",
+    "sha256": "f21853015698008e551a58178bd56df7b819d760caa02da789facdaa31370921",
+    "retrieved_at": "2026-12-07T01:52:34.858210+00:00",
     "http_status": 200,
     "etag": "\"6\"",
     "last_modified": "",
@@ -36,17 +36,17 @@
     "error": ""
   },
   "us-epa-class-vi": {
-    "sha256": "e90a590a0176ba367a05d83c7499fcd8faa2d0f011940282203f5cd141da559c",
-    "retrieved_at": "2026-11-30T01:55:55.984026+00:00",
+    "sha256": "f331f628060f2138775f05ff5513e45eb7920dc555827fd3646f7005ab37198f",
+    "retrieved_at": "2026-12-07T01:52:34.858210+00:00",
     "http_status": 200,
-    "etag": "\"1795976855\"",
-    "last_modified": "Sun, 29 Nov 2026 18:27:35 GMT",
+    "etag": "\"1796596287\"",
+    "last_modified": "Sun, 06 Dec 2026 22:31:27 GMT",
     "url": "https://www.epa.gov/uic/class-vi-wells-permitted-epa",
     "error": ""
   },
   "uk-nsta-carbon-storage": {
-    "sha256": "613bafb59a0d065b17f4d8c2013992ddb57925412fa39abc3bd19baa22db3066",
-    "retrieved_at": "2026-11-30T01:55:55.984026+00:00",
+    "sha256": "52306da680b7164b694bd0a6cd407c1a5722738447cbe7eb1064fee2a458dfe4",
+    "retrieved_at": "2026-12-07T01:52:34.858210+00:00",
     "http_status": 200,
     "etag": "",
     "last_modified": "",
@@ -55,7 +55,7 @@
   },
   "uk-ofgem-ccus": {
     "sha256": "",
-    "retrieved_at": "2026-11-30T01:55:55.984026+00:00",
+    "retrieved_at": "2026-12-07T01:52:34.858210+00:00",
     "http_status": 0,
     "etag": "",
     "last_modified": "",
@@ -64,7 +64,7 @@
   },
   "au-nopta-ghg": {
     "sha256": "",
-    "retrieved_at": "2026-11-30T01:55:55.984026+00:00",
+    "retrieved_at": "2026-12-07T01:52:34.858210+00:00",
     "http_status": 0,
     "etag": "",
     "last_modified": "",
@@ -73,7 +73,7 @@
   },
   "au-neats": {
     "sha256": "619bdcfeec87ab1e80d6d73d5853ba0110e7b30e2b6bcddb95784287c3713a01",
-    "retrieved_at": "2026-11-30T01:55:55.984026+00:00",
+    "retrieved_at": "2026-12-07T01:52:34.858210+00:00",
     "http_status": 200,
     "etag": "\"617beb9978dd1:0\"",
     "last_modified": "Thu, 19 Nov 2026 09:38:24 GMT",
@@ -81,17 +81,17 @@
     "error": ""
   },
   "au-nopsema-environment-plans": {
-    "sha256": "49c5d649d82b848b706a3045ec6e862781aa8e01a1ea29c6e2043801a9846f08",
-    "retrieved_at": "2026-11-30T01:55:55.984026+00:00",
+    "sha256": "e968064959dc6a6ba83bdc847dedd99844b7948d2f2147d5008913fc4a764214",
+    "retrieved_at": "2026-12-07T01:52:34.858210+00:00",
     "http_status": 200,
-    "etag": "W/\"4bbabf1144c4af6febb1bdae43b2b455\"",
+    "etag": "W/\"7f845303023529e6228af7f4162d6c50\"",
     "last_modified": "",
     "url": "https://info.nopsema.gov.au/environment_plans",
     "error": ""
   },
   "au-sea-dumping": {
     "sha256": "",
-    "retrieved_at": "2026-11-30T01:55:55.984026+00:00",
+    "retrieved_at": "2026-12-07T01:52:34.858210+00:00",
     "http_status": 0,
     "etag": "",
     "last_modified": "",
@@ -100,7 +100,7 @@
   },
   "eu-nzia": {
     "sha256": "",
-    "retrieved_at": "2026-11-30T01:55:55.984026+00:00",
+    "retrieved_at": "2026-12-07T01:52:34.858210+00:00",
     "http_status": 0,
     "etag": "",
     "last_modified": "",
@@ -108,17 +108,17 @@
     "error": "HTTP Error 404: Not Found"
   },
   "aramco-ccs": {
-    "sha256": "9fcce9d737425a25d72f509b18dc2de4363a3bc60e0708ee1383bdb11ee2a4ac",
-    "retrieved_at": "2026-11-30T01:55:55.984026+00:00",
+    "sha256": "87976da2cbe86d91c70af86999583a97a4fd67abdf76868eaec241ae4d09f7e6",
+    "retrieved_at": "2026-12-07T01:52:34.858210+00:00",
     "http_status": 200,
-    "etag": "W/\"1121BE279031CEECB860A4EA4BD4DE39\"",
+    "etag": "W/\"B5CB5B586BBC29745C6596A7EEDB7E92\"",
     "last_modified": "",
     "url": "https://www.aramco.com/en/sustainability/climate-change/managing-our-footprint/carbon-capture-utilization-and-storage",
     "error": ""
   },
   "adnoc-ccs": {
     "sha256": "",
-    "retrieved_at": "2026-11-30T01:55:55.984026+00:00",
+    "retrieved_at": "2026-12-07T01:52:34.858210+00:00",
     "http_status": 0,
     "etag": "",
     "last_modified": "",
@@ -127,7 +127,7 @@
   },
   "petronas-ccs": {
     "sha256": "",
-    "retrieved_at": "2026-11-30T01:55:55.984026+00:00",
+    "retrieved_at": "2026-12-07T01:52:34.858210+00:00",
     "http_status": 0,
     "etag": "",
     "last_modified": "",
@@ -136,7 +136,7 @@
   },
   "pertamina-news": {
     "sha256": "",
-    "retrieved_at": "2026-11-30T01:55:55.984026+00:00",
+    "retrieved_at": "2026-12-07T01:52:34.858210+00:00",
     "http_status": 0,
     "etag": "",
     "last_modified": "",
@@ -144,8 +144,8 @@
     "error": "HTTP Error 404: Not Found"
   },
   "petrobras-news": {
-    "sha256": "2e810c20c6e5ffa7471299cc870a58f01328f737df8f8fec776ae6d6530046c8",
-    "retrieved_at": "2026-11-30T01:55:55.984026+00:00",
+    "sha256": "d7252385676484737edfa3325695ed7e7c540ffe3cdf7e83419c5f1f0995a447",
+    "retrieved_at": "2026-12-07T01:52:34.858210+00:00",
     "http_status": 200,
     "etag": "",
     "last_modified": "",
@@ -154,7 +154,7 @@
   },
   "sinopec-news": {
     "sha256": "",
-    "retrieved_at": "2026-11-30T01:55:55.984026+00:00",
+    "retrieved_at": "2026-12-07T01:52:34.858210+00:00",
     "http_status": 0,
     "etag": "",
     "last_modified": "",
@@ -163,7 +163,7 @@
   },
   "jogmec-ccs": {
     "sha256": "2a46f57db9d6c405b443676009fbe12c4c3f4e31a2823be8c15850348b578ff5",
-    "retrieved_at": "2026-11-30T01:55:55.984026+00:00",
+    "retrieved_at": "2026-12-07T01:52:34.858210+00:00",
     "http_status": 200,
     "etag": "",
     "last_modified": "Tue, 10 Jan 2017 03:27:00 GMT",
@@ -171,17 +171,17 @@
     "error": ""
   },
   "inpex-news": {
-    "sha256": "f07855468fa71d0f3bd2875d4e32489ef63727860ca66043e0f856d7c54a763e",
-    "retrieved_at": "2026-11-30T01:55:55.984026+00:00",
+    "sha256": "7e3e230339b6e68c151482bb92260814dde3e3337204412aad087b92bb369473",
+    "retrieved_at": "2026-12-07T01:52:34.858210+00:00",
     "http_status": 200,
     "etag": "",
-    "last_modified": "Thu, 26 Nov 2026 04:26:49 GMT",
+    "last_modified": "Wed, 02 Dec 2026 00:41:22 GMT",
     "url": "https://www.inpex.com/english/news/",
     "error": ""
   },
   "santos-news": {
-    "sha256": "cb7307af1f5046e9830340df38f84c6ce478ce51fa6a59cb34ed995a27eebc1b",
-    "retrieved_at": "2026-11-30T01:55:55.984026+00:00",
+    "sha256": "730e049e6d2da110e47bd7737616ca0a1db2fc5d084e6b0b898fd4d8f825d84a",
+    "retrieved_at": "2026-12-07T01:52:34.858210+00:00",
     "http_status": 200,
     "etag": "",
     "last_modified": "",
@@ -189,8 +189,8 @@
     "error": ""
   },
   "equinor-ccs": {
-    "sha256": "a6f205dd7b7ff08284eb18a0f05064fb31d11b32698ef6ddb3af1799267b90ad",
-    "retrieved_at": "2026-11-30T01:55:55.984026+00:00",
+    "sha256": "c0d3536bbbc07b2332883b995c394e0621928b221d4ba1aad0e08e0eb276fb84",
+    "retrieved_at": "2026-12-07T01:52:34.858210+00:00",
     "http_status": 200,
     "etag": "",
     "last_modified": "",
@@ -199,7 +199,7 @@
   },
   "eni-ccus": {
     "sha256": "",
-    "retrieved_at": "2026-11-30T01:55:55.984026+00:00",
+    "retrieved_at": "2026-12-07T01:52:34.858210+00:00",
     "http_status": 0,
     "etag": "",
     "last_modified": "",
@@ -207,26 +207,26 @@
     "error": "HTTP Error 404: Not Found"
   },
   "bp-ccus": {
-    "sha256": "",
-    "retrieved_at": "2026-11-30T01:55:55.984026+00:00",
-    "http_status": 0,
-    "etag": "",
-    "last_modified": "",
+    "sha256": "0ebb5cce4a9cfe5b43f225e42d08cfa245bf4e7c3d0e1de6f5e66c488819ca0e",
+    "retrieved_at": "2026-12-07T01:52:34.858210+00:00",
+    "http_status": 200,
+    "etag": "\"70a279f8ffdfb64e8ce5c267e408530f\"",
+    "last_modified": "Thu, 03 Dec 2026 14:03:42 GMT",
     "url": "https://www.bp.com/en/global/corporate/what-we-do/gas-and-low-carbon-energy/carbon-capture-use-and-storage.html",
-    "error": "HTTP Error 403: Forbidden"
+    "error": ""
   },
   "shell-ccs": {
-    "sha256": "c6f66482a5bc001d505441c861ce94e54d76405d9776e117fbf1e9a841db41d0",
-    "retrieved_at": "2026-11-30T01:55:55.984026+00:00",
+    "sha256": "b0e2c68dbcdfb36937ace1a1a222ec2359534be85cdc9c08b62bc8f189073a31",
+    "retrieved_at": "2026-12-07T01:52:34.858210+00:00",
     "http_status": 200,
     "etag": "",
-    "last_modified": "Sat, 28 Nov 2026 07:30:50 GMT",
+    "last_modified": "Fri, 04 Dec 2026 21:57:50 GMT",
     "url": "https://www.shell.com/what-we-do/carbon-capture-and-storage.html",
     "error": ""
   },
   "exxon-ccs": {
     "sha256": "897d0ad82f8e2940b4e015db0d28fcf43564a964e980cc84080968d32c321099",
-    "retrieved_at": "2026-11-30T01:55:55.984026+00:00",
+    "retrieved_at": "2026-12-07T01:52:34.858210+00:00",
     "http_status": 0,
     "etag": "",
     "last_modified": "",
@@ -234,8 +234,8 @@
     "error": "HTTP Error 403: Forbidden"
   },
   "1pointfive-news": {
-    "sha256": "052eaecb7f3e45b35a2327f90be4efa84072989c0795869bd6602cd2866c38cc",
-    "retrieved_at": "2026-11-30T01:55:55.984026+00:00",
+    "sha256": "39fd4923654d12804bcf80c4b34191e032ee94559612b84f0ae034dad42c2b87",
+    "retrieved_at": "2026-12-07T01:52:34.858210+00:00",
     "http_status": 200,
     "etag": "",
     "last_modified": "",
@@ -243,26 +243,26 @@
     "error": ""
   },
   "mhi-carbon-capture": {
-    "sha256": "eadbde15ae0835143017ce03e453b4cd5235db46795edce038da182b2c9de0dd",
-    "retrieved_at": "2026-11-30T01:55:55.984026+00:00",
+    "sha256": "263bf7194a241c58d227edcdec0ff6551cd5bd386bc8426bc477d879bd0ddbed",
+    "retrieved_at": "2026-12-07T01:52:34.858210+00:00",
     "http_status": 200,
     "etag": "",
-    "last_modified": "Mon, 30 Nov 2026 01:17:51 GMT",
+    "last_modified": "Mon, 07 Dec 2026 01:38:24 GMT",
     "url": "https://www.mhi.com/products/engineering/co2plants.html",
     "error": ""
   },
   "svante-news": {
-    "sha256": "f5b1ddcb7b21438461b1bc1945f470c86462b36de14e774a82da434720225e9b",
-    "retrieved_at": "2026-11-30T01:55:55.984026+00:00",
+    "sha256": "be1d4adf72be6127dc8d5376b24efdde73e093a70a9775f5cf58dc8130dec057",
+    "retrieved_at": "2026-12-07T01:52:34.858210+00:00",
     "http_status": 200,
     "etag": "",
-    "last_modified": "Thu, 19 Nov 2026 08:30:37 GMT",
+    "last_modified": "Fri, 04 Dec 2026 09:57:22 GMT",
     "url": "https://www.svanteinc.com/news/",
     "error": ""
   },
   "slb-carbon-solutions": {
     "sha256": "",
-    "retrieved_at": "2026-11-30T01:55:55.984026+00:00",
+    "retrieved_at": "2026-12-07T01:52:34.858210+00:00",
     "http_status": 0,
     "etag": "",
     "last_modified": "",
@@ -271,7 +271,7 @@
   },
   "baker-hughes-ccus": {
     "sha256": "",
-    "retrieved_at": "2026-11-30T01:55:55.984026+00:00",
+    "retrieved_at": "2026-12-07T01:52:34.858210+00:00",
     "http_status": 0,
     "etag": "",
     "last_modified": "",

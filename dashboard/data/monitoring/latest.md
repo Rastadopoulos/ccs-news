@@ -1,6 +1,6 @@
 # Authoritative CCS source monitor
 
-Retrieved: 2026-11-30T01:55:55.984026+00:00
+Retrieved: 2026-12-07T01:52:34.858210+00:00
 
 - **RETRIEVAL-FAILED** IEA CCUS Projects Database product — HTTP Error 403: Forbidden
 - **UNCHANGED** IEA CCUS Projects Explorer data
@@ -25,7 +25,7 @@ Retrieved: 2026-11-30T01:55:55.984026+00:00
 - **CHANGED** Santos media releases
 - **CHANGED** Equinor carbon capture and storage
 - **RETRIEVAL-FAILED** Eni carbon capture and storage — HTTP Error 404: Not Found
-- **RETRIEVAL-FAILED** bp carbon capture use and storage — HTTP Error 403: Forbidden
+- **INITIALISED** bp carbon capture use and storage
 - **CHANGED** Shell carbon capture and storage
 - **RETRIEVAL-FAILED** ExxonMobil carbon capture and storage — HTTP Error 403: Forbidden
 - **CHANGED** 1PointFive DAC and storage news
