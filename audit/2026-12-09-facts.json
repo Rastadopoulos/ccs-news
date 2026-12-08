@@ -1,0 +1,126 @@
+[
+  {
+    "id": "2026-12-09#01",
+    "briefing_date": "2026-12-09",
+    "item_status": "fresh",
+    "section": "markets",
+    "headline": "Malaysia’s Yinson Production signs carbon-capture-as-a-service MoU with Norway’s Capsol Technologies, targeting European industrial emitters",
+    "summary": "Yinson Production and Capsol Technologies signed an MoU to jointly develop carbon-capture-as-a-service offerings for European industrial emitters, no volumes or values reported.",
+    "source": "Upstream; Offshore Energy; Carbon Herald",
+    "pub_date": "2026-12-08",
+    "url": "https://upstreamonline.com/carbon-capture/yinson-production-agrees-ccs-partnership-with-norway-contractor/2-1-2085387",
+    "region": "Europe-UK",
+    "countries": [
+      "Malaysia",
+      "Norway"
+    ],
+    "organisations": [
+      "Yinson Production",
+      "Capsol Technologies"
+    ],
+    "org_types": [
+      "developer",
+      "developer"
+    ],
+    "instrument_type": "MoU-JV",
+    "value_chain": [
+      "capture"
+    ],
+    "co2crc_relevance": "medium",
+    "co2crc_note": "An Asian floating-infrastructure player assembling a capture-as-a-service plus LCO₂ shipping/injection offer — a model that could be exported to APAC/Australian hub supply chains.",
+    "extractor_note": "Date from RSS/Alerts feed metadata (Upstream, 2026-12-07T17:17Z = 8 Dec Melbourne); WebFetch blocked. Underlying MoU first reported evening of 7 Dec Melbourne, after the Monday run.",
+    "amount": null,
+    "currency": null,
+    "amount_aud": null,
+    "commitment_status": "na",
+    "target_year": null,
+    "capacity_mtpa": null,
+    "sentiment": null,
+    "tags": [],
+    "amount_period_years": null,
+    "funder_type": "none",
+    "amount_basis": "not-ccs-funding"
+  },
+  {
+    "id": "2026-12-09#02",
+    "briefing_date": "2026-12-09",
+    "item_status": "radar",
+    "section": "policy",
+    "headline": "Japan’s CCS grant overhaul: proposed JOGMEC Act amendment would create a contract-for-difference-style CCS subsidy",
+    "summary": "The Cabinet-approved amendment (13 Oct, now before the Diet) adds a CCS grant function to JOGMEC sized to the gap between CCS cost and the carbon price, with METI setting criteria and a ~15-year support period proposed — the bankability mechanism Japan’s nine Advanced CCS projects, several of which plan to ship CO₂ to Australia/Malaysia, have been waiting on. Coverage dated 7 Dec (Melbourne), one day before the window.",
+    "source": "Greenberg Traurig client alert; trade coverage",
+    "pub_date": "2026-12-07",
+    "url": "https://www.gtlaw.com/en/insights/2026/12/proposed-jogmec-act-amendment-would-establish-new-support-framework-for-ccs-projects",
+    "region": "APAC",
+    "countries": [
+      "Japan"
+    ],
+    "organisations": [
+      "JOGMEC",
+      "METI"
+    ],
+    "org_types": [
+      "government",
+      "government"
+    ],
+    "instrument_type": "policy",
+    "value_chain": [
+      "whole-chain"
+    ],
+    "co2crc_relevance": "high",
+    "co2crc_note": "Japanese CCS subsidy design underpins demand for CO₂ export to Australian storage sites.",
+    "extractor_note": "Radar: published 7 Dec Melbourne, just before window; unverified (WebFetch blocked).",
+    "amount": null,
+    "currency": null,
+    "amount_aud": null,
+    "commitment_status": "na",
+    "target_year": null,
+    "capacity_mtpa": null,
+    "sentiment": null,
+    "tags": [],
+    "amount_period_years": null,
+    "funder_type": "none",
+    "amount_basis": "not-ccs-funding"
+  },
+  {
+    "id": "2026-12-09#03",
+    "briefing_date": "2026-12-09",
+    "item_status": "radar",
+    "section": "technology",
+    "headline": "Isometric and Bigadan issue what they call the EU’s first bio-CCS (BECCS) removal certificates",
+    "summary": "Registry Isometric and Danish biogas operator Bigadan report issuing the first bio-CCS carbon-removal certificates in the EU, an early test of permanent-removal certification as the EU CRCF regime beds in (Isometric’s CRCF scheme recognition was still listed as in progress). Published 23:59 Melbourne time on 7 Dec — one minute outside the window; claim not independently verified this run.",
+    "source": "Carbon Herald",
+    "pub_date": "2026-12-07",
+    "url": "https://carbonherald.com/isometric-and-bigadan-issue-eus-first-bio-ccs-certificates/",
+    "region": "Europe-UK",
+    "countries": [
+      "Denmark"
+    ],
+    "organisations": [
+      "Isometric",
+      "Bigadan"
+    ],
+    "org_types": [
+      "registry",
+      "developer"
+    ],
+    "instrument_type": "carbon-credit-removal",
+    "value_chain": [
+      "BECCS"
+    ],
+    "co2crc_relevance": "low",
+    "co2crc_note": "Early EU BECCS certification precedent; indirect relevance to Australian removal-crediting design.",
+    "extractor_note": "Radar: published 7 Dec Melbourne, just before window; unverified (WebFetch blocked).",
+    "amount": null,
+    "currency": null,
+    "amount_aud": null,
+    "commitment_status": "na",
+    "target_year": null,
+    "capacity_mtpa": null,
+    "sentiment": null,
+    "tags": [],
+    "amount_period_years": null,
+    "funder_type": "none",
+    "amount_basis": "not-ccs-funding"
+  }
+]
