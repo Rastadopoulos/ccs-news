@@ -1,0 +1,290 @@
+[
+  {
+    "id": "2026-12-10#01",
+    "briefing_date": "2026-12-10",
+    "item_status": "fresh",
+    "section": "projects",
+    "headline": "Fluor wins engineering-and-procurement contract for Federated Co-operatives’ carbon capture project in Saskatchewan",
+    "summary": "Fluor wins the EP contract for FCL’s Econamine FG Plus capture project in Saskatchewan; value undisclosed, booked in Q4 2026.",
+    "source": "Carbon Herald; Fluor release via World Oil / Stockhouse",
+    "pub_date": "2026-12-09",
+    "url": "https://carbonherald.com/fluor-wins-new-carbon-capture-deal-with-federated-co-operatives-in-canada/",
+    "region": "North America",
+    "countries": [
+      "Canada",
+      "United States"
+    ],
+    "organisations": [
+      "Fluor",
+      "Federated Co-operatives Limited"
+    ],
+    "org_types": [
+      "other",
+      "other"
+    ],
+    "instrument_type": "project-milestone",
+    "value_chain": [
+      "capture"
+    ],
+    "co2crc_relevance": "low",
+    "co2crc_note": "Proprietary amine capture moving to procurement in mid-scale Canadian industry — a reference point for Australian industrial-capture cost and policy benchmarks.",
+    "extractor_note": "Date from RSS/Alerts feed metadata or search corroboration; WebFetch blocked this run (verification: unverified).",
+    "amount": null,
+    "currency": null,
+    "amount_aud": null,
+    "commitment_status": "committed",
+    "target_year": null,
+    "capacity_mtpa": null,
+    "sentiment": null,
+    "tags": [],
+    "amount_period_years": null,
+    "funder_type": "private",
+    "amount_basis": "supplier-contract"
+  },
+  {
+    "id": "2026-12-10#02",
+    "briefing_date": "2026-12-10",
+    "item_status": "fresh",
+    "section": "technology",
+    "headline": "Greenwave Air and Captura to explore UK e-SAF production using CO₂ from direct ocean capture",
+    "summary": "Exploratory agreement to make UK e-SAF from CO₂ captured from seawater; no volumes or site disclosed.",
+    "source": "Carbon Herald",
+    "pub_date": "2026-12-09",
+    "url": "https://carbonherald.com/greenwave-air-and-captura-to-explore-uk-esaf-production-with-co2-from-direct-ocean-capture/",
+    "region": "Europe-UK",
+    "countries": [
+      "United Kingdom"
+    ],
+    "organisations": [
+      "Greenwave Air",
+      "Captura"
+    ],
+    "org_types": [
+      "developer",
+      "developer"
+    ],
+    "instrument_type": "MoU-JV",
+    "value_chain": [
+      "marine-CDR",
+      "utilisation"
+    ],
+    "co2crc_relevance": "low",
+    "co2crc_note": "Marine CO₂ capture paired with fuels rather than storage — worth tracking as a competing claim on captured carbon in CDR accounting debates.",
+    "extractor_note": "Date from RSS/Alerts feed metadata or search corroboration; WebFetch blocked this run (verification: unverified).",
+    "amount": null,
+    "currency": null,
+    "amount_aud": null,
+    "commitment_status": "announced",
+    "target_year": null,
+    "capacity_mtpa": null,
+    "sentiment": null,
+    "tags": [],
+    "amount_period_years": null,
+    "funder_type": "none",
+    "amount_basis": "not-ccs-funding"
+  },
+  {
+    "id": "2026-12-10#03",
+    "briefing_date": "2026-12-10",
+    "item_status": "fresh",
+    "section": "technology",
+    "headline": "Relae publishes a framework for sourcing rock and mineral feedstocks for carbon removal, developed with Microsoft",
+    "summary": "New Relae/Microsoft framework for rock and mineral feedstock sourcing in mineral-based CDR.",
+    "source": "Carbon Herald",
+    "pub_date": "2026-12-09",
+    "url": "https://carbonherald.com/relae-publishes-new-framework-for-sourcing-rock-and-minerals-in-cdr-in-collaboration-with-microsoft/",
+    "region": "Global",
+    "countries": [
+      "United States"
+    ],
+    "organisations": [
+      "Relae",
+      "Microsoft"
+    ],
+    "org_types": [
+      "other",
+      "other"
+    ],
+    "instrument_type": "carbon-credit-removal",
+    "value_chain": [
+      "mineralisation"
+    ],
+    "co2crc_relevance": "medium",
+    "co2crc_note": "Australia’s mineral-carbonation and ERW developers sell into Microsoft-led demand; feedstock-sourcing criteria shape their eligibility.",
+    "extractor_note": "Date from RSS/Alerts feed metadata or search corroboration; WebFetch blocked this run (verification: unverified).",
+    "amount": null,
+    "currency": null,
+    "amount_aud": null,
+    "commitment_status": "na",
+    "target_year": null,
+    "capacity_mtpa": null,
+    "sentiment": null,
+    "tags": [],
+    "amount_period_years": null,
+    "funder_type": "none",
+    "amount_basis": "not-ccs-funding"
+  },
+  {
+    "id": "2026-12-10#04",
+    "briefing_date": "2026-12-10",
+    "item_status": "fresh",
+    "section": "markets",
+    "headline": "Deep Sky secures what it calls North America’s first green loan for direct air capture, from National Bank of Canada",
+    "summary": "Undisclosed eight-figure green loan backed by the federal CCUS ITC funds Deep Sky’s Alpha DAC test centre in Alberta.",
+    "source": "BNN Bloomberg; Deep Sky release (Newswire)",
+    "pub_date": "2026-12-09",
+    "url": "https://www.bnnbloomberg.ca/business/company-news/2026/12/09/carbon-removal-firm-deep-sky-receives-national-bank-green-loan/",
+    "region": "North America",
+    "countries": [
+      "Canada"
+    ],
+    "organisations": [
+      "Deep Sky",
+      "National Bank of Canada"
+    ],
+    "org_types": [
+      "developer",
+      "financier"
+    ],
+    "instrument_type": "investment",
+    "value_chain": [
+      "DAC"
+    ],
+    "co2crc_relevance": "medium",
+    "co2crc_note": "Shows tax-credit-backed bank debt starting to fund early-stage DAC — a financing model Australian CDR developers lack without a comparable ITC.",
+    "extractor_note": "Loan described as eight figures; amount not disclosed, so amount null.",
+    "amount": null,
+    "currency": null,
+    "amount_aud": null,
+    "commitment_status": "committed",
+    "target_year": null,
+    "capacity_mtpa": null,
+    "sentiment": null,
+    "tags": [],
+    "amount_period_years": null,
+    "funder_type": "private",
+    "amount_basis": "not-ccs-funding"
+  },
+  {
+    "id": "2026-12-10#05",
+    "briefing_date": "2026-12-10",
+    "item_status": "fresh",
+    "section": "media",
+    "headline": "US utilities and stakeholders say carbon capture is not financially viable without stricter regulation",
+    "summary": "Stakeholders, including Entergy, say power-sector CCS needs stricter regulation to be viable; “CCS-ready” gas plants defer the decision to capture.",
+    "source": "Utility Dive (also ESG Dive)",
+    "pub_date": "2026-12-09",
+    "url": "https://www.utilitydive.com/news/carbon-capture-not-financially-viable-without-strict-regulation-stakeholde/876710/",
+    "region": "North America",
+    "countries": [
+      "United States"
+    ],
+    "organisations": [
+      "Entergy"
+    ],
+    "org_types": [
+      "utility"
+    ],
+    "instrument_type": "other",
+    "value_chain": [
+      "capture"
+    ],
+    "co2crc_relevance": "medium",
+    "co2crc_note": "Mirrors the Australian debate on whether “CCS-ready” gas generation will ever add capture without a binding policy driver.",
+    "extractor_note": "Date from RSS/Alerts feed metadata or search corroboration; WebFetch blocked this run (verification: unverified).",
+    "amount": null,
+    "currency": null,
+    "amount_aud": null,
+    "commitment_status": "na",
+    "target_year": null,
+    "capacity_mtpa": null,
+    "sentiment": "negative",
+    "tags": [],
+    "amount_period_years": null,
+    "funder_type": "none",
+    "amount_basis": "not-ccs-funding"
+  },
+  {
+    "id": "2026-12-10#06",
+    "briefing_date": "2026-12-10",
+    "item_status": "radar",
+    "section": "policy",
+    "headline": "EU Innovation Fund opens IF26: five calls worth €5.2 billion, including a first €200 million SME window open to small-scale CCUS",
+    "summary": "Funded from EU ETS revenues: €3.3 billion net-zero-technologies grants, heat and hydrogen auctions, plus new SME and maritime calls. Info days 9, 10 and 15 Dec. Opened 3 Dec (Melbourne 3–4 Dec), so outside today’s window, but not previously briefed.",
+    "source": "European Commission / CINEA (via Lovguiden)",
+    "pub_date": "2026-12-03",
+    "url": "https://www.lovguiden.dk/en/det-offentlige/cinea-klima-infrastruktur-og-miljoe/2026-12-04-eu-innovation-fund-opens-five-calls-worth-5-2-billion-from-emissions-trading",
+    "region": "Europe-UK",
+    "countries": [
+      "European Union"
+    ],
+    "organisations": [
+      "European Commission",
+      "CINEA"
+    ],
+    "org_types": [
+      "government",
+      "government"
+    ],
+    "instrument_type": "grant-funding",
+    "value_chain": [
+      "whole-chain"
+    ],
+    "co2crc_relevance": "low",
+    "co2crc_note": "EU grant design (incl. a small-scale SME CCUS window) is a comparator for Australian CCS support schemes.",
+    "extractor_note": "Radar item (outside window, not previously briefed); IF26 totals from secondary aggregator.",
+    "amount": 5200000000,
+    "currency": "EUR",
+    "amount_aud": null,
+    "commitment_status": "allocated",
+    "target_year": null,
+    "capacity_mtpa": null,
+    "sentiment": null,
+    "tags": [],
+    "amount_period_years": null,
+    "funder_type": "government",
+    "amount_basis": "government-funding"
+  },
+  {
+    "id": "2026-12-10#07",
+    "briefing_date": "2026-12-10",
+    "item_status": "radar",
+    "section": "projects",
+    "headline": "Big Sky Industrial gets EPA approval of Montana’s first Subpart RR CO₂ sequestration MRV plan (Wolf Gas Plant, Big Sky Carbon Hub)",
+    "summary": "Opens the path to 45Q credits for the helium-plus-CO₂ hub, which is targeting commercial operation in Q1 2027. The company release is dated 2 Dec. Approval dates conflict across sources, and no EPA docket was confirmed.",
+    "source": "Big Sky Industrial release (Finviz); Carbon Herald",
+    "pub_date": "2026-12-02",
+    "url": "https://finviz.com/news/429250/big-sky-industrial-secures-epa-approval-for-montanas-first-carbon-sequestration-mrv-plan",
+    "region": "North America",
+    "countries": [
+      "United States"
+    ],
+    "organisations": [
+      "Big Sky Industrial",
+      "US EPA"
+    ],
+    "org_types": [
+      "developer",
+      "government"
+    ],
+    "instrument_type": "project-milestone",
+    "value_chain": [
+      "MMV-MRV",
+      "storage"
+    ],
+    "co2crc_relevance": "medium",
+    "co2crc_note": "Subpart RR MRV approval is the gate to 45Q — a reference for how MMV plans unlock credits, relevant to Otway-style monitoring work.",
+    "extractor_note": "Radar item; approval dates conflict across sources.",
+    "amount": null,
+    "currency": null,
+    "amount_aud": null,
+    "commitment_status": "na",
+    "target_year": null,
+    "capacity_mtpa": null,
+    "sentiment": null,
+    "tags": [],
+    "amount_period_years": null,
+    "funder_type": "none",
+    "amount_basis": "not-ccs-funding"
+  }
+]
