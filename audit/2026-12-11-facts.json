@@ -1,0 +1,264 @@
+[
+  {
+    "id": "2026-12-11#01",
+    "briefing_date": "2026-12-11",
+    "item_status": "fresh",
+    "section": "projects",
+    "headline": "Low Carbon Infrastructure and I Squared Capital take FID on Broadwing Energy, a 400 MW gas-fired CHP plant with CCS in Illinois",
+    "summary": "LCI and I Squared take FID and start construction on the 400 MW Broadwing gas CHP-with-CCS plant at ADM Decatur; Google PPA, Kiewit EPC, >90% capture, COD 2030.",
+    "source": "Carbon Herald; LCI / I Squared release (PR Newswire)",
+    "pub_date": "2026-12-10",
+    "url": "https://carbonherald.com/google-backed-illinois-power-plant-advances-with-carbon-capture/",
+    "region": "North America",
+    "countries": [
+      "United States"
+    ],
+    "organisations": [
+      "Low Carbon Infrastructure",
+      "I Squared Capital",
+      "Google",
+      "ADM",
+      "Kiewit Power Constructors"
+    ],
+    "org_types": [
+      "developer",
+      "financier",
+      "other",
+      "other",
+      "other"
+    ],
+    "instrument_type": "project-FID",
+    "value_chain": [
+      "capture",
+      "storage",
+      "whole-chain"
+    ],
+    "amount": null,
+    "currency": null,
+    "amount_aud": null,
+    "commitment_status": "committed",
+    "target_year": 2030,
+    "capacity_mtpa": null,
+    "co2crc_relevance": "medium",
+    "co2crc_note": "First US commercial-scale gas power plant with CCS to reach FID, and it is backed by a hyperscaler offtake. A reference case for gas-plus-CCS power and data-centre demand in Australia.",
+    "sentiment": null,
+    "tags": [],
+    "amount_period_years": null,
+    "funder_type": "private",
+    "amount_basis": null,
+    "extractor_note": "US$2.9bn financing figure reported by a single outlet only, so amount left null. Capture tonnage not confirmed. WebFetch blocked (verification: unverified)."
+  },
+  {
+    "id": "2026-12-11#02",
+    "briefing_date": "2026-12-11",
+    "item_status": "fresh",
+    "section": "technology",
+    "headline": "Melbourne start-up Kapture captures an average 85% of a diesel generator’s CO₂ in an Acciona-funded trial on HumeLink East",
+    "summary": "Kapture averaged 85% CO2 capture from a diesel generator over six weeks at Bannaby (HumeLink East), funded by the Acciona Decarbonisation Fund; carbonate product meets cement standards; interim result.",
+    "source": "Carbon Herald; Acciona; SmartCompany",
+    "pub_date": "2026-12-10",
+    "url": "https://carbonherald.com/australian-startup-kapture-captures-85-of-co2-emissions-in-trial-sets-sights-on-data-center-boom/",
+    "region": "APAC",
+    "countries": [
+      "Australia"
+    ],
+    "organisations": [
+      "Kapture",
+      "Acciona",
+      "Transgrid",
+      "Deakin University"
+    ],
+    "org_types": [
+      "startup",
+      "other",
+      "utility",
+      "research"
+    ],
+    "instrument_type": "R&D",
+    "value_chain": [
+      "capture",
+      "mineralisation"
+    ],
+    "amount": null,
+    "currency": null,
+    "amount_aud": null,
+    "commitment_status": "na",
+    "target_year": null,
+    "capacity_mtpa": null,
+    "co2crc_relevance": "medium",
+    "co2crc_note": "Australian small-scale point-source capture with mineralisation into cement feedstock. A possible technology-showcase or collaboration contact for CO2CRC/CO2Tech.",
+    "sentiment": null,
+    "tags": [],
+    "amount_period_years": null,
+    "funder_type": "private",
+    "amount_basis": null,
+    "extractor_note": "Interim trial result. Outlets differ on whether 85% is captured CO2 or an emissions reduction. Date from search corroboration (verification: unverified)."
+  },
+  {
+    "id": "2026-12-11#03",
+    "briefing_date": "2026-12-11",
+    "item_status": "fresh",
+    "section": "technology",
+    "headline": "Oxford-led Air2Fuel programme gets £9.4m from UKRI to turn air-captured CO₂ into fuels and chemicals using sunlight",
+    "summary": "Oxford-led five-year £9.4m UKRI Clean Energy Programme project (4 universities, 11 industry partners) on solar-driven conversion of air-captured CO2 to syngas then ethylene.",
+    "source": "EuropaWire (University of Oxford / UKRI announcement)",
+    "pub_date": "2026-12-10",
+    "url": "https://news.europawire.eu/air2fuel-sets-9-4m-challenge-to-turn-captured-atmospheric-carbon-into-useful-products/2026/12/09/16/18/08/193046/",
+    "region": "Europe-UK",
+    "countries": [
+      "United Kingdom"
+    ],
+    "organisations": [
+      "University of Oxford",
+      "UKRI"
+    ],
+    "org_types": [
+      "research",
+      "government"
+    ],
+    "instrument_type": "grant-funding",
+    "value_chain": [
+      "DAC",
+      "utilisation"
+    ],
+    "amount": 9400000,
+    "currency": "GBP",
+    "amount_aud": null,
+    "commitment_status": "allocated",
+    "target_year": null,
+    "capacity_mtpa": null,
+    "co2crc_relevance": "low",
+    "co2crc_note": "UK public R&D money for DAC-to-products. A benchmark for Australian CCU research funding, but no storage component.",
+    "sentiment": null,
+    "tags": [],
+    "amount_period_years": 5,
+    "funder_type": "government",
+    "amount_basis": "government-funding",
+    "extractor_note": "Figures from a secondary report of the university announcement (verification: unverified)."
+  },
+  {
+    "id": "2026-12-11#04",
+    "briefing_date": "2026-12-11",
+    "item_status": "fresh",
+    "section": "media",
+    "headline": "“There is no business case for Pathways carbon capture project” — Canadian column challenges the oil-sands CCS flagship",
+    "summary": "Opinion column argues Pathways Alliance CCS lacks a business case, estimating C$10–20/bbl added cost using Quest as a benchmark.",
+    "source": "Yahoo Finance Canada",
+    "pub_date": "2026-12-10",
+    "url": "https://ca.finance.yahoo.com/news/no-business-case-pathways-carbon-154013581.html",
+    "region": "North America",
+    "countries": [
+      "Canada"
+    ],
+    "organisations": [
+      "Pathways Alliance"
+    ],
+    "org_types": [
+      "industry-body"
+    ],
+    "instrument_type": "other",
+    "value_chain": [
+      "whole-chain"
+    ],
+    "amount": null,
+    "currency": null,
+    "amount_aud": null,
+    "commitment_status": "na",
+    "target_year": 2027,
+    "capacity_mtpa": null,
+    "co2crc_relevance": "low",
+    "co2crc_note": "The cost-per-barrel framing of the CCS business case is a narrative that Australian LNG/CCS projects also face in public debate.",
+    "sentiment": "negative",
+    "tags": [
+      "opinion"
+    ],
+    "amount_period_years": null,
+    "funder_type": "none",
+    "amount_basis": null,
+    "extractor_note": "Author not identified. Publication timestamp inferred from search result/URL (verification: unverified)."
+  },
+  {
+    "id": "2026-12-11#05",
+    "briefing_date": "2026-12-11",
+    "item_status": "radar",
+    "section": "policy",
+    "headline": "Guyana refuses ExxonMobil a CO₂-storage geological permit for shallow-water Block S8 until exploration rules out hydrocarbons",
+    "summary": "Natural Resources Minister Vickram Bharrat said the permit will be issued once exploration finds no oil or gas. The block (1,707 km²) was awarded in 2022 and would revert to the State if talks stall. This is a rare case of a host government putting hydrocarbon optionality ahead of storage access.",
+    "source": "Demerara Waves",
+    "pub_date": "2026-12-08",
+    "url": "https://demerarawaves.com/2026/12/08/guyana-denies-exxon-mobils-bid-to-bury-carbon-before-exploration/",
+    "region": "Latin America",
+    "countries": [
+      "Guyana"
+    ],
+    "organisations": [
+      "Government of Guyana",
+      "ExxonMobil"
+    ],
+    "org_types": [
+      "government",
+      "OG-major"
+    ],
+    "instrument_type": "policy",
+    "value_chain": [
+      "storage"
+    ],
+    "amount": null,
+    "currency": null,
+    "amount_aud": null,
+    "commitment_status": "na",
+    "target_year": null,
+    "capacity_mtpa": null,
+    "co2crc_relevance": "low",
+    "co2crc_note": "Host-government prioritisation of hydrocarbons over storage access is relevant to how acreage is released for storage in Australia.",
+    "sentiment": null,
+    "tags": [],
+    "amount_period_years": null,
+    "funder_type": "none",
+    "amount_basis": null,
+    "extractor_note": "Out of the 10–11 Dec window; listed under Still on the radar."
+  },
+  {
+    "id": "2026-12-11#06",
+    "briefing_date": "2026-12-11",
+    "item_status": "radar",
+    "section": "policy",
+    "headline": "EU ETS review: Parliament’s ENVI committee brings ETS removals forward to 2029 and tightens the investment conditions attached to free allocation; environment ministers meet today (11 Dec)",
+    "summary": "ENVI adopted its position 45–31 on 7 Dec. It brings forward the integration of carbon removals into the ETS to 2029, two years earlier than the Commission’s proposed 2031. INEOS warns the conditions, which tie free allowances to investment in technologies such as CCS, would end European manufacturing. The plenary vote is set for 15–16 Dec but may slip.",
+    "source": "Euronews; INEOS",
+    "pub_date": "2026-12-07",
+    "url": "https://www.euronews.com/2026/12/07/eu-carbon-market-reform-survives-key-vote-but-still-faces-centre-right-rebellion",
+    "region": "Europe-UK",
+    "countries": [
+      "European Union"
+    ],
+    "organisations": [
+      "European Parliament",
+      "Council of the EU",
+      "INEOS"
+    ],
+    "org_types": [
+      "government",
+      "government",
+      "other"
+    ],
+    "instrument_type": "policy",
+    "value_chain": [
+      "not-applicable"
+    ],
+    "amount": null,
+    "currency": null,
+    "amount_aud": null,
+    "commitment_status": "na",
+    "target_year": 2029,
+    "capacity_mtpa": null,
+    "co2crc_relevance": "medium",
+    "co2crc_note": "Bringing ETS removals forward and making free allocation conditional on capture investment would shape EU demand for CCS and removals, which matters for Australian policy benchmarking.",
+    "sentiment": null,
+    "tags": [],
+    "amount_period_years": null,
+    "funder_type": "none",
+    "amount_basis": null,
+    "extractor_note": "Out of window; listed under Still on the radar."
+  }
+]
