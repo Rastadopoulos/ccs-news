@@ -1,14 +1,5 @@
 [
   {
-    "canonical_url": "https://utilitydive.com/news/carbon-capture-not-financially-viable-without-strict-regulation-stakeholde/876710",
-    "raw_url": "https://www.utilitydive.com/news/carbon-capture-not-financially-viable-without-strict-regulation-stakeholde/876710/",
-    "headline": "Carbon capture not financially viable without strict regulation, stakeholders say - Utility Dive",
-    "source_domain": "utilitydive.com",
-    "publication_date": "2026-12-08T21:14:03+00:00",
-    "fuzzy_key": "capture,carbon,dive,financially,not,regulation,say,stakeholders,strict,utility,viable,without",
-    "found_via": "google_alerts"
-  },
-  {
     "canonical_url": "https://chemanalyst.com/NewsAndDeals/NewsDetails/abb-wins-key-contract-for-uks-first-waste-to-energy-45815",
     "raw_url": "https://www.chemanalyst.com/NewsAndDeals/NewsDetails/abb-wins-key-contract-for-uks-first-waste-to-energy-45815",
     "headline": "ABB Wins Key Contract for UK's First Waste-to-Energy Carbon Capture Plant - ChemAnalyst",
@@ -18,12 +9,39 @@
     "found_via": "google_alerts"
   },
   {
-    "canonical_url": "https://securities.io/fcl-picks-fluor-for-saskatchewan-carbon-capture-contract",
-    "raw_url": "https://www.securities.io/fcl-picks-fluor-for-saskatchewan-carbon-capture-contract/",
-    "headline": "FCL Picks Fluor for Saskatchewan Carbon Capture Contract - Securities.io",
-    "source_domain": "securities.io",
-    "publication_date": "2026-12-08T22:29:28+00:00",
-    "fuzzy_key": "capture,carbon,contract,fcl,fluor,io,picks,saskatchewan,securities",
+    "canonical_url": "https://constructionreviewonline.com/low-carbon-closes-2-9b-financing-starts-construction-on-400-mw-carbon-capture-plant-in-illinois",
+    "raw_url": "https://constructionreviewonline.com/low-carbon-closes-2-9b-financing-starts-construction-on-400-mw-carbon-capture-plant-in-illinois/",
+    "headline": "Low Carbon Closes $2.9B Financing, Starts Construction on 400-MW Carbon-Capture Plant ...",
+    "source_domain": "constructionreviewonline.com",
+    "publication_date": "2026-12-10T02:35:38+00:00",
+    "fuzzy_key": "400,9b,capture,carbon,closes,construction,financing,low,mw,plant,starts",
+    "found_via": "google_alerts"
+  },
+  {
+    "canonical_url": "https://ground.news/article/guyana-government-rejects-exxon-mobil-carbon-capture-permit-for-offshore-block-s8_635844",
+    "raw_url": "https://ground.news/article/guyana-government-rejects-exxon-mobil-carbon-capture-permit-for-offshore-block-s8_635844",
+    "headline": "Guyana Government Rejects Exxon Mobil Carbon Capture Permit for Offshore Block S8",
+    "source_domain": "ground.news",
+    "publication_date": "2026-12-09T17:36:48+00:00",
+    "fuzzy_key": "block,capture,carbon,exxon,government,guyana,mobil,offshore,permit,rejects,s8",
+    "found_via": "google_alerts"
+  },
+  {
+    "canonical_url": "https://investing.com/news/company-news/fluor-wins-carbon-capture-contract-in-saskatchewan-canada-93CH-5074683",
+    "raw_url": "https://www.investing.com/news/company-news/fluor-wins-carbon-capture-contract-in-saskatchewan-canada-93CH-5074683",
+    "headline": "Fluor wins carbon capture contract in Saskatchewan, Canada - Investing.com",
+    "source_domain": "investing.com",
+    "publication_date": "2026-12-09T17:36:48+00:00",
+    "fuzzy_key": "canada,capture,carbon,com,contract,fluor,investing,saskatchewan,wins",
+    "found_via": "google_alerts"
+  },
+  {
+    "canonical_url": "https://morningstar.com/news/pr-newswire/20261209da13931/low-carbon-infrastructure-and-i-squared-capital-declare-final-investment-decision-and-commit-to-build-broadwing-energy-a-landmark-carbon-capture-power-plant-in-illinois",
+    "raw_url": "https://www.morningstar.com/news/pr-newswire/20261209da13931/low-carbon-infrastructure-and-i-squared-capital-declare-final-investment-decision-and-commit-to-build-broadwing-energy-a-landmark-carbon-capture-power-plant-in-illinois",
+    "headline": "Low Carbon Infrastructure and I Squared Capital Declare Final Investment Decision ... - Morningstar",
+    "source_domain": "morningstar.com",
+    "publication_date": "2026-12-10T02:35:38+00:00",
+    "fuzzy_key": "capital,carbon,decision,declare,final,infrastructure,investment,low,morningstar,squared",
     "found_via": "google_alerts"
   },
   {
@@ -33,6 +51,15 @@
     "source_domain": "oedigital.com",
     "publication_date": "2026-12-09T02:23:37+00:00",
     "fuzzy_key": "capsol,capture,carbon,industrial,production,team,up,yinson",
+    "found_via": "google_alerts"
+  },
+  {
+    "canonical_url": "https://offshore-technology.com/features/who-carries-the-risk-in-europes-ccs-value-chain-decarbon-2027",
+    "raw_url": "https://www.offshore-technology.com/features/who-carries-the-risk-in-europes-ccs-value-chain-decarbon-2027/?",
+    "headline": "CCS Value Chain in Europe: Who Carries Risk | DECARBON 2027 - Offshore Technology",
+    "source_domain": "offshore-technology.com",
+    "publication_date": "2026-12-09T17:46:16+00:00",
+    "fuzzy_key": "2027,carries,ccs,chain,decarbon,europe,offshore,risk,technology,value,who",
     "found_via": "google_alerts"
   },
   {
@@ -54,30 +81,39 @@
     "found_via": "google_alerts"
   },
   {
-    "canonical_url": "https://investing.com/news/company-news/fluor-wins-carbon-capture-contract-in-saskatchewan-canada-93CH-5074683",
-    "raw_url": "https://www.investing.com/news/company-news/fluor-wins-carbon-capture-contract-in-saskatchewan-canada-93CH-5074683",
-    "headline": "Fluor wins carbon capture contract in Saskatchewan, Canada - Investing.com",
-    "source_domain": "investing.com",
-    "publication_date": "2026-12-09T17:36:48+00:00",
-    "fuzzy_key": "canada,capture,carbon,com,contract,fluor,investing,saskatchewan,wins",
+    "canonical_url": "https://securities.io/fcl-picks-fluor-for-saskatchewan-carbon-capture-contract",
+    "raw_url": "https://www.securities.io/fcl-picks-fluor-for-saskatchewan-carbon-capture-contract/",
+    "headline": "FCL Picks Fluor for Saskatchewan Carbon Capture Contract - Securities.io",
+    "source_domain": "securities.io",
+    "publication_date": "2026-12-08T22:29:28+00:00",
+    "fuzzy_key": "capture,carbon,contract,fcl,fluor,io,picks,saskatchewan,securities",
     "found_via": "google_alerts"
   },
   {
-    "canonical_url": "https://ground.news/article/guyana-government-rejects-exxon-mobil-carbon-capture-permit-for-offshore-block-s8_635844",
-    "raw_url": "https://ground.news/article/guyana-government-rejects-exxon-mobil-carbon-capture-permit-for-offshore-block-s8_635844",
-    "headline": "Guyana Government Rejects Exxon Mobil Carbon Capture Permit for Offshore Block S8",
-    "source_domain": "ground.news",
-    "publication_date": "2026-12-09T17:36:48+00:00",
-    "fuzzy_key": "block,capture,carbon,exxon,government,guyana,mobil,offshore,permit,rejects,s8",
+    "canonical_url": "https://trend.az/world/4255399.html",
+    "raw_url": "https://www.trend.az/world/4255399.html",
+    "headline": "Fluor wins engineering contract for carbon capture project in Canada - Trend News Agency",
+    "source_domain": "trend.az",
+    "publication_date": "2026-12-10T03:47:21+00:00",
+    "fuzzy_key": "agency,canada,capture,carbon,contract,engineering,fluor,news,project,trend,wins",
     "found_via": "google_alerts"
   },
   {
-    "canonical_url": "https://offshore-technology.com/features/who-carries-the-risk-in-europes-ccs-value-chain-decarbon-2027",
-    "raw_url": "https://www.offshore-technology.com/features/who-carries-the-risk-in-europes-ccs-value-chain-decarbon-2027/?",
-    "headline": "CCS Value Chain in Europe: Who Carries Risk | DECARBON 2027 - Offshore Technology",
-    "source_domain": "offshore-technology.com",
-    "publication_date": "2026-12-09T17:46:16+00:00",
-    "fuzzy_key": "2027,carries,ccs,chain,decarbon,europe,offshore,risk,technology,value,who",
+    "canonical_url": "https://utilitydive.com/news/carbon-capture-not-financially-viable-without-strict-regulation-stakeholde/876710",
+    "raw_url": "https://www.utilitydive.com/news/carbon-capture-not-financially-viable-without-strict-regulation-stakeholde/876710/",
+    "headline": "Carbon capture not financially viable without strict regulation, stakeholders say - Utility Dive",
+    "source_domain": "utilitydive.com",
+    "publication_date": "2026-12-08T21:14:03+00:00",
+    "fuzzy_key": "capture,carbon,dive,financially,not,regulation,say,stakeholders,strict,utility,viable,without",
+    "found_via": "google_alerts"
+  },
+  {
+    "canonical_url": "https://finance.yahoo.com/news/carries-risk-europe-ccs-value-164409505.html",
+    "raw_url": "https://finance.yahoo.com/news/carries-risk-europe-ccs-value-164409505.html",
+    "headline": "Who carries the risk in Europe's CCS value chain: DECARBON 2027 - Yahoo Finance",
+    "source_domain": "yahoo.com",
+    "publication_date": "2026-12-10T02:41:28+00:00",
+    "fuzzy_key": "2027,carries,ccs,chain,decarbon,europe,finance,risk,value,who,yahoo",
     "found_via": "google_alerts"
   }
 ]
