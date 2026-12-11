@@ -1,56 +1,20 @@
 [
   {
-    "canonical_url": "https://morningstar.com/news/pr-newswire/20261209da13931/low-carbon-infrastructure-and-i-squared-capital-declare-final-investment-decision-and-commit-to-build-broadwing-energy-a-landmark-carbon-capture-power-plant-in-illinois",
-    "raw_url": "https://www.morningstar.com/news/pr-newswire/20261209da13931/low-carbon-infrastructure-and-i-squared-capital-declare-final-investment-decision-and-commit-to-build-broadwing-energy-a-landmark-carbon-capture-power-plant-in-illinois",
-    "headline": "Low Carbon Infrastructure and I Squared Capital Declare Final Investment Decision ... - Morningstar",
-    "source_domain": "morningstar.com",
-    "publication_date": "2026-12-10T02:35:38+00:00",
-    "fuzzy_key": "capital,carbon,decision,declare,final,infrastructure,investment,low,morningstar,squared",
+    "canonical_url": "https://carbonherald.com/google-backed-illinois-power-plant-advances-with-carbon-capture",
+    "raw_url": "https://carbonherald.com/google-backed-illinois-power-plant-advances-with-carbon-capture/",
+    "headline": "Google-Backed Illinois Power Plant Advances With Carbon Capture",
+    "source_domain": "carbonherald.com",
+    "publication_date": "2026-12-11T05:19:30+00:00",
+    "fuzzy_key": "advances,backed,capture,carbon,google,illinois,plant,power",
     "found_via": "google_alerts"
   },
   {
-    "canonical_url": "https://constructionreviewonline.com/low-carbon-closes-2-9b-financing-starts-construction-on-400-mw-carbon-capture-plant-in-illinois",
-    "raw_url": "https://constructionreviewonline.com/low-carbon-closes-2-9b-financing-starts-construction-on-400-mw-carbon-capture-plant-in-illinois/",
-    "headline": "Low Carbon Closes $2.9B Financing, Starts Construction on 400-MW Carbon-Capture Plant ...",
-    "source_domain": "constructionreviewonline.com",
-    "publication_date": "2026-12-10T02:35:38+00:00",
-    "fuzzy_key": "400,9b,capture,carbon,closes,construction,financing,low,mw,plant,starts",
-    "found_via": "google_alerts"
-  },
-  {
-    "canonical_url": "https://finance.yahoo.com/news/carries-risk-europe-ccs-value-164409505.html",
-    "raw_url": "https://finance.yahoo.com/news/carries-risk-europe-ccs-value-164409505.html",
-    "headline": "Who carries the risk in Europe's CCS value chain: DECARBON 2027 - Yahoo Finance",
-    "source_domain": "yahoo.com",
-    "publication_date": "2026-12-10T02:41:28+00:00",
-    "fuzzy_key": "2027,carries,ccs,chain,decarbon,europe,finance,risk,value,who,yahoo",
-    "found_via": "google_alerts"
-  },
-  {
-    "canonical_url": "https://worldpipelines.com/contracts-and-tenders/09122026/fluor-awarded-engineering-and-procurement-contract-for-carbon-capture-project-with-fcl-",
-    "raw_url": "https://www.worldpipelines.com/contracts-and-tenders/09122026/fluor-awarded-engineering-and-procurement-contract-for-carbon-capture-project-with-fcl-/",
-    "headline": "Fluor awarded engineering and procurement contract for carbon capture project with FCL",
-    "source_domain": "worldpipelines.com",
-    "publication_date": "2026-12-10T03:47:21+00:00",
-    "fuzzy_key": "awarded,capture,carbon,contract,engineering,fcl,fluor,procurement,project",
-    "found_via": "google_alerts"
-  },
-  {
-    "canonical_url": "https://trend.az/world/4255399.html",
-    "raw_url": "https://www.trend.az/world/4255399.html",
-    "headline": "Fluor wins engineering contract for carbon capture project in Canada - Trend News Agency",
-    "source_domain": "trend.az",
-    "publication_date": "2026-12-10T03:47:21+00:00",
-    "fuzzy_key": "agency,canada,capture,carbon,contract,engineering,fluor,news,project,trend,wins",
-    "found_via": "google_alerts"
-  },
-  {
-    "canonical_url": "https://indianchemicalnews.com/ccus/lite/fluor-wins-engineering-procurement-contract-for-carbon-capture-project-in-canada-32977",
-    "raw_url": "https://www.indianchemicalnews.com/ccus/lite/fluor-wins-engineering-procurement-contract-for-carbon-capture-project-in-canada-32977",
-    "headline": "Fluor wins engineering & procurement contract for carbon capture project in Canada",
-    "source_domain": "indianchemicalnews.com",
-    "publication_date": "2026-12-10T09:21:37+00:00",
-    "fuzzy_key": "canada,capture,carbon,contract,engineering,fluor,procurement,project,wins",
+    "canonical_url": "https://carbonherald.com/opinion-what-carbon-removal-suppliers-need-to-focus-on-in-2027",
+    "raw_url": "https://carbonherald.com/opinion-what-carbon-removal-suppliers-need-to-focus-on-in-2027/",
+    "headline": "Opinion: What Carbon Removal Suppliers Need To Focus On In 2027",
+    "source_domain": "carbonherald.com",
+    "publication_date": "2026-12-11T05:19:30+00:00",
+    "fuzzy_key": "2027,carbon,focus,need,opinion,removal,suppliers,what",
     "found_via": "google_alerts"
   },
   {
@@ -63,6 +27,51 @@
     "found_via": "google_alerts"
   },
   {
+    "canonical_url": "https://10years.climeworks.com/",
+    "raw_url": "https://10years.climeworks.com/",
+    "headline": "Ten years of direct air capture",
+    "source_domain": "climeworks.com",
+    "publication_date": "2026-12-10T18:34:00+00:00",
+    "fuzzy_key": "air,capture,direct,ten,years",
+    "found_via": "google_alerts"
+  },
+  {
+    "canonical_url": "https://constructionreviewonline.com/low-carbon-closes-2-9b-financing-starts-construction-on-400-mw-carbon-capture-plant-in-illinois",
+    "raw_url": "https://constructionreviewonline.com/low-carbon-closes-2-9b-financing-starts-construction-on-400-mw-carbon-capture-plant-in-illinois/",
+    "headline": "Low Carbon Closes $2.9B Financing, Starts Construction on 400-MW Carbon-Capture Plant ...",
+    "source_domain": "constructionreviewonline.com",
+    "publication_date": "2026-12-10T02:35:38+00:00",
+    "fuzzy_key": "400,9b,capture,carbon,closes,construction,financing,low,mw,plant,starts",
+    "found_via": "google_alerts"
+  },
+  {
+    "canonical_url": "https://energynews.pro/en/low-carbon-infrastructure-approves-400-mw-gas-plant-with-carbon-capture",
+    "raw_url": "https://energynews.pro/en/low-carbon-infrastructure-approves-400-mw-gas-plant-with-carbon-capture",
+    "headline": "Low Carbon Infrastructure Approves 400 MW Gas Plant With Carbon Capture",
+    "source_domain": "energynews.pro",
+    "publication_date": "2026-12-11T05:18:54+00:00",
+    "fuzzy_key": "400,approves,capture,carbon,gas,infrastructure,low,mw,plant",
+    "found_via": "google_alerts"
+  },
+  {
+    "canonical_url": "https://esgnews.earth/latest-news/uk-builds-first-waste-carbon-capture/23528.html",
+    "raw_url": "https://www.esgnews.earth/latest-news/uk-builds-first-waste-carbon-capture/23528.html",
+    "headline": "UK Builds First Waste Carbon Capture | ESG News.earth",
+    "source_domain": "esgnews.earth",
+    "publication_date": "2026-12-10T18:21:35+00:00",
+    "fuzzy_key": "builds,capture,carbon,earth,esg,first,news,uk,waste",
+    "found_via": "google_alerts"
+  },
+  {
+    "canonical_url": "https://indianchemicalnews.com/ccus/lite/fluor-wins-engineering-procurement-contract-for-carbon-capture-project-in-canada-32977",
+    "raw_url": "https://www.indianchemicalnews.com/ccus/lite/fluor-wins-engineering-procurement-contract-for-carbon-capture-project-in-canada-32977",
+    "headline": "Fluor wins engineering & procurement contract for carbon capture project in Canada",
+    "source_domain": "indianchemicalnews.com",
+    "publication_date": "2026-12-10T09:21:37+00:00",
+    "fuzzy_key": "canada,capture,carbon,contract,engineering,fluor,procurement,project,wins",
+    "found_via": "google_alerts"
+  },
+  {
     "canonical_url": "https://datacenters.economictimes.indiatimes.com/news/energy-cooling-sustainability/low-carbon-infrastructure-and-i-squared-capital-reach-fid-on-400-mw-illinois-ccs-gas-plant/136610484",
     "raw_url": "https://datacenters.economictimes.indiatimes.com/news/energy-cooling-sustainability/low-carbon-infrastructure-and-i-squared-capital-reach-fid-on-400-mw-illinois-ccs-gas-plant/136610484",
     "headline": "Low Carbon Infrastructure and I Squared Capital reach FID on 400-MW Illinois CCS gas plant",
@@ -72,12 +81,66 @@
     "found_via": "google_alerts"
   },
   {
-    "canonical_url": "https://zawya.com/en/business/uk-and-europe/abb-to-supply-technology-for-uks-ccs-plant-2905057",
-    "raw_url": "https://www.zawya.com/en/business/uk-and-europe/abb-to-supply-technology-for-uks-ccs-plant-2905057",
-    "headline": "ABB to supply technology for UK's CCS plant | ZAWYA",
-    "source_domain": "zawya.com",
-    "publication_date": "2026-12-10T12:58:04+00:00",
-    "fuzzy_key": "abb,ccs,plant,supply,technology,uk,zawya",
+    "canonical_url": "https://linkedin.com/posts/climeworks_directaircapture-carbonremoval-climeworks-activity-7536706532235939840-BIg9",
+    "raw_url": "https://www.linkedin.com/posts/climeworks_directaircapture-carbonremoval-climeworks-activity-7536706532235939840-BIg9",
+    "headline": "directaircapture #carbonremoval #climeworks - LinkedIn",
+    "source_domain": "linkedin.com",
+    "publication_date": "2026-12-10T18:34:00+00:00",
+    "fuzzy_key": "carbonremoval,climeworks,directaircapture,linkedin",
+    "found_via": "google_alerts"
+  },
+  {
+    "canonical_url": "https://morningstar.com/news/pr-newswire/20261209da13931/low-carbon-infrastructure-and-i-squared-capital-declare-final-investment-decision-and-commit-to-build-broadwing-energy-a-landmark-carbon-capture-power-plant-in-illinois",
+    "raw_url": "https://www.morningstar.com/news/pr-newswire/20261209da13931/low-carbon-infrastructure-and-i-squared-capital-declare-final-investment-decision-and-commit-to-build-broadwing-energy-a-landmark-carbon-capture-power-plant-in-illinois",
+    "headline": "Low Carbon Infrastructure and I Squared Capital Declare Final Investment Decision ... - Morningstar",
+    "source_domain": "morningstar.com",
+    "publication_date": "2026-12-10T02:35:38+00:00",
+    "fuzzy_key": "capital,carbon,decision,declare,final,infrastructure,investment,low,morningstar,squared",
+    "found_via": "google_alerts"
+  },
+  {
+    "canonical_url": "https://offshore-technology.com/features/who-carries-the-risk-in-europes-ccs-value-chain-decarbon-2027",
+    "raw_url": "https://www.offshore-technology.com/features/who-carries-the-risk-in-europes-ccs-value-chain-decarbon-2027/",
+    "headline": "CCS Value Chain in Europe: Who Carries Risk | DECARBON 2027 - Offshore Technology",
+    "source_domain": "offshore-technology.com",
+    "publication_date": "2026-12-10T19:32:22+00:00",
+    "fuzzy_key": "2027,carries,ccs,chain,decarbon,europe,offshore,risk,technology,value,who",
+    "found_via": "google_alerts"
+  },
+  {
+    "canonical_url": "https://openpr.com/news/4713011/industrial-carbon-capture-solvent-market-set-for-robust-growth",
+    "raw_url": "https://www.openpr.com/news/4713011/industrial-carbon-capture-solvent-market-set-for-robust-growth",
+    "headline": "Industrial Carbon Capture Solvent Market Set for Robust Growth - openPR.com",
+    "source_domain": "openpr.com",
+    "publication_date": "2026-12-11T05:04:21+00:00",
+    "fuzzy_key": "capture,carbon,com,growth,industrial,market,openpr,robust,set,solvent",
+    "found_via": "google_alerts"
+  },
+  {
+    "canonical_url": "https://powermag.com/google-backed-400-mw-natural-gas-power-plant-with-integrated-ccs-reaches-fid-starts-full-construction",
+    "raw_url": "https://www.powermag.com/google-backed-400-mw-natural-gas-power-plant-with-integrated-ccs-reaches-fid-starts-full-construction/",
+    "headline": "Google-Backed 400-MW Natural Gas Power Plant With Integrated CCS Reaches FID, Starts ...",
+    "source_domain": "powermag.com",
+    "publication_date": "2026-12-11T05:12:33+00:00",
+    "fuzzy_key": "400,backed,ccs,fid,gas,google,integrated,mw,natural,plant,power,reaches,starts",
+    "found_via": "google_alerts"
+  },
+  {
+    "canonical_url": "https://qcintel.com/carbon/article/dac-developer-deep-sky-gets-green-loan-from-canadian-bank-79183.html",
+    "raw_url": "https://www.qcintel.com/carbon/article/dac-developer-deep-sky-gets-green-loan-from-canadian-bank-79183.html",
+    "headline": "DAC developer Deep Sky gets \"green\" loan from Canadian bank",
+    "source_domain": "qcintel.com",
+    "publication_date": "2026-12-11T05:19:30+00:00",
+    "fuzzy_key": "bank,canadian,dac,deep,developer,gets,green,loan,sky",
+    "found_via": "google_alerts"
+  },
+  {
+    "canonical_url": "https://spglobal.com/energy/en/news-research/blog/energy-transition/120926-et-highlights-rotterdam-hydrogen0ccs-brazil-renewables",
+    "raw_url": "https://www.spglobal.com/energy/en/news-research/blog/energy-transition/120926-et-highlights-rotterdam-hydrogen0ccs-brazil-renewables",
+    "headline": "ET Highlights: Rotterdam hydrogen pipeline fire, CCS sector faces mandate gap, Brazil taps ...",
+    "source_domain": "spglobal.com",
+    "publication_date": "2026-12-10T19:32:22+00:00",
+    "fuzzy_key": "brazil,ccs,et,faces,fire,gap,highlights,hydrogen,mandate,pipeline,rotterdam,sector,taps",
     "found_via": "google_alerts"
   },
   {
@@ -87,6 +150,42 @@
     "source_domain": "themachinemaker.com",
     "publication_date": "2026-12-10T12:58:04+00:00",
     "fuzzy_key": "abb,capture,carbon,energy,first,plant,supply,systems,uk,waste",
+    "found_via": "google_alerts"
+  },
+  {
+    "canonical_url": "https://trend.az/world/4255399.html",
+    "raw_url": "https://www.trend.az/world/4255399.html",
+    "headline": "Fluor wins engineering contract for carbon capture project in Canada - Trend News Agency",
+    "source_domain": "trend.az",
+    "publication_date": "2026-12-10T03:47:21+00:00",
+    "fuzzy_key": "agency,canada,capture,carbon,contract,engineering,fluor,news,project,trend,wins",
+    "found_via": "google_alerts"
+  },
+  {
+    "canonical_url": "https://worldpipelines.com/contracts-and-tenders/09122026/fluor-awarded-engineering-and-procurement-contract-for-carbon-capture-project-with-fcl-",
+    "raw_url": "https://www.worldpipelines.com/contracts-and-tenders/09122026/fluor-awarded-engineering-and-procurement-contract-for-carbon-capture-project-with-fcl-/",
+    "headline": "Fluor awarded engineering and procurement contract for carbon capture project with FCL",
+    "source_domain": "worldpipelines.com",
+    "publication_date": "2026-12-10T03:47:21+00:00",
+    "fuzzy_key": "awarded,capture,carbon,contract,engineering,fcl,fluor,procurement,project",
+    "found_via": "google_alerts"
+  },
+  {
+    "canonical_url": "https://finance.yahoo.com/news/carries-risk-europe-ccs-value-164409505.html",
+    "raw_url": "https://finance.yahoo.com/news/carries-risk-europe-ccs-value-164409505.html",
+    "headline": "Who carries the risk in Europe's CCS value chain: DECARBON 2027 - Yahoo Finance",
+    "source_domain": "yahoo.com",
+    "publication_date": "2026-12-10T02:41:28+00:00",
+    "fuzzy_key": "2027,carries,ccs,chain,decarbon,europe,finance,risk,value,who,yahoo",
+    "found_via": "google_alerts"
+  },
+  {
+    "canonical_url": "https://zawya.com/en/business/uk-and-europe/abb-to-supply-technology-for-uks-ccs-plant-2905057",
+    "raw_url": "https://www.zawya.com/en/business/uk-and-europe/abb-to-supply-technology-for-uks-ccs-plant-2905057",
+    "headline": "ABB to supply technology for UK's CCS plant | ZAWYA",
+    "source_domain": "zawya.com",
+    "publication_date": "2026-12-10T12:58:04+00:00",
+    "fuzzy_key": "abb,ccs,plant,supply,technology,uk,zawya",
     "found_via": "google_alerts"
   }
 ]
