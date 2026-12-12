@@ -1,56 +1,11 @@
 [
   {
-    "canonical_url": "https://openpr.com/news/4713011/industrial-carbon-capture-solvent-market-set-for-robust-growth",
-    "raw_url": "https://www.openpr.com/news/4713011/industrial-carbon-capture-solvent-market-set-for-robust-growth",
-    "headline": "Industrial Carbon Capture Solvent Market Set for Robust Growth - openPR.com",
-    "source_domain": "openpr.com",
-    "publication_date": "2026-12-11T05:04:21+00:00",
-    "fuzzy_key": "capture,carbon,com,growth,industrial,market,openpr,robust,set,solvent",
-    "found_via": "google_alerts"
-  },
-  {
-    "canonical_url": "https://offshore-technology.com/features/who-carries-the-risk-in-europes-ccs-value-chain-decarbon-2027",
-    "raw_url": "https://www.offshore-technology.com/features/who-carries-the-risk-in-europes-ccs-value-chain-decarbon-2027/",
-    "headline": "CCS Value Chain in Europe: Who Carries Risk | DECARBON 2027 - Offshore Technology",
-    "source_domain": "offshore-technology.com",
-    "publication_date": "2026-12-11T05:12:33+00:00",
-    "fuzzy_key": "2027,carries,ccs,chain,decarbon,europe,offshore,risk,technology,value,who",
-    "found_via": "google_alerts"
-  },
-  {
-    "canonical_url": "https://powermag.com/google-backed-400-mw-natural-gas-power-plant-with-integrated-ccs-reaches-fid-starts-full-construction",
-    "raw_url": "https://www.powermag.com/google-backed-400-mw-natural-gas-power-plant-with-integrated-ccs-reaches-fid-starts-full-construction/",
-    "headline": "Google-Backed 400-MW Natural Gas Power Plant With Integrated CCS Reaches FID, Starts ...",
-    "source_domain": "powermag.com",
-    "publication_date": "2026-12-11T05:12:33+00:00",
-    "fuzzy_key": "400,backed,ccs,fid,gas,google,integrated,mw,natural,plant,power,reaches,starts",
-    "found_via": "google_alerts"
-  },
-  {
-    "canonical_url": "https://energynews.pro/en/low-carbon-infrastructure-approves-400-mw-gas-plant-with-carbon-capture",
-    "raw_url": "https://energynews.pro/en/low-carbon-infrastructure-approves-400-mw-gas-plant-with-carbon-capture",
-    "headline": "Low Carbon Infrastructure Approves 400 MW Gas Plant With Carbon Capture",
-    "source_domain": "energynews.pro",
-    "publication_date": "2026-12-11T05:18:54+00:00",
-    "fuzzy_key": "400,approves,capture,carbon,gas,infrastructure,low,mw,plant",
-    "found_via": "google_alerts"
-  },
-  {
-    "canonical_url": "https://qcintel.com/carbon/article/dac-developer-deep-sky-gets-green-loan-from-canadian-bank-79183.html",
-    "raw_url": "https://www.qcintel.com/carbon/article/dac-developer-deep-sky-gets-green-loan-from-canadian-bank-79183.html",
-    "headline": "DAC developer Deep Sky gets \"green\" loan from Canadian bank",
-    "source_domain": "qcintel.com",
-    "publication_date": "2026-12-11T05:19:30+00:00",
-    "fuzzy_key": "bank,canadian,dac,deep,developer,gets,green,loan,sky",
-    "found_via": "google_alerts"
-  },
-  {
-    "canonical_url": "https://carbonherald.com/opinion-what-carbon-removal-suppliers-need-to-focus-on-in-2027",
-    "raw_url": "https://carbonherald.com/opinion-what-carbon-removal-suppliers-need-to-focus-on-in-2027/",
-    "headline": "Opinion: What Carbon Removal Suppliers Need To Focus On In 2027",
+    "canonical_url": "https://carbonherald.com/abb-wins-key-contract-for-uks-first-full-scale-waste-to-energy-carbon-capture-plant",
+    "raw_url": "https://carbonherald.com/abb-wins-key-contract-for-uks-first-full-scale-waste-to-energy-carbon-capture-plant/",
+    "headline": "ABB Wins Key Contract For UK's First Full-Scale Waste-To-Energy Carbon Capture Plant",
     "source_domain": "carbonherald.com",
-    "publication_date": "2026-12-11T05:19:30+00:00",
-    "fuzzy_key": "2027,carbon,focus,need,opinion,removal,suppliers,what",
+    "publication_date": "2026-12-12T02:10:39+00:00",
+    "fuzzy_key": "abb,capture,carbon,contract,energy,first,full,key,plant,scale,uk,waste,wins",
     "found_via": "google_alerts"
   },
   {
@@ -63,12 +18,57 @@
     "found_via": "google_alerts"
   },
   {
+    "canonical_url": "https://carbonherald.com/opinion-what-carbon-removal-suppliers-need-to-focus-on-in-2027",
+    "raw_url": "https://carbonherald.com/opinion-what-carbon-removal-suppliers-need-to-focus-on-in-2027/",
+    "headline": "Opinion: What Carbon Removal Suppliers Need To Focus On In 2027",
+    "source_domain": "carbonherald.com",
+    "publication_date": "2026-12-11T05:19:30+00:00",
+    "fuzzy_key": "2027,carbon,focus,need,opinion,removal,suppliers,what",
+    "found_via": "google_alerts"
+  },
+  {
+    "canonical_url": "https://energynews.pro/en/low-carbon-infrastructure-approves-400-mw-gas-plant-with-carbon-capture",
+    "raw_url": "https://energynews.pro/en/low-carbon-infrastructure-approves-400-mw-gas-plant-with-carbon-capture",
+    "headline": "Low Carbon Infrastructure Approves 400 MW Gas Plant With Carbon Capture",
+    "source_domain": "energynews.pro",
+    "publication_date": "2026-12-11T05:18:54+00:00",
+    "fuzzy_key": "400,approves,capture,carbon,gas,infrastructure,low,mw,plant",
+    "found_via": "google_alerts"
+  },
+  {
+    "canonical_url": "https://indexbox.io/blog/abb-to-supply-analytical-measurement-technologies-for-protos-carbon-capture-plant-in-cheshire",
+    "raw_url": "https://www.indexbox.io/blog/abb-to-supply-analytical-measurement-technologies-for-protos-carbon-capture-plant-in-cheshire/",
+    "headline": "ABB to Supply Analytical Measurement Technologies for Protos Carbon Capture Plant in Cheshire",
+    "source_domain": "indexbox.io",
+    "publication_date": "2026-12-11T13:10:14+00:00",
+    "fuzzy_key": "abb,analytical,capture,carbon,cheshire,measurement,plant,protos,supply,technologies",
+    "found_via": "google_alerts"
+  },
+  {
     "canonical_url": "https://legal500.com/intelligence/global/environment/australia-singapore-ccs-bilateral-agreement-facilitates-cross-border-ccs",
     "raw_url": "https://www.legal500.com/intelligence/global/environment/australia-singapore-ccs-bilateral-agreement-facilitates-cross-border-ccs",
     "headline": "Australia-Singapore CCS Bilateral Agreement Facilitates Cross-border CCS | Legal 500",
     "source_domain": "legal500.com",
     "publication_date": "2026-12-11T10:17:38+00:00",
     "fuzzy_key": "500,agreement,australia,bilateral,border,ccs,cross,facilitates,legal,singapore",
+    "found_via": "google_alerts"
+  },
+  {
+    "canonical_url": "https://offshore-technology.com/features/who-carries-the-risk-in-europes-ccs-value-chain-decarbon-2027",
+    "raw_url": "https://www.offshore-technology.com/features/who-carries-the-risk-in-europes-ccs-value-chain-decarbon-2027/",
+    "headline": "CCS Value Chain in Europe: Who Carries Risk | DECARBON 2027 - Offshore Technology",
+    "source_domain": "offshore-technology.com",
+    "publication_date": "2026-12-11T05:12:33+00:00",
+    "fuzzy_key": "2027,carries,ccs,chain,decarbon,europe,offshore,risk,technology,value,who",
+    "found_via": "google_alerts"
+  },
+  {
+    "canonical_url": "https://openpr.com/news/4713011/industrial-carbon-capture-solvent-market-set-for-robust-growth",
+    "raw_url": "https://www.openpr.com/news/4713011/industrial-carbon-capture-solvent-market-set-for-robust-growth",
+    "headline": "Industrial Carbon Capture Solvent Market Set for Robust Growth - openPR.com",
+    "source_domain": "openpr.com",
+    "publication_date": "2026-12-11T05:04:21+00:00",
+    "fuzzy_key": "capture,carbon,com,growth,industrial,market,openpr,robust,set,solvent",
     "found_via": "google_alerts"
   },
   {
@@ -81,12 +81,30 @@
     "found_via": "google_alerts"
   },
   {
-    "canonical_url": "https://indexbox.io/blog/abb-to-supply-analytical-measurement-technologies-for-protos-carbon-capture-plant-in-cheshire",
-    "raw_url": "https://www.indexbox.io/blog/abb-to-supply-analytical-measurement-technologies-for-protos-carbon-capture-plant-in-cheshire/",
-    "headline": "ABB to Supply Analytical Measurement Technologies for Protos Carbon Capture Plant in Cheshire",
-    "source_domain": "indexbox.io",
-    "publication_date": "2026-12-11T13:10:14+00:00",
-    "fuzzy_key": "abb,analytical,capture,carbon,cheshire,measurement,plant,protos,supply,technologies",
+    "canonical_url": "https://powermag.com/google-backed-400-mw-natural-gas-power-plant-with-integrated-ccs-reaches-fid-starts-full-construction",
+    "raw_url": "https://www.powermag.com/google-backed-400-mw-natural-gas-power-plant-with-integrated-ccs-reaches-fid-starts-full-construction/",
+    "headline": "Google-Backed 400-MW Natural Gas Power Plant With Integrated CCS Reaches FID, Starts ...",
+    "source_domain": "powermag.com",
+    "publication_date": "2026-12-11T05:12:33+00:00",
+    "fuzzy_key": "400,backed,ccs,fid,gas,google,integrated,mw,natural,plant,power,reaches,starts",
+    "found_via": "google_alerts"
+  },
+  {
+    "canonical_url": "https://qcintel.com/carbon/article/dac-developer-deep-sky-gets-green-loan-from-canadian-bank-79183.html",
+    "raw_url": "https://www.qcintel.com/carbon/article/dac-developer-deep-sky-gets-green-loan-from-canadian-bank-79183.html",
+    "headline": "DAC developer Deep Sky gets \"green\" loan from Canadian bank",
+    "source_domain": "qcintel.com",
+    "publication_date": "2026-12-11T05:19:30+00:00",
+    "fuzzy_key": "bank,canadian,dac,deep,developer,gets,green,loan,sky",
+    "found_via": "google_alerts"
+  },
+  {
+    "canonical_url": "https://shipandbunker.com/news/world/644104-po-ferries-part-of-uk-funded-carbon-capture-project",
+    "raw_url": "https://shipandbunker.com/news/world/644104-po-ferries-part-of-uk-funded-carbon-capture-project",
+    "headline": "P&O Ferries Part of UK-Funded Carbon Capture Project - Ship & Bunker",
+    "source_domain": "shipandbunker.com",
+    "publication_date": "2026-12-11T16:19:42+00:00",
+    "fuzzy_key": "bunker,capture,carbon,ferries,funded,part,project,ship,uk",
     "found_via": "google_alerts"
   }
 ]
