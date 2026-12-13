@@ -1,0 +1,180 @@
+[
+  {
+    "id": "2026-12-14#01",
+    "briefing_date": "2026-12-14",
+    "item_status": "fresh",
+    "section": "projects",
+    "headline": "CNOOC’s Dongfang 1-1 CO₂-injection platform sets sail from Qingdao for offshore installation, China’s first CO₂-EGR demonstration with storage of more than 1 Mtpa",
+    "summary": "CNOOC’s 17,000 t Dongfang 1-1 central platform departed Qingdao on 11 Dec for float-over installation off Hainan; it will reinject associated CO₂ for enhanced gas recovery and store more than 1 Mtpa.",
+    "source": "Science and Technology Daily (stdaily.com), citing CNOOC/CCTV",
+    "pub_date": "2026-12-11",
+    "url": "https://www.stdaily.com/web/gdxw/2026-12/11/content_628314.html",
+    "region": "China",
+    "countries": [
+      "China"
+    ],
+    "organisations": [
+      "CNOOC"
+    ],
+    "org_types": [
+      "NOC"
+    ],
+    "instrument_type": "project-milestone",
+    "value_chain": [
+      "capture",
+      "storage"
+    ],
+    "amount": null,
+    "currency": null,
+    "amount_aud": null,
+    "commitment_status": "na",
+    "target_year": null,
+    "capacity_mtpa": 1.0,
+    "co2crc_relevance": "medium",
+    "co2crc_note": "China’s first offshore CO₂ injection-for-gas-recovery project, an analogue for offshore storage and EGR in Australian basins and a sign of China’s accelerating offshore CCUS.",
+    "sentiment": null,
+    "tags": [],
+    "amount_period_years": null,
+    "funder_type": null,
+    "amount_basis": null,
+    "extractor_note": "Capacity is CNOOC’s ‘>1 Mt/yr stored’ claim (storage injection). Energy and recovery gains are company claims. WebFetch blocked; date corroborated by multiple Chinese outlets."
+  },
+  {
+    "id": "2026-12-14#02",
+    "briefing_date": "2026-12-14",
+    "item_status": "fresh",
+    "section": "projects",
+    "headline": "ADM’s proposed Decatur CCS expansion reaches EPA public-review stage, the storage hub that will take CO₂ from the Broadwing gas plant",
+    "summary": "ADM’s proposed Decatur CCS expansion is in EPA public review; Carbon Herald reports a hearing on 12 Jan and comments to 24 Jan 2027. It is linked to the Broadwing gas-CCS plant.",
+    "source": "Carbon Herald; ADM release (MarketScreener); WAND",
+    "pub_date": "2026-12-11",
+    "url": "https://carbonherald.com/adm-carbon-capture-expansion-advances-as-epa-opens-public-review/",
+    "region": "North America",
+    "countries": [
+      "United States"
+    ],
+    "organisations": [
+      "ADM",
+      "US EPA",
+      "Broadwing Energy"
+    ],
+    "org_types": [
+      "other",
+      "government",
+      "developer"
+    ],
+    "instrument_type": "project-milestone",
+    "value_chain": [
+      "storage"
+    ],
+    "amount": null,
+    "currency": null,
+    "amount_aud": null,
+    "commitment_status": "na",
+    "target_year": null,
+    "capacity_mtpa": null,
+    "co2crc_relevance": "medium",
+    "co2crc_note": "The longest-running US saline-storage site seeks expansion after its 2024 fluid-migration enforcement case. Its permitting and MMV lessons are directly relevant to Australian storage regulation.",
+    "sentiment": null,
+    "tags": [],
+    "amount_period_years": null,
+    "funder_type": null,
+    "amount_basis": null,
+    "extractor_note": "Hearing and comment dates are from Carbon Herald only, not confirmed against the EPA notice. ADM release timestamp is 10 Dec UTC, which is 11 Dec Melbourne."
+  },
+  {
+    "id": "2026-12-14#03",
+    "briefing_date": "2026-12-14",
+    "item_status": "fresh",
+    "section": "policy",
+    "headline": "EU environment ministers fail to agree the Council’s position on the EU ETS revision, and Parliament pulls its vote, pushing the ETS (and removals) reform into 2027",
+    "summary": "The 11 Dec Environment Council failed to agree a general approach on the ETS 1 revision. Parliament pulled its 16 Dec vote, so the reform, including removals integration and CCS-linked free-allocation conditions, slips into 2027.",
+    "source": "EUalive; World Today Journal; ClearBlue Markets",
+    "pub_date": "2026-12-11",
+    "url": "https://eualive.net/eu-ets-reform-stalls-after-late-night-talks-adds-pressure-to-mff-deal/",
+    "region": "Europe-UK",
+    "countries": [
+      "European Union",
+      "Ireland",
+      "Italy",
+      "Romania"
+    ],
+    "organisations": [
+      "Council of the EU",
+      "European Parliament",
+      "European Commission"
+    ],
+    "org_types": [
+      "government",
+      "government",
+      "government"
+    ],
+    "instrument_type": "policy",
+    "value_chain": [
+      "whole-chain",
+      "BECCS",
+      "DAC"
+    ],
+    "amount": null,
+    "currency": null,
+    "amount_aud": null,
+    "commitment_status": "na",
+    "target_year": null,
+    "capacity_mtpa": null,
+    "co2crc_relevance": "medium",
+    "co2crc_note": "Delays the EU signal on ETS integration of permanent removals and on CCS investment conditions, a key international precedent for removal-credit and Safeguard design in Australia.",
+    "sentiment": null,
+    "tags": [],
+    "amount_period_years": null,
+    "funder_type": null,
+    "amount_basis": null,
+    "extractor_note": "No official Council press release was confirmed. The outcome comes from EUalive and World Today Journal."
+  },
+  {
+    "id": "2026-12-14#04",
+    "briefing_date": "2026-12-14",
+    "item_status": "fresh",
+    "section": "technology",
+    "headline": "P&O Ferries joins £3.57m UK-funded FlexiCapture-PD project to pilot H-DEUX’s solid-sorbent shipboard carbon capture at full scale",
+    "summary": "H-DEUX leads the £3.57m CMDC7-funded FlexiCapture-PD to build a full-scale land-based pilot of its solid-sorbent shipboard capture system, with P&O Ferries and Infiverde.",
+    "source": "Ship & Bunker",
+    "pub_date": "2026-12-12",
+    "url": "https://shipandbunker.com/news/world/644104-po-ferries-part-of-uk-funded-carbon-capture-project",
+    "region": "Europe-UK",
+    "countries": [
+      "United Kingdom"
+    ],
+    "organisations": [
+      "H-DEUX",
+      "P&O Ferries",
+      "Infiverde",
+      "UK Government (DfT CMDC7)",
+      "Bureau Veritas"
+    ],
+    "org_types": [
+      "startup",
+      "other",
+      "other",
+      "government",
+      "other"
+    ],
+    "instrument_type": "grant-funding",
+    "value_chain": [
+      "capture"
+    ],
+    "amount": 3570000,
+    "currency": "GBP",
+    "amount_aud": null,
+    "commitment_status": "allocated",
+    "target_year": null,
+    "capacity_mtpa": null,
+    "co2crc_relevance": "low",
+    "co2crc_note": "Onboard capture is a possible future source of shipped CO₂ for regional storage hubs. Mainly relevant to CO2Tech’s solid-sorbent capture interests.",
+    "sentiment": null,
+    "tags": [],
+    "amount_period_years": null,
+    "funder_type": "government",
+    "amount_basis": "government-funding",
+    "extractor_note": "£3.57m is the total project value under CMDC7; the government share was not separately stated. Feed timestamp is 11 Dec 16:19 UTC, which is 12 Dec Melbourne. WebFetch blocked."
+  }
+]
