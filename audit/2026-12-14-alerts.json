@@ -1,20 +1,29 @@
 [
   {
-    "canonical_url": "https://shipandbunker.com/news/world/644104-po-ferries-part-of-uk-funded-carbon-capture-project",
-    "raw_url": "https://shipandbunker.com/news/world/644104-po-ferries-part-of-uk-funded-carbon-capture-project",
-    "headline": "P&O Ferries Part of UK-Funded Carbon Capture Project - Ship & Bunker",
-    "source_domain": "shipandbunker.com",
-    "publication_date": "2026-12-11T16:19:42+00:00",
-    "fuzzy_key": "bunker,capture,carbon,ferries,funded,part,project,ship,uk",
-    "found_via": "google_alerts"
-  },
-  {
     "canonical_url": "https://carbonherald.com/abb-wins-key-contract-for-uks-first-full-scale-waste-to-energy-carbon-capture-plant",
     "raw_url": "https://carbonherald.com/abb-wins-key-contract-for-uks-first-full-scale-waste-to-energy-carbon-capture-plant/",
     "headline": "ABB Wins Key Contract For UK's First Full-Scale Waste-To-Energy Carbon Capture Plant",
     "source_domain": "carbonherald.com",
     "publication_date": "2026-12-12T02:10:39+00:00",
     "fuzzy_key": "abb,capture,carbon,contract,energy,first,full,key,plant,scale,uk,waste,wins",
+    "found_via": "google_alerts"
+  },
+  {
+    "canonical_url": "https://indexbox.io/blog/calcium-looping-reactors-market-forecast-to-2035-cement-decarbonization-mandates-drive-12-20-annual-growth",
+    "raw_url": "https://www.indexbox.io/blog/calcium-looping-reactors-market-forecast-to-2035-cement-decarbonization-mandates-drive-12-20-annual-growth/",
+    "headline": "Calcium Looping Reactors Market To 2035: Carbon Capture Mandates in Cement and ... - IndexBox",
+    "source_domain": "indexbox.io",
+    "publication_date": "2026-12-14T08:16:39+00:00",
+    "fuzzy_key": "2035,calcium,capture,carbon,cement,indexbox,looping,mandates,market,reactors",
+    "found_via": "google_alerts"
+  },
+  {
+    "canonical_url": "https://inpex.com.au/projects/ccs-activities/bonaparte-carbon-capture-and-storage-project",
+    "raw_url": "https://www.inpex.com.au/projects/ccs-activities/bonaparte-carbon-capture-and-storage-project/",
+    "headline": "Bonaparte Carbon Capture and Storage Project | INPEX",
+    "source_domain": "inpex.com.au",
+    "publication_date": "2026-12-13T02:43:13+00:00",
+    "fuzzy_key": "bonaparte,capture,carbon,inpex,project,storage",
     "found_via": "google_alerts"
   },
   {
@@ -27,21 +36,21 @@
     "found_via": "google_alerts"
   },
   {
+    "canonical_url": "https://shipandbunker.com/news/world/644104-po-ferries-part-of-uk-funded-carbon-capture-project",
+    "raw_url": "https://shipandbunker.com/news/world/644104-po-ferries-part-of-uk-funded-carbon-capture-project",
+    "headline": "P&O Ferries Part of UK-Funded Carbon Capture Project - Ship & Bunker",
+    "source_domain": "shipandbunker.com",
+    "publication_date": "2026-12-11T16:19:42+00:00",
+    "fuzzy_key": "bunker,capture,carbon,ferries,funded,part,project,ship,uk",
+    "found_via": "google_alerts"
+  },
+  {
     "canonical_url": "https://finance.yahoo.com/energy/articles/eni-bit-eni-secures-eu-081514589.html",
     "raw_url": "https://finance.yahoo.com/energy/articles/eni-bit-eni-secures-eu-081514589.html",
     "headline": "Eni (BIT:ENI) Secures EU Support For Ravenna CCS Phase 2 - Yahoo Finance",
     "source_domain": "yahoo.com",
     "publication_date": "2026-12-12T16:39:51+00:00",
     "fuzzy_key": "bit,ccs,eni,eu,finance,phase,ravenna,secures,support,yahoo",
-    "found_via": "google_alerts"
-  },
-  {
-    "canonical_url": "https://inpex.com.au/projects/ccs-activities/bonaparte-carbon-capture-and-storage-project",
-    "raw_url": "https://www.inpex.com.au/projects/ccs-activities/bonaparte-carbon-capture-and-storage-project/",
-    "headline": "Bonaparte Carbon Capture and Storage Project | INPEX",
-    "source_domain": "inpex.com.au",
-    "publication_date": "2026-12-13T02:43:13+00:00",
-    "fuzzy_key": "bonaparte,capture,carbon,inpex,project,storage",
     "found_via": "google_alerts"
   }
 ]
