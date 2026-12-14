@@ -1,0 +1,124 @@
+[
+  {
+    "id": "2026-12-15#01",
+    "briefing_date": "2026-12-15",
+    "item_status": "fresh",
+    "section": "policy",
+    "headline": "UK ministers weigh a “carbon take-back obligation” that would make North Sea oil and gas producers fund carbon capture and storage",
+    "summary": "Ministers are reportedly in early talks on requiring North Sea producers to store a rising share of the CO₂ from the fuels they sell; this is a proposal, not policy, and the CCSA says no position has been reached.",
+    "source": "The Guardian",
+    "pub_date": "2026-12-14",
+    "url": "https://www.theguardian.com/business/2026/dec/14/north-sea-oil-gas-drillers-carbon-capture-scheme",
+    "region": "Europe-UK",
+    "countries": [
+      "United Kingdom"
+    ],
+    "organisations": [
+      "UK Government",
+      "Carbon Capture and Storage Association"
+    ],
+    "org_types": [
+      "government",
+      "industry-body"
+    ],
+    "instrument_type": "policy",
+    "value_chain": [
+      "whole-chain",
+      "storage"
+    ],
+    "amount": null,
+    "currency": null,
+    "amount_aud": null,
+    "commitment_status": "announced",
+    "target_year": null,
+    "capacity_mtpa": null,
+    "co2crc_relevance": "high",
+    "co2crc_note": "A polluter-pays storage mandate (CTBO) on fossil producers would set a precedent Australian policy-makers and Safeguard-covered producers may be asked to consider; it would create demand for storage services and MMV.",
+    "sentiment": null,
+    "tags": [],
+    "amount_period_years": null,
+    "funder_type": null,
+    "amount_basis": null,
+    "extractor_note": "Reported via two unnamed industry sources; no official document. £22bn/25-yr CCS figure is context (existing programme), not a new commitment, so amount null."
+  },
+  {
+    "id": "2026-12-15#02",
+    "briefing_date": "2026-12-15",
+    "item_status": "fresh",
+    "section": "technology",
+    "headline": "ClassNK issues the first class rules for solid-adsorption onboard carbon capture and grants NGK’s honeycomb-ceramic system Approval in Principle",
+    "summary": "New Edition 2.2 guidelines cover solid-adsorption capture at sea, and NGK’s ceramic-honeycomb concept received an early-stage AiP.",
+    "source": "MarineLink; Maritime Executive (ClassNK release)",
+    "pub_date": "2026-12-14",
+    "url": "https://www.marinelink.com/news/classnk-gives-earlystage-nod-new-co-545036",
+    "region": "APAC",
+    "countries": [
+      "Japan"
+    ],
+    "organisations": [
+      "ClassNK",
+      "NGK Corporation"
+    ],
+    "org_types": [
+      "other",
+      "other"
+    ],
+    "instrument_type": "R&D",
+    "value_chain": [
+      "capture"
+    ],
+    "amount": null,
+    "currency": null,
+    "amount_aud": null,
+    "commitment_status": "na",
+    "target_year": null,
+    "capacity_mtpa": null,
+    "co2crc_relevance": "medium",
+    "co2crc_note": "Shipboard capture would create a stream of small CO₂ parcels needing port offloading and storage, relevant to APAC hub planning and to CO2CRC’s solid-sorbent capture research.",
+    "sentiment": null,
+    "tags": [],
+    "amount_period_years": null,
+    "funder_type": null,
+    "amount_basis": null,
+    "extractor_note": "Exact AiP issue date not confirmed; MarineLink dated 14 Dec 2026. WebFetch blocked."
+  },
+  {
+    "id": "2026-12-15#03",
+    "briefing_date": "2026-12-15",
+    "item_status": "fresh",
+    "section": "technology",
+    "headline": "Science Tokyo team reports durable CaO–MgO sorbent blocks on silicon-carbide foam for capturing CO₂ from large-engine exhaust",
+    "summary": "Peer-reviewed lab study: a foam-supported CaO–MgO sorbent kept about 33% higher reactivity after 30 cycles than an unsupported block, aimed at mobile engine-exhaust capture.",
+    "source": "TechXplore, citing Chemical Engineering Journal (doi:10.1016/j.cej.2026.180712)",
+    "pub_date": "2026-12-14",
+    "url": "https://techxplore.com/news/2026-12-durable-carbon-dioxide-capture-foam.html",
+    "region": "APAC",
+    "countries": [
+      "Japan"
+    ],
+    "organisations": [
+      "Institute of Science Tokyo"
+    ],
+    "org_types": [
+      "research"
+    ],
+    "instrument_type": "R&D",
+    "value_chain": [
+      "capture"
+    ],
+    "amount": null,
+    "currency": null,
+    "amount_aud": null,
+    "commitment_status": "na",
+    "target_year": null,
+    "capacity_mtpa": null,
+    "co2crc_relevance": "low",
+    "co2crc_note": "Early-stage solid-sorbent research for mobile and distributed capture; worth watching rather than acting on now.",
+    "sentiment": null,
+    "tags": [],
+    "amount_period_years": null,
+    "funder_type": null,
+    "amount_basis": null,
+    "extractor_note": "Publication date inferred from search index ('0 days old' on 14 Dec); secondary search could not corroborate details. Treat as unverified."
+  }
+]
