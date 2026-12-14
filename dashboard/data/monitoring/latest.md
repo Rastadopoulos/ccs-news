@@ -1,16 +1,16 @@
 # Authoritative CCS source monitor
 
-Retrieved: 2026-12-07T01:52:34.858210+00:00
+Retrieved: 2026-12-14T08:59:00.400627+00:00
 
 - **RETRIEVAL-FAILED** IEA CCUS Projects Database product — HTTP Error 403: Forbidden
 - **UNCHANGED** IEA CCUS Projects Explorer data
 - **REVIEW** Global CCS Institute publications
-- **REVIEW** London Register of Subsurface CO2 Storage
+- **RETRIEVAL-FAILED** London Register of Subsurface CO2 Storage — The read operation timed out
 - **REVIEW** US EPA Class VI permitted wells and project repositories
 - **REVIEW** UK NSTA carbon storage public register
 - **RETRIEVAL-FAILED** UK Ofgem CO2 transport and storage regulation — HTTP Error 404: Not Found
-- **RETRIEVAL-FAILED** Australian NOPTA offshore greenhouse gas storage — HTTP Error 404: Not Found
-- **UNCHANGED** Australian NEATS titles and identified storage formations
+- **RETRIEVAL-FAILED** Australian NOPTA offshore greenhouse gas storage — The read operation timed out
+- **REVIEW** Australian NEATS titles and identified storage formations
 - **REVIEW** NOPSEMA environment plan activity
 - **RETRIEVAL-FAILED** Australian sea dumping and CO2 export permits — The read operation timed out
 - **RETRIEVAL-FAILED** EU Net-Zero Industry Act strategic projects and CO2 storage — HTTP Error 404: Not Found
@@ -25,7 +25,7 @@ Retrieved: 2026-12-07T01:52:34.858210+00:00
 - **CHANGED** Santos media releases
 - **CHANGED** Equinor carbon capture and storage
 - **RETRIEVAL-FAILED** Eni carbon capture and storage — HTTP Error 404: Not Found
-- **INITIALISED** bp carbon capture use and storage
+- **RETRIEVAL-FAILED** bp carbon capture use and storage — HTTP Error 403: Forbidden
 - **CHANGED** Shell carbon capture and storage
 - **RETRIEVAL-FAILED** ExxonMobil carbon capture and storage — HTTP Error 403: Forbidden
 - **CHANGED** 1PointFive DAC and storage news
