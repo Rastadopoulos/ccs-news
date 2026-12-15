@@ -1,0 +1,219 @@
+[
+  {
+    "id": "2026-12-16#01",
+    "briefing_date": "2026-12-16",
+    "item_status": "fresh",
+    "section": "projects",
+    "headline": "ABB wins further automation and electrification contracts for Northern Lights Phase 2, the expansion lifting Norway’s open-access CO₂ terminal from 1.5 to at least 5 Mtpa",
+    "summary": "ABB says it has been awarded additional contracts, through EPC contractor Aker Solutions, for automation, electrification and digital systems at the Øygarden receiving terminal and control room for Northern Lights Phase 2. The Phase 2 expansion (FID March 2025) takes capacity from 1.5 Mtpa to at least 5 Mtpa, with more ships and wells and target operation around 2028. ABB did not disclose the contract value.",
+    "source": "ABB (press release); Maritime Executive",
+    "pub_date": "2026-12-15",
+    "url": "https://new.abb.com/news/detail/141144/abb-awarded-additional-contracts-for-expansion-of-northern-lights-ccs-project",
+    "region": "Europe-UK",
+    "countries": [
+      "Norway"
+    ],
+    "organisations": [
+      "ABB",
+      "Northern Lights",
+      "Aker Solutions"
+    ],
+    "org_types": [
+      "other",
+      "developer",
+      "other"
+    ],
+    "instrument_type": "project-milestone",
+    "value_chain": [
+      "transport",
+      "storage"
+    ],
+    "amount": null,
+    "currency": null,
+    "amount_aud": null,
+    "commitment_status": "committed",
+    "target_year": 2028,
+    "capacity_mtpa": 5,
+    "co2crc_relevance": "medium",
+    "co2crc_note": "Northern Lights Phase 2 is the reference model for open-access ship-based storage that Australian hubs (Bonaparte, Bayu-Undan, Singapore–Australia corridor) are benchmarked against.",
+    "sentiment": null,
+    "tags": [],
+    "amount_period_years": null,
+    "funder_type": null,
+    "amount_basis": null,
+    "extractor_note": "Contract value undisclosed; 5 Mtpa is the Phase 2 storage-capacity target (≥5 Mtpa), not ABB-specific."
+  },
+  {
+    "id": "2026-12-16#02",
+    "briefing_date": "2026-12-16",
+    "item_status": "fresh",
+    "section": "policy",
+    "headline": "Wales’s First Minister urges the UK Government to speed up the HyNet carbon capture cluster, weeks after Connah’s Quay was dropped from the negotiation list",
+    "summary": "Launching the Welsh Government’s Carbon Budget 3 delivery plan, First Minister Rhun ap Iorwerth said UK climate rhetoric is not matched by investment and named HyNet among the projects to accelerate. The Welsh plan still counts Uniper’s Connah’s Quay gas-CCS plant, which DESNZ removed from the HyNet negotiation list on 20 November. Heidelberg Materials’ Padeswood capture plant is under construction, and a decision on Enfinium’s Parc Adfer is expected in Q1 2027.",
+    "source": "Deeside.com",
+    "pub_date": "2026-12-15",
+    "url": "https://www.deeside.com/first-minister-calls-on-uk-government-to-speed-up-hynet-carbon-capture-scheme-running-through-flintshire/",
+    "region": "Europe-UK",
+    "countries": [
+      "United Kingdom"
+    ],
+    "organisations": [
+      "Welsh Government",
+      "UK Government",
+      "HyNet",
+      "Uniper",
+      "Heidelberg Materials",
+      "Enfinium"
+    ],
+    "org_types": [
+      "government",
+      "government",
+      "developer",
+      "utility",
+      "other",
+      "developer"
+    ],
+    "instrument_type": "policy",
+    "value_chain": [
+      "whole-chain"
+    ],
+    "amount": null,
+    "currency": null,
+    "amount_aud": null,
+    "commitment_status": "na",
+    "target_year": null,
+    "capacity_mtpa": null,
+    "co2crc_relevance": "low",
+    "co2crc_note": "Shows devolved-government pressure on cluster sequencing and the political cost of de-listing projects, relevant to how Australian states lobby on federal CCS support.",
+    "sentiment": null,
+    "tags": [],
+    "amount_period_years": null,
+    "funder_type": null,
+    "amount_basis": null,
+    "extractor_note": "Political statement, not a funding decision."
+  },
+  {
+    "id": "2026-12-16#03",
+    "briefing_date": "2026-12-16",
+    "item_status": "fresh",
+    "section": "technology",
+    "headline": "atNorth funds a feasibility study on running direct air capture from the surplus heat of its 500 MW DEN02 data centre in Denmark",
+    "summary": "atNorth, the University of Southern Denmark, Søren Jensen Engineering and Solar A/S will assess whether low-grade waste heat from DEN02 at Ølgod can supply the thermal load of a DAC unit. A preliminary estimate puts a pilot at roughly 130 tCO₂/yr. The study is due in January 2027, after which the partners will decide on a pilot. This is a feasibility study, not a build commitment.",
+    "source": "atNorth; DatacenterDynamics",
+    "pub_date": "2026-12-15",
+    "url": "https://www.atnorth.com/news/exploring-a-new-use-for-data-center-surplus-heat/",
+    "region": "Europe-UK",
+    "countries": [
+      "Denmark"
+    ],
+    "organisations": [
+      "atNorth",
+      "University of Southern Denmark",
+      "Søren Jensen Engineering",
+      "Solar A/S"
+    ],
+    "org_types": [
+      "other",
+      "research",
+      "other",
+      "other"
+    ],
+    "instrument_type": "R&D",
+    "value_chain": [
+      "DAC"
+    ],
+    "amount": null,
+    "currency": null,
+    "amount_aud": null,
+    "commitment_status": "committed",
+    "target_year": null,
+    "capacity_mtpa": 0.00013,
+    "co2crc_relevance": "low",
+    "co2crc_note": "Data-centre heat integration is an emerging low-cost heat source for DAC; relevant to Australian data-centre growth and DAC siting studies.",
+    "sentiment": null,
+    "tags": [],
+    "amount_period_years": null,
+    "funder_type": null,
+    "amount_basis": null,
+    "extractor_note": "Feasibility study funded; 130 t/yr is a preliminary pilot estimate, not a commitment. Study cost not disclosed."
+  },
+  {
+    "id": "2026-12-16#04",
+    "briefing_date": "2026-12-16",
+    "item_status": "fresh",
+    "section": "technology",
+    "headline": "Redesigned reactive-capture electrolyser converts captured CO₂ to CO for 1,000 hours, about ten times longer than earlier devices",
+    "summary": "Researchers report in Nature Energy that replacing the liquid acid with hydrogen gas fixes the proton imbalance that kills reactive-capture electrolysers. The device ran 1,000 hours with more than 90% carbon utilisation and about 22 GJ per tonne of CO, against 35–40 GJ for other routes. The catholyte was refreshed about every 200 hours, and the work is lab-scale.",
+    "source": "TechXplore, citing Nature Energy (2026)",
+    "pub_date": "2026-12-15",
+    "url": "https://techxplore.com/news/2026-12-redesigned-electrolyzer-captured-conversion-hours.html",
+    "region": "Global",
+    "countries": [],
+    "organisations": [
+      "Nature Energy"
+    ],
+    "org_types": [
+      "other"
+    ],
+    "instrument_type": "R&D",
+    "value_chain": [
+      "utilisation",
+      "capture"
+    ],
+    "amount": null,
+    "currency": null,
+    "amount_aud": null,
+    "commitment_status": "na",
+    "target_year": null,
+    "capacity_mtpa": null,
+    "co2crc_relevance": "low",
+    "co2crc_note": "Reactive capture-plus-conversion durability is a key barrier for CO₂-to-chemicals; lab-scale, of indirect relevance to CO2CRC capture research.",
+    "sentiment": null,
+    "tags": [],
+    "amount_period_years": null,
+    "funder_type": null,
+    "amount_basis": null,
+    "extractor_note": "Research group/institution not named in available snippets; Nature Energy citation from TechXplore not independently verified."
+  },
+  {
+    "id": "2026-12-16#05",
+    "briefing_date": "2026-12-16",
+    "item_status": "fresh",
+    "section": "markets",
+    "headline": "Isometric to certify Exomad Green’s new Cotoca biochar plant in Bolivia, about 20,000 tCO₂ a year of removals",
+    "summary": "Exomad Green, the largest biochar CDR supplier by delivered tonnes and so far certified under Puro.earth, has chosen Isometric to certify its new facility at Cotoca, Santa Cruz. The plant is expected to remove about 20,000 tCO₂ a year, expandable to 40,000 t, using residues from Exomad’s own wood-products manufacturing. This is Isometric’s first Exomad project.",
+    "source": "Carbon Herald",
+    "pub_date": "2026-12-15",
+    "url": "https://carbonherald.com/isometric-to-certify-exomad-greens-new-cotoca-biochar-project/",
+    "region": "Latin America",
+    "countries": [
+      "Bolivia"
+    ],
+    "organisations": [
+      "Isometric",
+      "Exomad Green"
+    ],
+    "org_types": [
+      "registry",
+      "developer"
+    ],
+    "instrument_type": "carbon-credit-removal",
+    "value_chain": [
+      "BECCS"
+    ],
+    "amount": null,
+    "currency": null,
+    "amount_aud": null,
+    "commitment_status": "announced",
+    "target_year": null,
+    "capacity_mtpa": 0.02,
+    "co2crc_relevance": "low",
+    "co2crc_note": "Registry competition in durable CDR (Isometric vs Puro.earth) shapes the MRV standards that geological-storage credits will be benchmarked against.",
+    "sentiment": null,
+    "tags": [],
+    "amount_period_years": null,
+    "funder_type": null,
+    "amount_basis": null,
+    "extractor_note": "Biochar mapped to BECCS (closest VALUE_CHAIN token; no biochar token). Capacity 20 kt/yr expandable to 40 kt/yr."
+  }
+]
