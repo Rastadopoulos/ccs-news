@@ -1,0 +1,92 @@
+[
+  {
+    "id": "2026-12-17#01",
+    "briefing_date": "2026-12-17",
+    "item_status": "fresh",
+    "section": "policy",
+    "headline": "Holcim wins a German carbon contract for difference worth up to €1.978 billion for the 1.2 Mtpa Lägerdorf cement carbon capture project, among the first CCS awards under Germany’s scheme",
+    "summary": "Holcim’s Carbon2Business project at Lägerdorf secured a 15-year CCfD in Germany’s 2026 tender, capped at €1.978 billion and paid over 2033–2047 only against verified abatement. It uses an oxyfuel kiln, pipes CO₂ to Brunsbüttel and targets full operation by early 2032; it is one of two cement CCS winners in the 13-project, €4.92 billion round and still needs European Commission approval.",
+    "source": "Holcim (media release); Carbon Herald",
+    "pub_date": "2026-12-16",
+    "url": "https://www.holcim.com/media/media-release/advancing-carbon-capture-laegerdorf",
+    "region": "Europe-UK",
+    "countries": [
+      "Germany"
+    ],
+    "organisations": [
+      "Holcim",
+      "German Federal Ministry for Economic Affairs and Energy",
+      "European Commission"
+    ],
+    "org_types": [
+      "other",
+      "government",
+      "government"
+    ],
+    "instrument_type": "grant-funding",
+    "value_chain": [
+      "capture",
+      "transport"
+    ],
+    "amount": 1978000000,
+    "currency": "EUR",
+    "amount_aud": null,
+    "commitment_status": "allocated",
+    "target_year": 2032,
+    "capacity_mtpa": 1.2,
+    "co2crc_relevance": "high",
+    "co2crc_note": "Germany’s first CCfD awards for CCS (cement) are a live benchmark for the long-term, performance-based contract support Australian hard-to-abate CCS proponents are seeking.",
+    "sentiment": null,
+    "tags": [],
+    "amount_period_years": 15,
+    "funder_type": "government",
+    "amount_basis": "government-funding",
+    "extractor_note": "Ceiling, not guaranteed payout; payments tied to verified abatement and carbon price; subject to EC approval. Round total €4.92bn across 13 projects (announced 14 Dec) is context, not this record’s amount. Schwenk as second cement winner per Carbon Herald only."
+  },
+  {
+    "id": "2026-12-17#02",
+    "briefing_date": "2026-12-17",
+    "item_status": "fresh",
+    "section": "markets",
+    "headline": "NEG8 Carbon and Danube Carbon Storage sign an MoU to assess direct air capture with storage at Hungary’s planned onshore CO₂ store",
+    "summary": "MoU to assess deploying NEG8’s electrostatic, low-temperature (~65 °C) DAC at Danube Carbon Storage’s central-Hungary site as a first step toward a possible commercial DACCS project, alongside Danube’s >500 ktpa Pannonia Bio bio-CCS chain into an onshore Pannonian Basin saline aquifer. Exploratory; no capacity or cost disclosed.",
+    "source": "Carbon Herald; Carbon Pulse; Carbon Capture Journal",
+    "pub_date": "2026-12-16",
+    "url": "https://carbonherald.com/neg8-carbon-and-danube-carbon-storage-to-explore-daccs-in-hungary/",
+    "region": "Europe-UK",
+    "countries": [
+      "Hungary"
+    ],
+    "organisations": [
+      "NEG8 Carbon",
+      "Danube Carbon Storage",
+      "Pannonia Bio"
+    ],
+    "org_types": [
+      "startup",
+      "developer",
+      "other"
+    ],
+    "instrument_type": "MoU-JV",
+    "value_chain": [
+      "DAC",
+      "storage"
+    ],
+    "amount": null,
+    "currency": null,
+    "amount_aud": null,
+    "commitment_status": "announced",
+    "target_year": null,
+    "capacity_mtpa": null,
+    "co2crc_relevance": "medium",
+    "co2crc_note": "Onshore saline-aquifer storage paired with DAC mirrors the DAC-to-storage hub concepts being explored in Australia (e.g. around Otway/Moomba) and shows continental-Europe onshore storage maturing.",
+    "sentiment": null,
+    "tags": [
+      "paywall"
+    ],
+    "amount_period_years": null,
+    "funder_type": null,
+    "amount_basis": null,
+    "extractor_note": "0.5 Mtpa refers to Danube’s bio-CCS base project, not the DAC MoU, so capacity_mtpa left null."
+  }
+]
