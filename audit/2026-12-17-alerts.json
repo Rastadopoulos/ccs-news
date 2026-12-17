@@ -1,38 +1,20 @@
 [
   {
-    "canonical_url": "https://marketscreener.com/news/abb-lands-additional-contracts-for-norway-s-northern-lights-carbon-capture-storage-project-expansio-ce7850dfdb81ff25",
-    "raw_url": "https://www.marketscreener.com/news/abb-lands-additional-contracts-for-norway-s-northern-lights-carbon-capture-storage-project-expansio-ce7850dfdb81ff25",
-    "headline": "ABB Lands Additional Contracts for Norway's Northern Lights Carbon Capture, Storage ...",
-    "source_domain": "marketscreener.com",
-    "publication_date": "2026-12-15T21:34:03+00:00",
-    "fuzzy_key": "abb,additional,capture,carbon,contracts,lands,lights,northern,norway,storage",
+    "canonical_url": "https://carbon-pulse.com/581856",
+    "raw_url": "https://carbon-pulse.com/581856/",
+    "headline": "DAC developer, CCS firm explore carbon removal project in Hungary",
+    "source_domain": "carbon-pulse.com",
+    "publication_date": "2026-12-16T10:54:07+00:00",
+    "fuzzy_key": "carbon,ccs,dac,developer,explore,firm,hungary,project,removal",
     "found_via": "google_alerts"
   },
   {
-    "canonical_url": "https://indexbox.io/blog/korean-register-tests-onboard-carbon-capture-system-on-hmm-mongla",
-    "raw_url": "https://www.indexbox.io/blog/korean-register-tests-onboard-carbon-capture-system-on-hmm-mongla/",
-    "headline": "Korean Register Tests Onboard Carbon Capture System on HMM Mongla - IndexBox",
-    "source_domain": "indexbox.io",
-    "publication_date": "2026-12-15T21:34:03+00:00",
-    "fuzzy_key": "capture,carbon,hmm,indexbox,korean,mongla,onboard,register,system,tests",
-    "found_via": "google_alerts"
-  },
-  {
-    "canonical_url": "https://nationalobserver.com/2026/12/14/news/carbon-removal-project-quebec-federal-funding",
-    "raw_url": "https://www.nationalobserver.com/2026/12/14/news/carbon-removal-project-quebec-federal-funding",
-    "headline": "Pioneering carbon-removal project in Quebec's asbestos heartland gets $2-million boost",
-    "source_domain": "nationalobserver.com",
-    "publication_date": "2026-12-15T21:37:08+00:00",
-    "fuzzy_key": "asbestos,boost,carbon,gets,heartland,million,pioneering,project,quebec,removal",
-    "found_via": "google_alerts"
-  },
-  {
-    "canonical_url": "https://tradingview.com/news/eqs:d5b2e99e7094b:0-holcim-awarded-carbon-contract-for-difference-in-germany-advancing-carbon-capture-at-l-gerdorf",
-    "raw_url": "https://www.tradingview.com/news/eqs:d5b2e99e7094b:0-holcim-awarded-carbon-contract-for-difference-in-germany-advancing-carbon-capture-at-l-gerdorf/",
-    "headline": "Holcim awarded Carbon Contract for Difference in Germany, advancing carbon capture at Lägerdorf",
-    "source_domain": "tradingview.com",
-    "publication_date": "2026-12-16T01:57:31+00:00",
-    "fuzzy_key": "advancing,awarded,capture,carbon,contract,difference,gerdorf,germany,holcim",
+    "canonical_url": "https://constructionworld.in/energy-infrastructure/power-and-renewable-energy/abb-to-support-carbon-capture-at-uk-waste-to-energy-plant/102062",
+    "raw_url": "https://www.constructionworld.in/energy-infrastructure/power-and-renewable-energy/abb-to-support-carbon-capture-at-uk-waste-to-energy-plant/102062",
+    "headline": "ABB to Support Carbon Capture at UK Waste-to-Energy Plant - Construction World",
+    "source_domain": "constructionworld.in",
+    "publication_date": "2026-12-16T23:03:01+00:00",
+    "fuzzy_key": "abb,capture,carbon,construction,energy,plant,support,uk,waste,world",
     "found_via": "google_alerts"
   },
   {
@@ -45,21 +27,30 @@
     "found_via": "google_alerts"
   },
   {
-    "canonical_url": "https://ogj.com/energy-transition/news/55425317/ozona-ccs-acquires-trinity-co2-pipeline-system",
-    "raw_url": "https://www.ogj.com/energy-transition/news/55425317/ozona-ccs-acquires-trinity-co2-pipeline-system",
-    "headline": "Ozona CCS acquires Permian basin Trinity CO₂ Pipeline System - Oil & Gas Journal",
-    "source_domain": "ogj.com",
-    "publication_date": "2026-12-16T06:47:35+00:00",
-    "fuzzy_key": "acquires,basin,ccs,co,gas,journal,oil,ozona,permian,pipeline,system,trinity",
+    "canonical_url": "https://energywatch.com/EnergyNews/ccs/article19922283.ece",
+    "raw_url": "https://energywatch.com/EnergyNews/ccs/article19922283.ece",
+    "headline": "Equinor turns its attention to smaller CO₂ storage projects in Europe - EnergyWatch",
+    "source_domain": "energywatch.com",
+    "publication_date": "2026-12-16T19:51:59+00:00",
+    "fuzzy_key": "attention,co,energywatch,equinor,europe,projects,smaller,storage,turns",
     "found_via": "google_alerts"
   },
   {
-    "canonical_url": "https://carbon-pulse.com/581856",
-    "raw_url": "https://carbon-pulse.com/581856/",
-    "headline": "DAC developer, CCS firm explore carbon removal project in Hungary",
-    "source_domain": "carbon-pulse.com",
-    "publication_date": "2026-12-16T10:54:07+00:00",
-    "fuzzy_key": "carbon,ccs,dac,developer,explore,firm,hungary,project,removal",
+    "canonical_url": "https://indexbox.io/blog/direct-air-capture-adsorbents-market-demand-to-accelerate-by-2035-as-industrial-plants-scale-deployment",
+    "raw_url": "https://www.indexbox.io/blog/direct-air-capture-adsorbents-market-demand-to-accelerate-by-2035-as-industrial-plants-scale-deployment/",
+    "headline": "Direct Air Capture Adsorbents Market Forecast Points Higher Toward 2035 as Industrial ...",
+    "source_domain": "indexbox.io",
+    "publication_date": "2026-12-16T23:36:16+00:00",
+    "fuzzy_key": "2035,adsorbents,air,capture,direct,forecast,higher,industrial,market,points,toward",
+    "found_via": "google_alerts"
+  },
+  {
+    "canonical_url": "https://indexbox.io/blog/korean-register-tests-onboard-carbon-capture-system-on-hmm-mongla",
+    "raw_url": "https://www.indexbox.io/blog/korean-register-tests-onboard-carbon-capture-system-on-hmm-mongla/",
+    "headline": "Korean Register Tests Onboard Carbon Capture System on HMM Mongla - IndexBox",
+    "source_domain": "indexbox.io",
+    "publication_date": "2026-12-15T21:34:03+00:00",
+    "fuzzy_key": "capture,carbon,hmm,indexbox,korean,mongla,onboard,register,system,tests",
     "found_via": "google_alerts"
   },
   {
@@ -72,12 +63,48 @@
     "found_via": "google_alerts"
   },
   {
+    "canonical_url": "https://marketscreener.com/news/abb-lands-additional-contracts-for-norway-s-northern-lights-carbon-capture-storage-project-expansio-ce7850dfdb81ff25",
+    "raw_url": "https://www.marketscreener.com/news/abb-lands-additional-contracts-for-norway-s-northern-lights-carbon-capture-storage-project-expansio-ce7850dfdb81ff25",
+    "headline": "ABB Lands Additional Contracts for Norway's Northern Lights Carbon Capture, Storage ...",
+    "source_domain": "marketscreener.com",
+    "publication_date": "2026-12-15T21:34:03+00:00",
+    "fuzzy_key": "abb,additional,capture,carbon,contracts,lands,lights,northern,norway,storage",
+    "found_via": "google_alerts"
+  },
+  {
+    "canonical_url": "https://nationalobserver.com/2026/12/14/news/carbon-removal-project-quebec-federal-funding",
+    "raw_url": "https://www.nationalobserver.com/2026/12/14/news/carbon-removal-project-quebec-federal-funding",
+    "headline": "Pioneering carbon-removal project in Quebec's asbestos heartland gets $2-million boost",
+    "source_domain": "nationalobserver.com",
+    "publication_date": "2026-12-15T21:37:08+00:00",
+    "fuzzy_key": "asbestos,boost,carbon,gets,heartland,million,pioneering,project,quebec,removal",
+    "found_via": "google_alerts"
+  },
+  {
     "canonical_url": "https://ogj.com/energy-transition/news/55425608/aker-solutions-awards-additional-northern-lights-ccs-expansion-contracts",
     "raw_url": "https://www.ogj.com/energy-transition/news/55425608/aker-solutions-awards-additional-northern-lights-ccs-expansion-contracts",
     "headline": "Aker Solutions awards additional Northern Lights CCS expansion contracts",
     "source_domain": "ogj.com",
     "publication_date": "2026-12-16T17:45:42+00:00",
     "fuzzy_key": "additional,aker,awards,ccs,contracts,expansion,lights,northern,solutions",
+    "found_via": "google_alerts"
+  },
+  {
+    "canonical_url": "https://ogj.com/energy-transition/news/55425317/ozona-ccs-acquires-trinity-co2-pipeline-system",
+    "raw_url": "https://www.ogj.com/energy-transition/news/55425317/ozona-ccs-acquires-trinity-co2-pipeline-system",
+    "headline": "Ozona CCS acquires Permian basin Trinity CO₂ Pipeline System - Oil & Gas Journal",
+    "source_domain": "ogj.com",
+    "publication_date": "2026-12-16T06:47:35+00:00",
+    "fuzzy_key": "acquires,basin,ccs,co,gas,journal,oil,ozona,permian,pipeline,system,trinity",
+    "found_via": "google_alerts"
+  },
+  {
+    "canonical_url": "https://openpr.com/news/4717126/carbon-capture-utilization-and-storage-testing-market-to-reach",
+    "raw_url": "https://www.openpr.com/news/4717126/carbon-capture-utilization-and-storage-testing-market-to-reach",
+    "headline": "Carbon Capture, Utilization and Storage Testing Market to Reach - openPR.com",
+    "source_domain": "openpr.com",
+    "publication_date": "2026-12-16T19:51:59+00:00",
+    "fuzzy_key": "capture,carbon,com,market,openpr,reach,storage,testing,utilization",
     "found_via": "google_alerts"
   },
   {
@@ -99,21 +126,12 @@
     "found_via": "google_alerts"
   },
   {
-    "canonical_url": "https://energywatch.com/EnergyNews/ccs/article19922283.ece",
-    "raw_url": "https://energywatch.com/EnergyNews/ccs/article19922283.ece",
-    "headline": "Equinor turns its attention to smaller CO₂ storage projects in Europe - EnergyWatch",
-    "source_domain": "energywatch.com",
-    "publication_date": "2026-12-16T19:51:59+00:00",
-    "fuzzy_key": "attention,co,energywatch,equinor,europe,projects,smaller,storage,turns",
-    "found_via": "google_alerts"
-  },
-  {
-    "canonical_url": "https://openpr.com/news/4717126/carbon-capture-utilization-and-storage-testing-market-to-reach",
-    "raw_url": "https://www.openpr.com/news/4717126/carbon-capture-utilization-and-storage-testing-market-to-reach",
-    "headline": "Carbon Capture, Utilization and Storage Testing Market to Reach - openPR.com",
-    "source_domain": "openpr.com",
-    "publication_date": "2026-12-16T19:51:59+00:00",
-    "fuzzy_key": "capture,carbon,com,market,openpr,reach,storage,testing,utilization",
+    "canonical_url": "https://tradingview.com/news/eqs:d5b2e99e7094b:0-holcim-awarded-carbon-contract-for-difference-in-germany-advancing-carbon-capture-at-l-gerdorf",
+    "raw_url": "https://www.tradingview.com/news/eqs:d5b2e99e7094b:0-holcim-awarded-carbon-contract-for-difference-in-germany-advancing-carbon-capture-at-l-gerdorf/",
+    "headline": "Holcim awarded Carbon Contract for Difference in Germany, advancing carbon capture at Lägerdorf",
+    "source_domain": "tradingview.com",
+    "publication_date": "2026-12-16T01:57:31+00:00",
+    "fuzzy_key": "advancing,awarded,capture,carbon,contract,difference,gerdorf,germany,holcim",
     "found_via": "google_alerts"
   }
 ]
