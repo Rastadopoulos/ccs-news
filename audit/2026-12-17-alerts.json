@@ -36,6 +36,15 @@
     "found_via": "google_alerts"
   },
   {
+    "canonical_url": "https://esgnews.com/broadwing-energy-carbon-capture-fid-illinois",
+    "raw_url": "https://esgnews.com/broadwing-energy-carbon-capture-fid-illinois/",
+    "headline": "LCI, I Squared Greenlight 400 MW Illinois Carbon Capture Plant",
+    "source_domain": "esgnews.com",
+    "publication_date": "2026-12-17T01:40:52+00:00",
+    "fuzzy_key": "400,capture,carbon,greenlight,illinois,lci,mw,plant,squared",
+    "found_via": "google_alerts"
+  },
+  {
     "canonical_url": "https://indexbox.io/blog/direct-air-capture-adsorbents-market-demand-to-accelerate-by-2035-as-industrial-plants-scale-deployment",
     "raw_url": "https://www.indexbox.io/blog/direct-air-capture-adsorbents-market-demand-to-accelerate-by-2035-as-industrial-plants-scale-deployment/",
     "headline": "Direct Air Capture Adsorbents Market Forecast Points Higher Toward 2035 as Industrial ...",
@@ -132,6 +141,15 @@
     "source_domain": "tradingview.com",
     "publication_date": "2026-12-16T01:57:31+00:00",
     "fuzzy_key": "advancing,awarded,capture,carbon,contract,difference,gerdorf,germany,holcim",
+    "found_via": "google_alerts"
+  },
+  {
+    "canonical_url": "https://ca.finance.yahoo.com/news/mantel-appoints-shell-carbon-capture-140000538.html",
+    "raw_url": "https://ca.finance.yahoo.com/news/mantel-appoints-shell-carbon-capture-140000538.html",
+    "headline": "Mantel Appoints Shell Carbon Capture Leader Devin Shaw to Accelerate Commercial Deployment",
+    "source_domain": "yahoo.com",
+    "publication_date": "2026-12-17T01:40:52+00:00",
+    "fuzzy_key": "accelerate,appoints,capture,carbon,commercial,deployment,devin,leader,mantel,shaw,shell",
     "found_via": "google_alerts"
   }
 ]
