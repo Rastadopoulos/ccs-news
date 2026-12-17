@@ -1,0 +1,216 @@
+[
+  {
+    "id": "2026-12-18#01",
+    "briefing_date": "2026-12-18",
+    "item_status": "fresh",
+    "section": "projects",
+    "headline": "ExxonMobil, TotalEnergies and Santos take FID on the US$13.85 billion Papua LNG project, whose upstream scope includes a dedicated CO₂ reinjection well at Antelope",
+    "summary": "Papua LNG (≈6 Mtpa LNG, first gas ~2031) reaches FID with a CO₂ injection well at Antelope to reinject native reservoir CO₂ (~1 Mtpa indicative, per FEED-stage reporting).",
+    "source": "Offshore Energy; Rigzone; Drilling Contractor",
+    "pub_date": "2026-12-17",
+    "url": "https://www.offshore-energy.biz/2026/12/17/exxonmobil-moves-forward-with-dollar1385-billion-lng-project-in-oceania",
+    "region": "APAC",
+    "countries": [
+      "Papua New Guinea"
+    ],
+    "organisations": [
+      "ExxonMobil",
+      "TotalEnergies",
+      "Santos"
+    ],
+    "org_types": [
+      "OG-major",
+      "OG-major",
+      "OG-major"
+    ],
+    "instrument_type": "project-FID",
+    "value_chain": [
+      "storage"
+    ],
+    "amount": 13850000000,
+    "currency": "USD",
+    "amount_aud": null,
+    "commitment_status": "committed",
+    "target_year": 2031,
+    "capacity_mtpa": null,
+    "co2crc_relevance": "high",
+    "co2crc_note": "Santos-partnered APAC LNG FID with native-CO₂ reinjection: a regional precedent for reservoir-CO₂ storage at gas developments, alongside Barossa/Bayu-Undan and Moomba.",
+    "sentiment": null,
+    "tags": [],
+    "amount_period_years": null,
+    "funder_type": "private",
+    "amount_basis": "project-capex",
+    "extractor_note": "Amount is the whole LNG project's capex, not CCS-specific spend. ~1 Mtpa reinjection appears in FEED-stage and trade reporting, not confirmed in the FID releases seen, so capacity_mtpa is left null. Santos stake partly conditional on the 3.3% purchase from TotalEnergies."
+  },
+  {
+    "id": "2026-12-18#02",
+    "briefing_date": "2026-12-18",
+    "item_status": "fresh",
+    "section": "policy",
+    "headline": "UK diverts about £20 billion of its £21.7 billion CCS pledge to council and affordable housing, ending new state capital for further clusters; Acorn and Viking must find other finance",
+    "summary": "Burnham’s 10-year plan redirects ~£20bn of the £21.7bn CCS pledge to housing; Track-1 (HyNet, East Coast Cluster) contracts honoured, but no new state capital for Acorn, Viking or later clusters.",
+    "source": "Argus; Energy Live News; Construction News",
+    "pub_date": "2026-12-17",
+    "url": "https://www.argusmedia.com/en/news-and-insights/latest-market-news/2918388-uk-to-divert-ps20bn-of-ccs-funds-to-housing-update",
+    "region": "Europe-UK",
+    "countries": [
+      "United Kingdom"
+    ],
+    "organisations": [
+      "UK Government",
+      "CCSA",
+      "Harbour Energy"
+    ],
+    "org_types": [
+      "government",
+      "industry-body",
+      "OG-major"
+    ],
+    "instrument_type": "policy",
+    "value_chain": [
+      "whole-chain"
+    ],
+    "amount": null,
+    "currency": null,
+    "amount_aud": null,
+    "commitment_status": "cancelled",
+    "target_year": null,
+    "capacity_mtpa": null,
+    "co2crc_relevance": "high",
+    "co2crc_note": "The world’s largest state CCS funding pledge is being cut back. That is a direct signal for Australian policy debate on public vs private risk for CCS hubs, and on the funding risk for Track-2-style projects.",
+    "sentiment": null,
+    "tags": [
+      "paywall"
+    ],
+    "amount_period_years": 10,
+    "funder_type": "government",
+    "amount_basis": "government-funding",
+    "extractor_note": "~£20bn withdrawn from the £21.7bn pledge (figure varies by outlet). Recorded as a negative policy event with amount null to avoid treating a withdrawal as a commitment. Existing Track-1 contracts are retained."
+  },
+  {
+    "id": "2026-12-18#03",
+    "briefing_date": "2026-12-18",
+    "item_status": "fresh",
+    "section": "markets",
+    "headline": "Air New Zealand makes its first direct air capture purchase, buying credits from Deep Sky’s Alberta operations",
+    "summary": "Deep Sky to supply Air New Zealand’s first DAC removal credits from its Alberta Alpha hub; volume and price undisclosed.",
+    "source": "Deep Sky (press release via Newswire.ca); Carbon Herald",
+    "pub_date": "2026-12-17",
+    "url": "https://www.newswire.ca/news-releases/deep-sky-announces-direct-air-capture-carbon-removal-agreement-with-air-new-zealand-886586470.html",
+    "region": "APAC",
+    "countries": [
+      "New Zealand",
+      "Canada"
+    ],
+    "organisations": [
+      "Air New Zealand",
+      "Deep Sky"
+    ],
+    "org_types": [
+      "other",
+      "developer"
+    ],
+    "instrument_type": "offtake",
+    "value_chain": [
+      "DAC"
+    ],
+    "amount": null,
+    "currency": null,
+    "amount_aud": null,
+    "commitment_status": "committed",
+    "target_year": null,
+    "capacity_mtpa": null,
+    "co2crc_relevance": "medium",
+    "co2crc_note": "An Australasian corporate is buying engineered DAC removals offshore, which shows regional demand that Australian DAC/storage projects could serve.",
+    "sentiment": null,
+    "tags": [],
+    "amount_period_years": null,
+    "funder_type": "private",
+    "amount_basis": null,
+    "extractor_note": "Volume and price undisclosed."
+  },
+  {
+    "id": "2026-12-18#04",
+    "briefing_date": "2026-12-18",
+    "item_status": "fresh",
+    "section": "markets",
+    "headline": "MS Reinsurance signs a five-year carbon removal portfolio deal with Climeworks Solutions covering its 2026–2030 operational emissions",
+    "summary": "Five-year managed CDR portfolio (nature-based + engineered) from Climeworks Solutions for MS Re’s 2026–2030 emissions; volume and value undisclosed.",
+    "source": "Carbon Herald; Insurance Day; AM Best",
+    "pub_date": "2026-12-17",
+    "url": "https://carbonherald.com/ms-reinsurance-invests-in-a-carbon-removals-portfolio-via-climeworks-solutions/",
+    "region": "Europe-UK",
+    "countries": [
+      "Switzerland"
+    ],
+    "organisations": [
+      "MS Reinsurance",
+      "Climeworks"
+    ],
+    "org_types": [
+      "financier",
+      "developer"
+    ],
+    "instrument_type": "offtake",
+    "value_chain": [
+      "DAC",
+      "BECCS"
+    ],
+    "amount": null,
+    "currency": null,
+    "amount_aud": null,
+    "commitment_status": "committed",
+    "target_year": 2030,
+    "capacity_mtpa": null,
+    "co2crc_relevance": "low",
+    "co2crc_note": "Shows the CDR buyer market shifting toward managed multi-method portfolios rather than single-technology offtakes.",
+    "sentiment": null,
+    "tags": [],
+    "amount_period_years": 5,
+    "funder_type": "private",
+    "amount_basis": null,
+    "extractor_note": "Portfolio mix (nature-based + engineered) is unspecified. value_chain is approximate."
+  },
+  {
+    "id": "2026-12-18#05",
+    "briefing_date": "2026-12-18",
+    "item_status": "fresh",
+    "section": "markets",
+    "headline": "Molten-borate capture start-up Mantel hires Shell/CANSOLV veteran Devin Shaw to lead commercial deployment",
+    "summary": "Mantel names ex-Shell/CANSOLV commercial lead Devin Shaw EVP Business Development as it moves its molten-borate capture from pilot toward licensing.",
+    "source": "Mantel (press release via GlobeNewswire); Carbon Herald",
+    "pub_date": "2026-12-17",
+    "url": "https://www.globenewswire.com/news-release/2026/12/16/3422632/0/en/mantel-appoints-shell-carbon-capture-leader-devin-shaw-to-accelerate-commercial-deployment.html",
+    "region": "North America",
+    "countries": [
+      "United States",
+      "Canada"
+    ],
+    "organisations": [
+      "Mantel",
+      "Shell"
+    ],
+    "org_types": [
+      "startup",
+      "OG-major"
+    ],
+    "instrument_type": "other",
+    "value_chain": [
+      "capture"
+    ],
+    "amount": null,
+    "currency": null,
+    "amount_aud": null,
+    "commitment_status": "na",
+    "target_year": null,
+    "capacity_mtpa": null,
+    "co2crc_relevance": "low",
+    "co2crc_note": "Next-generation high-temperature capture is moving toward commercial licensing, relevant to CO2Tech’s technology-scouting horizon.",
+    "sentiment": null,
+    "tags": [],
+    "amount_period_years": null,
+    "funder_type": "none",
+    "amount_basis": null,
+    "extractor_note": "Personnel appointment. The US$50m total funding is company context, not a new commitment."
+  }
+]
