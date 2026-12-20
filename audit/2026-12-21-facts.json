@@ -1,0 +1,316 @@
+[
+  {
+    "id": "2026-12-21#01",
+    "briefing_date": "2026-12-21",
+    "item_status": "fresh",
+    "section": "projects",
+    "headline": "Dutch government grants the L10-CCS consortium (Eni, ExxonMobil, Tenaz, EBN) a permanent offshore storage permit for almost 100 Mt of CO₂, at up to 5 Mtpa",
+    "summary": "The Ministry of Climate and Green Growth has issued the formal storage permit for L10-CCS, a set of depleted gas fields in the Dutch North Sea. The holders are Eni Netherlands CCUS (part of Eni CCUS Holding, now co-owned with BlackRock’s GIP), ExxonMobil Netherlands CCS, Tenaz Energy and EBN Capital. Total capacity is almost 100 million tonnes, with injection of up to 5 Mtpa. The store connects to the open-access Aramis transport system, and first injection is targeted for 2030–31, subject to FIDs and emitters’ capture schedules. L10-CCS already holds €55 million of EU CEF funding. After Porthos, this gives the Netherlands a second permitted large offshore store, and it is a key step for Aramis.",
+    "source": "Carbon Herald; Carbon Market Network",
+    "pub_date": "2026-12-18",
+    "url": "https://carbonherald.com/eni-netherlands-ccus-receives-permanent-co2-storage-permit/",
+    "region": "Europe-UK",
+    "countries": [
+      "Netherlands"
+    ],
+    "organisations": [
+      "Eni Netherlands CCUS",
+      "ExxonMobil",
+      "Tenaz Energy",
+      "EBN",
+      "Dutch Ministry of Climate and Green Growth"
+    ],
+    "org_types": [
+      "OG-major",
+      "OG-major",
+      "developer",
+      "NOC",
+      "government"
+    ],
+    "instrument_type": "project-milestone",
+    "value_chain": [
+      "storage"
+    ],
+    "amount": null,
+    "currency": null,
+    "amount_aud": null,
+    "commitment_status": "na",
+    "target_year": 2030,
+    "capacity_mtpa": 5,
+    "co2crc_relevance": "medium",
+    "co2crc_note": "A regulator-issued permanent storage permit for a depleted-field store is a useful permitting benchmark for Australian offshore GHG storage approvals under the OPGGS Act.",
+    "sentiment": null,
+    "tags": [],
+    "amount_period_years": null,
+    "funder_type": null,
+    "amount_basis": null,
+    "extractor_note": "capacity_mtpa is the permitted maximum injection rate; total permitted capacity is ~100 Mt. Announcement dated 17 Dec CET; Carbon Herald report dated 18 Dec. The €55m CEF grant is pre-existing context, not new money."
+  },
+  {
+    "id": "2026-12-21#02",
+    "briefing_date": "2026-12-21",
+    "item_status": "fresh",
+    "section": "projects",
+    "headline": "Northern Endurance Partnership stops work on the 92 km Humber Carbon Capture Pipeline (Drax–Easington) after the UK withdraws development funding",
+    "summary": "NEP, the bp-led partnership with Equinor and TotalEnergies, says funding is no longer available to take the onshore Humber pipeline to a consent application. Activities will be safely shut down and the value of the work to date preserved. The 92 km line was to carry captured CO₂ from Drax near Selby to Easington, then offshore to the Endurance saline aquifer. This is the first project-level casualty of the 10-year plan, briefed on Friday, that moves about £20 billion of future CCS money into housing. NEP’s Teesside (Track-1) scope, Heidelberg Materials’ Padeswood and HyNet are reported as unaffected. It also raises questions about how the wider Humber cluster and Viking will be financed.",
+    "source": "Grimsby Telegraph; AOL UK; Carbon Herald; Global Cement",
+    "pub_date": "2026-12-18",
+    "url": "https://www.grimsbytelegraph.co.uk/news/local-news/major-north-lincolnshire-carbon-capture-11283793",
+    "region": "Europe-UK",
+    "countries": [
+      "United Kingdom"
+    ],
+    "organisations": [
+      "Northern Endurance Partnership",
+      "bp",
+      "Equinor",
+      "TotalEnergies",
+      "Drax",
+      "UK Government"
+    ],
+    "org_types": [
+      "developer",
+      "OG-major",
+      "OG-major",
+      "OG-major",
+      "utility",
+      "government"
+    ],
+    "instrument_type": "project-cancellation",
+    "value_chain": [
+      "transport"
+    ],
+    "amount": null,
+    "currency": null,
+    "amount_aud": null,
+    "commitment_status": "cancelled",
+    "target_year": null,
+    "capacity_mtpa": null,
+    "co2crc_relevance": "medium",
+    "co2crc_note": "Shows how fast T&S infrastructure stalls when public development funding is withdrawn. This is a cautionary data point for Australian hub planning such as CarbonNet and Darwin.",
+    "sentiment": null,
+    "tags": [],
+    "amount_period_years": null,
+    "funder_type": null,
+    "amount_basis": null,
+    "extractor_note": "This is a follow-on development of the UK funding reallocation briefed on 2026-12-18; it is not a duplicate. Some coverage says 'halted', some 'abandoned'."
+  },
+  {
+    "id": "2026-12-21#03",
+    "briefing_date": "2026-12-21",
+    "item_status": "fresh",
+    "section": "projects",
+    "headline": "Indonesia presses INPEX to take FID on the ~US$21 billion Abadi (Masela) LNG project by January 2027; the scheme includes about US$1 billion of built-in CCS",
+    "summary": "Energy Minister Bahlil Lahadalia met INPEX management in Tokyo on 15–17 December and asked for a final investment decision by January 2027 at the latest. He said the government will clear any remaining obstacles. ESDM says FEED is complete and bank market-sounding is underway. SKK Migas has pointed to FID in Q1 2027, after earlier talk of end-2026. Indonesian officials describe Abadi as the country’s first LNG development with CCS designed in from the start, with about US$1–1.09 billion set aside for it. No storage rate has been confirmed in these reports.",
+    "source": "Ministry of Energy and Mineral Resources (ESDM); Okezone; Republika",
+    "pub_date": "2026-12-18",
+    "url": "https://economy.okezone.com/read/2026/12/18/320/3260766/proyek-lng-masela-dikebut-bahlil-siapkan-jalan-bagi-fid",
+    "region": "APAC",
+    "countries": [
+      "Indonesia",
+      "Japan"
+    ],
+    "organisations": [
+      "INPEX",
+      "Indonesian Ministry of Energy and Mineral Resources",
+      "SKK Migas"
+    ],
+    "org_types": [
+      "NOC",
+      "government",
+      "government"
+    ],
+    "instrument_type": "project-milestone",
+    "value_chain": [
+      "capture",
+      "storage"
+    ],
+    "amount": null,
+    "currency": null,
+    "amount_aud": null,
+    "commitment_status": "announced",
+    "target_year": 2027,
+    "capacity_mtpa": null,
+    "co2crc_relevance": "high",
+    "co2crc_note": "INPEX is also behind Bonaparte CCS off Darwin. An Abadi FID with integrated CCS would add a major regional precedent for LNG-linked storage next to Australia’s northern hubs.",
+    "sentiment": null,
+    "tags": [],
+    "amount_period_years": null,
+    "funder_type": null,
+    "amount_basis": null,
+    "extractor_note": "The ~US$1bn CCS figure is a ministerial statement within project capex and is not a discrete new commitment, so amount is null. The FID date is a government target, not an INPEX decision."
+  },
+  {
+    "id": "2026-12-21#04",
+    "briefing_date": "2026-12-21",
+    "item_status": "fresh",
+    "section": "markets",
+    "headline": "Frontier buyers commit US$84 million to Arca for 170,771 t of mineralisation-based removal from its first commercial project in Thetford Mines, Québec",
+    "summary": "Frontier’s buyer coalition will purchase 170,771 tonnes of carbon removal, delivered from 2031 to 2039. The tonnes come from Arca’s Project AMI at the former Bell asbestos mine, which is designed to remove about 24,000 tCO₂ a year by speeding up surficial carbon mineralisation of ultramafic tailings. That implies about US$490 per tonne. Google is providing undisclosed upfront capital. The deal is about C$121 million, and coverage describes it as Frontier’s largest offtake so far. Arca already holds a nearly 300,000 t Microsoft offtake from October 2025.",
+    "source": "Arca (press release); Carbon Herald; BetaKit; Axios",
+    "pub_date": "2026-12-18",
+    "url": "https://ca.finance.yahoo.com/news/arca-announces-landmark-carbon-removal-214700023.html",
+    "region": "North America",
+    "countries": [
+      "Canada"
+    ],
+    "organisations": [
+      "Arca",
+      "Frontier",
+      "Google"
+    ],
+    "org_types": [
+      "developer",
+      "financier",
+      "other"
+    ],
+    "instrument_type": "offtake",
+    "value_chain": [
+      "mineralisation"
+    ],
+    "amount": 84000000,
+    "currency": "USD",
+    "amount_aud": null,
+    "commitment_status": "committed",
+    "target_year": 2031,
+    "capacity_mtpa": 0.024,
+    "co2crc_relevance": "medium",
+    "co2crc_note": "Arca has announced WA mine-site partnerships. A bankable mineralisation offtake at about US$490/t sets a price signal for Australian tailings-based CDR.",
+    "sentiment": null,
+    "tags": [],
+    "amount_period_years": 9,
+    "funder_type": "private",
+    "amount_basis": "private-investment",
+    "extractor_note": "The release was timed for 17 Dec North American time (wire ~21:47 UTC), which falls on 18 Dec Melbourne. Price per tonne is derived (84e6/170,771), not stated. capacity_mtpa is design removal (24 kt/yr)."
+  },
+  {
+    "id": "2026-12-21#05",
+    "briefing_date": "2026-12-21",
+    "item_status": "fresh",
+    "section": "markets",
+    "headline": "Steve Chu’s electrochemical capture start-up Catharos emerges with US$68 million and buys flow-battery materials firm Flux XII",
+    "summary": "Catharos, an electrochemical carbon-capture company co-founded by Nobel laureate and former US energy secretary Steven Chu and built on chemistry from a Stanford lab, has raised US$68 million in seed and Series A funding. Investors include General Catalyst, Bezos Expeditions and the Rockefeller Foundation. It has also acquired Flux XII, a Wisconsin developer of aqueous flow-battery materials, to strengthen its electrochemical engineering for commercial deployment. Coverage describes the technology as aimed at direct air capture, but deployment scale and timelines were not disclosed.",
+    "source": "Catharos (press release via GlobeNewswire); Bloomberg via Energy Connects; Quantum Commodity Intelligence",
+    "pub_date": "2026-12-18",
+    "url": "https://www.manilatimes.net/2026/12/18/tmt-newswire/globenewswire/nobel-laureate-dr-steve-chus-catharos-raises-68million-and-acquires-flux-xii-to-engineer-carbon-capture-for-commercial-deployment/2494327",
+    "region": "North America",
+    "countries": [
+      "United States"
+    ],
+    "organisations": [
+      "Catharos",
+      "Flux XII",
+      "General Catalyst",
+      "Bezos Expeditions",
+      "Rockefeller Foundation"
+    ],
+    "org_types": [
+      "startup",
+      "startup",
+      "financier",
+      "financier",
+      "financier"
+    ],
+    "instrument_type": "investment",
+    "value_chain": [
+      "DAC"
+    ],
+    "amount": 68000000,
+    "currency": "USD",
+    "amount_aud": null,
+    "commitment_status": "committed",
+    "target_year": null,
+    "capacity_mtpa": null,
+    "co2crc_relevance": "low",
+    "co2crc_note": "An early-stage electrochemical DAC signal. Worth tracking as a potential CO2Tech or Otway test-partner technology, with no near-term Australian link.",
+    "sentiment": null,
+    "tags": [],
+    "amount_period_years": null,
+    "funder_type": "private",
+    "amount_basis": "private-investment",
+    "extractor_note": "The Flux XII acquisition is part of the same announcement, with terms undisclosed. Spelling 'Catharos' per the press-release headline; a Stanford page uses 'Catheros'."
+  },
+  {
+    "id": "2026-12-21#06",
+    "briefing_date": "2026-12-21",
+    "item_status": "fresh",
+    "section": "media",
+    "headline": "Spectator Australia: “Burnham is right to scrap carbon capture funding”",
+    "summary": "An opinion piece in Spectator Australia backs the UK government’s decision to move future CCS capital into social housing, arguing that state-funded CCS clusters were poor value. It brings the UK retreat into Australian centre-right commentary, a framing CCS advocates here may need to answer.",
+    "source": "The Spectator Australia",
+    "pub_date": "2026-12-18",
+    "url": "https://www.spectator.com.au/2026/12/burnham-is-right-to-scrap-carbon-capture-funding/",
+    "region": "APAC",
+    "countries": [
+      "United Kingdom",
+      "Australia"
+    ],
+    "organisations": [
+      "The Spectator Australia",
+      "UK Government"
+    ],
+    "org_types": [
+      "other",
+      "government"
+    ],
+    "instrument_type": "other",
+    "value_chain": [
+      "not-applicable"
+    ],
+    "amount": null,
+    "currency": null,
+    "amount_aud": null,
+    "commitment_status": "na",
+    "target_year": null,
+    "capacity_mtpa": null,
+    "co2crc_relevance": "medium",
+    "co2crc_note": "UK funding retreat now features in Australian opinion pages, so expect it to be used against public CCS support here.",
+    "sentiment": "negative",
+    "tags": [
+      "opinion"
+    ],
+    "amount_period_years": null,
+    "funder_type": null,
+    "amount_basis": null,
+    "extractor_note": "Opinion. Region set to the outlet (Australian), though the subject is UK policy."
+  },
+  {
+    "id": "2026-12-21#07",
+    "briefing_date": "2026-12-21",
+    "item_status": "fresh",
+    "section": "media",
+    "headline": "Interesting Engineering explainer: “Does carbon capture really work?”",
+    "summary": "A general-audience video explainer, “Does carbon capture work? The science and its limitations”, looks at what CCS can and cannot deliver. The page could not be opened to check its content; the limitations framing in its title is typical of current mainstream science-media coverage of CCS.",
+    "source": "Interesting Engineering",
+    "pub_date": "2026-12-20",
+    "url": "https://interestingengineering.com/videos/does-carbon-capture-really-work",
+    "region": "Global",
+    "countries": [],
+    "organisations": [
+      "Interesting Engineering"
+    ],
+    "org_types": [
+      "other"
+    ],
+    "instrument_type": "other",
+    "value_chain": [
+      "not-applicable"
+    ],
+    "amount": null,
+    "currency": null,
+    "amount_aud": null,
+    "commitment_status": "na",
+    "target_year": null,
+    "capacity_mtpa": null,
+    "co2crc_relevance": "low",
+    "co2crc_note": "General-audience framing of CCS limits; useful context for CO2CRC outreach messaging.",
+    "sentiment": "neutral",
+    "tags": [
+      "broadcast"
+    ],
+    "amount_period_years": null,
+    "funder_type": null,
+    "amount_basis": null,
+    "extractor_note": "Date from Google Alerts timestamp; the page could not be fetched. The content summary rests on the title and alert snippet only."
+  }
+]
