@@ -1,0 +1,44 @@
+[
+  {
+    "id": "2026-12-23#01",
+    "briefing_date": "2026-12-23",
+    "item_status": "fresh",
+    "section": "policy",
+    "headline": "Canada adds Ontario as the fourth designated jurisdiction for dedicated geological storage under the federal CCUS investment tax credit",
+    "summary": "Ottawa and Ontario jointly found that Ontario's geological storage framework is sufficient to ensure permanent, secure storage, so Ontario projects that store CO₂ in the province can now claim the refundable federal CCUS ITC alongside Alberta, BC and Saskatchewan. Ontario estimates CCS could cut 5–7 Mt of CO₂ a year and create more than 4,000 jobs.",
+    "source": "Environment and Climate Change Canada (Canada.ca)",
+    "pub_date": "2026-12-21",
+    "url": "https://www.canada.ca/en/environment-climate-change/news/2026/12/carbon-capture-utilization-and-storage-ccus-projects-in-ontario-to-be-eligible-for-investment-tax-credits.html",
+    "region": "North America",
+    "countries": [
+      "Canada"
+    ],
+    "organisations": [
+      "Environment and Climate Change Canada",
+      "Government of Ontario"
+    ],
+    "org_types": [
+      "government",
+      "government"
+    ],
+    "instrument_type": "tax-credit",
+    "value_chain": [
+      "storage",
+      "whole-chain"
+    ],
+    "amount": null,
+    "currency": null,
+    "amount_aud": null,
+    "commitment_status": "na",
+    "target_year": null,
+    "capacity_mtpa": null,
+    "co2crc_relevance": "medium",
+    "co2crc_note": "Shows a federal incentive tied to proof that a state/provincial storage regime is adequate, a useful model as Australia works through state-versus-Commonwealth storage regulation (e.g. onshore Victoria and SA).",
+    "sentiment": null,
+    "tags": [],
+    "amount_period_years": null,
+    "funder_type": "government",
+    "amount_basis": null,
+    "extractor_note": "5–7 Mt/yr is Ontario's own potential estimate (policy aspiration), not a project capacity, so capacity_mtpa is left null. Release dated 21 Dec 2026 (Ottawa), which is 22 Dec in Melbourne; the date comes from search-index metadata and syndicated copies because WebFetch of canada.ca was blocked."
+  }
+]
