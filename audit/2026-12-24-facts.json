@@ -1,0 +1,174 @@
+[
+  {
+    "id": "2026-12-24#01",
+    "briefing_date": "2026-12-24",
+    "item_status": "fresh",
+    "section": "policy",
+    "headline": "UK and Netherlands sign a London Protocol MoU on cross-border CO₂ transport and storage",
+    "summary": "The UK and the Netherlands signed an MoU under the London Protocol that lays the groundwork for Dutch CO₂ to be transported to, and stored permanently in, UK North Sea sites. Operational flows still need further arrangements and progress on linking the UK and EU ETS.",
+    "source": "Carbon Pulse; Carbon Herald",
+    "pub_date": "2026-12-22",
+    "url": "https://carbon-pulse.com/584424/",
+    "region": "Europe-UK",
+    "countries": [
+      "United Kingdom",
+      "Netherlands"
+    ],
+    "organisations": [
+      "UK Government",
+      "Government of the Netherlands"
+    ],
+    "org_types": [
+      "government",
+      "government"
+    ],
+    "instrument_type": "policy",
+    "value_chain": [
+      "transport",
+      "storage"
+    ],
+    "amount": null,
+    "currency": null,
+    "amount_aud": null,
+    "commitment_status": "na",
+    "target_year": null,
+    "capacity_mtpa": null,
+    "co2crc_relevance": "medium",
+    "co2crc_note": "Adds to the growing set of London Protocol Article 6 bilateral precedents that Australia has also used (Australia–Singapore CO₂ treaty), relevant to Australia's role as a regional CO₂ storage destination.",
+    "sentiment": null,
+    "tags": [
+      "paywall"
+    ],
+    "amount_period_years": null,
+    "funder_type": "none",
+    "amount_basis": null,
+    "extractor_note": "Dated 22 Dec 2026 by Carbon Pulse (UK time); Carbon Herald listing dated 23 Dec. Dates come from search-index metadata because WebFetch was blocked."
+  },
+  {
+    "id": "2026-12-24#02",
+    "briefing_date": "2026-12-24",
+    "item_status": "radar",
+    "section": "markets",
+    "headline": "Petronas bets on Malaysia's regional carbon-storage business, with Singapore a possible anchor customer",
+    "summary": "Energy Intelligence analysis: Petronas is building an integrated capture, transport and storage offer for Asia-Pacific emitters. Securing overseas customers is critical, with Singapore a potential anchor.",
+    "source": "Energy Intelligence",
+    "pub_date": "2026-12-21",
+    "url": "https://www.energyintel.com/000001a2-77e2-df39-a1eb-77ff81d10000",
+    "region": "APAC",
+    "countries": [
+      "Malaysia",
+      "Singapore"
+    ],
+    "organisations": [
+      "Petronas"
+    ],
+    "org_types": [
+      "NOC"
+    ],
+    "instrument_type": "other",
+    "value_chain": [
+      "whole-chain"
+    ],
+    "amount": null,
+    "currency": null,
+    "amount_aud": null,
+    "commitment_status": "announced",
+    "target_year": null,
+    "capacity_mtpa": null,
+    "co2crc_relevance": "high",
+    "co2crc_note": "Malaysia competes directly with Australian storage hubs for Japanese, Korean and Singaporean CO₂, and the piece names competition from Australia.",
+    "sentiment": null,
+    "tags": [
+      "paywall"
+    ],
+    "amount_period_years": null,
+    "funder_type": null,
+    "amount_basis": null,
+    "extractor_note": "Strategy analysis, not a new commitment. Out of window (21 Dec), so carried on the radar."
+  },
+  {
+    "id": "2026-12-24#03",
+    "briefing_date": "2026-12-24",
+    "item_status": "radar",
+    "section": "projects",
+    "headline": "Alby PtX and Sundsvall Energi partner on a 170,000 t/yr carbon capture facility to supply CO₂ for e-SAF",
+    "summary": "The partnership secures most of the biogenic CO₂ needed for Alby PtX's planned 66,000 t/yr e-SAF plant in central Sweden, with FID targeted for 2028.",
+    "source": "Carbon Herald",
+    "pub_date": "2026-12-22",
+    "url": "https://carbonherald.com/alby-ptx-and-sundsvall-energi-partner-on-170000-ton-carbon-capture-facility-for-e-saf/",
+    "region": "Europe-UK",
+    "countries": [
+      "Sweden"
+    ],
+    "organisations": [
+      "Alby PtX",
+      "Sundsvall Energi"
+    ],
+    "org_types": [
+      "developer",
+      "utility"
+    ],
+    "instrument_type": "MoU-JV",
+    "value_chain": [
+      "capture",
+      "utilisation",
+      "BECCS"
+    ],
+    "amount": null,
+    "currency": null,
+    "amount_aud": null,
+    "commitment_status": "announced",
+    "target_year": null,
+    "capacity_mtpa": null,
+    "co2crc_relevance": "low",
+    "co2crc_note": "A CCU (e-fuel) demand signal for biogenic CO₂ capture; of limited direct relevance to Australian storage.",
+    "sentiment": null,
+    "tags": [],
+    "amount_period_years": null,
+    "funder_type": "private",
+    "amount_basis": null,
+    "extractor_note": "170,000 t/yr is the capture-facility capacity in the headline (0.17 Mtpa, capture component); left null in capacity_mtpa because WebFetch could not confirm it."
+  },
+  {
+    "id": "2026-12-24#04",
+    "briefing_date": "2026-12-24",
+    "item_status": "radar",
+    "section": "markets",
+    "headline": "SK hynix and South Korea's Ministry of Planning and Budget sign an MoU to pre-purchase carbon removal credits",
+    "summary": "The government and SK hynix plan joint advance-purchase contracts for credits from technically mature CDR projects, using environmental performance credits, and a joint competition in 2027 with prize money of ₩2 billion.",
+    "source": "Korea Times; Carbon Herald",
+    "pub_date": "2026-12-18",
+    "url": "https://carbonherald.com/sk-hynix-partners-with-south-korean-government-to-pre-purchase-carbon-removal-credits/",
+    "region": "APAC",
+    "countries": [
+      "South Korea"
+    ],
+    "organisations": [
+      "SK hynix",
+      "Ministry of Planning and Budget"
+    ],
+    "org_types": [
+      "other",
+      "government"
+    ],
+    "instrument_type": "offtake",
+    "value_chain": [
+      "DAC",
+      "BECCS"
+    ],
+    "amount": null,
+    "currency": null,
+    "amount_aud": null,
+    "commitment_status": "announced",
+    "target_year": null,
+    "capacity_mtpa": null,
+    "co2crc_relevance": "medium",
+    "co2crc_note": "Korean public and corporate CDR demand creation could feed regional storage demand, including Australian CCS/CDR export pathways.",
+    "sentiment": null,
+    "tags": [],
+    "amount_period_years": null,
+    "funder_type": "mixed",
+    "amount_basis": null,
+    "extractor_note": "The ₩2bn prize pool is a competition, not a purchase commitment, so amount is left null. Value chain is generic CDR."
+  }
+]
