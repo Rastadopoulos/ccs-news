@@ -1,0 +1,205 @@
+[
+  {
+    "id": "2026-12-29#01",
+    "briefing_date": "2026-12-29",
+    "item_status": "fresh",
+    "section": "markets",
+    "headline": "Climeworks Solutions reports a record 2026: 40 new carbon removal portfolio partnerships and more than 280,000 t delivered",
+    "summary": "Climeworks' portfolio arm says it signed 40 major carbon removal agreements in 2026 and delivered more than 280,000 t of removals across durable and nature-based pathways, over ten times its 2025 volume, with a 100% delivery rate.",
+    "source": "Startupticker; Indian Chemical News",
+    "pub_date": "2026-12-24",
+    "url": "https://www.startupticker.ch/en/news/climeworks-solutions-closes-record-year-with-40-new-carbon-removal-portfolio-partnerships",
+    "region": "Europe-UK",
+    "countries": [
+      "Switzerland"
+    ],
+    "organisations": [
+      "Climeworks"
+    ],
+    "org_types": [
+      "developer"
+    ],
+    "instrument_type": "offtake",
+    "value_chain": [
+      "DAC"
+    ],
+    "amount": null,
+    "currency": null,
+    "amount_aud": null,
+    "commitment_status": "spent",
+    "target_year": null,
+    "capacity_mtpa": null,
+    "co2crc_relevance": "low",
+    "co2crc_note": "Signals how much CDR demand flows through blended portfolios rather than pure DAC offtakes, which matters for how Australian geological-storage CDR is priced and sold.",
+    "sentiment": null,
+    "tags": [],
+    "amount_period_years": null,
+    "funder_type": "none",
+    "amount_basis": null,
+    "extractor_note": "Company-reported figures via secondary outlets; no primary Climeworks release confirmed. Portfolio spans nature-based and durable removals, so value_chain DAC is an approximation. Dates rest on Google Alerts timestamps because WebFetch was blocked."
+  },
+  {
+    "id": "2026-12-29#02",
+    "briefing_date": "2026-12-29",
+    "item_status": "fresh",
+    "section": "media",
+    "headline": "UK energy-from-waste operators react to the withdrawal of carbon capture support",
+    "summary": "ENDS Waste & Bioenergy carries EfW operators' reaction ('Either we believe in something or we don't') to the UK's withdrawal of carbon capture support. This follows the 10-year plan moving future CCS capital into housing.",
+    "source": "ENDS Waste & Bioenergy",
+    "pub_date": "2026-12-24",
+    "url": "https://www.endswasteandbioenergy.com/article/1978277/either-believe-something-dont-efw-operators-react-withdrawal-carbon-capture-funding",
+    "region": "Europe-UK",
+    "countries": [
+      "United Kingdom"
+    ],
+    "organisations": [
+      "UK Government"
+    ],
+    "org_types": [
+      "government"
+    ],
+    "instrument_type": "policy",
+    "value_chain": [
+      "capture"
+    ],
+    "amount": null,
+    "currency": null,
+    "amount_aud": null,
+    "commitment_status": "na",
+    "target_year": null,
+    "capacity_mtpa": null,
+    "co2crc_relevance": "medium",
+    "co2crc_note": "Shows the industry backlash a policy reversal on CCS funding causes, a cautionary signal for Australia's own CCS support settings and investor confidence.",
+    "sentiment": "negative",
+    "tags": [
+      "paywall"
+    ],
+    "amount_period_years": null,
+    "funder_type": "none",
+    "amount_basis": null,
+    "extractor_note": "Paywalled and the article body could not be fetched; summary rests on the headline and alert snippet only."
+  },
+  {
+    "id": "2026-12-29#03",
+    "briefing_date": "2026-12-29",
+    "item_status": "radar",
+    "section": "policy",
+    "headline": "US Congress passes the EMRTAI Authorization Act, which could open an EPA mining-technology programme to CO₂ mineralisation",
+    "summary": "Congress passed the EMRTAI Authorization Act; Carbon Herald reports a US$100m programme naming carbon mineralisation as eligible, although other sources cite US$10m. It is an authorisation, not an appropriation.",
+    "source": "QCIntel; Carbon Herald",
+    "pub_date": "2026-12-21",
+    "url": "https://www.qcintel.com/carbon/article/us-congress-passes-bill-that-could-bolster-co2-mineralisation-79990.html",
+    "region": "North America",
+    "countries": [
+      "United States"
+    ],
+    "organisations": [
+      "US Congress",
+      "EPA"
+    ],
+    "org_types": [
+      "government",
+      "government"
+    ],
+    "instrument_type": "policy",
+    "value_chain": [
+      "mineralisation"
+    ],
+    "amount": null,
+    "currency": null,
+    "amount_aud": null,
+    "commitment_status": "na",
+    "target_year": null,
+    "capacity_mtpa": null,
+    "co2crc_relevance": "low",
+    "co2crc_note": "Federal recognition of CO₂ mineralisation pathways, of comparative interest to Australian mineral-carbonation R&D.",
+    "sentiment": null,
+    "tags": [],
+    "amount_period_years": null,
+    "funder_type": "none",
+    "amount_basis": null,
+    "extractor_note": "Amount conflict ($100m vs $10m) left unresolved, so amount is null. Underlying news is dated 21 Dec, before the window."
+  },
+  {
+    "id": "2026-12-29#04",
+    "briefing_date": "2026-12-29",
+    "item_status": "radar",
+    "section": "policy",
+    "headline": "US Water Resources Development Act 2026 would direct the EPA to revise Class VI rules so that more non-potable aquifers can be used for CO₂ injection",
+    "summary": "The bill passed both chambers and as of 21 Dec was awaiting the President's signature; it would let certain non-potable aquifers be exempted for CO₂ injection.",
+    "source": "Carbon Herald",
+    "pub_date": "2026-12-21",
+    "url": "https://carbonherald.com/u-s-water-bill-could-open-more-sites-for-co2-storage/",
+    "region": "North America",
+    "countries": [
+      "United States"
+    ],
+    "organisations": [
+      "US Congress",
+      "EPA"
+    ],
+    "org_types": [
+      "government",
+      "government"
+    ],
+    "instrument_type": "policy",
+    "value_chain": [
+      "storage"
+    ],
+    "amount": null,
+    "currency": null,
+    "amount_aud": null,
+    "commitment_status": "na",
+    "target_year": null,
+    "capacity_mtpa": null,
+    "co2crc_relevance": "medium",
+    "co2crc_note": "US storage-permitting reform is a regulatory benchmark for Australian GHG storage regulation.",
+    "sentiment": null,
+    "tags": [],
+    "amount_period_years": null,
+    "funder_type": "none",
+    "amount_basis": null,
+    "extractor_note": "Date approximate (search metadata)."
+  },
+  {
+    "id": "2026-12-29#05",
+    "briefing_date": "2026-12-29",
+    "item_status": "radar",
+    "section": "policy",
+    "headline": "South Korea moves to set common standards for ocean-based carbon removal demonstrations",
+    "summary": "KIOST and the Ministry of Oceans and Fisheries discussed seven evaluation criteria and a dedicated research and pilot permit framework for marine CDR at a 23 Dec conference in Busan.",
+    "source": "Asia Economy; Seoul Economic Daily",
+    "pub_date": "2026-12-23",
+    "url": "https://view.asiae.co.kr/en/article/2026122311532932457",
+    "region": "APAC",
+    "countries": [
+      "South Korea"
+    ],
+    "organisations": [
+      "KIOST",
+      "Ministry of Oceans and Fisheries"
+    ],
+    "org_types": [
+      "research",
+      "government"
+    ],
+    "instrument_type": "policy",
+    "value_chain": [
+      "marine-CDR"
+    ],
+    "amount": null,
+    "currency": null,
+    "amount_aud": null,
+    "commitment_status": "na",
+    "target_year": null,
+    "capacity_mtpa": null,
+    "co2crc_relevance": "low",
+    "co2crc_note": "A regional precedent for marine CDR permitting under the London Protocol, relevant to Australian Sea Dumping Act settings.",
+    "sentiment": null,
+    "tags": [],
+    "amount_period_years": null,
+    "funder_type": "none",
+    "amount_basis": null,
+    "extractor_note": null
+  }
+]
