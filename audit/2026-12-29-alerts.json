@@ -1,0 +1,47 @@
+[
+  {
+    "canonical_url": "https://barrons.com/market-data/stocks/c0m/interactive-chart?countrycode=de&iso=xham",
+    "raw_url": "https://www.barrons.com/market-data/stocks/c0m/interactive-chart?countrycode=de&iso=xham",
+    "headline": "CCS Abwicklungs AG Advanced Charts | C0M - Barron's",
+    "source_domain": "barrons.com",
+    "publication_date": "2026-12-27T21:31:51+00:00",
+    "fuzzy_key": "abwicklungs,advanced,ag,barron,c0m,ccs,charts",
+    "found_via": "google_alerts"
+  },
+  {
+    "canonical_url": "https://barrons.com/market-data/stocks/c0m/company-people?countrycode=de&iso=xham&mod=quotes",
+    "raw_url": "https://www.barrons.com/market-data/stocks/c0m/company-people?countrycode=de&iso=xham&mod=quotes",
+    "headline": "CCS Abwicklungs AG Company & People | C0M - Barron's",
+    "source_domain": "barrons.com",
+    "publication_date": "2026-12-27T21:31:51+00:00",
+    "fuzzy_key": "abwicklungs,ag,barron,c0m,ccs,company,people",
+    "found_via": "google_alerts"
+  },
+  {
+    "canonical_url": "https://barrons.com/market-data/stocks/c0m/financials?countrycode=de&iso=xham&mod=quotes",
+    "raw_url": "https://www.barrons.com/market-data/stocks/c0m/financials?countrycode=de&iso=xham&mod=quotes",
+    "headline": "CCS Abwicklungs AG Financials | C0M - Barron's",
+    "source_domain": "barrons.com",
+    "publication_date": "2026-12-27T21:31:51+00:00",
+    "fuzzy_key": "abwicklungs,ag,barron,c0m,ccs,financials",
+    "found_via": "google_alerts"
+  },
+  {
+    "canonical_url": "https://precisemapper.com.my/projects/petronas-carbon-capture-and-storage",
+    "raw_url": "https://www.precisemapper.com.my/projects/petronas-carbon-capture-and-storage/",
+    "headline": "PETRONAS Carbon Capture and Storage | Precise Mapper Sdn Bhd",
+    "source_domain": "com.my",
+    "publication_date": "2026-12-28T05:20:30+00:00",
+    "fuzzy_key": "bhd,capture,carbon,mapper,petronas,precise,sdn,storage",
+    "found_via": "google_alerts"
+  },
+  {
+    "canonical_url": "https://startupticker.ch/en/news/climeworks-solutions-closes-record-year-with-40-new-carbon-removal-portfolio-partnerships",
+    "raw_url": "https://www.startupticker.ch/en/news/climeworks-solutions-closes-record-year-with-40-new-carbon-removal-portfolio-partnerships",
+    "headline": "Climeworks Solutions closes record year with 40 new carbon removal portfolio partnerships",
+    "source_domain": "startupticker.ch",
+    "publication_date": "2026-12-28T11:17:34+00:00",
+    "fuzzy_key": "40,carbon,climeworks,closes,new,partnerships,portfolio,record,removal,solutions,year",
+    "found_via": "google_alerts"
+  }
+]
