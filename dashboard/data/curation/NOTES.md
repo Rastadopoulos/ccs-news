@@ -118,16 +118,24 @@ while the record itself stays, because the news did happen.
   Spain's PERTE round where a €119m award is a *subset* of a €319m total.
   The UK government's Climeworks DAC credit purchase was also reported twice (£783,749 on 30 Sep,
   ~US$1m on 12 Oct 2026); counted once, at the earlier record.
+  Enfinium's £200m Parc Adfer retrofit was reported three times (5 Oct, 2 Nov, 6 Nov 2026).
+- **Two duplicate links are judgements, not stated facts.** Captura's "over US$20m" (3 Dec 2026) is read
+  as including its US$12.5m June round, so up to ~US$7.5m of new money goes uncounted. Holcim's
+  €1.978bn Lägerdorf contract (17 Dec 2026) is read as drawdown of Germany's ~€5bn May earmark; if it is
+  separate money, German funding is understated by that amount. `duplicate_of` also removes the record's
+  capacity, so Lägerdorf's 1.2 Mtpa is missing from the news-derived capacity totals.
 - **Periods are only recorded where the source states one**, which is the minority of records.
 - **CDR adjacent to geological storage is carried, not excluded.** Biochar, mineralisation and
-  enhanced-weathering venture rounds and CDR offtakes (NoviqTech, Captura, Mafix, Vaulted Deep, 44.01) sit in the totals as
+  enhanced-weathering venture rounds and CDR offtakes (NoviqTech, Captura, Mafix, Vaulted Deep, 44.01, Arca) sit in the totals as
   `private-investment`, because the corpus collects them and `not-ccs-funding` is reserved for money
   that is not carbon funding at all. The consequence is that the private-investment total is a
   carbon-management figure, slightly wider than geological CCS. Say so in the row's note.
 - **`project-capex` sometimes covers more than the CCS.** BP's Tangguh Ubadari is carried at its
   US$7bn whole-scheme cost, but that pairs a gas development with enhanced gas recovery and CO₂
   storage — the CCS-specific share is not broken out and the figure therefore overstates it. Where a
-  capex figure bundles CCS into a larger development, say so in the row's note.
+  capex figure bundles CCS into a larger development, say so in the row's note. Where CO₂ handling is
+  only incidental, the figure is excluded as `not-ccs-funding`: Papua LNG's US$13.85bn covers a whole
+  LNG project with one reservoir-CO₂ reinjection well.
 
 ---
 

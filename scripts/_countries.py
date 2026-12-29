@@ -65,6 +65,9 @@ COUNTRY_ISO = {
     "Taiwan": "TW",
     "Estonia": "EE",
     "Kazakhstan": "KZ",
+    "Bolivia": "BO",
+    "Guyana": "GY",
+    "Ireland": "IE",
     # Not in the news corpus, but present in storage-baseline.json / reference-baseline.json.
     "Iceland": "IS",
     "South Africa": "ZA",
@@ -124,7 +127,8 @@ CONTINENT_GROUPS = {
     "Bahrain": "Middle East & Africa", "Libya": "Middle East & Africa",
 
     "Austria": "Europe",
-    "Estonia": "Europe",
+    "Estonia": "Europe", "Ireland": "Europe",
+    "Bolivia": "Americas", "Guyana": "Americas",
     # Central Asia has no group of its own; placed with Asia-Pacific, the
     # nearest of the four regional roll-ups.
     "Kazakhstan": "Asia-Pacific",
