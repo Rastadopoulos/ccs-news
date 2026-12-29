@@ -1,0 +1,209 @@
+[
+  {
+    "id": "2026-12-30#01",
+    "briefing_date": "2026-12-30",
+    "item_status": "fresh",
+    "section": "policy",
+    "headline": "China drafts its first crediting method for CO₂ mineralised in steel slag, fly ash and other solid waste",
+    "summary": "China’s Ministry of Ecology and Environment opened consultation on 28 December on a voluntary carbon credit (CCER) method for storing CO₂ in solid waste. Comments close on 8 January 2027. 21st Century Business Herald calls it the scheme’s first CCUS method. It covers steel slag, fly ash, carbide slag and waste concrete, and the products must be construction materials. The baseline is set at the lower of two measurements: the increase in carbonate content, or the CO₂ mass balance across the system less 5%. The ministry’s notes estimate net reductions of 2–4 Mt of CO₂ a year by 2035. For CO2CRC, the “take the lower of two measurements” rule is a useful comparator for mineralisation accounting. The method does not cover geological storage. Terms come from search extracts of press reports; the draft itself could not be opened.",
+    "source": "21st Century Business Herald; Guandian (28 Dec)",
+    "pub_date": "2026-12-29",
+    "url": "https://www.21jingji.com/article/20261229/herald/d2f9ce53ce3ece84b850d3c4a2f5fdc2.html",
+    "region": "China",
+    "countries": [
+      "China"
+    ],
+    "organisations": [
+      "Ministry of Ecology and Environment (China)"
+    ],
+    "org_types": [
+      "government"
+    ],
+    "instrument_type": "policy",
+    "value_chain": [
+      "mineralisation",
+      "utilisation",
+      "MMV-MRV"
+    ],
+    "amount": null,
+    "currency": null,
+    "amount_aud": null,
+    "commitment_status": "na",
+    "target_year": 2035,
+    "capacity_mtpa": null,
+    "co2crc_relevance": "medium",
+    "co2crc_note": "A conservative two-measurement crediting rule is a useful comparator for mineralisation MRV; geological storage is not covered.",
+    "sentiment": null,
+    "tags": [],
+    "amount_period_years": null,
+    "funder_type": "none",
+    "amount_basis": null,
+    "extractor_note": "Terms from search extracts of press reports; draft text not opened. 2-4 Mt/yr by 2035 is an estimate of potential reductions, not capacity, so capacity_mtpa is null."
+  },
+  {
+    "id": "2026-12-30#02",
+    "briefing_date": "2026-12-30",
+    "item_status": "fresh",
+    "section": "technology",
+    "headline": "Swiss start-up Recoal begins storing carbon-rich hydrochar in a mountain test tunnel, targeting 650 t of CO₂",
+    "summary": "Recoal turns biogas plant residues into a coal-like solid and stacks it in sealed, aluminium-lined bags in a cavern at the Hagerbach test tunnel near Flums. The first bags went in about a month ago, so the emplacement itself predates this window. The federal materials laboratory Empa is monitoring for CO₂ and methane leaks, and the university OST is testing long-term stability. The innovation agency Innosuisse supports the HyLock project. The partners call it the first full-scale demonstration of its kind, which has not been independently verified. For CO2CRC, the interest is in the leak monitoring. This is storage of solid carbon, not CO₂ injection.",
+    "source": "Carbon Herald",
+    "pub_date": "2026-12-29",
+    "url": "https://carbonherald.com/recoal-launches-carbon-storage-pilot-in-swiss-mountain-tunnel/",
+    "region": "Europe-UK",
+    "countries": [
+      "Switzerland"
+    ],
+    "organisations": [
+      "Recoal",
+      "Empa",
+      "OST Eastern Switzerland University of Applied Sciences",
+      "Innosuisse"
+    ],
+    "org_types": [
+      "startup",
+      "research",
+      "research",
+      "government"
+    ],
+    "instrument_type": "R&D",
+    "value_chain": [
+      "storage",
+      "MMV-MRV"
+    ],
+    "amount": null,
+    "currency": null,
+    "amount_aud": null,
+    "commitment_status": "na",
+    "target_year": null,
+    "capacity_mtpa": null,
+    "co2crc_relevance": "low",
+    "co2crc_note": "Leak monitoring of underground solid-carbon storage is of methodological interest; it is not CO2 injection.",
+    "sentiment": null,
+    "tags": [],
+    "amount_period_years": null,
+    "funder_type": "none",
+    "amount_basis": null,
+    "extractor_note": "650 t is a project total target, not an annual rate, so capacity_mtpa is null. First emplacement was about a month before publication."
+  },
+  {
+    "id": "2026-12-30#03",
+    "briefing_date": "2026-12-30",
+    "item_status": "radar",
+    "section": "projects",
+    "headline": "South Korea restarts Donghae gas field CCS as a 50,000 t a year offshore injection demonstration",
+    "summary": "The climate and energy ministry plans to run the demonstration from 2027 to 2031 with about ₩40 billion of state funding, including ₩5.6 billion in 2027. It replaces a scheme costing more than ₩2 trillion, whose feasibility application was withdrawn on economic grounds. Whether injection will start in 2027 is unclear. This rests on a search extract of one press report.",
+    "source": "Asia Today",
+    "pub_date": "2026-12-23",
+    "url": "https://www.asiatoday.co.kr/kn/view.php?key=20261223010009825",
+    "region": "APAC",
+    "countries": [
+      "South Korea"
+    ],
+    "organisations": [
+      "Ministry of Climate, Energy and Environment (South Korea)"
+    ],
+    "org_types": [
+      "government"
+    ],
+    "instrument_type": "grant-funding",
+    "value_chain": [
+      "storage",
+      "MMV-MRV"
+    ],
+    "amount": null,
+    "currency": null,
+    "amount_aud": null,
+    "commitment_status": "announced",
+    "target_year": 2031,
+    "capacity_mtpa": 0.05,
+    "co2crc_relevance": "high",
+    "co2crc_note": "A small offshore injection demonstration is close to CO2CRC expertise, and slower domestic storage may support Korean interest in exporting CO2.",
+    "sentiment": null,
+    "tags": [],
+    "amount_period_years": 5,
+    "funder_type": "government",
+    "amount_basis": "government-funding",
+    "extractor_note": "About KRW 40 billion over five years (KRW 5.6 billion in 2027); amount left null because KRW is not in FX_RATES. Single source, read as a search extract."
+  },
+  {
+    "id": "2026-12-30#04",
+    "briefing_date": "2026-12-30",
+    "item_status": "radar",
+    "section": "policy",
+    "headline": "Sweden gives the Malmö CO₂ Hub strategic status under the EU Net-Zero Industry Act",
+    "summary": "The Geological Survey of Sweden’s decision gives the planned CO₂ export hub priority treatment and a permitting limit of up to 12 months. Operation is targeted for 2030. Reported capacity varies between sources, from about 1 to 2 Mtpa. The decision date was not confirmed.",
+    "source": "Carbon Herald; Nordion Energi",
+    "pub_date": "2026-12-23",
+    "url": "https://carbonherald.com/sweden-gives-malmo-co2-hub-strategic-status-in-major-carbon-capture-infrastructure-milestone/",
+    "region": "Europe-UK",
+    "countries": [
+      "Sweden"
+    ],
+    "organisations": [
+      "Nordion Energi",
+      "Geological Survey of Sweden (SGU)"
+    ],
+    "org_types": [
+      "utility",
+      "government"
+    ],
+    "instrument_type": "infrastructure",
+    "value_chain": [
+      "transport"
+    ],
+    "amount": null,
+    "currency": null,
+    "amount_aud": null,
+    "commitment_status": "na",
+    "target_year": 2030,
+    "capacity_mtpa": null,
+    "co2crc_relevance": "medium",
+    "co2crc_note": "Shows how statutory permitting limits are being applied to CO2 export infrastructure.",
+    "sentiment": null,
+    "tags": [],
+    "amount_period_years": null,
+    "funder_type": "none",
+    "amount_basis": null,
+    "extractor_note": "Capacity left null because sources conflict (about 1-2 Mtpa). Decision date not confirmed."
+  },
+  {
+    "id": "2026-12-30#05",
+    "briefing_date": "2026-12-30",
+    "item_status": "radar",
+    "section": "policy",
+    "headline": "US water bill also authorises US$100 million for mine clean-up technology, with carbon mineralisation eligible",
+    "summary": "The EMRTAI Authorization Act is part of the Water Resources Development Act listed here yesterday. The money is for legacy mine sites, not CCS specifically. It is an authorisation, so funds still have to be appropriated. The bill was awaiting the President’s signature when the article was published.",
+    "source": "Carbon Herald",
+    "pub_date": "2026-12-23",
+    "url": "https://carbonherald.com/u-s-congress-advances-100-million-carbon-mineralization-initiative-in-bipartisan-infrastructure-deal/",
+    "region": "North America",
+    "countries": [
+      "United States"
+    ],
+    "organisations": [
+      "US Congress"
+    ],
+    "org_types": [
+      "government"
+    ],
+    "instrument_type": "policy",
+    "value_chain": [
+      "mineralisation"
+    ],
+    "amount": null,
+    "currency": null,
+    "amount_aud": null,
+    "commitment_status": "na",
+    "target_year": null,
+    "capacity_mtpa": null,
+    "co2crc_relevance": "low",
+    "co2crc_note": "Links mine-waste remediation with CO2 mineralisation, a pairing relevant to Australian mining regions.",
+    "sentiment": null,
+    "tags": [],
+    "amount_period_years": null,
+    "funder_type": "government",
+    "amount_basis": null,
+    "extractor_note": "USD 100 million is an authorisation for mine remediation technology generally, not a discrete CCS commitment, so amount is null."
+  }
+]
