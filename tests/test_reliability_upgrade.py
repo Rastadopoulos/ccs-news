@@ -240,3 +240,17 @@ def test_blocked_stage_signals_do_not_reach_the_headline():
                for r in rows(DATA / "entities" / "status-history.csv")
                if r["event_id"] != "canonical-snapshot"}
     assert not signals & set(reg.BLOCKED_STAGE_SIGNALS)
+
+
+def test_unreviewed_stage_counts_stay_off_the_page():
+    page = (ROOT / "dashboard" / "index.html").read_text(encoding="utf-8")
+    assert "Advancing / slipping" not in page
+
+
+def test_draft_stage_changes_are_well_formed():
+    import build_entity_register as reg
+    projects = {r["project_id"] for r in rows(DATA / "entities" / "projects.csv")}
+    for row in rows(DATA / "curation" / "stage-changes.csv"):
+        assert row["project_id"] in projects
+        assert row["proposal"] in {"include", "check", "exclude"}
+        assert (row["new_stage"] in reg.STAGES) == (row["proposal"] != "exclude"), row

@@ -213,3 +213,16 @@ A facility is counted for its first-listed country.
 - **`carbon_price` is strictly a price or per-tonne rate.** Funding pots live in
   `funding-programmes.csv`; mixing them in here once made the UK's card read "Carbon price: £21.7bn
   over 25 years", which is a category error.
+
+## stage-changes.csv
+
+**Draft, awaiting review. Nothing reads this file yet.** It is meant to replace the "advancing /
+slipping" headline, withdrawn on 2026-12-29 because the keyword matcher behind it counted targets,
+risks and unrelated wording as stage changes ("EU Commission" became commissioning).
+
+- `proposal`: `include` = the record supports the stage change; `check` = it needs a decision or a
+  better source; `exclude` = the matcher produced a signal, but no stage change happened.
+- `review_status` is `draft` on every row until a person confirms it.
+- Covers only events already mapped to the 30 registered projects. Known gap: other projects, such as
+  Bonaparte (entered FEED, October 2026), are not in the register, so their changes are absent.
+- Blank `effective_date` or `source_url` = not stated in the record.

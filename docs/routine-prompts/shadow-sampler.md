@@ -4,6 +4,8 @@
 **Model**: deliberately the opposite of production (Opus vs Sonnet) for methodological independence.
 **Purpose**: feeds `audit/${TODAY}-shadow.json` for the Saturday relevance-adjudicated recall audit. Chapman remains an experimental pair diagnostic only. Does NOT produce a briefing or email.
 
+**Sync status (2026-12-29)**: the live routine has the same holiday list, but NOT the rest of this text. It still runs an older prompt without the adjudication fields (`verification_status` to `content_type`) and pushes with `git push origin main` rather than `HEAD:main`.
+
 > **⚠️ SCHEDULING CAVEAT — if the trigger cron is UTC, the day-of-week must be `0-4`, not `1-5`.**
 > The target is 07:30 **Melbourne**, Mon–Fri. 07:30 Melbourne is **21:30 the _previous_ UTC day** under AEST (UTC+10), or 20:30 UTC under AEDT (UTC+11). So a UTC-interpreted cron must set day-of-week to **`0-4` (Sun–Thu UTC)**, which maps to Mon–Fri Melbourne. Using `1-5` shifts the whole window one day forward in Melbourne: it silently **skips every Monday** and wrongly **fires on Saturday**.
 > This exact bug ran until 2026-07-16 — a `30 21 * * 1-5` UTC cron produced **zero** Monday shadow files ever and 3 spurious Saturday files (2026-06-06/13/20), losing sampler D every Monday. Diagnosis: git commit times showed each run firing ~21:5x UTC the previous day (e.g. "Shadow 2026-06-20" committed Fri 21:56 UTC = Sat 07:56 Melbourne).

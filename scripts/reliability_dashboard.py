@@ -217,14 +217,9 @@ def upgrade_body(legacy: str, fresh: list[dict], build_date: str) -> str:
         if row.get("capacity_mtpa") not in (None, ""):
             iea_stage_basis[key][1] += float(row["capacity_mtpa"])
     latest_event_date = max((r.get("briefing_date", "") for r in fresh), default="")
-    stage = model["deployment_stage_signals"]
-    advancing = stage.get("advancing", 0)
-    slipping = stage.get("slipping_suspended_cancelled", 0)
 
     news_period = month_range(r.get("briefing_date") for r in fresh
                               if re.match(r"\d{4}-\d{2}-\d{2}#", r.get("id") or ""))
-    signal_period = month_range(r["effective_date"] for r in read_csv(DATA / "entities" / "status-history.csv")
-                                if r["event_direction"] in ("positive", "negative"))
 
     def kpi(value: str, label: str, basis: str, href: str) -> str:
         return (f'<a class="rkpi" href="{href}"><span class="rkv">{esc(value)}</span>'
@@ -268,8 +263,8 @@ body{background:#f3f6f5;color:#17302d}.wrap{max-width:1240px}.rheader{padding:8p
           'GCCSI GSR 2025 · 77 operating facilities · data July 2025 · nameplate', '#deployment'))
     A(kpi('44 Mtpa', 'Under-construction capture capacity',
           'GCCSI GSR 2025 · 47 facilities · FID not separately published · July 2025', '#deployment'))
-    A(kpi(f'{advancing} / {slipping}', 'Advancing / slipping, suspended or cancelled',
-          f'Unique canonical stage signals · {len(projects)}-entity curated population · {signal_period}', '#deployment'))
+    # No advancing / slipping tile: the keyword matcher behind it misread stages. It can
+    # return once curation/stage-changes.csv has been reviewed (see NOTES.md).
     A(kpi(f'{money(funding["ccs_specific_reported_programme_total_aud"])} / {money(funding["published_awards_lower_bound_aud"])}',
           'CCS-specific programmes / published awards',
           f'Programme totals vs lower-bound awards across {funding["published_awards_reporting_programmes"]} reporting programmes · A$ FX basis', '#funding'))
@@ -303,7 +298,7 @@ body{background:#f3f6f5;color:#17302d}.wrap{max-width:1240px}.rheader{padding:8p
         A(f'<div class="conclusion"><b>{esc(title)}</b><span>{esc(text)}</span></div>')
     A('</div>')
 
-    A('<h2 id="deployment">3 · Deployment reality</h2><p class="sectionlead">Stock measures come from official baselines; flow measures come from unique canonical stage changes. Capture and storage-injection capacities are never added together.</p>')
+    A('<h2 id="deployment">3 · Deployment reality</h2><p class="sectionlead">Stock measures come from official baselines. Counts of projects advancing or slipping are withheld until each stage change has been reviewed. Capture and storage-injection capacities are never added together.</p>')
     A('<div class="baselinegrid">')
     A(f'<div class="baseline"><h3>IEA CCUS Projects Database 2026</h3><span class="basis-tag">Official companion baseline</span>'
       f'<table class="rtbl"><tr><th>Stage / basis</th><th class="num">Rows</th><th class="num">Mtpa</th></tr>'
