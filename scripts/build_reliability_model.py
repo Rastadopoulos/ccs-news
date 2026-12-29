@@ -64,6 +64,12 @@ def as_float(value: object) -> float:
         return 0.0
 
 
+def sum_known(values) -> float | None:
+    """Add up the stated values. None when nothing is stated: missing is not zero."""
+    known = [as_float(v) for v in values if v not in (None, "")]
+    return round(sum(known), 6) if known else None
+
+
 def main() -> int:
     fx, fx_asof = legacy.load_fx()
     fresh, radar, stats = legacy.load_records(fx)
@@ -102,13 +108,13 @@ def main() -> int:
     programme_rows = []
     for index, programme in enumerate(programmes, start=1):
         rate = fx[programme["currency"]]
-        amount = as_float(programme.get("amount")) * rate
+        amount = None if programme.get("amount") is None else as_float(programme["amount"]) * rate
         award_known = programme.get("awarded_to_date") is not None
         award = as_float(programme.get("awarded_to_date")) * rate if award_known else None
         programme_rows.append({
             "programme_id": f"funding-programme-{index:03d}", "geography": programme["country"],
             "region": region_for(programme["country"]), "programme": programme["programme"],
-            "scope": programme["scope"], "reported_total_aud": round(amount),
+            "scope": programme["scope"], "reported_total_aud": "" if amount is None else round(amount),
             "published_awards_aud": "" if award is None else round(award),
             "drawdown_status": "published" if award_known else "not published — not zero",
             "period_years": programme.get("period_years") or "", "status": programme["status"],
@@ -118,9 +124,14 @@ def main() -> int:
 
     programme_summary = {
         "ccs_specific_reported_programme_total_aud": round(sum(
-            r["reported_total_aud"] for r in programme_rows if r["scope"] == "ccs-specific")),
+            as_float(r["reported_total_aud"]) for r in programme_rows if r["scope"] == "ccs-specific")),
         "ccs_eligible_reported_programme_total_aud": round(sum(
-            r["reported_total_aud"] for r in programme_rows if r["scope"] == "ccs-eligible")),
+            as_float(r["reported_total_aud"]) for r in programme_rows if r["scope"] == "ccs-eligible")),
+        "programmes_tracked": len(programme_rows),
+        "programmes_by_scope": dict(Counter(r["scope"] for r in programme_rows)),
+        "programmes_without_published_total": [
+            {"geography": r["geography"], "programme": r["programme"], "scope": r["scope"]}
+            for r in programme_rows if r["reported_total_aud"] == ""],
         "published_awards_lower_bound_aud": round(sum(
             as_float(r["published_awards_aud"]) for r in programme_rows)),
         "published_awards_reporting_programmes": sum(r["published_awards_aud"] != "" for r in programme_rows),
@@ -146,18 +157,40 @@ def main() -> int:
         raise ValueError("regional event counts do not reconcile to global")
     if global_value != round(sum(as_float(r["reported_value_aud"]) for r in commitments if r["additive"] == "yes")):
         raise ValueError("regional funding does not reconcile to global")
+    # Different kinds of money are never one total on the page: each region and
+    # category is reported separately. The single sum above is an internal check.
+    by_category = defaultdict(lambda: [0, 0])
+    for row in commitments:
+        if row["additive"] == "yes" and row["reported_value_aud"] != "":
+            entry = by_category[(row["region"], row["category"])]
+            entry[0] += 1
+            entry[1] += round(as_float(row["reported_value_aud"]))
+    category_rows = [{"region": region, "category": category, "records": n, "reported_value_aud": value}
+                     for (region, category), (n, value) in sorted(by_category.items())]
+    write_csv(OUT / "regional-funding-by-category.csv", category_rows,
+              ["region", "category", "records", "reported_value_aud"])
     write_csv(OUT / "regional-reconciliation.csv", regional_rows,
               ["region", "events", "reported_value_aud", "additive_commitments"])
 
-    capacity_by_basis_stage = defaultdict(float)
-    actual_by_basis = defaultdict(float)
+    # A policy target is an ambition, not a project's capacity, so it has its own list.
+    capacity_groups = defaultdict(list)
+    policy_targets = []
     for row in capacities:
-        capacity_by_basis_stage[(row["capacity_basis"], row["lifecycle_stage"])] += as_float(row["nameplate_mtpa"])
-        actual_by_basis[row["capacity_basis"]] += as_float(row["actual_annual_mt"])
+        if row["capacity_basis"] == "policy_target_capacity":
+            policy_targets.append({
+                "project_id": row["project_id"],
+                "name": projects[row["project_id"]]["canonical_name"],
+                "country": projects[row["project_id"]]["primary_country"],
+                "target_mtpa": sum_known([row["nameplate_mtpa"]]),
+            })
+        else:
+            capacity_groups[(row["capacity_basis"], row["lifecycle_stage"])].append(row)
     capacity_summary = [{
         "capacity_basis": basis, "lifecycle_stage": stage,
-        "nameplate_mtpa": round(value, 6),
-    } for (basis, stage), value in sorted(capacity_by_basis_stage.items())]
+        "nameplate_mtpa": sum_known(r["nameplate_mtpa"] for r in group),
+        "contributing_entries": sum(r["nameplate_mtpa"] != "" for r in group),
+        "entries_without_capacity": sum(r["nameplate_mtpa"] == "" for r in group),
+    } for (basis, stage), group in sorted(capacity_groups.items())]
 
     histories = read_csv(DATA / "entities" / "status-history.csv")
     stage_signals = {}
@@ -175,24 +208,20 @@ def main() -> int:
         elif row["lifecycle_stage"] in ("suspended", "cancelled"):
             momentum["slipping_suspended_cancelled"] += 1
 
+    performance = read_csv(DATA / "curation" / "facility-performance.csv")
     au_caps = [r for r in capacities if projects[r["project_id"]]["primary_country"] == "Australia"]
     australia = {
         "operating_storage_injection_nameplate_mtpa": round(sum(
             as_float(r["nameplate_mtpa"]) for r in au_caps
             if r["capacity_basis"] == "storage_injection_capacity" and r["lifecycle_stage"] == "operating"), 6),
         "construction_or_fid_capacity_mtpa_by_basis": {
-            basis: round(sum(as_float(r["nameplate_mtpa"]) for r in au_caps
-                             if r["capacity_basis"] == basis and r["lifecycle_stage"] in ("construction", "FID/financial close")), 6)
+            basis: sum_known(r["nameplate_mtpa"] for r in au_caps
+                             if r["capacity_basis"] == basis and r["lifecycle_stage"] in ("construction", "FID/financial close"))
             for basis in sorted({r["capacity_basis"] for r in au_caps})
         },
-        "actual_annual_storage_mt_known_subset": round(sum(
-            as_float(r["actual_annual_mt"]) for r in au_caps
-            if r["capacity_basis"] == "storage_injection_capacity"), 6),
-        "actual_coverage_note": "Moomba disclosed annualised value only; missing Gorgon actual is not treated as zero.",
-        "projects_advancing_stage_in_observed_event_history": len({
-            r["project_id"] for r in stage_signals.values()
-            if projects[r["project_id"]]["primary_country"] == "Australia"
-            and r["lifecycle_stage"] in ("FID/financial close", "construction", "commissioning", "operating")}),
+        "facility_performance": [
+            {**r, "name": projects[r["project_id"]]["canonical_name"]} for r in performance
+            if projects[r["project_id"]]["primary_country"] == "Australia"],
         "public_support_awarded": "not published in the five programme drawdown fields; not zero",
         "policy_support": "Safeguard Mechanism crediting and federal/state storage title, environment and sea-dumping frameworks",
         "emissions_scale_comparison": "omitted — no defensible like-for-like industrial-emissions denominator in the local baselines",
@@ -217,11 +246,12 @@ def main() -> int:
                               if r["additive"] == "yes" and r["commitment_status"] == status))
             for status in sorted(POSITIVE_STATUSES)
         },
+        "funding_event_by_region_and_category": category_rows,
         "status_weighted_reported_value_aud": round(sum(
             as_float(r["status_weighted_reported_value_aud"]) for r in commitments if r["additive"] == "yes")),
         "status_weight_assumptions": legacy.STATUS_WEIGHT,
         "capacity_by_basis_and_stage": capacity_summary,
-        "actual_annual_by_basis": {key: round(value, 6) for key, value in actual_by_basis.items()},
+        "policy_targets": policy_targets,
         "deployment_stage_signals": dict(momentum), "australia": australia,
         "reconciliation": {
             "global_events": global_events, "regional_events_sum": sum(r["events"] for r in regional_rows),

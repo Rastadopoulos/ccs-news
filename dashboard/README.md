@@ -1,6 +1,15 @@
-# CCS Intelligence Dashboard
+# Global Carbon Capture and Storage Monitor: maintainer guide
 
-[`index.html`](index.html) is a self-contained, offline CCS intelligence product for board and senior-stakeholder use. It leads with data health and official deployment baselines, then uses the daily briefing as an evidence stream. A news article is never treated as a project-sized commitment.
+[`index.html`](index.html) is a self-contained, offline publication for CO2CRC members, directors, policymakers and the wider industry. It leads with official deployment figures, then uses the daily briefing as an evidence stream. Wording follows [`EDITORIAL_STYLE_GUIDE.md`](EDITORIAL_STYLE_GUIDE.md); internal statistical detail is in [`METHODOLOGY_APPENDIX.md`](METHODOLOGY_APPENDIX.md). A news article is never treated as a project-sized commitment.
+
+## How the page is made
+
+- `scripts/dashboard_editorial.py`: labels, number and date formats, definitions, coverage wording, reporting period, citations and the list of internal terms that must not be published.
+- `scripts/reliability_dashboard.py`: every section except the map.
+- `scripts/build_dashboard.py`: loads the data, draws the map and writes the page. Its older numbered views are still in the file but are not published.
+- `data/curation/`: reviewed wording and curated data. See [`data/curation/NOTES.md`](data/curation/NOTES.md).
+
+"Since the last edition" is worked out from the newest file in `snapshots/` dated before the build. The build prints `! editorial review` lines for anything a person should check.
 
 ## Architecture
 
@@ -19,6 +28,7 @@ Key generated datasets:
 - `data/entities/event-crosswalk.csv` — daily/periodic evidence mapped to canonical entities; uncertain mappings remain blank.
 - `data/entities/crosswalk-review.csv` — human mapping queue.
 - `data/model/funding-programmes.csv` and `funding-commitments.csv` — programme stock and unique event categories, kept separate.
+- `data/model/regional-funding-by-category.csv` — announced amounts by region and type of money, shown without a mixed total.
 - `data/model/regional-reconciliation.csv` — one primary physical geography per event, including an explicit EU-bloc bucket.
 - `data/coverage/latest.json` — technical collection health; an impaired day can never become a quiet-day claim.
 
@@ -63,7 +73,7 @@ The global headline is 113 operating facilities / 68 Mtpa, 59 in construction / 
 
 Source: DOI `10.5281/zenodo.18016847`, CC BY 4.0. The current downloadable workbook contains 46 projects and annual series through 2024. The independent sum is 384.597621 Mt cumulative all-storage and 33.218509 Mt in 2024. Dedicated, associated reinjection and EOR remain separate. Some annual figures are averages derived from cumulative disclosures, as documented in the source.
 
-The older `storage-baseline.json` remains only for the legacy named-project map subset and is visibly labelled incomplete. It is not a headline source.
+Only 22 of the 46 projects have a figure for 2024; the rest are blank, not zero. The register also supplies national totals on the map. The older `storage-baseline.json` remains only for the map's selected historical sites and is labelled incomplete. It is not a headline source.
 
 ## Capacity, funding and geography rules
 

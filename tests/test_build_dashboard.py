@@ -237,7 +237,7 @@ def test_real_data_build_produces_selfcontained_html(real_build, monkeypatch):
     assert page.startswith("<!doctype html>")
     assert page.endswith("</body></html>")
     assert page.count("<body") == 1 and "</head><body>" in page
-    assert "2099-01-01" in page  # BUILD_DATE stamped
+    assert '<time datetime="2099-01-01">1 January 2099</time>' in page  # BUILD_DATE stamped
 
     # Self-contained contract: no external fetches (CSP/email/offline safety).
     for marker in ("<script src=", "<link rel=\"stylesheet\"", "<link rel='stylesheet'",
@@ -260,11 +260,14 @@ def test_real_build_storage_kpis_use_current_london_register(real_build, monkeyp
     with open(os.path.join(bd.DATA_DIR, "baselines", "london-register", "metadata.json")) as handle:
         meta = json.load(handle)
     summary = meta["summary"]
-    assert f'{summary["cumulative_all_storage_mt"]:.1f} Mt' in page
-    assert f'{summary["latest_annual_all_storage_mt"]:.2f} Mt' in page
+    assert f'{summary["cumulative_all_storage_mt"]:.1f} million tonnes' in page
+    assert (f'{summary["latest_annual_all_storage_mt"]:.2f} Mt from '
+            f'{summary["latest_annual_projects_with_value"]}') in page
     for cls in ("dedicated", "associated", "eor"):
         assert f'{summary["by_storage_class"][cls]["cumulative_mt"]:.2f} Mt' in page
-    assert "111.6 Mt map figure was an incomplete named-project subset" in page
+    # The superseded figure survives only as an explained correction.
+    assert page.count("111.6 million tonnes") == 1
+    assert "The earlier figure covered 23 selected sites from an incomplete dataset" in page
 
 
 def test_real_build_labels_baseline_vintages_and_legacy_map_subset(real_build, monkeypatch):
@@ -278,12 +281,13 @@ def test_real_build_labels_baseline_vintages_and_legacy_map_subset(real_build, m
     page = out_html.read_text()
 
     assert "IEA CCUS Projects Database 2026" in page
-    assert "GCCSI Global Status of CCS 2026" in page
+    assert "Global CCS Institute, Global Status of CCS 2026" in page
     # The map follows the latest report; only what that report omits shows an older one.
-    assert "GCCSI Global Status of CCS 2024" not in page
+    assert "Global Status of CCS 2024" not in page
     assert '"facilities": "2026", "development": "2024", "policy": "2025", "price": "2024"' in page
-    assert "Legacy named-project subset" in page
-    assert "current downloadable register gives 384.6 Mt through 2024" in page
+    assert "Selected historical storage sites" in page
+    assert "Its coverage differs from the current London Register, which contains 46 projects" in page
+    assert "This is not a worldwide total" in page
 
 
 def test_real_data_has_no_unknown_currencies(real_build, monkeypatch):
@@ -594,7 +598,7 @@ def test_real_build_map_and_glossary_render(real_build, monkeypatch):
     page = out_html.read_text()
 
     for marker in ('id="ccs-map"', 'class="pillgroups"', 'id="ccs-country-card"',
-                   'id="ccs-map-data"', 'Exact regional/global reconciliation', 'id="methodology"',
+                   'id="ccs-map-data"', 'Geographical distribution of recorded CCS developments', 'id="methodology"',
                    'data-mode="developments"', 'data-mode="storageclass"',
                    'class="sectionnav'):
         assert marker in page, f"missing from build output: {marker}"
@@ -610,9 +614,9 @@ def test_every_section_declares_its_data_source(real_build, monkeypatch):
     bd.main()
     page = out_html.read_text()
     assert page.count("<h2 id=") >= 10
-    for marker in ("Latest facts file", "IEA CCUS Projects Database 2026",
-                   "GCCSI Global Status of CCS 2026", "London Register",
-                   "GCCSI GSR 2026 facilities list", "Source type"):
+    for marker in ("developments recorded up to", "IEA CCUS Projects Database 2026",
+                   "Global CCS Institute, Global Status of CCS 2026", "London Register",
+                   "Operating commercial CCS facilities in Australia", "Source type"):
         assert marker in page
 
 

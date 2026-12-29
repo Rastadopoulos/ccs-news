@@ -112,7 +112,9 @@ def parse_workbook(path: Path) -> tuple[list[dict], list[dict], dict]:
                                         if r["actual_stored_mt"] != ""), default=""),
             "latest_reported_year": max((r["year"] for r in annual[-len(years):]
                                          if r["actual_stored_mt"] != ""), default=""),
-            "latest_annual_stored_mt": round(float(row[3 + len(years) - 1] or 0), 9),
+            # Blank when the register gives no value for the final year. A blank is
+            # "not stated" (the project may have stopped, or not reported), never zero.
+            "latest_annual_stored_mt": annual[-1]["actual_stored_mt"],
             "cumulative_stored_mt": round(sum(values), 9),
             "population_coverage": "46 operational storage projects in London Register 2025",
             "value_status": "measured-actual-standardised",
@@ -122,19 +124,36 @@ def parse_workbook(path: Path) -> tuple[list[dict], list[dict], dict]:
 
     if len(projects) != 46:
         raise ValueError(f"expected 46 London Register projects, found {len(projects)}")
+
+    def latest_values(rows: list[dict]) -> list[float]:
+        """Populated final-year values only; blanks are neither summed nor counted."""
+        return [p["latest_annual_stored_mt"] for p in rows if p["latest_annual_stored_mt"] != ""]
+
+    def latest_coverage(rows: list[dict]) -> dict:
+        values = latest_values(rows)
+        return {
+            "latest_annual_mt": round(sum(values), 6) if values else None,
+            "latest_annual_projects_with_value": len(values),
+            "latest_annual_projects_recorded_zero": sum(v == 0 for v in values),
+            "latest_annual_projects_missing": len(rows) - len(values),
+        }
+
+    all_latest = latest_coverage(projects)
     summary = {
         "project_count": len(projects),
         "year_start": years[0],
         "year_end": years[-1],
         "cumulative_all_storage_mt": round(sum(p["cumulative_stored_mt"] for p in projects), 6),
-        "latest_annual_all_storage_mt": round(sum(p["latest_annual_stored_mt"] for p in projects), 6),
+        "latest_annual_all_storage_mt": all_latest["latest_annual_mt"],
+        "latest_annual_projects_with_value": all_latest["latest_annual_projects_with_value"],
+        "latest_annual_projects_recorded_zero": all_latest["latest_annual_projects_recorded_zero"],
+        "latest_annual_projects_missing": all_latest["latest_annual_projects_missing"],
         "by_storage_class": {
             cls: {
                 "projects": sum(p["storage_class"] == cls for p in projects),
                 "cumulative_mt": round(sum(p["cumulative_stored_mt"] for p in projects
                                            if p["storage_class"] == cls), 6),
-                "latest_annual_mt": round(sum(p["latest_annual_stored_mt"] for p in projects
-                                               if p["storage_class"] == cls), 6),
+                **latest_coverage([p for p in projects if p["storage_class"] == cls]),
             }
             for cls in ("dedicated", "associated", "eor")
         },

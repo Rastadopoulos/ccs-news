@@ -124,6 +124,11 @@ def validate_seed(seed: list[dict]) -> None:
         basis = row.get("capacity_basis")
         if basis and basis not in CAPACITY_BASES:
             raise ValueError(f"{row['project_id']}: invalid capacity basis {basis!r}")
+        # Injected or captured tonnes need a period and a source of their own. Moomba's
+        # 1.7 Mtpa design capacity was once typed in here and published as actual storage.
+        if (row.get("actual_annual_mt") or "").strip():
+            raise ValueError(f"{row['project_id']}: put measured performance in "
+                             "facility-performance.csv, not in entity-seed.csv")
         for alias in row["aliases"].split("|"):
             key = norm(alias)
             if key in aliases and aliases[key] != row["project_id"]:

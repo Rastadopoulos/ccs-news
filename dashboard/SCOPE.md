@@ -12,17 +12,19 @@ The primary unit is a stable canonical entity: project chain, capture facility, 
 
 ## Dashboard hierarchy
 
-1. Data freshness and technical coverage.
-2. Three-to-five decision conclusions since the previous build.
-3. Deployment reality: official operating/construction baselines, unique stage changes and actual storage delivery.
-4. Australia benchmark using authoritative stock measures; recent news is an overlay.
-5. Funding and commercial support with strict category separation.
-6. World map, defaulting to operating maturity; country discovery credit is non-additive.
-7. Legislated mandates, government targets, project milestones and commercial deadlines.
-8. Technology, MMV/MRV and CO2Tech signals.
-9. Social licence using media/opinion/community records only.
-10. Filterable evidence and complete event archive.
-11. Collapsible glossary and methodology.
+The published titles are in `scripts/reliability_dashboard.py`; wording rules are in `EDITORIAL_STYLE_GUIDE.md`.
+
+1. About this edition: sources, reporting dates and monitoring coverage.
+2. Key developments since the last edition.
+3. Global CCS deployment and storage performance: official figures first, then the smaller CO2CRC register, labelled as partial.
+4. Australia's position in global CCS deployment.
+5. Government funding and commercial investment, with strict category separation.
+6. World map and regional table; country credit for cross-border projects must not be added together.
+7. Policy commitments, regulation and upcoming deadlines.
+8. Technology developments and emerging research.
+9. Media and community perspectives, using media, opinion and community records only.
+10. Source library and developments archive.
+11. Definitions, data sources and methodology.
 
 ## Integrity rules
 
@@ -33,7 +35,7 @@ The primary unit is a stable canonical entity: project chain, capture facility, 
 - Use physical project geography for additive regional totals; headquarters and multi-country discovery tags are separate.
 - Treat EU-wide programmes as bloc-level, not as a country or invented member-state allocation.
 - Separate event direction from editorial/media tone.
-- Label article counts `monitoring/newsflow volume`, not deployment momentum.
+- Describe article counts as recorded developments, never as a measure of industry activity.
 - Treat collection failure as impaired coverage, not a quiet day.
 - Treat recall as adjudicated diagnostic evidence, not a claim to know all CCS news.
 - Neither IEA nor GCCSI is audited financial data.
@@ -48,7 +50,7 @@ The primary unit is a stable canonical entity: project chain, capture facility, 
 
 - The IEA workbook contains more entities and components than the 30-entity local canonical seed. Twenty-nine curated names/components match exactly; 1,081 unresolved or candidate rows remain reviewable rather than being guessed into the local register.
 - The canonical seed covers the material entities evidenced in the local corpus, not every global CCS project. Capacity-bearing unmatched events are queued for review.
-- Actual annual project performance is sparse. Moomba has a known annualised value; missing Gorgon actual is not treated as zero.
+- Actual annual project performance is sparse. Moomba (about 1 Mt CO2e, 2024-25) and Gorgon (1.59 Mt CO2, 2023) use different units and periods and are not added.
 - GCCSI 2026 does not list projects in development by country, so those counts are still from 2024 and marked as such.
 - Programme drawdown and actual spend are generally unpublished. The awards total is a lower bound.
 - Collection remains impaired after the 31 July facts file because scheduled fact files for 1–3 August are missing. The 3 August build does not infer a quiet period from alert-only coverage.

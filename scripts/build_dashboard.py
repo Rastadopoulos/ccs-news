@@ -25,6 +25,10 @@ Design notes:
     Claude Artifact (strict CSP: no external hosts).
   * Every figure traces to its source item; commitment-status weighting keeps announced
     money from being conflated with committed/spent money.
+  * The published page is assembled by scripts/reliability_dashboard.py. From render() it
+    keeps the head, the styles, section 6 (world map) and the scripts. The numbered views 1-10
+    that render() also builds are working views and are NOT published. Reader-facing words and
+    number formats come from scripts/dashboard_editorial.py (see dashboard/EDITORIAL_STYLE_GUIDE.md).
 """
 
 from __future__ import annotations
@@ -46,6 +50,7 @@ from _countries import (COUNTRY_ISO, NON_COUNTRY_TOKENS, split_compound,  # noqa
                          CONTINENT_GROUPS, GROUP_ORDER)
 import _worldmap as W  # noqa: E402  (generated — see scripts/gen_worldmap.py)
 import _curation  # noqa: E402  (curated CSV datasets — see scripts/_curation.py)
+import dashboard_editorial as editorial  # noqa: E402
 from reliability_dashboard import upgrade_body  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -86,16 +91,8 @@ MICRO_ISO = {"SG", "QA", "BH"}
 # Plain-English expansions of the storage taxonomy. Used verbatim in the map
 # legend and the country card — the terms mean nothing to a non-specialist
 # reader on their own, and "EOR" in particular reads as jargon.
-STORAGE_CLASS_LABEL = {
-    "dedicated": "Dedicated storage",
-    "associated": "Associated reinjection",
-    "eor": "Enhanced oil recovery",
-}
-STORAGE_CLASS_DEF = {
-    "dedicated": "CO₂ injected into rock formations for the sole purpose of keeping it underground permanently.",
-    "associated": "CO₂ separated during gas production and pumped back into the reservoir it came from.",
-    "eor": "CO₂ pumped into ageing oilfields to push out more oil. The CO₂ stays underground, but producing more oil is the commercial driver.",
-}
+STORAGE_CLASS_LABEL = {k: v[0] for k, v in editorial.STORAGE_CLASS.items()}
+STORAGE_CLASS_DEF = {k: v[1] for k, v in editorial.STORAGE_CLASS.items()}
 
 
 # ---------------------------------------------------------------------------
@@ -621,6 +618,13 @@ def country_contour_map(map_data):
     parts = [f'<svg viewBox="0 0 {W.VIEWBOX_W} {W.VIEWBOX_H}" width="100%" '
              f'role="img" aria-label="World map of CCS activity by country" '
              f'class="chart worldmap" id="ccs-map">']
+    # Patterns, not just colours, separate "no published figure" from "not applicable".
+    parts.append('<defs>'
+                 '<pattern id="map-na" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
+                 '<rect width="5" height="5" fill="#fff"/><rect width="1.6" height="5" fill="#8fa2a9"/></pattern>'
+                 '<pattern id="map-inapplicable" width="5" height="5" patternUnits="userSpaceOnUse">'
+                 '<rect width="5" height="5" fill="#eef1f2"/><circle cx="2.5" cy="2.5" r="1" fill="#8fa2a9"/></pattern>'
+                 '</defs>')
     parts.append(f'<rect x="0" y="0" width="{W.VIEWBOX_W}" height="{W.VIEWBOX_H}" class="ocean"/>')
 
     # Country shapes. Tracked countries carry data-country so the JS can find them.
@@ -649,9 +653,10 @@ def country_contour_map(map_data):
                 continue
             seen_pins.add(pr["name"])
             x, y = W.project_lonlat(pr["lon"], pr["lat"])
-            tip = f'{pr["name"]} — {STORAGE_CLASS_LABEL.get(pr["class"], pr["class"])}'
+            tip = f'{pr["name"].replace(" -> ", " to ")}: {STORAGE_CLASS_LABEL.get(pr["class"], pr["class"])}'
             if pr.get("place"):
                 tip += f' ({pr["place"]})'
+            tip += '. Indicative location'
             markers.append({"x": x, "y": y, "kind": "pin", "cls": pr["class"],
                             "country": rec["name"], "project": pr["name"], "tip": tip})
 
@@ -664,7 +669,7 @@ def country_contour_map(map_data):
             continue
         markers.append({"x": pt[0], "y": pt[1], "kind": "dot", "cls": None,
                         "country": rec["name"], "project": None,
-                        "tip": f'{rec["name"]} — too small to shade at this scale'})
+                        "tip": f'{rec["name"]}: too small to shade at this scale'})
 
     _displace_markers(markers)
 
@@ -722,7 +727,7 @@ def map_news_activity(country_cnt, country_val, country_recs):
     see the standing programmes layer."""
     out = {}
     for c, recs in country_recs.items():
-        pub = priv = 0.0
+        pub = priv = None  # stays None when no amount was recorded: not the same as zero
         for r in recs:
             if r.get("commitment_status") not in ("allocated", "committed", "spent"):
                 continue
@@ -730,14 +735,14 @@ def map_news_activity(country_cnt, country_val, country_recs):
             if not amt:
                 continue
             if is_public_money(r):
-                pub += amt
+                pub = (pub or 0) + amt
             else:
-                priv += amt
+                priv = (priv or 0) + amt
         out[c] = {
             "developments": country_cnt.get(c, 0),
             "weighted_aud": round(country_val.get(c, 0)),
-            "public_aud": round(pub),
-            "private_aud": round(priv),
+            "public_aud": None if pub is None else round(pub),
+            "private_aud": None if priv is None else round(priv),
         }
     return out
 
@@ -751,38 +756,45 @@ def map_funding_programmes(fprog, fx):
     corpus window simply is not in the corpus."""
     if not fprog:
         return {}
-    out = defaultdict(lambda: {"total_aud": 0.0, "awarded_aud": 0.0,
-                                "ccs_specific_aud": 0.0, "programmes": []})
+    out = defaultdict(lambda: {"total_aud": None, "awarded_aud": None, "ccs_specific_aud": None,
+                                "ccs_eligible_aud": None, "awards_published_for": 0,
+                                "programmes": []})
+
+    def add(entry, key, value):
+        if value is not None:
+            entry[key] = (entry[key] or 0) + value
+
     for p in fprog.get("programmes", []):
         rate = fx.get(p.get("currency"), 0)
-        amt = (p.get("amount") or 0) * rate
-        awarded = (p.get("awarded_to_date") or 0) * rate
+        # An undisclosed amount stays None so the map can say "no published figure".
+        amt = None if p.get("amount") is None else p["amount"] * rate
+        awarded = None if p.get("awarded_to_date") is None else p["awarded_to_date"] * rate
         e = out[p["country"]]
-        e["total_aud"] += amt
-        e["awarded_aud"] += awarded
-        if p.get("scope") == "ccs-specific":
-            e["ccs_specific_aud"] += amt
+        add(e, "total_aud", amt)
+        add(e, "awarded_aud", awarded)
+        e["awards_published_for"] += awarded is not None
+        add(e, "ccs_specific_aud" if p.get("scope") == "ccs-specific" else "ccs_eligible_aud", amt)
         e["programmes"].append({
             "programme": p.get("programme"),
             "funder": p.get("funder"),
             "amount": p.get("amount"),
             "currency": p.get("currency"),
-            "amount_aud": round(amt),
+            "amount_aud": None if amt is None else round(amt),
             "period_years": p.get("period_years"),
-            "annual_aud": round(amt / p["period_years"]) if p.get("period_years") else None,
+            "annual_aud": round(amt / p["period_years"]) if p.get("period_years") and amt is not None else None,
             "awarded_to_date": p.get("awarded_to_date"),
-            "awarded_aud": round(awarded) if awarded else None,
+            "awarded_aud": None if awarded is None else round(awarded),
             "awarded_pct": (round(100 * p["awarded_to_date"] / p["amount"])
-                             if p.get("awarded_to_date") and p.get("amount") else None),
+                             if p.get("awarded_to_date") is not None and p.get("amount") else None),
             "awarded_note": p.get("awarded_note"),
             "scope": p.get("scope"),
             "status": p.get("status"),
             "note": p.get("note"),
         })
     for e in out.values():
-        e["total_aud"] = round(e["total_aud"])
-        e["awarded_aud"] = round(e["awarded_aud"])
-        e["ccs_specific_aud"] = round(e["ccs_specific_aud"])
+        for key in ("total_aud", "awarded_aud", "ccs_specific_aud", "ccs_eligible_aud"):
+            if e[key] is not None:
+                e[key] = round(e[key])
     return dict(out)
 
 
@@ -801,8 +813,8 @@ def map_storage_register(sref, plocs):
         return {}
     locs = (plocs or {}).get("locations", {})
     out = defaultdict(lambda: {"dedicated": 0, "associated": 0, "eor": 0,
-                                "projects": [], "measured_total_mt": 0.0,
-                                "reported_total_mt": 0.0})
+                                "projects": [], "measured_total_mt": None,
+                                "reported_total_mt": None})
     for p in sref.get("projects", []):
         cls = p.get("class", "eor")
         name = p.get("name")
@@ -818,19 +830,59 @@ def map_storage_register(sref, plocs):
                 "capacity_mtpa": p.get("capacity_mtpa"),
                 "start_year": p.get("start_year"),
                 "measured_mt": measured,
+                "measured_asof": p.get("measured_asof"),
                 "reported_mt": reported,
+                "reported_asof": p.get("reported_asof"),
                 "lat": loc.get("lat"),
                 "lon": loc.get("lon"),
                 "place": loc.get("place"),
             })
             if isinstance(measured, (int, float)):
-                e["measured_total_mt"] += measured
+                e["measured_total_mt"] = (e["measured_total_mt"] or 0) + measured
             if isinstance(reported, (int, float)):
-                e["reported_total_mt"] += reported
+                e["reported_total_mt"] = (e["reported_total_mt"] or 0) + reported
     for e in out.values():
-        e["measured_total_mt"] = round(e["measured_total_mt"], 2)
-        e["reported_total_mt"] = round(e["reported_total_mt"], 2)
+        for key in ("measured_total_mt", "reported_total_mt"):
+            if e[key] is not None:
+                e[key] = round(e[key], 2)
     return dict(out)
+
+
+def map_london_register(rows):
+    """Cumulative storage per country in the current London Register.
+
+    Uses the register's own country column, so it needs no name matching and no
+    coordinates. It replaces the older named-site file for national totals; that
+    file now supplies only the indicative site markers."""
+    out = defaultdict(lambda: {"projects": 0, "cumulative_mt": None, "names": []})
+    for r in rows or []:
+        e = out[r["country"]]
+        e["projects"] += 1
+        value = editorial.as_number(r.get("cumulative_stored_mt"))
+        if value is not None:
+            e["cumulative_mt"] = (e["cumulative_mt"] or 0) + value
+        e["names"].append([r["project_name"].strip(), value])
+    for e in out.values():
+        e["names"].sort(key=lambda n: -(n[1] or 0))
+    return dict(out)
+
+
+LONDON_DIR = os.path.join(ROOT, "dashboard", "data", "baselines", "london-register")
+
+
+def load_london_register():
+    path = os.path.join(LONDON_DIR, "projects.csv")
+    return editorial.read_csv(editorial.Path(path)) if os.path.exists(path) else []
+
+
+def london_vintage():
+    """Edition and years covered, read from the register's metadata and never typed in."""
+    path = os.path.join(LONDON_DIR, "metadata.json")
+    if not os.path.exists(path):
+        return {"edition": "", "start": "", "end": ""}
+    with open(path, encoding="utf-8") as fh:
+        meta = json.load(fh)
+    return {"edition": meta["edition"], "start": meta["summary"]["year_start"], "end": meta["summary"]["year_end"]}
 
 
 def map_gccsi_country(ref_countries, baseline=None):
@@ -891,7 +943,7 @@ def gccsi_editions(ref_countries, baseline):
 
 def build_country_map_data(country_cnt, country_val, country_recs, sref,
                             ref_countries, plocs, fprog=None, fx=None,
-                            gccsi_baseline=None):
+                            gccsi_baseline=None, london_rows=None):
     """Merge the three source layers into one per-country record, keyed by
     country name and resolved to an ISO code for map rendering.
 
@@ -907,9 +959,10 @@ def build_country_map_data(country_cnt, country_val, country_recs, sref,
     storage = map_storage_register(sref, plocs)
     gccsi = map_gccsi_country(ref_countries, gccsi_baseline)
     funding = map_funding_programmes(fprog, fx or {})
+    register = map_london_register(london_rows)
     eu_aggregate = news.get("European Union")
 
-    all_countries = (set(news) | set(storage) | set(gccsi) | set(funding)) - NON_COUNTRY_TOKENS
+    all_countries = (set(news) | set(storage) | set(gccsi) | set(funding) | set(register)) - NON_COUNTRY_TOKENS
     unmapped = sorted(c for c in all_countries if c not in COUNTRY_ISO)
     if unmapped:
         print(f"  ! countries missing from _countries.COUNTRY_ISO (skipped from map): {unmapped}",
@@ -927,6 +980,7 @@ def build_country_map_data(country_cnt, country_val, country_recs, sref,
             "gccsi": gccsi.get(c, {}),
             "storage": storage.get(c, {}),
             "funding": funding.get(c, {}),
+            "register": register.get(c, {}),
         }
 
     # Continent roll-up — "how much is happening per region", the question the
@@ -946,9 +1000,9 @@ def build_country_map_data(country_cnt, country_val, country_recs, sref,
         region_totals[grp] = {
             "countries": len(members),
             "developments": sum(d["news"].get("developments", 0) for d in members),
-            "public_aud": sum(d["news"].get("public_aud", 0) for d in members),
-            "private_aud": sum(d["news"].get("private_aud", 0) for d in members),
-            "programme_aud": sum(d["funding"].get("total_aud", 0) for d in members),
+            "public_aud": sum(d["news"].get("public_aud") or 0 for d in members),
+            "private_aud": sum(d["news"].get("private_aud") or 0 for d in members),
+            "programme_aud": sum(d["funding"].get("total_aud") or 0 for d in members),
             "storage_projects": len(uniq),
             "measured_mt": round(sum(p["measured_mt"] for p in uniq.values()
                                      if isinstance(p.get("measured_mt"), (int, float))), 2),
@@ -967,7 +1021,8 @@ def iso_week(d):
 
 
 def render(fresh, radar, stats, fx, fx_asof, build_dt, ref=None, sref=None,
-           ref_countries=None, plocs=None, fprog=None, gccsi_baseline=None):
+           ref_countries=None, plocs=None, fprog=None, gccsi_baseline=None,
+           london_rows=None):
     editions = gccsi_editions(ref_countries, gccsi_baseline)
     dates = sorted({r["briefing_date"] for r in fresh})
     span = f"{dates[0]} → {dates[-1]}" if dates else "no data"
@@ -1017,7 +1072,7 @@ def render(fresh, radar, stats, fx, fx_asof, build_dt, ref=None, sref=None,
     # World map data (all 3 layers, merged but never blended — see the map_* docstrings above).
     map_data, eu_aggregate, region_totals = build_country_map_data(
         country_cnt, country_val, country_recs, sref, ref_countries, plocs, fprog, fx,
-        gccsi_baseline)
+        gccsi_baseline, london_rows)
 
     # --- View 2: where the money goes ---
     instr_val = Counter()
@@ -1192,8 +1247,8 @@ def render(fresh, radar, stats, fx, fx_asof, build_dt, ref=None, sref=None,
               f'{esc(r.get("instrument_type"))} · {esc(r.get("source"))}</div>{why}</li>')
         A('</ul>')
 
-    A(f'<title>Global CCS Dashboard by CO2CRC</title>')
-    A(f'<meta name="description" content="Global CCS Dashboard by CO2CRC — trend intelligence from the daily briefing corpus plus the GCCSI Global Status of CCS report and the London Register of Subsurface CO2 Storage, through the CO2CRC/CO2Tech strategic lens.">')
+    A(f'<title>{esc(editorial.PUBLICATION)} | {editorial.PUBLISHER}</title>')
+    A(f'<meta name="description" content="{esc(editorial.SUBTITLE)}. Published weekly by CO2CRC from international project databases, government announcements, company disclosures and scientific research.">')
     A(f'<meta name="author" content="Dr Matthias Raab">')
     A(STYLE)
     A('<div class="wrap">')
@@ -1228,8 +1283,8 @@ def render(fresh, radar, stats, fx, fx_asof, build_dt, ref=None, sref=None,
               "measured actual, delivery-factor-adjusted to ~Jun-2025", ("#v2c", "Reconciliation · View 2c")))
         A(kpi("CO₂ stored to date — via EOR", f"~{_eor_mt} Mt",
               "measured actual, ~2020 vintage — most recent reconciled figure", ("#v2c", "Reconciliation · View 2c")))
-    prog_total = sum(d["funding"].get("total_aud", 0) for d in map_data.values())
-    prog_awarded = sum(d["funding"].get("awarded_aud", 0) for d in map_data.values())
+    prog_total = sum(d["funding"].get("total_aud") or 0 for d in map_data.values())
+    prog_awarded = sum(d["funding"].get("awarded_aud") or 0 for d in map_data.values())
     prog_countries = sum(1 for d in map_data.values() if d["funding"].get("total_aud"))
     A(kpi("Government funding committed", fmt_aud(prog_total),
           f"whole-of-life totals across {prog_countries} countries, not annual",
@@ -1256,124 +1311,62 @@ def render(fresh, radar, stats, fx, fx_asof, build_dt, ref=None, sref=None,
     # than View 1 (which is news-corpus geography only): the map layers CO2CRC's
     # own tracking together with the GCCSI and Imperial datasets, so the pills are
     # grouped by WHO produced each number rather than by what it measures.
-    A('<h2 id="map">Where CCS is happening worldwide</h2>')
-    A('<p class="sub">Every country is shaded by whichever measure you pick below. The measures come from '
-      'three different organisations and are deliberately kept apart — the buttons are grouped by source, '
-      'and the caption under the map always restates which dataset you are looking at. '
-      'Hover or tap any country for its full record; the dots mark individual CO\u2082 storage projects '
-      'at their real locations.</p>')
-
+    news_period = editorial.month_range(r["briefing_date"] for r in fresh)
+    A('<h2 id="map">6 · CCS activity around the world</h2>')
+    A('<p class="sectionlead">Select an indicator to compare countries. The map uses separate international '
+      'datasets for operating facilities, capture capacity, geological storage and government support. The '
+      'source and reporting period are shown for each selection.</p>'
+      '<p class="sectionlead">Cross-border developments may appear under several participating countries. '
+      'Regional totals below count each development once.</p>')
     A('<div class="card mapcard">')
-    A('<div class="pillgroups">')
-    A('<div class="pillgroup"><div class="pillgrouphd">Government funding programmes</div><div class="pillbar">'
-      '<button type="button" class="pill" data-mode="programmes">Total committed</button>'
-      '<button type="button" class="pill" data-mode="drawdown">Awarded to date</button>'
-      '</div></div>')
-    A(f'<div class="pillgroup"><div class="pillgrouphd">GCCSI Global Status of CCS {esc(editions["facilities"])}</div><div class="pillbar">'
-      '<button type="button" class="pill" data-mode="operating">Facilities operating</button>'
-      '<button type="button" class="pill" data-mode="capacity">Capture capacity</button>'
-      '<button type="button" class="pill" data-mode="policy">National CCS policy'
-      f'{"" if editions["policy"] == editions["facilities"] else " (" + esc(editions["policy"]) + " report)"}</button>'
-      '</div></div>')
-    A('<div class="pillgroup"><div class="pillgrouphd">Storage register (Imperial &amp; GCCSI)</div><div class="pillbar">'
-      '<button type="button" class="pill" data-mode="storageclass">Type of storage</button>'
-      '<button type="button" class="pill" data-mode="stored">CO\u2082 stored to date</button>'
-      '</div></div>')
-    A('<div class="pillgroup"><div class="pillgrouphd">CO2CRC news tracking (this window)</div><div class="pillbar">'
-      '<button type="button" class="pill" data-mode="developments">Tracked developments</button>'
-      '<button type="button" class="pill" data-mode="publicnew">New public money</button>'
-      '<button type="button" class="pill" data-mode="privatenew">New private money</button>'
-      '</div></div>')
-    A('</div>')
 
+    def pills(heading, *buttons):
+        return (f'<div class="pillgroup"><div class="pillgrouphd">{esc(heading)}</div><div class="pillbar">'
+                + "".join(f'<button type="button" class="pill" aria-pressed="false" data-mode="{m}">{esc(t)}</button>'
+                          for m, t in buttons) + '</div></div>')
+
+    A('<div class="pillgroups">')
+    A(pills(f'Global CCS Institute, {editions["facilities"]} report',
+            ("operating", "Operating CCS facilities"), ("capacity", "Annual operating capture capacity"),
+            ("policy", f'National CCS policy status ({editions["policy"]})')))
+    A(pills('CO₂ storage', ("register", "CO₂ stored by country"),
+            ("storageclass", "Main storage type at selected sites"),
+            ("stored", "Cumulative storage at selected sites")))
+    A(pills('Government funding programmes', ("programmes", "Announced government programme funding"),
+            ("drawdown", "Publicly disclosed funding awards")))
+    A(pills(f'CO2CRC monitoring, {news_period}',
+            ("developments", "Developments recorded during the reporting period"),
+            ("publicnew", "Government funding announcements"),
+            ("privatenew", "Private investment and project cost announcements")))
+    A('</div>')
+    A('<label class="mapselect">Country details <select id="ccs-country-select">'
+      '<option value="">Worldwide summary</option></select></label>')
     A('<div class="maplayout">')
     svg, payload = country_contour_map(map_data)
     A(f'<div class="mapwrap">{svg}</div>')
-    n_map_countries = len(map_data)
-    n_store_projects = 0  # set below, after dedup
-    # Deduplicate by project name for the same reason the region roll-up does:
-    # a project shared by two countries is one physical site, one tonnage.
-    _uniq_projects = {}
-    for d in map_data.values():
-        for pr in d["storage"].get("projects", []):
-            _uniq_projects.setdefault(pr["name"], pr)
-    world_measured = round(sum(p["measured_mt"] for p in _uniq_projects.values()
-                               if isinstance(p.get("measured_mt"), (int, float))), 1)
-    n_store_projects = len(_uniq_projects)
-    world_default = (
-        '<div class="cc-name">Worldwide</div>'
-        '<div class="cc-region">All tracked countries</div>'
-        '<div class="cc-sec"><div class="cc-hd">In this window</div>'
-        f'<div class="cc-row"><span>Countries with activity</span><b>{n_map_countries}</b></div>'
-        f'<div class="cc-row"><span>Tracked developments</span><b>{n_items}</b></div>'
-        f'<div class="cc-row"><span>Money committed</span><b>{esc(fmt_aud(total_committed))}</b></div>'
-        '</div>'
-        '<div class="cc-sec"><div class="cc-hd">CO\u2082 storage register</div>'
-        f'<div class="cc-row"><span>Named projects</span><b>{n_store_projects}</b></div>'
-        f'<div class="cc-row"><span>Measured stored</span><b>{world_measured} Mt</b></div>'
-        '</div>'
-        '<div class="cc-hint">Hover or tap any country for its own record.</div>')
-    A(f'<aside class="countrycard" id="ccs-country-card">{world_default}</aside>')
+    sites = {pr["name"] for d in map_data.values() for pr in d["storage"].get("projects", [])}
+    # The published summary is written by reliability_dashboard from the current baselines.
+    A('<aside class="countrycard" id="ccs-country-card" aria-live="polite"><!--WORLD-CARD--></aside>')
     A('</div>')
     A(f'<script type="application/json" id="ccs-map-data">{payload}</script>')
-
     A('<div class="maplegend"></div>')
-    A('<p class="mapsource"></p>')
-
-    # Continent roll-up — the "per region" question the country view can't answer.
-    A('<table class="tbl regionroll"><thead><tr><th>Region</th>'
-      '<th class="num">Countries</th><th class="num">Developments<br><span class="th-sub">this window</span></th>'
-      '<th class="num">Government programmes<br><span class="th-sub">whole-of-life total</span></th>'
-      '<th class="num">New money<br><span class="th-sub">reported this window</span></th>'
-      '<th class="num">Storage projects</th>'
-      '<th class="num">CO\u2082 stored<br><span class="th-sub">measured</span></th></tr></thead><tbody>')
-    for grp in GROUP_ORDER:
-        t = region_totals.get(grp, {})
-        if not t.get("countries"):
-            continue
-        A(f'<tr><td class="rgn">{esc(grp)}</td>'
-          f'<td class="num">{t["countries"]}</td>'
-          f'<td class="num">{t["developments"]}</td>'
-          f'<td class="num">{esc(fmt_aud(t["programme_aud"]))}</td>'
-          f'<td class="num">{esc(fmt_aud(t["public_aud"] + t["private_aud"]))}</td>'
-          f'<td class="num">{t["storage_projects"]}</td>'
-          f'<td class="num">{t["measured_mt"] or "—"}{" Mt" if t["measured_mt"] else ""}</td></tr>')
-    A('</tbody></table>')
-    if eu_aggregate and eu_aggregate.get("developments"):
-        A(f'<div class="eubadge"><b>European Union (bloc-level):</b> '
-          f'{eu_aggregate["developments"]} tracked developments · '
-          f'{fmt_aud(eu_aggregate.get("public_aud", 0))} new public money reported. '
-          f'Counted separately because these are EU-wide actions (Innovation Fund awards, '
-          f'EU directives) that the source never attributed to an individual member state — '
-          f'splitting them across France, Germany and the rest would invent detail that does not exist.</div>')
+    A('<p class="mapsource" aria-live="polite"></p>')
     A('</div>')
-
     if UNREVIEWED:
-        A(f'<p class="fnote warnnote"><b>{len(UNREVIEWED)} money figure(s) awaiting review.</b> '
-          f'Every money figure on this dashboard is classified by who is paying, what it measures and '
-          f'the period it covers, so that whole-economy totals, legal claims and duplicate reports stay '
-          f'out of funding numbers. Figures added since the last review are counted in full until '
-          f'someone classifies them, so the funding totals above may be overstated. '
-          f'Pending: {esc(", ".join(r.get("id","?") for r in UNREVIEWED[:12]))}'
-          f'{" …" if len(UNREVIEWED) > 12 else ""}. '
-          f'Classify them in <code>dashboard/data/funding-enrichment.json</code>.</p>')
-    A('<p class="fnote"><b>Two different funding questions.</b> <i>Government funding programmes</i> is a '
-      'stock: what a government has committed in total, whenever it was announced, over the whole life of '
-      'the programme. The UK\u2019s \u00a321.7bn runs for 25 years, so it is roughly \u00a3870m a year on average \u2014 '
-      'never read a programme total as an annual budget. <i>New money reported</i> is a flow: what turned up '
-      'in the news during this window alone. A programme announced inside the window appears in both, which '
-      'is correct \u2014 they are answering different questions, not double-counting. Programmes announced '
-      'before the window appear only in the first, which is exactly why the second must never be read as a '
-      'country\u2019s funding position.</p>')
-    A('<p class="fnote"><b>How to read this map.</b> Shading is relative to the countries shown, not an '
-      'absolute world scale, so a dark country leads <i>this</i> dataset rather than hitting some threshold. '
-      'What grey means depends on the measure, and the legend says which: for GCCSI facilities and capacity '
-      'it means none are operating there; for the other measures it means no data, which is not the same as zero. '
-      'Storage-project dots are placed at indicative coordinates (good to a few tens of kilometres, which '
-      'is under one pixel at this scale) and cover the storage register only — not every CCS facility '
-      'worldwide. Where a project has both a GCCSI-reported and an Imperial-measured tonnage, the country '
-      'card shows both separately; they measure different things and are never added together '
-      '(see View 2c for the full reconciliation).</p>')
+        A(f'<p class="fnote warnnote">{len(UNREVIEWED)} recently recorded financial '
+          f'{editorial.plural(len(UNREVIEWED), "amount has", "amounts have")} not yet been reviewed. The government '
+          'funding and private investment indicators on this map may therefore be overstated.</p>')
+    A('<details class="mapnotes"><summary>How to read this map</summary>'
+      '<p>Shading compares the countries in the selected dataset with each other. Hatching means that no figure '
+      'has been published. It does not mean zero.</p>'
+      '<p>Funding programme totals cover the full life of each programme and are not annual budgets. '
+      'Funding announcements cover only amounts reported during the stated period, so the same support can appear '
+      'in both indicators. The two should not be added.</p>'
+      f'<p><b>Selected historical storage sites.</b> The dots mark {len(sites)} individually identified storage sites from '
+      f'an earlier dataset. Its coverage differs from the current London Register, which contains {len(london_rows or [])} '
+      'projects. The dots show indicative project locations and do not cover every CCS facility.</p>'
+      '<p>European Union-wide measures are not assigned to individual member states. They appear in the regional table below.</p>'
+      '</details>')
 
     # Key terms — placed immediately after the map, which is where a reader first
     # meets "Mtpa", "dedicated storage" and the commitment stages.
@@ -1964,6 +1957,9 @@ def render(fresh, radar, stats, fx, fx_asof, build_dt, ref=None, sref=None,
   refresh();
 })();
 </script>""")
+    class_colours = {"dedicated": "#1f6f8b", "associated": "#e8a87c", "eor": "#5b8c5a"}
+    class_labels = {k: {"color": class_colours[k], "label": STORAGE_CLASS_LABEL[k], "def": STORAGE_CLASS_DEF[k]}
+                    for k in class_colours}
     # World-map controller: recolours the single embedded SVG and fills the
     # country card, all client-side off one inline JSON island. No fetch, no CDN.
     A("""<script>
@@ -1976,23 +1972,26 @@ def render(fresh, radar, stats, fx, fx_asof, build_dt, ref=None, sref=None,
   var DATA = JSON.parse(dataEl.textContent).countries;
   var shapes = [].slice.call(map.querySelectorAll('[data-country]'));
   var card = document.getElementById('ccs-country-card');
-  var SCALE = ['#e3ebee','#c2d8e0','#93b9c8','#5793a8','#1f6f8b'];
-
-  var CLS = {
-    dedicated:   {color:'#1f6f8b', label:'Dedicated storage',
-                  def:'CO₂ injected into rock formations for the sole purpose of keeping it underground permanently.'},
-    associated:  {color:'#e8a87c', label:'Associated reinjection',
-                  def:'CO₂ separated during gas production and pumped back into the reservoir it came from.'},
-    eor:         {color:'#5b8c5a', label:'Enhanced oil recovery',
-                  def:'CO₂ pumped into ageing oilfields to push out more oil. The CO₂ stays underground, but more oil is the commercial driver.'}
-  };
+  var PERIOD = """ + json.dumps(news_period) + """;
+  var N_SITES = """ + json.dumps(len(sites)) + """, N_REGISTER = """ + json.dumps(len(london_rows or [])) + """;
+  var LONDON = """ + json.dumps(london_vintage()) + """;
+  var select = document.getElementById('ccs-country-select');
+  var SCALE = ['#dbe8ec','#b3d0da','#83b0c1','#4a8ba3','#1a5f78'];
+  var CLS = """ + json.dumps(class_labels, ensure_ascii=False) + """;
   var POL = {
-    'published':      {color:'#1f6f8b', label:'Strategy published',
-                       def:'A national carbon-management strategy or CCS roadmap is formally adopted.'},
+    'published':      {color:'#1a5f78', label:'Strategy published',
+                       def:'A national carbon management strategy or CCS roadmap has been adopted.'},
     'in-preparation': {color:'#e8a87c', label:'Strategy in preparation',
-                       def:'A strategy has been announced or drafted but not yet adopted.'},
-    'none':           {color:'#c8d2d6', label:'No strategy',
-                       def:'No national CCS strategy identified in the GCCSI review.'}
+                       def:'A strategy has been announced or drafted but not adopted.'},
+    'none':           {color:'#a9969c', label:'No strategy',
+                       def:'The Global CCS Institute review identified no national CCS strategy.'}
+  };
+  // How a country without a value is drawn. Each state has its own look and wording.
+  var STATES = {
+    zero:    {fill:'#fdf3d3', css:'#fdf3d3'},
+    unpublished: {fill:'url(#map-na)', css:'repeating-linear-gradient(135deg,#fff 0 3px,#8fa2a9 3px 4.5px)'},
+    outside: {fill:'#cbd4d7', css:'#cbd4d7'},
+    inapplicable: {fill:'url(#map-inapplicable)', css:'radial-gradient(#8fa2a9 1.2px,#eef1f2 1.4px) 0 0/5px 5px'}
   };
 
   function get(d, path){
@@ -2000,60 +1999,98 @@ def render(fresh, radar, stats, fx, fx_asof, build_dt, ref=None, sref=None,
     for(var i=0;i<parts.length;i++){ if(v==null) return null; v = v[parts[i]]; }
     return v;
   }
+  function known(v){ return typeof v === 'number' && isFinite(v); }
+  function programmes(d){ return get(d, 'funding.programmes') || []; }
+  function sites(d){ return get(d, 'storage.projects') || []; }
 
+  // `missing` says why a country has no value: a recorded zero, nothing published,
+  // outside the dataset, or a measure that does not apply. It is never drawn as zero by default.
   var MODES = {
-    developments: {kind:'quant', path:'news.developments', unit:'count', noun:'developments',
-      title:'Tracked developments',
-      source:'CO2CRC news tracking — count of CCS news developments (announcements, milestones, funding decisions) recorded in the daily briefing corpus. This counts news, not projects: one project can generate many developments.'},
-    publicnew: {kind:'quant', path:'news.public_aud', unit:'aud',
-      title:'New public money reported',
-      source:'CO2CRC news tracking — government money allocated, committed or spent that was REPORTED IN THIS WINDOW only. It is not a country’s funding position: a programme announced before the window does not appear here. Whole-economy figures, legal claims and supplier sub-contracts are excluded.'},
-    privatenew: {kind:'quant', path:'news.private_aud', unit:'aud',
-      title:'New private money reported',
-      source:'CO2CRC news tracking — company and investor money (corporate capex, venture rounds, bank facilities) reported in this window. Kept separate from public money because the two answer different questions.'},
-    programmes: {kind:'quant', path:'funding.total_aud', unit:'aud',
-      title:'Government funding programmes',
-      source:'Standing government CCS funding programmes — the total each government has committed, including commitments made long before this news window. Totals span the whole life of each programme (the UK’s is 25 years), so they are NOT annual budgets. Hover a country for each programme’s size, period and drawdown.'},
-    drawdown: {kind:'quant', path:'funding.awarded_aud', unit:'aud',
-      title:'Awarded to date',
-      source:'How much of the government funding above has actually been awarded, contracted or paid out, where a source publishes it. Only five programmes publish this. A country showing nothing has no published drawdown figure — which is not the same as having spent nothing.'},
-    operating: {kind:'quant', path:'gccsi.operating', unit:'count', noun:'facilities',
-      title:'Facilities operating',
-      none:['None in operation', 'The report lists every operating facility, and none is in this country.'],
-      source:'GCCSI Global Status of CCS ' + ED.facilities + ' — facilities in operation, counted from the report’s full list. The count includes transport and storage sites as well as capture plants.'},
+    operating: {kind:'quant', path:'gccsi.operating', unit:'count', one:'facility', many:'facilities',
+      title:'Operating CCS facilities', shade:'a larger number of operating facilities',
+      missing:function(){ return 'zero'; },
+      text:{zero:['None recorded', 'The report lists every facility it counts as operating, and none is in this country.']},
+      source:'Global CCS Institute, Global Status of CCS ' + ED.facilities + '. Facilities include capture, transport and storage sites.'},
     capacity: {kind:'quant', path:'gccsi.capacity_mtpa', unit:'mtpa',
-      title:'Capture capacity',
-      none:['No operating capture capacity', 'The report lists no operating capture capacity in this country.'],
-      source:'GCCSI Global Status of CCS ' + ED.facilities + ' — CO₂ capture capacity of operating facilities in millions of tonnes per year (Mtpa), added up from the report’s full list. Capacity is the nameplate design rate, not what was actually captured.'},
-    policy: {kind:'cat-key', path:'gccsi.policy_status', map:POL,
-      title:'National CCS policy',
-      source:'GCCSI Global Status of CCS ' + ED.policy + ' — status of each country’s national carbon-management strategy or CCS roadmap. Europe only.' + (ED.policy === ED.facilities ? '' : ' This is the latest edition with that review; the ' + ED.facilities + ' report does not repeat it.')},
-    storageclass: {kind:'cat-count', fields:['storage.dedicated','storage.associated','storage.eor'],
+      title:'Annual operating capture capacity', shade:'higher annual capture capacity',
+      missing:function(d){ return get(d,'gccsi.operating') > 0 ? 'unpublished' : 'zero'; },
+      text:{zero:['None recorded', 'The report lists no operating facility in this country.'],
+            unpublished:['No capture capacity published', 'Facilities operate here, but the report gives no capture capacity for them. Some only transport or store CO₂.']},
+      source:'Global CCS Institute, Global Status of CCS ' + ED.facilities + '. Design capacity of operating facilities. Actual annual capture may be lower.'},
+    policy: {kind:'category', path:'gccsi.policy_status', map:POL,
+      title:'National CCS policy status', 
+      missing:function(d){ return d && d.region === 'Europe' ? 'unpublished' : 'outside'; },
+      text:{unpublished:['No status published', 'The review gives no status for this European country.'],
+            outside:['Outside the review', 'The review covers European countries only.']},
+      source:'Global CCS Institute, Global Status of CCS ' + ED.policy + '.' + (ED.policy === ED.facilities ? '' : ' This is the latest edition containing that review.')},
+    register: {kind:'quant', path:'register.cumulative_mt', unit:'mt',
+      title:'CO₂ stored by country', shade:'more CO₂ stored since ' + LONDON.start,
+      missing:function(){ return 'unpublished'; },
+      text:{unpublished:['No project in the register', 'The register contains no storage project in this country. This does not establish that no CO₂ has been stored.']},
+      source:'London Register of Subsurface CO₂ Storage, ' + LONDON.edition + ' edition. Cumulative storage from ' + LONDON.start + ' to ' + LONDON.end + ' across ' + N_REGISTER + ' projects, including storage associated with enhanced oil recovery.'},
+    storageclass: {kind:'main', fields:['storage.dedicated','storage.associated','storage.eor'],
       keys:['dedicated','associated','eor'], map:CLS,
-      title:'Type of storage',
-      source:'Storage register (GCCSI project list × Imperial College London measurements) — each country is shaded by the storage type most of its projects use. Dots mark individual projects.'},
+      title:'Main storage type at selected sites',
+      missing:function(){ return 'outside'; },
+      text:{outside:['No site in this dataset', 'The earlier dataset contains no site in this country.']},
+      source:'Historical storage data for ' + N_SITES + ' selected sites. The dataset is incomplete and differs from the current London Register.'},
     stored: {kind:'quant', path:'storage.measured_total_mt', unit:'mt',
-      title:'CO₂ stored to date',
-      source:'Imperial College London, London Register of Subsurface CO₂ Storage — cumulative CO₂ actually measured as injected, in millions of tonnes. This is measured delivery, deliberately kept separate from the capacity and reported figures above.'}
+      title:'Cumulative storage at selected sites', shade:'more CO₂ stored at the selected sites',
+      missing:function(d){ return sites(d).length ? 'unpublished' : 'outside'; },
+      text:{unpublished:['No measured figure', 'The dataset names a site here but gives no measured quantity.'],
+            outside:['No site in this dataset', 'The earlier dataset contains no site in this country.']},
+      source:'Historical storage data for ' + N_SITES + ' selected sites, with reporting years that differ by site. This is not a worldwide total. Use CO₂ stored by country for current figures.'},
+    programmes: {kind:'quant', path:'funding.total_aud', unit:'aud',
+      title:'Announced government programme funding', shade:'larger announced programme funding',
+      missing:function(d){ return programmes(d).length ? 'unpublished' : 'outside'; },
+      text:{unpublished:['No published total', 'A programme is tracked, but no overall funding limit is published.'],
+            outside:['No programme tracked', 'CO2CRC does not track a funding programme in this country.']},
+      source:'Published government sources and Global CCS Institute reports, compiled by CO2CRC. Amounts are limits over the full life of each programme, including programmes open to other technologies.'},
+    drawdown: {kind:'quant', path:'funding.awarded_aud', unit:'aud',
+      title:'Publicly disclosed funding awards', shade:'larger disclosed awards',
+      missing:function(d){ return programmes(d).length ? 'unpublished' : 'inapplicable'; },
+      text:{unpublished:['No award information published', 'A programme is tracked, but no award total is available. The amount awarded is unknown.'],
+            inapplicable:['Not applicable', 'CO2CRC does not track a funding programme in this country.']},
+      source:'Published government sources and Global CCS Institute reports, compiled by CO2CRC. Awards are contracts or allocations and may not have been paid.'},
+    developments: {kind:'quant', path:'news.developments', unit:'count', one:'development', many:'developments',
+      title:'Developments recorded during the reporting period', shade:'more recorded developments',
+      missing:function(){ return 'zero'; },
+      text:{zero:['None recorded', 'No relevant development was identified in the sources monitored. This does not establish that there was no activity.']},
+      source:'CO2CRC monitoring, ' + PERIOD + '. One project can account for several developments.'},
+    publicnew: {kind:'quant', path:'news.public_aud', unit:'aud',
+      title:'Government funding announcements', shade:'larger amounts in government funding announcements',
+      missing:function(){ return 'unpublished'; },
+      text:{unpublished:['No amount recorded', 'No allocated, committed or paid amount was recorded for this country in the period.']},
+      source:'CO2CRC monitoring, ' + PERIOD + '. Amounts reported as allocated, committed or paid. These may also form part of a programme total.'},
+    privatenew: {kind:'quant', path:'news.private_aud', unit:'aud',
+      title:'Private investment and project cost announcements', shade:'larger amounts in private investment and project cost announcements',
+      missing:function(){ return 'unpublished'; },
+      text:{unpublished:['No amount recorded', 'No allocated, committed or paid amount was recorded for this country in the period.']},
+      source:'CO2CRC monitoring, ' + PERIOD + '. Some project costs include plant that is not CCS.'}
   };
 
+  function trim(v, places){ return v.toLocaleString('en-AU', {maximumFractionDigits: places}); }
   function fmtAud(v){
-    if(!v) return 'A$0';
+    if(!known(v)) return 'No published figure';
     var a = Math.abs(v);
-    if(a >= 1e9) return 'A$' + (v/1e9).toFixed(2) + 'bn';
-    if(a >= 1e6) return 'A$' + (v/1e6).toFixed(1) + 'm';
-    if(a >= 1e3) return 'A$' + Math.round(v/1e3) + 'k';
-    return 'A$' + Math.round(v);
+    if(a >= 999.95e6) return 'A$' + (v/1e9).toLocaleString('en-AU',{minimumFractionDigits:1,maximumFractionDigits:1}) + ' billion';
+    if(a >= 999.5e3) return 'A$' + (v/1e6).toLocaleString('en-AU',{minimumFractionDigits:1,maximumFractionDigits:1}) + ' million';
+    return 'A$' + Math.round(v).toLocaleString('en-AU');
+  }
+  // Small quantities keep their size instead of rounding to 0.0 Mt.
+  function fmtTonnes(v, rate){
+    if(!known(v)) return 'No published figure';
+    if(v !== 0 && Math.abs(v) < 0.1) return trim(v*1e6, 0) + ' tonnes' + (rate ? '/year' : '');
+    return trim(v, Math.abs(v) < 1 ? 2 : 1) + ' Mt' + (rate ? '/year' : '');
   }
   function fmtVal(v, mode){
     if(mode.unit === 'aud') return fmtAud(v);
-    if(mode.unit === 'mtpa') return (Math.round(v*10)/10) + ' Mtpa';
-    if(mode.unit === 'mt')   return (Math.round(v*10)/10) + ' Mt';
-    return String(Math.round(v));
+    if(mode.unit === 'mtpa') return fmtTonnes(v, true);
+    if(mode.unit === 'mt')   return fmtTonnes(v, false);
+    return Math.floor(v).toLocaleString('en-AU');
   }
   function bucket(v, max){
-    if(!v || !max) return -1;
-    return Math.min(SCALE.length-1, Math.max(0, Math.ceil((v/max)*(SCALE.length-1))-1));
+    return Math.min(SCALE.length-1, Math.max(0, Math.ceil((v/max)*SCALE.length)-1));
   }
   function esc(s){
     return String(s==null?'':s).replace(/[&<>"]/g, function(c){
@@ -2061,63 +2098,66 @@ def render(fresh, radar, stats, fx, fx_asof, build_dt, ref=None, sref=None,
     });
   }
 
+  // What one country shows for a measure: a value to shade, or a stated reason for none.
+  function reading(mode, d){
+    if(mode.kind === 'main'){
+      var counts = mode.fields.map(function(f){ var n = get(d, f); return known(n) ? n : 0; });
+      var top = Math.max.apply(null, counts);
+      if(top > 0){ var key = mode.keys[counts.indexOf(top)]; return {color:mode.map[key].color, text:mode.map[key].label}; }
+    } else {
+      var v = get(d, mode.path);
+      if(mode.kind === 'category' && v && mode.map[v]) return {color:mode.map[v].color, text:mode.map[v].label};
+      if(mode.kind === 'quant' && known(v) && v !== 0){
+        return {value:v, text:fmtVal(v, mode) + (mode.one ? ' ' + (v === 1 ? mode.one : mode.many) : '')};
+      }
+      if(mode.kind === 'quant' && v === 0 && mode.text.zero) return {state:'zero', text:mode.text.zero[0]};
+    }
+    var state = mode.missing(d);
+    return {state:state, text:mode.text[state][0]};
+  }
+
   function paint(modeKey){
     var mode = MODES[modeKey];
     if(!mode) return;
-    var legend = [], legendTitle = '';
+    var all = [].slice.call(map.querySelectorAll('.cshape')), used = {}, max = 0;
+    var readings = all.map(function(el){
+      var r = reading(mode, DATA[el.getAttribute('data-country')] || null);
+      if(r.value > max) max = r.value;
+      if(r.state) used[r.state] = true;
+      return r;
+    });
+    all.forEach(function(el, i){
+      var r = readings[i], name = el.getAttribute('data-country');
+      el.style.fill = r.state ? STATES[r.state].fill : (r.color || SCALE[bucket(r.value, max)]);
+      var t = el.querySelector('title');
+      if(t && name) t.textContent = name + ': ' + r.text;
+    });
 
+    var legend = [], note = '';
     if(mode.kind === 'quant'){
-      var max = 0;
-      shapes.forEach(function(el){
-        var v = get(DATA[el.getAttribute('data-country')] || {}, mode.path);
-        if(typeof v === 'number' && v > max) max = v;
-      });
-      shapes.forEach(function(el){
-        if(el.classList.contains('pin')) return;
-        var v = get(DATA[el.getAttribute('data-country')] || {}, mode.path);
-        var b = (typeof v === 'number') ? bucket(v, max) : -1;
-        el.style.fill = b < 0 ? '' : SCALE[b];
-      });
-      legendTitle = mode.title + ' per country' + (mode.unit==='aud' ? ' (Australian dollars)' : '');
-      legend.push(['#dfe6e9'].concat(mode.none || ['No data reported', 'The source gives no figure for this country — which is not the same as zero.']));
+      note = 'Darker shading indicates ' + mode.shade + ' among the countries included in this dataset.';
+      var before = null;
       for(var i=0;i<SCALE.length;i++){
-        legend.push([SCALE[i], 'up to ' + fmtVal(max*((i+1)/SCALE.length), mode), '']);
+        var label = 'Up to ' + fmtVal(max*(i+1)/SCALE.length, mode);
+        if(label !== before && label !== 'Up to 0') legend.push([SCALE[i], label, '']);
+        before = label;
       }
-    } else if(mode.kind === 'cat-key'){
-      shapes.forEach(function(el){
-        if(el.classList.contains('pin')) return;
-        var v = get(DATA[el.getAttribute('data-country')] || {}, mode.path);
-        var m = v && mode.map[v];
-        el.style.fill = m ? m.color : '';
-      });
-      legendTitle = 'National CCS strategy status';
-      for(var k in mode.map){ legend.push([mode.map[k].color, mode.map[k].label, mode.map[k].def]); }
-      legend.push(['#dfe6e9', 'Not assessed', 'This country was not covered by the source’s policy review.']);
     } else {
-      shapes.forEach(function(el){
-        if(el.classList.contains('pin')) return;
-        var d = DATA[el.getAttribute('data-country')] || {};
-        var counts = mode.fields.map(function(f){ return get(d, f) || 0; });
-        var total = counts.reduce(function(a,b){ return a+b; }, 0);
-        if(!total){ el.style.fill = ''; return; }
-        var key = mode.keys[counts.indexOf(Math.max.apply(null, counts))];
-        el.style.fill = mode.map[key].color;
-      });
-      legendTitle = 'Storage type used by most of the country’s projects';
-      mode.keys.forEach(function(k){ legend.push([mode.map[k].color, mode.map[k].label, mode.map[k].def]); });
-      legend.push(['#dfe6e9', 'No storage projects on the register', 'No project in this country appears in the storage register.']);
+      Object.keys(mode.map).forEach(function(k){ legend.push([mode.map[k].color, mode.map[k].label, mode.map[k].def]); });
     }
-
+    ['zero','unpublished','outside','inapplicable'].forEach(function(k){
+      if(used[k]) legend.push([STATES[k].css].concat(mode.text[k]));
+    });
     var leg = document.querySelector('.maplegend');
     if(leg){
-      leg.innerHTML = (legendTitle ? '<span class="leg-title">'+esc(legendTitle)+'</span>' : '') +
-        legend.map(function(row){
-        return '<span><span class="sw" style="background:'+row[0]+'"></span><span><b>'+esc(row[1])+'</b>'+
-               (row[2] ? ' — ' + esc(row[2]) : '') + '</span></span>';
+      leg.innerHTML = '<span class="leg-title">'+esc(mode.title)+'</span>' + (note ? '<span>'+esc(note)+'</span>' : '') +
+        legend.map(function(r){
+        return '<span><span class="sw" style="background:'+r[0]+'"></span><span><b>'+esc(r[1])+'</b>'+
+               (r[2] ? '. ' + esc(r[2]) : '') + '</span></span>';
       }).join('');
     }
     var src = document.querySelector('.mapsource');
-    if(src) src.textContent = 'Showing: ' + mode.title + '. ' + mode.source;
+    if(src) src.textContent = 'Source: ' + mode.source;
   }
 
   // Marks a figure the latest report does not give, so an older one is shown.
@@ -2128,82 +2168,79 @@ def render(fresh, radar, stats, fx, fx_asof, build_dt, ref=None, sref=None,
   function row(label, value){
     return '<div class="cc-row"><span>'+esc(label)+'</span><b>'+esc(value)+'</b></div>';
   }
+  function none(text){ return '<div class="cc-none">'+esc(text)+'</div>'; }
+  function part(title, body){ return '<div class="cc-sec"><div class="cc-hd">'+esc(title)+'</div>'+body+'</div>'; }
 
   function showCountry(name, isPinned){
     var d = DATA[name];
     if(!d || !card) return;
     var h = isPinned
-      ? '<div class="cc-pinbar"><span>Pinned — scroll for detail</span>'
-        + '<button type="button" class="cc-unpin" aria-label="Unpin country">×</button></div>'
+      ? '<div class="cc-pinbar"><span>Selected. Scroll for details</span>'
+        + '<button type="button" class="cc-unpin" aria-label="Return to the worldwide summary">×</button></div>'
       : '';
     h += '<div class="cc-name">'+esc(d.name)+'</div><div class="cc-region">'+esc(d.region)+'</div>';
-    var n = d.news || {}, g = d.gccsi || {}, s = d.storage || {};
+    var n = d.news || {}, g = d.gccsi || {}, s = d.storage || {}, f = d.funding || {}, r = d.register || {};
 
-    h += '<div class="cc-sec"><div class="cc-hd">CO2CRC news tracking</div>';
-    if(n.developments){
-      h += row('Tracked developments', n.developments);
-      h += row('New public money', fmtAud(n.public_aud||0));
-      h += row('New private money', fmtAud(n.private_aud||0));
-    } else { h += '<div class="cc-none">No developments in this window.</div>'; }
-    h += '</div>';
+    var b = '';
+    if(known(g.operating))      b += row('Operating CCS facilities', g.operating);
+    if(known(g.construction))   b += row('Facilities under construction', g.construction);
+    if(known(g.pipeline))       b += row('Facilities in development' + older(ED.development), g.pipeline);
+    if(known(g.capacity_mtpa))  b += row('Annual operating capture capacity', fmtTonnes(g.capacity_mtpa, true));
+    else if(g.operating > 0)    b += row('Annual operating capture capacity', 'Not published');
+    if(g.policy_status && POL[g.policy_status]) b += row('National CCS policy status' + older(ED.policy), POL[g.policy_status].label);
+    if(g.carbon_price)          b += row('Carbon price or incentive' + older(ED.price), g.carbon_price);
+    h += part('Global CCS Institute, ' + ED.facilities, b || none('No operating or construction-stage facility listed.'));
 
-    var f = d.funding || {};
-    var progs = f.programmes || [];
-    if(progs.length){
-      h += '<div class="cc-sec"><div class="cc-hd">Government funding programmes</div>';
-      h += row('Total committed', fmtAud(f.total_aud||0));
-      if(f.awarded_aud) h += row('Awarded to date', fmtAud(f.awarded_aud));
-      progs.forEach(function(p){
-        var meta = [];
-        if(p.period_years) meta.push('over ' + p.period_years + ' years');
-        if(p.annual_aud) meta.push('~' + fmtAud(p.annual_aud) + '/yr average');
-        if(p.scope === 'ccs-eligible') meta.push('CCS is one eligible use, not the whole pot');
-        var drawn = p.awarded_pct != null
-          ? fmtAud(p.awarded_aud) + ' awarded so far (' + p.awarded_pct + '%)'
-          : 'no drawdown figure published';
-        // An uncapped per-tonne credit has no headline total; rendering it as
-        // A$0 would read as "no support", the opposite of the truth.
-        var size = p.amount == null
-          ? 'Uncapped per-tonne credit — no fixed total'
-          : fmtAud(p.amount_aud);
-        h += '<div class="cc-proj"><div class="cc-proj-n">'+esc(p.programme)+'</div>'+
-             '<div class="cc-proj-m">'+esc(size)+
-             (meta.length ? ' · ' + esc(meta.join(' · ')) : '')+
-             (p.amount == null ? '' : '<br>'+esc(drawn))+'</div></div>';
+    b = '';
+    if(r.projects){
+      b += row('CO₂ stored, ' + LONDON.start + '–' + LONDON.end, fmtTonnes(r.cumulative_mt));
+      b += row('Projects in the register', r.projects);
+      r.names.slice(0, 5).forEach(function(x){
+        b += '<div class="cc-proj"><div class="cc-proj-n">'+esc(x[0])+'</div><div class="cc-proj-m">'+esc(fmtTonnes(x[1]))+'</div></div>';
       });
-      h += '</div>';
+      if(r.names.length > 5) b += '<div class="cc-proj-m">and ' + (r.names.length - 5) + ' more</div>';
     }
+    h += part('CO₂ storage, London Register ' + LONDON.edition, b || none('The register contains no project in this country.'));
 
-    var hasG = (g.operating!=null)||(g.construction!=null)||(g.pipeline!=null)||(g.capacity_mtpa!=null)||g.policy_status||g.carbon_price;
-    h += '<div class="cc-sec"><div class="cc-hd">GCCSI Global Status '+esc(ED.facilities)+'</div>';
-    if(hasG){
-      if(g.operating!=null)      h += row('Facilities operating', g.operating);
-      if(g.construction!=null)   h += row('Under construction', g.construction);
-      if(g.pipeline!=null)       h += row('In development' + older(ED.development), g.pipeline);
-      if(g.capacity_mtpa!=null)  h += row('Capture capacity', (Math.round(g.capacity_mtpa*100)/100) + ' Mtpa');
-      if(g.policy_status && POL[g.policy_status]) h += row('National strategy' + older(ED.policy), POL[g.policy_status].label);
-      if(g.carbon_price)         h += row('Carbon price / incentive' + older(ED.price), g.carbon_price);
-    } else { h += '<div class="cc-none">No facilities listed for this country.</div>'; }
-    h += '</div>';
-
-    var projs = s.projects || [];
-    h += '<div class="cc-sec"><div class="cc-hd">CO₂ storage projects</div>';
-    if(projs.length){
-      if(s.measured_total_mt) h += row('Measured stored (Imperial)', s.measured_total_mt + ' Mt');
-      if(s.reported_total_mt) h += row('Reported stored (GCCSI)', s.reported_total_mt + ' Mt');
-      projs.forEach(function(p){
-        var meta = CLS[p['class']] ? CLS[p['class']].label : p['class'];
-        if(p.start_year) meta += ' · since ' + p.start_year;
-        var t = [];
-        if(p.measured_mt!=null) t.push('Imperial measured ' + p.measured_mt + ' Mt');
-        if(p.reported_mt!=null) t.push('GCCSI reported ' + p.reported_mt + ' Mt');
-        h += '<div class="cc-proj"><div class="cc-proj-n">'+esc(p.name)+'</div>'+
-             '<div class="cc-proj-m">'+esc(meta)+(t.length ? '<br>'+esc(t.join(' · ')) : '')+'</div></div>';
+    b = '';
+    if(programmes(d).length){
+      b += row('Announced programme funding', fmtAud(f.total_aud));
+      b += row('Publicly disclosed awards', known(f.awarded_aud) ? fmtAud(f.awarded_aud) : 'Not published');
+      programmes(d).forEach(function(p){
+        var size = !known(p.amount_aud) ? 'No published overall limit'
+          : 'Up to ' + fmtAud(p.amount_aud) + (p.period_years ? ' over ' + p.period_years + ' years' : '');
+        b += '<div class="cc-proj"><div class="cc-proj-n">'+esc(p.programme)+'</div><div class="cc-proj-m">'+esc(size)
+          + (p.scope === 'ccs-eligible' ? '. Open to several technologies; the CCS share is unknown' : '')
+          + '<br>' + esc(known(p.awarded_aud) ? 'Awards disclosed: ' + fmtAud(p.awarded_aud) : 'No award information published')
+          + '</div></div>';
       });
-    } else { h += '<div class="cc-none">No project on the storage register.</div>'; }
-    h += '</div>';
+    }
+    h += part('Government funding programmes', b || none('CO2CRC does not track a programme in this country.'));
+
+    b = '';
+    if(known(n.developments) && n.developments > 0){
+      b += row('Developments recorded', n.developments);
+      b += row('Government funding announcements', known(n.public_aud) ? fmtAud(n.public_aud) : 'No amount recorded');
+      b += row('Private investment and project costs', known(n.private_aud) ? fmtAud(n.private_aud) : 'No amount recorded');
+    }
+    h += part('CO2CRC monitoring, ' + PERIOD, b || none('No relevant development was identified in the sources monitored.'));
+
+    var projs = sites(d);
+    if(projs.length){
+      b = none('Earlier, incomplete dataset. Reporting years differ by site.');
+      projs.forEach(function(p){
+        var meta = CLS[p['class']] ? CLS[p['class']].label : 'Type not stated';
+        if(p.start_year) meta += ', since ' + p.start_year;
+        var t = [];
+        if(known(p.measured_mt)) t.push('Measured: ' + fmtTonnes(p.measured_mt) + (p.measured_asof ? ' to ' + p.measured_asof : ''));
+        if(known(p.reported_mt)) t.push('Operator-reported: ' + fmtTonnes(p.reported_mt) + (p.reported_asof ? ' to ' + p.reported_asof : ''));
+        b += '<div class="cc-proj"><div class="cc-proj-n">'+esc(p.name.split(' -> ').join(' to '))+'</div>'+
+             '<div class="cc-proj-m">'+esc(meta)+'<br>'+esc(t.length ? t.join('. ') : 'No quantity published')+'</div></div>';
+      });
+      h += part('Selected historical storage sites', b);
+    }
     if(!isPinned){
-      h += '<div class="cc-hint">Click a country to keep this open and scroll it.</div>';
+      h += '<div class="cc-hint">Select the country to keep this summary open.</div>';
     }
     card.innerHTML = h;
     card.classList.toggle('pinned', !!isPinned);
@@ -2216,12 +2253,14 @@ def render(fresh, radar, stats, fx, fx_asof, build_dt, ref=None, sref=None,
   function unpin(){
     pinnedCountry = null;
     if(card){ card.innerHTML = defaultCard; card.classList.remove('pinned'); }
+    if(select) select.value = '';
     map.querySelectorAll('.hot').forEach(function(e){ e.classList.remove('hot'); });
   }
 
   function pin(name){
     if(!DATA[name]) return;
     pinnedCountry = name;
+    if(select) select.value = name;
     showCountry(name, true);
     map.querySelectorAll('.hot').forEach(function(e){ e.classList.remove('hot'); });
     map.querySelectorAll('[data-country]').forEach(function(e){
@@ -2256,15 +2295,25 @@ def render(fresh, radar, stats, fx, fx_asof, build_dt, ref=None, sref=None,
     });
   }
 
-  host.addEventListener('click', function(e){
-    var b = e.target.closest('.pill'); if(!b) return;
-    [].slice.call(host.querySelectorAll('.pill')).forEach(function(p){ p.classList.remove('active'); });
-    b.classList.add('active');
+  // The list gives keyboard and screen-reader users the same country details as the map.
+  if(select){
+    Object.keys(DATA).sort().forEach(function(name){ select.add(new Option(name, name)); });
+    select.addEventListener('change', function(){ if(select.value) pin(select.value); else unpin(); });
+  }
+
+  function choose(b){
+    [].slice.call(host.querySelectorAll('.pill')).forEach(function(p){
+      p.classList.toggle('active', p === b);
+      p.setAttribute('aria-pressed', p === b ? 'true' : 'false');
+    });
     paint(b.getAttribute('data-mode'));
+  }
+  host.addEventListener('click', function(e){
+    var b = e.target.closest('.pill'); if(b) choose(b);
   });
 
   var first = host.querySelector('[data-mode="operating"]') || host.querySelector('.pill');
-  if(first){ first.classList.add('active'); paint(first.getAttribute('data-mode')); }
+  if(first) choose(first);
 })();
 </script>""")
     A('</div>')
@@ -2394,6 +2443,10 @@ h3{font-size:14px;margin:0 0 10px;color:var(--mut);text-transform:uppercase;lett
 .leg-title{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);margin-bottom:2px}
 .maplegend span{display:flex;align-items:flex-start}
 .maplegend .sw{width:14px;height:14px;min-width:14px;border-radius:3px;display:inline-block;margin-right:7px;margin-top:2px}
+.mapselect{display:inline-block;font-size:12px;font-weight:700;color:var(--mut);margin:0 0 12px}
+.mapselect select{margin-left:6px;padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:#fff;font:inherit;font-weight:400}
+.mapnotes{font-size:13px;color:var(--mut);margin:8px 0 18px}
+.mapnotes summary{cursor:pointer;font-weight:700}
 .mapsource{color:var(--mut);font-size:11.5px;font-style:italic;margin:8px 0 0;max-width:80ch}
 .warnnote{border-left:3px solid #d9a441;background:#fdf8ee;padding:8px 11px;border-radius:0 6px 6px 0;font-style:normal;color:#7a5a1e}
 .regionroll{margin-top:16px}
@@ -2427,7 +2480,7 @@ def main():
     fprog = load_funding_programmes()
     build_dt = os.environ.get("BUILD_DATE") or date.today().isoformat()
     body = render(fresh, radar, stats, fx, fx_asof, build_dt, ref, sref,
-                  ref_countries, plocs, fprog, gccsi_baseline)
+                  ref_countries, plocs, fprog, gccsi_baseline, load_london_register())
     body = upgrade_body(body, fresh, build_dt)
     # `body` is: <title>…<style>…</style> + <div class="wrap">…</div>. Split the head
     # material from the body content at the wrap div to assemble a valid document.

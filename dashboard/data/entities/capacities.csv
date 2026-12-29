@@ -1,5 +1,5 @@
 project_id,component_id,capacity_basis,nameplate_mtpa,actual_annual_mt,capacity_status,source_date,lifecycle_stage,source_url,confidence,additive_key
-au-moomba-ccs,au-moomba-ccs-storage-site,storage_injection_capacity,1.7,1.7,reported current,2026-05-24,operating,https://www.santos.com/news/moomba-ccs-project-stores-two-million-tonnes-of-co2/,high,au-moomba-ccs-storage-site|storage_injection_capacity|2026-05-24
+au-moomba-ccs,au-moomba-ccs-storage-site,storage_injection_capacity,1.7,,"design capacity, up to; depends on CO2e availability",2026-05-24,operating,https://www.santos.com/moombaccs/,high,au-moomba-ccs-storage-site|storage_injection_capacity|2026-05-24
 au-cliff-head-ccs,au-cliff-head-ccs-storage-site,storage_injection_capacity,1.0,,reported proposed,2026-05-25,FEED,,medium,au-cliff-head-ccs-storage-site|storage_injection_capacity|2026-05-25
 au-gorgon-ccs,au-gorgon-ccs-storage-site,storage_injection_capacity,4.0,,nameplate,2026-07-28,operating,,high,au-gorgon-ccs-storage-site|storage_injection_capacity|2026-07-28
 au-carbonnet,au-carbonnet-storage-site,storage_injection_capacity,6.0,,reported proposed,2025-07-01,FEED,,medium,au-carbonnet-storage-site|storage_injection_capacity|2025-07-01

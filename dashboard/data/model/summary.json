@@ -16,6 +16,18 @@
   "funding": {
     "ccs_specific_reported_programme_total_aud": 127686053600,
     "ccs_eligible_reported_programme_total_aud": 16908100000,
+    "programmes_tracked": 15,
+    "programmes_by_scope": {
+      "ccs-specific": 11,
+      "ccs-eligible": 4
+    },
+    "programmes_without_published_total": [
+      {
+        "geography": "United States",
+        "programme": "45Q tax credit",
+        "scope": "ccs-specific"
+      }
+    ],
     "published_awards_lower_bound_aud": 12413553600,
     "published_awards_reporting_programmes": 5,
     "missing_drawdown_programmes": 10,
@@ -27,6 +39,110 @@
     "committed": 16348096711,
     "spent": 272158000
   },
+  "funding_event_by_region_and_category": [
+    {
+      "region": "Americas",
+      "category": "cancelled_project_capex",
+      "records": 1,
+      "reported_value_aud": 6885000000
+    },
+    {
+      "region": "Americas",
+      "category": "ccs_public_funding_event",
+      "records": 5,
+      "reported_value_aud": 6724685000
+    },
+    {
+      "region": "Americas",
+      "category": "private_investment",
+      "records": 5,
+      "reported_value_aud": 261477000
+    },
+    {
+      "region": "Americas",
+      "category": "project_capex",
+      "records": 2,
+      "reported_value_aud": 21081000000
+    },
+    {
+      "region": "Americas",
+      "category": "withdrawn_or_redirected_public_funding",
+      "records": 1,
+      "reported_value_aud": 283050000
+    },
+    {
+      "region": "Asia-Pacific",
+      "category": "ccs_public_funding_event",
+      "records": 5,
+      "reported_value_aud": 3828200000
+    },
+    {
+      "region": "Asia-Pacific",
+      "category": "private_investment",
+      "records": 2,
+      "reported_value_aud": 47400000
+    },
+    {
+      "region": "Asia-Pacific",
+      "category": "project_capex",
+      "records": 8,
+      "reported_value_aud": 11559379800
+    },
+    {
+      "region": "EU bloc",
+      "category": "ccs_public_funding_event",
+      "records": 2,
+      "reported_value_aud": 1660000000
+    },
+    {
+      "region": "EU bloc",
+      "category": "private_investment",
+      "records": 1,
+      "reported_value_aud": 199200000
+    },
+    {
+      "region": "Europe",
+      "category": "ccs_public_funding_event",
+      "records": 13,
+      "reported_value_aud": 14303240300
+    },
+    {
+      "region": "Europe",
+      "category": "private_investment",
+      "records": 2,
+      "reported_value_aud": 1004880000
+    },
+    {
+      "region": "Europe",
+      "category": "project_capex",
+      "records": 1,
+      "reported_value_aud": 390000000
+    },
+    {
+      "region": "Europe",
+      "category": "withdrawn_or_redirected_public_funding",
+      "records": 1,
+      "reported_value_aud": 390000000
+    },
+    {
+      "region": "Global / unallocated",
+      "category": "ccs_public_funding_event",
+      "records": 3,
+      "reported_value_aud": 373253911
+    },
+    {
+      "region": "Global / unallocated",
+      "category": "private_investment",
+      "records": 4,
+      "reported_value_aud": 76591000
+    },
+    {
+      "region": "Middle East & Africa",
+      "category": "private_investment",
+      "records": 1,
+      "reported_value_aud": 108630000
+    }
+  ],
   "status_weighted_reported_value_aud": 39417765736,
   "status_weight_assumptions": {
     "announced": 0.25,
@@ -40,90 +156,117 @@
     {
       "capacity_basis": "capture_capacity",
       "lifecycle_stage": "FEED",
-      "nameplate_mtpa": 1.685
+      "nameplate_mtpa": 1.685,
+      "contributing_entries": 3,
+      "entries_without_capacity": 0
     },
     {
       "capacity_basis": "capture_capacity",
       "lifecycle_stage": "FID/financial close",
-      "nameplate_mtpa": 0.07
+      "nameplate_mtpa": 0.07,
+      "contributing_entries": 1,
+      "entries_without_capacity": 0
     },
     {
       "capacity_basis": "capture_capacity",
       "lifecycle_stage": "construction",
-      "nameplate_mtpa": 8.78
+      "nameplate_mtpa": 8.78,
+      "contributing_entries": 7,
+      "entries_without_capacity": 0
     },
     {
       "capacity_basis": "capture_capacity",
       "lifecycle_stage": "feasibility",
-      "nameplate_mtpa": 16.0
+      "nameplate_mtpa": 16.0,
+      "contributing_entries": 1,
+      "entries_without_capacity": 0
     },
     {
       "capacity_basis": "capture_capacity",
       "lifecycle_stage": "in development (pre-FID)",
-      "nameplate_mtpa": 1.25
+      "nameplate_mtpa": 1.25,
+      "contributing_entries": 1,
+      "entries_without_capacity": 0
     },
     {
       "capacity_basis": "capture_capacity",
       "lifecycle_stage": "operating",
-      "nameplate_mtpa": 0.422
+      "nameplate_mtpa": 0.422,
+      "contributing_entries": 2,
+      "entries_without_capacity": 0
     },
     {
       "capacity_basis": "capture_capacity",
       "lifecycle_stage": "permit application",
-      "nameplate_mtpa": 8.9
+      "nameplate_mtpa": 8.9,
+      "contributing_entries": 2,
+      "entries_without_capacity": 0
     },
     {
       "capacity_basis": "capture_capacity",
       "lifecycle_stage": "suspended",
-      "nameplate_mtpa": 1.0
-    },
-    {
-      "capacity_basis": "policy_target_capacity",
-      "lifecycle_stage": "operating",
-      "nameplate_mtpa": 50.0
+      "nameplate_mtpa": 1.0,
+      "contributing_entries": 1,
+      "entries_without_capacity": 0
     },
     {
       "capacity_basis": "storage_injection_capacity",
       "lifecycle_stage": "FEED",
-      "nameplate_mtpa": 7.0
+      "nameplate_mtpa": 7.0,
+      "contributing_entries": 2,
+      "entries_without_capacity": 0
     },
     {
       "capacity_basis": "storage_injection_capacity",
       "lifecycle_stage": "commissioning",
-      "nameplate_mtpa": 1.46
+      "nameplate_mtpa": 1.46,
+      "contributing_entries": 1,
+      "entries_without_capacity": 0
     },
     {
       "capacity_basis": "storage_injection_capacity",
       "lifecycle_stage": "construction",
-      "nameplate_mtpa": 23.0
+      "nameplate_mtpa": 23.0,
+      "contributing_entries": 1,
+      "entries_without_capacity": 0
     },
     {
       "capacity_basis": "storage_injection_capacity",
       "lifecycle_stage": "feasibility",
-      "nameplate_mtpa": 3.0
+      "nameplate_mtpa": 3.0,
+      "contributing_entries": 1,
+      "entries_without_capacity": 0
     },
     {
       "capacity_basis": "storage_injection_capacity",
       "lifecycle_stage": "operating",
-      "nameplate_mtpa": 6.46
+      "nameplate_mtpa": 6.46,
+      "contributing_entries": 4,
+      "entries_without_capacity": 0
     },
     {
       "capacity_basis": "storage_injection_capacity",
       "lifecycle_stage": "permitted",
-      "nameplate_mtpa": 23.0
+      "nameplate_mtpa": 23.0,
+      "contributing_entries": 2,
+      "entries_without_capacity": 0
     },
     {
       "capacity_basis": "utilisation_capacity",
       "lifecycle_stage": "operating",
-      "nameplate_mtpa": 0.0025
+      "nameplate_mtpa": 0.0025,
+      "contributing_entries": 1,
+      "entries_without_capacity": 0
     }
   ],
-  "actual_annual_by_basis": {
-    "storage_injection_capacity": 1.7,
-    "capture_capacity": 0.0,
-    "utilisation_capacity": 0.0,
-    "policy_target_capacity": 0.0
-  },
+  "policy_targets": [
+    {
+      "project_id": "eu-nzia-2030",
+      "name": "EU NZIA Article 23 injection target",
+      "country": "European Union",
+      "target_mtpa": 50.0
+    }
+  ],
   "deployment_stage_signals": {
     "advancing": 10,
     "construction": 1,
@@ -135,12 +278,65 @@
   "australia": {
     "operating_storage_injection_nameplate_mtpa": 5.7,
     "construction_or_fid_capacity_mtpa_by_basis": {
-      "storage_injection_capacity": 0,
-      "utilisation_capacity": 0
+      "storage_injection_capacity": null,
+      "utilisation_capacity": null
     },
-    "actual_annual_storage_mt_known_subset": 1.7,
-    "actual_coverage_note": "Moomba disclosed annualised value only; missing Gorgon actual is not treated as zero.",
-    "projects_advancing_stage_in_observed_event_history": 1,
+    "facility_performance": [
+      {
+        "project_id": "au-moomba-ccs",
+        "measure": "cumulative_injection",
+        "value": "2",
+        "unit": "Mt CO2e",
+        "qualifier": "more than",
+        "period_start": "2024-09",
+        "period_end": "2026-04-30",
+        "period_label": "September 2024 to 30 April 2026",
+        "basis": "operator-reported",
+        "source_name": "Santos",
+        "source_type": "Operator disclosure",
+        "source_date": "2026-05-20",
+        "source_url": "https://www.santos.com/moombaccs/",
+        "retrieved": "2026-12-29",
+        "note": "Milestone release dated 20 May 2026; the period is stated in footnote 1 of the project page. Reported in CO2e, not CO2.",
+        "name": "Moomba CCS"
+      },
+      {
+        "project_id": "au-moomba-ccs",
+        "measure": "annual_injection",
+        "value": "1",
+        "unit": "Mt CO2e",
+        "qualifier": "approximately",
+        "period_start": "2024-07-01",
+        "period_end": "2025-06-30",
+        "period_label": "2024\u201325 reporting year (operating from September 2024)",
+        "basis": "operator-reported",
+        "source_name": "Santos",
+        "source_type": "Operator disclosure",
+        "source_date": "2026-05-20",
+        "source_url": "https://www.santos.com/news/moomba-ccs-project-achieves-historic-emissions-reduction-milestone/",
+        "retrieved": "2026-12-29",
+        "note": "Part-year figure: injection began in September 2024. Not annualised here.",
+        "name": "Moomba CCS"
+      },
+      {
+        "project_id": "au-gorgon-ccs",
+        "measure": "cumulative_injection",
+        "value": "12",
+        "unit": "Mt CO2",
+        "qualifier": "more than",
+        "period_start": "2019-08",
+        "period_end": "2026-03",
+        "period_label": "August 2019 to March 2026",
+        "basis": "operator-reported",
+        "source_name": "Chevron Australia",
+        "source_type": "Operator disclosure",
+        "source_date": "2026-12-29",
+        "source_url": "https://australia.chevron.com/what-we-do/gorgon-project/carbon-capture-and-storage",
+        "retrieved": "2026-12-29",
+        "note": "The page is undated; source_date is the date it was read.",
+        "name": "Gorgon CCS"
+      }
+    ],
     "public_support_awarded": "not published in the five programme drawdown fields; not zero",
     "policy_support": "Safeguard Mechanism crediting and federal/state storage title, environment and sea-dumping frameworks",
     "emissions_scale_comparison": "omitted \u2014 no defensible like-for-like industrial-emissions denominator in the local baselines"
@@ -154,7 +350,7 @@
   },
   "coverage": {
     "as_of": "2026-12-29",
-    "generated_at": "2026-12-29T19:06:19.785675+11:00",
+    "generated_at": "2026-12-29T23:01:34.896449+11:00",
     "status": "collection impaired",
     "latest_fact_date": "2026-12-29",
     "calendar_days_since_latest_facts": 0,
@@ -5534,21 +5730,33 @@
       "year_end": 2024,
       "cumulative_all_storage_mt": 384.597621,
       "latest_annual_all_storage_mt": 33.218509,
+      "latest_annual_projects_with_value": 22,
+      "latest_annual_projects_recorded_zero": 0,
+      "latest_annual_projects_missing": 24,
       "by_storage_class": {
         "dedicated": {
           "projects": 14,
           "cumulative_mt": 54.391728,
-          "latest_annual_mt": 2.708927
+          "latest_annual_mt": 2.708927,
+          "latest_annual_projects_with_value": 8,
+          "latest_annual_projects_recorded_zero": 0,
+          "latest_annual_projects_missing": 6
         },
         "associated": {
           "projects": 1,
           "cumulative_mt": 3.69,
-          "latest_annual_mt": 0.61
+          "latest_annual_mt": 0.61,
+          "latest_annual_projects_with_value": 1,
+          "latest_annual_projects_recorded_zero": 0,
+          "latest_annual_projects_missing": 0
         },
         "eor": {
           "projects": 31,
           "cumulative_mt": 326.515893,
-          "latest_annual_mt": 29.899582
+          "latest_annual_mt": 29.899582,
+          "latest_annual_projects_with_value": 13,
+          "latest_annual_projects_recorded_zero": 0,
+          "latest_annual_projects_missing": 18
         }
       }
     }

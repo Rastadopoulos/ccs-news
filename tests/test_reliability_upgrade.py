@@ -48,9 +48,11 @@ def test_capacity_is_basis_specific_and_article_duplicates_cannot_add():
 
 def test_capacity_table_uses_plain_language():
     html = (ROOT / "dashboard" / "index.html").read_text(encoding="utf-8")
-    assert "How much annual CO₂ capacity is represented at each stage of development?" in html
-    assert "Capture projects in construction could capture a combined <strong>8.78 million tonnes per year</strong>." in html
-    assert "Operating storage projects could inject a combined <strong>6.46 million tonnes per year</strong>." in html
+    assert "Selected projects only: design capacity by development stage. This is not a worldwide total." in html
+    row = re.search(r"<tr><td>Under construction</td>(.*?)</tr>", html).group(1)
+    assert "8.78 Mt/year" in row
+    row = re.search(r"<tr><td>Operating</td>(.*?)</tr>", html).group(1)
+    assert "6.46 Mt/year" in row
     assert "Nameplate Mtpa" not in html
 
 
@@ -168,12 +170,13 @@ def test_current_baseline_validation_rejects_stale_metadata():
 
 def test_storage_labels_distinguish_scope_measure_and_vintage():
     page = (ROOT / "dashboard" / "index.html").read_text()
-    for marker in ("384.6 Mt", "All-storage cumulative", "46 projects", "1996–2024",
-                   "reported / measured", "annual actual", "Dedicated cumulative",
-                   "Associated cumulative", "EOR cumulative"):
+    for marker in ("384.6 million tonnes", "Cumulative storage, 1996–2024", "46 projects",
+                   "annual storage figures for 22 projects", "averages derived from cumulative disclosures",
+                   "Dedicated geological storage", "Associated storage", "Enhanced oil recovery"):
         assert marker in page
-    assert "111.6 Mt map figure was an incomplete named-project subset" in page
-    assert "~123 Mt EOR figure was roughly 2020-vintage" in page
+    revisions = page[page.index('id="revisions"'):]
+    assert "111.6 million tonnes" in revisions and "from an incomplete dataset" in revisions
+    assert "About 123 million tonnes" in revisions and "used data to about 2020" in revisions
 
 
 def test_dashboard_links_resolve_and_file_is_self_contained():
@@ -215,8 +218,9 @@ def test_coverage_note_separates_holidays_from_real_gaps():
         {"date": "2026-12-25", "status": "collection impaired", "feeds": down, "facts_file_status": "missing"},
         {"date": "2026-12-29", "status": "partial coverage", "feeds": down, "facts_file_status": "reachable"},
     ]})
-    assert "No briefing was scheduled on 25 December 2026 (Christmas Day)." in note
-    assert "missing or unreadable for 29 December 2026 (RSS floor)." in note
+    assert "No briefing was scheduled for 25 December 2026" in note and "Christmas Day" in note
+    # News feeds run on holidays, so their failure that day is a real gap as well.
+    assert "Monitoring was incomplete on 25 and 29 December 2026, affecting the news feeds." in note
     assert "24 December" not in note
 
 

@@ -17,21 +17,33 @@
     "year_end": 2024,
     "cumulative_all_storage_mt": 384.597621,
     "latest_annual_all_storage_mt": 33.218509,
+    "latest_annual_projects_with_value": 22,
+    "latest_annual_projects_recorded_zero": 0,
+    "latest_annual_projects_missing": 24,
     "by_storage_class": {
       "dedicated": {
         "projects": 14,
         "cumulative_mt": 54.391728,
-        "latest_annual_mt": 2.708927
+        "latest_annual_mt": 2.708927,
+        "latest_annual_projects_with_value": 8,
+        "latest_annual_projects_recorded_zero": 0,
+        "latest_annual_projects_missing": 6
       },
       "associated": {
         "projects": 1,
         "cumulative_mt": 3.69,
-        "latest_annual_mt": 0.61
+        "latest_annual_mt": 0.61,
+        "latest_annual_projects_with_value": 1,
+        "latest_annual_projects_recorded_zero": 0,
+        "latest_annual_projects_missing": 0
       },
       "eor": {
         "projects": 31,
         "cumulative_mt": 326.515893,
-        "latest_annual_mt": 29.899582
+        "latest_annual_mt": 29.899582,
+        "latest_annual_projects_with_value": 13,
+        "latest_annual_projects_recorded_zero": 0,
+        "latest_annual_projects_missing": 18
       }
     }
   }

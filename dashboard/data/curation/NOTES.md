@@ -1,6 +1,6 @@
 # Curated datasets — what they are and how to read them
 
-The four CSVs in this folder are the **source of truth** for everything on the dashboard that is
+The CSVs in this folder are the **source of truth** for everything on the dashboard that is
 curated rather than extracted from the news corpus. The dashboard build reads them directly; there
 is no JSON copy to keep in sync.
 
@@ -28,14 +28,19 @@ down nothing.
   policy target and cumulative resource bases are incompatible unless explicitly compared.
 - The current London Register workbook is available and has been ingested. The 2025 edition contains
   46 projects and sums to 384.597621 Mt all-storage through 2024. The statement that raw Imperial data
-  is unavailable is obsolete. `storage-baseline.json` now serves only the visibly labelled legacy map
-  subset; it is not a headline total.
+  is unavailable is obsolete. `storage-baseline.json` now serves only the map's "selected historical
+  storage sites" (pins and two map measures), labelled as an earlier, incomplete dataset; national and
+  world totals on the map come from the register.
+- **Only 22 of the 46 London Register projects have a figure for 2024.** They sum to 33.218509 Mt. The
+  other 24 cells are blank in the workbook. Until 2026-12-29 the importer turned a missing latest year into 0.0;
+  it now leaves the cell blank, and `metadata.json` records both counts.
 - The authenticated IEA 2026 workbook is the primary companion baseline: 1,110 named project/component
   rows with announcements through February 2026. Exact curated aliases may map automatically; substring
   and same-country candidates stay in `baselines/iea/crosswalk-review.csv`. Never infer identities from
   country/stage/capacity alone. The 422-row explorer JSON is retained only as a fallback source.
-- GSR 2025 provides current global totals and a 47-row construction appendix, but not the full all-stage
-  country table. The country map therefore remains labelled GSR 2024.
+- GSR 2026 provides the global totals and complete operating and construction lists, which feed the map.
+  Projects in development and carbon prices are from GSR 2024 and national strategy status from GSR 2025,
+  each labelled with its year (see "GCCSI update" below).
 - Physical project geography controls additive regional totals. Organisation headquarters is not a
   substitute. EU-wide records occupy an explicit bloc bucket.
 - The A$12.41bn award figure is a lower bound across five reporting programmes; all blank drawdown fields
@@ -218,7 +223,10 @@ A facility is counted for its first-listed country.
 
 ## stage-changes.csv
 
-**All 24 rows reviewed on 2026-12-29. Nothing reads this file yet.** It is meant to replace the "advancing /
+**The dashboard reads this file, but uses only rows marked `reviewed`, and every row is still `draft`.**
+So no stage change from it is published yet. A person has to confirm a row and set `review_status` to
+`reviewed`; it then supplies the archive's "Project progress" label and can fill a key development card.
+It replaces the "advancing /
 slipping" headline, withdrawn on 2026-12-29 because the keyword matcher behind it counted targets,
 risks and unrelated wording as stage changes ("EU Commission" became commissioning).
 
@@ -279,3 +287,65 @@ risks and unrelated wording as stage changes ("EU Commission" became commissioni
   pending (government deadline January 2027). Do not read it as FID taken.
 - **Cliff Head**: Pilot Energy is in voluntary administration. The project is at risk, not cancelled, so
   the register stage is unchanged. Recheck.
+
+## Editorial files (added 2026-12-29)
+
+These hold wording written or checked by a person. The build never writes prose of its own: when no
+entry is valid for the build date it falls back to the recorded summary of the news item, or leaves the
+part out. The rules for the wording are in `dashboard/EDITORIAL_STYLE_GUIDE.md`.
+
+### edition-briefs.csv
+
+Reviewed text for "Key developments" and "Recent Australian developments".
+
+- `placement`: `key`, `australia` or `both`. `priority`: 1 is shown first.
+- `event_ids`: the news records behind the card, separated by `|`. The card appears only when one of them
+  was recorded in the current reporting period. `related_event_ids` are not repeated under "Also recorded".
+- `valid_from` / `valid_until`: a hard limit. An expired card cannot come back.
+- `why_it_matters` is shown as "CO2CRC analysis". Leave it blank when the evidence does not support one.
+
+### technology-briefs.csv
+
+Text for section 8. `maturity` and `uncertainty` are required so that a laboratory, modelling or pilot result cannot
+read as commercial performance. Entries stop showing after `valid_until`.
+
+### policy-milestones.csv
+
+One row per dated commitment. `classification` is `legally binding requirement`, `government target`,
+`adopted support measure`, `corporate milestone` or `commercial deadline`. When `relevant_date` passes, the
+page shows `status_after_date`, or "Date passed; outcome unconfirmed" if that is blank. It never assumes the
+milestone was met. The build prints a reminder for each passed date and for rows not reviewed for 90 days.
+
+Known gaps: California SB 614 (the state fire marshal's rules were published in July 2026, but the final text was
+not read; status is from the regulator's page and an advocacy group), and the EU emissions trading revision
+(press report only). Entries come from the news records plus checks of official pages, not from a survey of all CCS policy.
+
+### australia-policy.csv
+
+Short statements on Australian regulation, each with an official source. Recheck when the law or guidance changes.
+
+### facility-performance.csv
+
+Published injection by facility, with its unit, period and qualifier exactly as disclosed. **Actual
+performance belongs here and never in `entity-seed.csv`**; the build rejects a seed row with
+`actual_annual_mt` filled in. Do not convert CO2e to CO2 or add figures with different periods.
+
+### revisions.csv
+
+Published corrections, shown under "Revisions and corrections". Add a row whenever a figure or statement
+in an earlier edition changes for a reason other than new data.
+
+### Corrections made on 2026-12-29
+
+- **Moomba**: `actual_annual_mt` was 1.7, copied from the design capacity ("up to 1.7 million tonnes" a year,
+  depending on CO2e availability). Santos reports about 1 Mt CO2e for the 2024-25 reporting year. The value was removed
+  and the disclosed figures were put in `facility-performance.csv`. The old source link
+  (`https://www.santos.com/news/moomba-ccs-project-stores-two-million-tonnes-of-co2/`) was replaced
+  by `https://www.santos.com/moombaccs/`.
+- **Gorgon**: destination changed from "associated reinjection" to "dedicated storage", as the London Register
+  classifies it. Its 4.0 Mt/year is the GCCSI figure; no Chevron page stating it was found. The IEA lists 3.4 announced and
+  1.6 estimated, and the dashboard says so.
+- **Programme totals**: programmes with no published total are blank in the model, not 0. The
+  45Q tax credit is counted as one of 15 tracked programmes but not in the "11 programmes" total.
+- **Bonaparte** is still not in the project register. Its move to front-end engineering is published through
+  `edition-briefs.csv`.

@@ -1,7 +1,7 @@
 component_id,project_id,component_type,name,parent_hub_id,primary_country,co2_destination,lifecycle_stage
 au-moomba-ccs-storage-site,au-moomba-ccs,storage site,Moomba CCS,,Australia,dedicated storage,operating
 au-cliff-head-ccs-storage-site,au-cliff-head-ccs,storage site,Cliff Head CCS,,Australia,dedicated storage,FEED
-au-gorgon-ccs-storage-site,au-gorgon-ccs,storage site,Gorgon CCS,,Australia,associated reinjection,operating
+au-gorgon-ccs-storage-site,au-gorgon-ccs,storage site,Gorgon CCS,,Australia,dedicated storage,operating
 au-carbonnet-storage-site,au-carbonnet,storage site,CarbonNet,,Australia,dedicated storage,FEED
 ca-pathways-capture-facility,ca-pathways,capture facility,Pathways Alliance CCS network,,Canada,dedicated storage,feasibility
 ca-meadowbrook-storage-site,ca-meadowbrook,storage site,Meadowbrook Storage Hub,,Canada,dedicated storage,operating
