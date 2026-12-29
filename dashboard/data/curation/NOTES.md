@@ -306,6 +306,10 @@ Reviewed text for "Key developments" and "Recent Australian developments".
   was recorded in the current reporting period. `related_event_ids` are not repeated under "Also recorded".
 - `valid_from` / `valid_until`: a hard limit. An expired card cannot come back.
 - `why_it_matters` is shown as "CO2CRC analysis". Leave it blank when the evidence does not support one.
+- **UK clusters line (`uk-funding-redirect-2026-12`), reworded by the curator on 2026-12-30.** It said later
+  clusters "can no longer rely on new government capital", which was too absolute: the Treasury is reported to
+  be exploring loans or an equity stake for Acorn. Recheck when the alternative funding arrangements, expected
+  early in 2027, are published.
 
 ### technology-briefs.csv
 
