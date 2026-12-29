@@ -193,7 +193,7 @@ def main() -> int:
             r["project_id"] for r in stage_signals.values()
             if projects[r["project_id"]]["primary_country"] == "Australia"
             and r["lifecycle_stage"] in ("FID/financial close", "construction", "commissioning", "operating")}),
-        "public_support_awarded": "not published in the four programme drawdown fields; not zero",
+        "public_support_awarded": "not published in the five programme drawdown fields; not zero",
         "policy_support": "Safeguard Mechanism crediting and federal/state storage title, environment and sea-dumping frameworks",
         "emissions_scale_comparison": "omitted — no defensible like-for-like industrial-emissions denominator in the local baselines",
     }

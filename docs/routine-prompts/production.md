@@ -31,7 +31,7 @@ STEP 0 — DETERMINE TODAY
 Run: TODAY=$(TZ=Australia/Melbourne date +%Y-%m-%d); DAY_NAME=$(TZ=Australia/Melbourne date +%A); DOW=$(TZ=Australia/Melbourne date +%u); DISPLAY_DATE=$(TZ=Australia/Melbourne date '+%a %d %b %Y').
 
 STEP 1 — HOLIDAY CHECK
-If TODAY matches the 2026 Victorian public-holiday list, send PushNotification 'CCS briefing skipped — public holiday' and exit cleanly. Holidays: 2026-01-01, 2026-01-26, 2026-03-09, 2026-04-03, 2026-04-04, 2026-04-05, 2026-04-06, 2026-04-25, 2026-06-08, 2026-09-25, 2026-11-03, 2026-12-25, 2026-12-28.
+If TODAY matches the 2026–2027 Victorian public-holiday list, send PushNotification 'CCS briefing skipped — public holiday' and exit cleanly. Holidays: 2026-01-01, 2026-01-26, 2026-03-09, 2026-04-03, 2026-04-04, 2026-04-05, 2026-04-06, 2026-04-25, 2026-06-08, 2026-09-25, 2026-11-03, 2026-12-25, 2026-12-28, 2027-01-01, 2027-01-26, 2027-03-08, 2027-03-26, 2027-03-27, 2027-03-28, 2027-03-29, 2027-04-25, 2027-06-14, 2027-11-02, 2027-12-25, 2027-12-26, 2027-12-27, 2027-12-28.
 
 OBJECTIVE
 Briefing on CCS/CCUS news worldwide grouped into five sections (Projects / Policy / Technology / Markets & strategy / Media sentiment & social licence), prioritised by geography (Australia & APAC → North America → Europe & UK → Middle East → China → India / Latin America / Africa).

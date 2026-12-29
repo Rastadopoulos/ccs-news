@@ -195,3 +195,48 @@ def test_authoritative_registry_covers_required_regulators_and_broader_operators
             "au-sea-dumping", "eu-nzia"} <= ids
     assert {"aramco-ccs", "adnoc-ccs", "petronas-ccs", "petrobras-news",
             "sinopec-news", "mhi-carbon-capture"} <= ids
+
+
+def test_period_labels_follow_the_data():
+    """Two labels read "May–July 2026" until December because they were typed in."""
+    import reliability_dashboard as rd
+    assert rd.month_range(["2026-05-25", "2026-12-29", "", None]) == "May–Dec 2026"
+    assert rd.month_range(["2026-12-29", "2027-01-04"]) == "Dec 2026–Jan 2027"
+    assert rd.month_range(["2026-12-01", "2026-12-29"]) == "Dec 2026"
+
+
+def test_coverage_note_separates_holidays_from_real_gaps():
+    """A holiday must not hide a genuine collection failure, or be reported as one."""
+    import reliability_dashboard as rd
+    down = [{"source": "RSS floor", "technical_status": "missing"}]
+    note = rd.coverage_note({"days": [
+        {"date": "2026-12-24", "status": "normal coverage", "feeds": []},
+        {"date": "2026-12-25", "status": "collection impaired", "feeds": down, "facts_file_status": "missing"},
+        {"date": "2026-12-29", "status": "partial coverage", "feeds": down, "facts_file_status": "reachable"},
+    ]})
+    assert "No briefing was scheduled on 25 December 2026 (Christmas Day)." in note
+    assert "missing or unreadable for 29 December 2026 (RSS floor)." in note
+    assert "24 December" not in note
+
+
+def test_every_holiday_list_agrees():
+    """Five copies exist; a date missing from one means a false alarm or a stray briefing."""
+    import reliability_dashboard as rd
+    copies = {}
+    for name in ("deadman-check", "late-file-check"):
+        text = (ROOT / ".github" / "workflows" / f"{name}.yml").read_text(encoding="utf-8")
+        copies[name] = set(re.search(r'HOLIDAYS="([^"]+)"', text).group(1).split())
+    for name in ("production", "shadow-sampler"):
+        text = (ROOT / "docs" / "routine-prompts" / f"{name}.md").read_text(encoding="utf-8")
+        copies[name] = set(re.findall(r"\d{4}-\d{2}-\d{2}", re.search(r"Holidays: ([^\n]+)", text).group(1)))
+    assert len({frozenset(c) for c in copies.values()}) == 1, copies
+    listed = {d for d in copies["deadman-check"] if d >= "2026-06-01"}
+    assert listed == set(rd.NO_BRIEFING_DAYS)
+
+
+def test_blocked_stage_signals_do_not_reach_the_headline():
+    import build_entity_register as reg
+    signals = {(r["project_id"], r["lifecycle_stage"])
+               for r in rows(DATA / "entities" / "status-history.csv")
+               if r["event_id"] != "canonical-snapshot"}
+    assert not signals & set(reg.BLOCKED_STAGE_SIGNALS)

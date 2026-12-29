@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+from datetime import date
 import csv
 import html
 import json
@@ -119,6 +120,68 @@ def _scripts(legacy: str) -> str:
     return suffix
 
 
+# Weekdays on which no briefing is scheduled. Keep in step with the HOLIDAYS list
+# in .github/workflows/deadman-check.yml.
+NO_BRIEFING_DAYS = {
+    "2026-06-08": "King's Birthday", "2026-09-25": "AFL Grand Final Friday",
+    "2026-11-03": "Melbourne Cup Day", "2026-12-25": "Christmas Day",
+    "2026-12-28": "Boxing Day holiday", "2027-01-01": "New Year's Day",
+    "2027-01-26": "Australia Day", "2027-03-08": "Labour Day",
+    "2027-03-26": "Good Friday", "2027-03-27": "Easter Saturday",
+    "2027-03-28": "Easter Sunday", "2027-03-29": "Easter Monday",
+    "2027-04-25": "Anzac Day", "2027-06-14": "King's Birthday",
+    "2027-11-02": "Melbourne Cup Day", "2027-12-25": "Christmas Day",
+    "2027-12-26": "Boxing Day", "2027-12-27": "Christmas Day holiday",
+    "2027-12-28": "Boxing Day holiday",
+    # The 2027 AFL Grand Final Friday is not yet gazetted; add it here, in the two
+    # workflows and in the two routine prompts once it is.
+}
+
+# Section 2 is written by hand. The period is printed on the page so that text
+# left over from an earlier edition is visibly dated, not passed off as current.
+CHANGES_SINCE = "2026-10-24"
+CHANGES_AS_OF = "2026-12-29"
+
+
+def long_date(iso: str) -> str:
+    d = date.fromisoformat(iso)
+    return f"{d.day} {d:%B %Y}"
+
+
+def month_range(dates) -> str:
+    """'May–Dec 2026' from ISO dates, so period labels follow the data."""
+    days = sorted(d for d in dates if re.fullmatch(r"\d{4}-\d{2}-\d{2}", d or ""))
+    if not days:
+        return "no dated records"
+    first, last = date.fromisoformat(days[0]), date.fromisoformat(days[-1])
+    if (first.year, first.month) == (last.year, last.month):
+        return f"{first:%b %Y}"
+    if first.year == last.year:
+        return f"{first:%b}–{last:%b %Y}"
+    return f"{first:%b %Y}–{last:%b %Y}"
+
+
+def coverage_note(coverage: dict) -> str:
+    """Plain-language reason for a coverage status that is not normal."""
+    holidays, gaps = [], []
+    for day in coverage.get("days", []):
+        if day["status"] in ("normal coverage", "no verified news"):
+            continue
+        if day["date"] in NO_BRIEFING_DAYS:
+            holidays.append(f'{long_date(day["date"])} ({NO_BRIEFING_DAYS[day["date"]]})')
+            continue
+        missing = [f["source"] for f in day["feeds"] if f["technical_status"] != "reachable"]
+        if day.get("facts_file_status") != "reachable":
+            missing.append("briefing facts")
+        gaps.append(f'{long_date(day["date"])} ({", ".join(missing)})')
+    parts = []
+    if holidays:
+        parts.append("No briefing was scheduled on " + " or ".join(holidays) + ".")
+    if gaps:
+        parts.append("Files were missing or unreadable for " + "; ".join(gaps) + ".")
+    return " ".join(parts)
+
+
 def upgrade_body(legacy: str, fresh: list[dict], build_date: str) -> str:
     missing = [str(path.relative_to(ROOT)) for path in REQUIRED if not path.exists()]
     if missing:
@@ -158,6 +221,11 @@ def upgrade_body(legacy: str, fresh: list[dict], build_date: str) -> str:
     advancing = stage.get("advancing", 0)
     slipping = stage.get("slipping_suspended_cancelled", 0)
 
+    news_period = month_range(r.get("briefing_date") for r in fresh
+                              if re.match(r"\d{4}-\d{2}-\d{2}#", r.get("id") or ""))
+    signal_period = month_range(r["effective_date"] for r in read_csv(DATA / "entities" / "status-history.csv")
+                                if r["event_direction"] in ("positive", "negative"))
+
     def kpi(value: str, label: str, basis: str, href: str) -> str:
         return (f'<a class="rkpi" href="{href}"><span class="rkv">{esc(value)}</span>'
                 f'<span class="rkl">{esc(label)}</span><span class="rkb">{esc(basis)}</span></a>')
@@ -176,10 +244,15 @@ body{background:#f3f6f5;color:#17302d}.wrap{max-width:1240px}.rheader{padding:8p
     A('<h1>CCS deployment: what is real, what moved, and how reliable is the evidence?</h1>')
     A(f'<p class="rdeck">A project- and component-level view of deployment, finance and policy. News is retained as evidence, but never summed as if every article were a new project.</p>')
     A('<div class="statusline">')
-    A(f'<span class="status bad">● {esc(coverage["status"].title())}</span>')
+    healthy = coverage["status"] in ("normal coverage", "no verified news")
+    note = coverage_note(coverage)
+    A(f'<span class="status {"good" if healthy else "bad"}">● {esc(coverage["status"].title())}</span>')
     A(f'<span class="status">Build {esc(build_date)}</span><span class="status">Latest facts file {esc(coverage["latest_fact_date"])}</span>')
     A(f'<span class="status">Latest tracked event {esc(latest_event_date)}</span><span class="status">{len(projects)} canonical entities</span>')
-    A('</div></header>')
+    A('</div>')
+    if note:
+        A(f'<p class="source-note"><b>About the coverage status:</b> it reflects the last 14 days. {esc(note)}</p>')
+    A('</header>')
     A('<nav class="sectionnav" aria-label="Dashboard sections">'
       '<a href="#freshness">1 Freshness</a><a href="#changed">2 What changed</a>'
       '<a href="#deployment">3 Deployment</a><a href="#australia">4 Australia</a>'
@@ -196,7 +269,7 @@ body{background:#f3f6f5;color:#17302d}.wrap{max-width:1240px}.rheader{padding:8p
     A(kpi('44 Mtpa', 'Under-construction capture capacity',
           'GCCSI GSR 2025 · 47 facilities · FID not separately published · July 2025', '#deployment'))
     A(kpi(f'{advancing} / {slipping}', 'Advancing / slipping, suspended or cancelled',
-          f'Unique canonical stage signals · {len(projects)}-entity curated population · May–Jul 2026', '#deployment'))
+          f'Unique canonical stage signals · {len(projects)}-entity curated population · {signal_period}', '#deployment'))
     A(kpi(f'{money(funding["ccs_specific_reported_programme_total_aud"])} / {money(funding["published_awards_lower_bound_aud"])}',
           'CCS-specific programmes / published awards',
           f'Programme totals vs lower-bound awards across {funding["published_awards_reporting_programmes"]} reporting programmes · A$ FX basis', '#funding'))
@@ -205,22 +278,26 @@ body{background:#f3f6f5;color:#17302d}.wrap{max-width:1240px}.rheader{padding:8p
     A('</div>')
 
     A('<h2 id="freshness">1 · Data freshness and coverage status</h2>')
-    A(f'<div class="callout bad"><b>Collection is impaired, not quiet.</b> The local fact stream last produced a file on {esc(coverage["latest_fact_date"])} and is {coverage["calendar_days_since_latest_facts"]} calendar days behind this {esc(build_date)} build. Missing scheduled sampler files prevent any “no news” conclusion. Retry candidates are retained in <code>dashboard/data/coverage/retry-candidates.json</code>.</div>')
+    lead = {"collection impaired": "Collection is impaired, not quiet.",
+            "partial coverage": "Coverage is partial, not quiet."}.get(coverage["status"], "Collection is healthy.")
+    caution = "" if healthy else ' Days with missing files cannot support a “no news” conclusion.'
+    A(f'<div class="callout{"" if healthy else " bad"}"><b>{lead}</b> The latest briefing facts are from {esc(coverage["latest_fact_date"])}, {coverage["calendar_days_since_latest_facts"]} calendar days before this {esc(build_date)} build. {esc(note)}{caution} Retry candidates are retained in <code>dashboard/data/coverage/retry-candidates.json</code>.</div>')
     A('<div class="metricgrid">')
-    A(f'<div class="metric"><strong>{source_counts.get("daily_news", 0)}</strong>Daily-news events<small>Fresh, deduplicated events; coverage May–July 2026.</small></div>')
+    A(f'<div class="metric"><strong>{source_counts.get("daily_news", 0)}</strong>Daily-news events<small>Fresh, deduplicated events; coverage {news_period}.</small></div>')
     A(f'<div class="metric"><strong>{source_counts.get("periodic_report", 0)}</strong>Periodic-report records<small>GCCSI Q2 2026 batch; excluded from weekly newsflow trends.</small></div>')
     A(f'<div class="metric"><strong>{source_counts.get("external_iea_rows", 0):,}</strong>IEA baseline projects<small>Authenticated official 2026 workbook · {iea_meta["summary"]["named_project_rows"]:,} named rows · separate from news and GCCSI.</small></div>')
     A(f'<div class="metric"><strong>{source_counts.get("external_london_storage_projects", 0)}</strong>London storage projects<small>2025 register edition; annual series through 2024.</small></div></div>')
     A('<p class="source-note">Quarterly items without item-level URLs carry report-level GCCSI provenance. External baseline rows are never described as daily developments.</p>')
 
     A('<h2 id="changed">2 · What changed since the previous dashboard</h2>')
+    A(f'<p class="sectionlead">Covers {long_date(CHANGES_SINCE)} to {long_date(CHANGES_AS_OF)}.</p>')
     A('<div class="conclusions">')
     changes = [
-        ('Collection gap surfaced', f'No quiet-day inference: the repository is {coverage["calendar_days_since_latest_facts"]} calendar days behind after {coverage["latest_fact_date"]}.'),
-        ('Storage baseline corrected', f'The downloadable London Register now sums to {storage_summary["cumulative_all_storage_mt"]:.1f} Mt all-storage through 2024, replacing the stale ~383 Mt local headline.'),
-        ('Capacity made basis-specific', 'Capture, transport, storage injection, utilisation, policy targets and cumulative resources no longer share one additive field.'),
-        ('Two current global baselines', 'IEA 2026 and GCCSI 2025 are displayed side by side with their own stages, scope and methodology; they are never blended.'),
-        ('Latest execution evidence', 'Northern Endurance and Tangguh moved into physical construction; Tangguh’s US$7bn covers gas development plus CCUS, so its CCS share remains unknown.'),
+        ('UK stops funding new clusters', 'The 10-year plan moves about £20bn of planned future CCS spending to housing. Existing contracts and the Track 1 expansion continue, but Acorn and Viking need other finance. Work on the Humber CO₂ pipeline has stopped.'),
+        ('Germany awards its first CCS contracts', 'Holcim (Lägerdorf) and Schwenk (Rügen) won 15-year carbon contracts worth up to €2.65bn combined. These are ceilings, paid only against verified abatement.'),
+        ('Projects advancing overseas', 'Broadwing, a 400 MW gas plant with CCS in Illinois, reached FID. The Netherlands granted L10-CCS a storage permit for almost 100 Mt.'),
+        ('Australia', 'Australia and Singapore concluded a cross-border CCS agreement. INPEX took full control of Bonaparte CCS and moved it into FEED, and Woodside lifted its Angel CCS stake to about 40%.'),
+        ('Funding figures corrected', f'CCS-specific programmes were A$131.59bn and are now {money(funding["ccs_specific_reported_programme_total_aud"])}, because Germany now counts only its CCS awards. Published awards were A$8.02bn and are now {money(funding["published_awards_lower_bound_aud"])}.'),
     ]
     for title, text in changes:
         A(f'<div class="conclusion"><b>{esc(title)}</b><span>{esc(text)}</span></div>')

@@ -40,6 +40,16 @@ CAPACITY_BASES = {
 }
 
 
+# Stage signals the keyword matcher gets wrong for a specific project: it reads
+# "FID is not expected until late 2027" as FID, and a storage permit naming a future
+# first-injection date as commissioning. Remove an entry when the project truly
+# reaches that stage.
+BLOCKED_STAGE_SIGNALS = {
+    ("ca-pathways", "FID/financial close"): "FID targeted late 2027/early 2028, not taken",
+    ("nl-aramis", "commissioning"): "storage permitted; first injection targeted 2030-31",
+}
+
+
 def norm(value: object) -> str:
     return re.sub(r"[^a-z0-9]+", " ", str(value or "").lower()).strip()
 
@@ -207,6 +217,8 @@ def main() -> int:
         direction = event_direction(record)
         media_tone = record.get("sentiment") if record.get("section") == "media" else ""
         stage = stage_from_event(record) if project_id else ""
+        if (project_id, stage) in BLOCKED_STAGE_SIGNALS:
+            stage = ""
         crosswalk.append({
             "event_id": record.get("id", ""), "project_id": project_id,
             "mapping_status": mapping_status, "mapping_method": "curated alias" if project_id else "",
