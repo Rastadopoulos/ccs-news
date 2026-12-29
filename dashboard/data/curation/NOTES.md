@@ -318,6 +318,9 @@ read as commercial performance. Entries stop showing after `valid_until`.
 
 - **CSIRO laboratory: `relevance_to_co2crc` is blank by curator decision (2026-12-30).** The line about possible
   collaborative testing was removed. Do not add it back without the curator's approval.
+- **Compact seismic sources (`marine-pass`):** "at lower cost" was removed by curator decision (2026-12-30). The
+  source reviewed does not establish cost.
+- **Microbubble trial (`otway-microbubble`):** the curator confirmed the injection volume and dates on 2026-12-30.
 
 ### policy-milestones.csv
 
