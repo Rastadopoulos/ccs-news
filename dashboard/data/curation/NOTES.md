@@ -316,6 +316,9 @@ Reviewed text for "Key developments" and "Recent Australian developments".
 Text for section 8. `maturity` and `uncertainty` are required so that a laboratory, modelling or pilot result cannot
 read as commercial performance. Entries stop showing after `valid_until`.
 
+- **CSIRO laboratory: `relevance_to_co2crc` is blank by curator decision (2026-12-30).** The line about possible
+  collaborative testing was removed. Do not add it back without the curator's approval.
+
 ### policy-milestones.csv
 
 One row per dated commitment. `classification` is `legally binding requirement`, `government target`,
