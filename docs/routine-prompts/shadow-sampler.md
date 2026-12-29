@@ -4,7 +4,7 @@
 **Model**: deliberately the opposite of production (Opus vs Sonnet) for methodological independence.
 **Purpose**: feeds `audit/${TODAY}-shadow.json` for the Saturday relevance-adjudicated recall audit. Chapman remains an experimental pair diagnostic only. Does NOT produce a briefing or email.
 
-**Sync status (2026-12-29)**: the live routine has the same holiday list, but NOT the rest of this text. It still runs an older prompt without the adjudication fields (`verification_status` to `content_type`) and pushes with `git push origin main` rather than `HEAD:main`.
+**Last synced to the live routine: 2026-12-29** — the prompt body below matches the scheduler exactly as of that date. Known discrepancy: the text says production runs Sonnet, but both live routines are set to `claude-opus-5-5`.
 
 > **⚠️ SCHEDULING CAVEAT — if the trigger cron is UTC, the day-of-week must be `0-4`, not `1-5`.**
 > The target is 07:30 **Melbourne**, Mon–Fri. 07:30 Melbourne is **21:30 the _previous_ UTC day** under AEST (UTC+10), or 20:30 UTC under AEDT (UTC+11). So a UTC-interpreted cron must set day-of-week to **`0-4` (Sun–Thu UTC)**, which maps to Mon–Fri Melbourne. Using `1-5` shifts the whole window one day forward in Melbourne: it silently **skips every Monday** and wrongly **fires on Saturday**.
