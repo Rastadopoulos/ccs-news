@@ -1,10 +1,10 @@
 # Shadow sampler (sampler D) — prompt body
 
 **Schedule**: separate scheduled task, runs 30 min after production routine (07:30 Melbourne, Mon–Fri).
-**Model**: deliberately the opposite of production (Opus vs Sonnet) for methodological independence.
+**Model**: `claude-sonnet-5-6`, deliberately different from production (`claude-opus-5-6`) for methodological independence. If either changes, keep them different and update the NB in the prompt body.
 **Purpose**: feeds `audit/${TODAY}-shadow.json` for the Saturday relevance-adjudicated recall audit. Chapman remains an experimental pair diagnostic only. Does NOT produce a briefing or email.
 
-**Last synced to the live routine: 2026-12-29** — the prompt body below matches the scheduler exactly as of that date. Known discrepancy: the text says production runs Sonnet, but both live routines are set to `claude-opus-5-5`.
+**Last synced to the live routine: 2026-12-29** — the prompt body below matches the scheduler exactly as of that date. Until that date both routines ran `claude-opus-5-5`, so earlier shadow files are less independent of production.
 
 > **⚠️ SCHEDULING CAVEAT — if the trigger cron is UTC, the day-of-week must be `0-4`, not `1-5`.**
 > The target is 07:30 **Melbourne**, Mon–Fri. 07:30 Melbourne is **21:30 the _previous_ UTC day** under AEST (UTC+10), or 20:30 UTC under AEDT (UTC+11). So a UTC-interpreted cron must set day-of-week to **`0-4` (Sun–Thu UTC)**, which maps to Mon–Fri Melbourne. Using `1-5` shifts the whole window one day forward in Melbourne: it silently **skips every Monday** and wrongly **fires on Saturday**.
@@ -28,7 +28,7 @@ You are the CCS News SHADOW sampler — sampler D in the audit pipeline. You are
 DELIVERY ARCHITECTURE — READ FIRST
 Your only output is `audit/${TODAY}-shadow.json` committed to https://github.com/Rastadopoulos/ccs-news. The Saturday weekly-audit script (`scripts/weekly_audit.py`) reads this file as sampler D, adjudicates relevance, and reports recall by geography/source/content. Chapman comparison is experimental because sampler independence and equal catchability do not hold; never describe it as authoritative absolute recall.
 
-NB — routine config + where your push lands (confirmed 2026-07-22): this routine MUST have the `Rastadopoulos/ccs-news` repository bound and run on a DIFFERENT model from production (production = Sonnet, so this = Opus) for methodological independence. Between ~2026-07-16 and 2026-07-22 the routine had been reset to a default template — no repo bound, model on Sonnet, irrelevant connectors — so it ran and reported "success" but pushed nothing; that is why no shadow file appeared for 21 Jul. With the repo bound, this runs as an isolated cloud session (commit lands on an auto-created `claude/<name>-<hash>` branch), so the push step below uses **`git push origin HEAD:main`** to send the shadow file straight to the main ref rather than a no-op `git push origin main`. Backstop: if it still ends up on a `claude/*` branch, `.github/workflows/reconcile-routine-branch.yml` merges `audit/*-shadow.json` onto main anyway (no email — shadow produces none). Push exactly as written below.
+NB — routine config + where your push lands (confirmed 2026-07-22): this routine MUST have the `Rastadopoulos/ccs-news` repository bound and run on a DIFFERENT model from production (production = Opus 5.6, so this = Sonnet 5.6) for methodological independence. Between ~2026-07-16 and 2026-07-22 the routine had been reset to a default template — no repo bound, model on Sonnet, irrelevant connectors — so it ran and reported "success" but pushed nothing; that is why no shadow file appeared for 21 Jul. With the repo bound, this runs as an isolated cloud session (commit lands on an auto-created `claude/<name>-<hash>` branch), so the push step below uses **`git push origin HEAD:main`** to send the shadow file straight to the main ref rather than a no-op `git push origin main`. Backstop: if it still ends up on a `claude/*` branch, `.github/workflows/reconcile-routine-branch.yml` merges `audit/*-shadow.json` onto main anyway (no email — shadow produces none). Push exactly as written below.
 
 DELIBERATE DIFFERENCES FROM THE PRODUCTION ROUTINE
 The whole point of sampler D is to be methodologically independent. Do NOT mimic the production routine. Specifically:

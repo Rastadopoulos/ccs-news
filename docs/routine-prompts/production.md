@@ -2,7 +2,7 @@
 
 **Schedule ID**: `trig_01TgsPpFGdDogXsqGQsSEeDJ`
 **Cadence**: 07:00 Melbourne, Mon–Fri (skipping Vic public holidays). Cron `0 20,21 * * 0-4` (UTC) plus the SCHEDULE GUARD at the top of the prompt — DST-proof, no manual swap.
-**Model**: see scheduler config.
+**Model**: `claude-opus-5-6` (set 2026-12-29). The shadow sampler must run a different model.
 
 > **Scheduling (since 2026-10-24):** the trigger fires at both 20:00 and 21:00 UTC Sun–Thu (`0 20,21 * * 0-4`). Whichever of the two lands at 07:xx Melbourne produces the briefing; the other hits the SCHEDULE GUARD (first block of the prompt) and exits. This replaces the twice-yearly manual DST swap. Day-of-week MUST stay **`0-4` (Sun–Thu UTC)** — because 07:00 Melbourne is the _previous_ UTC day — NOT `1-5`, which silently skips Monday and fires Saturday (that was the shadow-sampler bug). Keep the guard as the first block of the prompt; without it the routine produces two briefings a day.
 
