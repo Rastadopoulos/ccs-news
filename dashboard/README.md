@@ -71,7 +71,7 @@ The older `storage-baseline.json` remains only for the legacy named-project map 
 - An event capacity is evidence only. Latest curator-verified project/component values control totals.
 - Project updates replace prior values; Pathways, Morecambe, Carbon TerraVault and Padeswood article repeats cannot add capacity.
 - Programme stock, CCS-eligible pots, published awards, actual spend, private investment, capex, supplier contracts, cancelled capex and withdrawn public funding are separate.
-- Missing drawdown is “not published”, never zero. “Published awards: at least A$8.02bn across four reporting programmes” is a lower bound.
+- Missing drawdown is “not published”, never zero. “Published awards: at least A$12.41bn across five reporting programmes” is a lower bound.
 - “Status-weighted reported value” is an analytical scenario using disclosed weights; it is not committed money.
 - Multi-country tags are useful for discovery but non-additive. Reconciliation uses canonical physical location, not company headquarters. BP Tangguh is Indonesia; EU-wide measures sit in an EU-bloc bucket.
 

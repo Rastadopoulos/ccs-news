@@ -47,8 +47,8 @@
     "briefing_date": "2026-12-18",
     "item_status": "fresh",
     "section": "policy",
-    "headline": "UK diverts about £20 billion of its £21.7 billion CCS pledge to council and affordable housing, ending new state capital for further clusters; Acorn and Viking must find other finance",
-    "summary": "Burnham’s 10-year plan redirects ~£20bn of the £21.7bn CCS pledge to housing; Track-1 (HyNet, East Coast Cluster) contracts honoured, but no new state capital for Acorn, Viking or later clusters.",
+    "headline": "UK moves about £20 billion of planned future CCS spending to council and affordable housing, ending new state capital for further clusters; Acorn and Viking must find other finance",
+    "summary": "Burnham’s 10-year plan redirects ~£20bn of future, not yet committed CCS spending to housing; Track-1 (HyNet, East Coast Cluster) contracts honoured, but no new state capital for Acorn, Viking or later clusters.",
     "source": "Argus; Energy Live News; Construction News",
     "pub_date": "2026-12-17",
     "url": "https://www.argusmedia.com/en/news-and-insights/latest-market-news/2918388-uk-to-divert-ps20bn-of-ccs-funds-to-housing-update",
@@ -77,7 +77,7 @@
     "target_year": null,
     "capacity_mtpa": null,
     "co2crc_relevance": "high",
-    "co2crc_note": "The world’s largest state CCS funding pledge is being cut back. That is a direct signal for Australian policy debate on public vs private risk for CCS hubs, and on the funding risk for Track-2-style projects.",
+    "co2crc_note": "The UK is ending new state capital for further CCS clusters, while honouring existing contracts. That is a direct signal for Australian policy debate on public vs private risk for CCS hubs, and on the funding risk for Track-2-style projects.",
     "sentiment": null,
     "tags": [
       "paywall"
@@ -85,7 +85,7 @@
     "amount_period_years": 10,
     "funder_type": "government",
     "amount_basis": "government-funding",
-    "extractor_note": "~£20bn withdrawn from the £21.7bn pledge (figure varies by outlet). Recorded as a negative policy event with amount null to avoid treating a withdrawal as a commitment. Existing Track-1 contracts are retained."
+    "extractor_note": "Corrected 2026-12-29: first recorded as ~£20bn withdrawn from the £21.7bn pledge. The gov.uk release describes it as the cost of future CCS projects, and Carbon Brief reports the two are not the same pot. Recorded as a negative policy event with amount null to avoid treating a withdrawal as a commitment. Existing Track-1 contracts are retained."
   },
   {
     "id": "2026-12-18#03",

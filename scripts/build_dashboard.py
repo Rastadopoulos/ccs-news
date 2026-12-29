@@ -1181,7 +1181,7 @@ def render(fresh, radar, stats, fx, fx_asof, build_dt, ref=None, sref=None,
           f"whole-of-life totals across {prog_countries} countries, not annual",
           ("#map", "Funding programmes · map")))
     A(kpi("Of that, awarded so far", fmt_aud(prog_awarded),
-          "only four programmes publish a drawdown figure", ("#map", "Funding programmes · map")))
+          "only five programmes publish a drawdown figure", ("#map", "Funding programmes · map")))
     A(kpi("New money reported (window)", fmt_aud(total_committed),
           "status-weighted; this news window only", ("#v1", "By region · View 1")))
     A(kpi("Face value (window)", fmt_aud(total_announced_face),
@@ -1363,7 +1363,7 @@ def render(fresh, radar, stats, fx, fx_asof, build_dt, ref=None, sref=None,
          "<b>Committed</b> is what a government has promised. <b>Awarded</b> is what has actually gone out the "
          "door. The gap is often large: of the United States\u2019 US$12.5bn infrastructure-law carbon pot, "
          "<b>about 18% had been awarded or was in negotiation</b> nearly three years after the law passed. "
-         "Only four programmes here publish a drawdown figure at all \u2014 a blank means unpublished, not zero."),
+         "Only five programmes here publish a drawdown figure at all \u2014 a blank means unpublished, not zero."),
         ("CCS-specific vs CCS-eligible",
          "Some pots exist for CCS (the UK clusters). Others are broader decarbonisation funds where CCS is "
          "merely one eligible use \u2014 Canada\u2019s Growth Fund, the EU Innovation Fund, Australia\u2019s subsurface "
@@ -1962,7 +1962,7 @@ def render(fresh, radar, stats, fx, fx_asof, build_dt, ref=None, sref=None,
       source:'Standing government CCS funding programmes — the total each government has committed, including commitments made long before this news window. Totals span the whole life of each programme (the UK’s is 25 years), so they are NOT annual budgets. Hover a country for each programme’s size, period and drawdown.'},
     drawdown: {kind:'quant', path:'funding.awarded_aud', unit:'aud',
       title:'Awarded to date',
-      source:'How much of the government funding above has actually been awarded, contracted or paid out, where a source publishes it. Only four programmes publish this. A country showing nothing has no published drawdown figure — which is not the same as having spent nothing.'},
+      source:'How much of the government funding above has actually been awarded, contracted or paid out, where a source publishes it. Only five programmes publish this. A country showing nothing has no published drawdown figure — which is not the same as having spent nothing.'},
     operating: {kind:'quant', path:'gccsi.operating', unit:'count', noun:'facilities',
       title:'Facilities operating',
       source:'GCCSI Global Status of CCS 2024 — commercial CCS facilities in operation. Only countries the report gives an explicit number for are shaded; grey means the report did not state a country-level count, not that the country has none.'},

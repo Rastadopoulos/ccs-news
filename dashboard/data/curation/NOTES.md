@@ -38,7 +38,7 @@ down nothing.
   country table. The country map therefore remains labelled GSR 2024.
 - Physical project geography controls additive regional totals. Organisation headquarters is not a
   substitute. EU-wide records occupy an explicit bloc bucket.
-- The A$8.02bn award figure is a lower bound across four reporting programmes; all blank drawdown fields
+- The A$12.41bn award figure is a lower bound across five reporting programmes; all blank drawdown fields
   mean unpublished, not zero.
 
 ---
@@ -63,9 +63,17 @@ is invisible to it. Before this dataset existed the dashboard showed the UK's co
 
 ### Known gaps
 
-- **Drawdown is published for only four programmes** (US BIL, US DAC hubs, Norway Longship,
-  Flanders). Everywhere else `awarded_to_date` is blank because no source states it — including the
+- **Drawdown is published for only five programmes** (US BIL, US DAC hubs, Norway Longship,
+  Flanders, Germany). Everywhere else `awarded_to_date` is blank because no source states it — including the
   UK's £21.7bn, the largest commitment here.
+- **The UK's £21.7bn was not cut by the December 2026 10-year plan.** Several outlets said about £20bn
+  was taken out of it. The government describes that £20bn as the expected cost of *future* CCS projects,
+  and Carbon Brief reports the two are different pots. The row stands; its note records the end of new
+  capital funding for further clusters.
+- **Germany carries only the CCS awards (€2.65bn), not the €5bn round.** The 2026 carbon-contract round
+  was open to all technologies and 11 of its 13 winners do not use CCS. `awarded_to_date` equals `amount`
+  because the row *is* the awards; they are ceilings and nothing has been paid. The news record
+  `2026-05-28#03` carries the same amount.
 - **Government programmes only.** Private and corporate CCS investment is substantial and is tracked
   separately through the news corpus, labelled by funder type.
 - **Coverage follows available sources, not a systematic global survey.** A country absent here may
@@ -119,11 +127,12 @@ while the record itself stays, because the news did happen.
   The UK government's Climeworks DAC credit purchase was also reported twice (£783,749 on 30 Sep,
   ~US$1m on 12 Oct 2026); counted once, at the earlier record.
   Enfinium's £200m Parc Adfer retrofit was reported three times (5 Oct, 2 Nov, 6 Nov 2026).
-- **Two duplicate links are judgements, not stated facts.** Captura's "over US$20m" (3 Dec 2026) is read
-  as including its US$12.5m June round, so up to ~US$7.5m of new money goes uncounted. Holcim's
-  €1.978bn Lägerdorf contract (17 Dec 2026) is read as drawdown of Germany's ~€5bn May earmark; if it is
-  separate money, German funding is understated by that amount. `duplicate_of` also removes the record's
-  capacity, so Lägerdorf's 1.2 Mtpa is missing from the news-derived capacity totals.
+- **One duplicate link is a judgement, not a stated fact.** Captura's "over US$20m" (3 Dec 2026) is read
+  as including its US$12.5m June round, so up to ~US$7.5m of new money goes uncounted.
+- **German carbon contracts are counted once, at `2026-05-28#03`.** That record now carries the €2.65bn
+  awarded to Holcim and Schwenk instead of the €5bn round budget it was reported at, and Holcim's own
+  record (17 Dec 2026) is its duplicate. `duplicate_of` also removes the record's capacity, so
+  Lägerdorf's 1.2 Mtpa is missing from the news-derived capacity totals.
 - **Periods are only recorded where the source states one**, which is the minority of records.
 - **CDR adjacent to geological storage is carried, not excluded.** Biochar, mineralisation and
   enhanced-weathering venture rounds and CDR offtakes (NoviqTech, Captura, Mafix, Vaulted Deep, 44.01, Arca) sit in the totals as
