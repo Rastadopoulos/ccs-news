@@ -1,15 +1,15 @@
 {
   "canonical_entities": 33,
   "canonical_projects_referenced_by_events": 31,
-  "events": 698,
-  "matched_events": 86,
-  "unmatched_events": 611,
+  "events": 796,
+  "matched_events": 92,
+  "unmatched_events": 703,
   "ambiguous_events": 1,
-  "capacity_review_queue": 92,
+  "capacity_review_queue": 111,
   "canonical_capacity_rows": 31,
   "source_type_counts": {
     "daily_news": 583,
-    "periodic_report": 115
+    "periodic_report": 213
   },
   "rules": {
     "capacity": "Only capacities.csv is additive; event capacities are evidence only.",

@@ -41,7 +41,7 @@ The primary unit is a stable canonical entity: project chain, capture facility, 
 ## Current authoritative baseline position
 
 - IEA CCUS Projects Database 2026: authenticated official workbook, 1,110 named projects; exact matches and rule-assisted review candidates are reported separately.
-- GCCSI GSR 2025: current global totals and 47-row construction appendix; GSR 2024 retained only for the visibly older all-stage country map.
+- GCCSI GSR 2026: current global totals, complete operating and in-construction lists, and the country map. GSR 2025 supplies national strategy status; GSR 2024 supplies in-development counts and carbon prices. Both are labelled on the page.
 - London Register 2025: 46 projects, annual series through 2024, 384.6 Mt cumulative all-storage.
 
 ## Known gaps
@@ -49,7 +49,7 @@ The primary unit is a stable canonical entity: project chain, capture facility, 
 - The IEA workbook contains more entities and components than the 30-entity local canonical seed. Twenty-nine curated names/components match exactly; 1,081 unresolved or candidate rows remain reviewable rather than being guessed into the local register.
 - The canonical seed covers the material entities evidenced in the local corpus, not every global CCS project. Capacity-bearing unmatched events are queued for review.
 - Actual annual project performance is sparse. Moomba has a known annualised value; missing Gorgon actual is not treated as zero.
-- GCCSI 2025 lacks a full all-stage country table equivalent to 2024, so the map layer remains mixed-vintage but unmistakably labelled.
+- GCCSI 2026 does not list projects in development by country, so those counts are still from 2024 and marked as such.
 - Programme drawdown and actual spend are generally unpublished. The awards total is a lower bound.
 - Collection remains impaired after the 31 July facts file because scheduled fact files for 1–3 August are missing. The 3 August build does not infer a quiet period from alert-only coverage.
 - Industrial-emissions-relative benchmarking is omitted until a defensible like-for-like denominator is curated.

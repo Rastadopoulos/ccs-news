@@ -278,8 +278,10 @@ def test_real_build_labels_baseline_vintages_and_legacy_map_subset(real_build, m
     page = out_html.read_text()
 
     assert "IEA CCUS Projects Database 2026" in page
-    assert "GCCSI Global Status of CCS 2025" in page
-    assert "GCCSI Global Status of CCS 2024" in page
+    assert "GCCSI Global Status of CCS 2026" in page
+    # The map follows the latest report; only what that report omits shows an older one.
+    assert "GCCSI Global Status of CCS 2024" not in page
+    assert '"facilities": "2026", "development": "2024", "policy": "2025", "price": "2024"' in page
     assert "Legacy named-project subset" in page
     assert "current downloadable register gives 384.6 Mt through 2024" in page
 
@@ -609,8 +611,8 @@ def test_every_section_declares_its_data_source(real_build, monkeypatch):
     page = out_html.read_text()
     assert page.count("<h2 id=") >= 10
     for marker in ("Latest facts file", "IEA CCUS Projects Database 2026",
-                   "GCCSI Global Status of CCS 2025", "London Register",
-                   "GCCSI GSR 2024 country table", "Source type"):
+                   "GCCSI Global Status of CCS 2026", "London Register",
+                   "GCCSI GSR 2026 facilities list", "Source type"):
         assert marker in page
 
 
@@ -702,6 +704,31 @@ def test_map_gccsi_country_exposes_all_four_metric_layers():
     # Policy status is Europe-only in the source; the US must not be given one.
     assert us.get("policy_status") is None
     assert layer["Norway"]["policy_status"] == "published"
+    # Assessed by the strategy map although no facility is listed there.
+    assert layer["Czechia"]["policy_status"] == layer["Austria"]["policy_status"] == "published"
+
+
+def test_map_facilities_come_from_the_latest_gccsi_report():
+    baseline = bd.load_gccsi_baseline()
+    layer = bd.map_gccsi_country(bd.load_reference_countries(), baseline)
+    assert sum(c["operating"] for c in layer.values()) == len(baseline["operating"])
+    assert sum(c["construction"] for c in layer.values()) == len(baseline["construction"])
+    assert not set(layer) - set(_countries.COUNTRY_ISO) - {"European Union"}
+    assert layer["Australia"]["operating"] == 2 and layer["Australia"]["capacity_mtpa"] == 5.7
+    assert layer["Japan"]["operating"] == 0 and layer["Japan"]["capacity_mtpa"] is None
+    assert layer["Japan"]["pipeline"] == 11  # not in the 2026 report, kept from 2024
+
+
+def test_a_newer_gccsi_report_on_file_must_be_imported():
+    """The publications manifest records every report received. If it holds a newer
+    Global Status report than the dashboard uses, the dashboard is out of date."""
+    import re
+    with open(os.path.join(bd.DATA_DIR, ".gccsi-publications-seen.txt"), encoding="utf-8") as f:
+        names = [n.strip() for n in f if re.search(r"global.status", n, re.I)]
+    years = [y for n in names for y in re.findall(r"(?<!\d)20[1-9]\d(?!\d)", n)]
+    assert years, "no Global Status report in the publications manifest"
+    assert max(years) <= bd.load_gccsi_baseline()["edition"], (
+        f"Global Status {max(years)} is on file but not imported")
 
 
 def test_policy_status_is_not_invented_outside_europe():
@@ -992,7 +1019,8 @@ def test_generated_dataset_is_not_hand_edited(real_build, monkeypatch):
                 "early_development", "pipeline", "total_facilities",
                 "cross_border_participation", "capacity_mtpa",
                 "capacity_all_stages_mtpa", "page", "policy_status",
-                "policy_page", "policy_note", "carbon_price", "carbon_price_page"}
+                "policy_page", "policy_note", "carbon_price", "carbon_price_page",
+                "edition", "policy_edition", "carbon_price_edition"}
     assert set(rows[0]) == expected
 
 

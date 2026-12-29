@@ -65,6 +65,10 @@ COUNTRY_ISO = {
     "Taiwan": "TW",
     "Estonia": "EE",
     "Kazakhstan": "KZ",
+    "Kuwait": "KW",
+    "Mexico": "MX",
+    # Assessed by the GCCSI strategy map, no facility listed.
+    "Luxembourg": "LU", "Portugal": "PT", "Serbia": "RS", "Slovakia": "SK", "Slovenia": "SI",
     "Bolivia": "BO",
     "Guyana": "GY",
     "Ireland": "IE",
@@ -95,7 +99,7 @@ NON_COUNTRY_TOKENS = {"European Union"}
 # drops out of the regional totals — there is a test for this.
 CONTINENT_GROUPS = {
     "Canada": "Americas", "United States": "Americas",
-    "Colombia": "Americas", "Brazil": "Americas",
+    "Colombia": "Americas", "Brazil": "Americas", "Mexico": "Americas",
 
     "Iceland": "Europe", "Norway": "Europe", "Sweden": "Europe", "Finland": "Europe",
     "United Kingdom": "Europe", "Denmark": "Europe", "Netherlands": "Europe",
@@ -124,9 +128,11 @@ CONTINENT_GROUPS = {
     # report's own regional chapters, which discuss it under Europe.
     "Russia": "Europe",
 
-    "Bahrain": "Middle East & Africa", "Libya": "Middle East & Africa",
+    "Kuwait": "Middle East & Africa", "Bahrain": "Middle East & Africa", "Libya": "Middle East & Africa",
 
     "Austria": "Europe",
+    "Luxembourg": "Europe", "Portugal": "Europe", "Serbia": "Europe",
+    "Slovakia": "Europe", "Slovenia": "Europe",
     "Estonia": "Europe", "Ireland": "Europe",
     "Bolivia": "Americas", "Guyana": "Americas",
     # Central Asia has no group of its own; placed with Asia-Pacific, the

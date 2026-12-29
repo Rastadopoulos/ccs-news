@@ -54,14 +54,16 @@ def classify(filename):
 
     if "global-status" in n or "global status" in n or re.search(r"\bgsr\b", n):
         return ("global-status-report", [
-            "Re-run: python3 scripts/gen_gccsi_countries.py '<path to the new PDF>'",
+            "Copy scripts/ingest_gccsi_2026.py for the new edition, update its published totals and run it. "
+            "It feeds the dashboard's global baseline.",
+            "Only if the edition names projects at every stage (GSR 2025 and 2026 do not), re-run: python3 scripts/gen_gccsi_countries.py '<path to the new PDF>'",
             "  The facilities list is now located by content, so pagination changes are handled — "
             "but check the reported page range looks sane.",
             "Update NARRATIVE_CROSSCHECK and CROSSCHECK_SOURCE in that script to the new edition's "
             "stated per-country totals (GSR2024 used Figure 3.1-4, p.15). The parse is UNVERIFIED "
             "until you do.",
-            "Re-read the national-strategy figure (GSR2024: Figure 4.4-1, p.47) and update "
-            "POLICY_STATUS — it is hand-read from a colour-coded map, not parsed.",
+            "Look for a newer national-strategy map (last seen: GSR 2025, p.22; GSR 2026 has none). If there is "
+            "one, update POLICY_STATUS, POLICY_EDITION and POLICY_PAGE — it is hand-read from a colour-coded map, not parsed.",
             "Review CARBON_PRICE and dashboard/data/funding-programmes.json for changed figures.",
             "Update dashboard/data/reference-baseline.json (global + regional headline numbers).",
         ])

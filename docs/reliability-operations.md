@@ -16,7 +16,7 @@ Download the latest official workbook from the IEA product page using a free aut
 
 ### GCCSI
 
-Download the official Global Status PDF and run `scripts/ingest_gccsi_2025.py`. The importer deliberately accepts only the verified 47-row construction appendix for GSR 2025. Do not promote it to a full country table. Refresh `curation/gccsi-countries.csv` only when a later report publishes a verifiable all-stage replacement.
+Download the official Global Status PDF and run `scripts/ingest_gccsi_2026.py "<pdf>"`. The importer accepts only the named lists of 113 operating and 59 in-construction facilities in GSR 2026, and stops if they do not match the published totals. Do not promote it to an all-stage country table: projects in development are not named. Refresh `curation/gccsi-countries.csv` only when a later report publishes a verifiable all-stage replacement.
 
 ### London Register
 

@@ -32,8 +32,8 @@ The checked-in baseline outputs are current as of 3 August 2026. Refresh them in
 PYTHONDONTWRITEBYTECODE=1 .venv/bin/python scripts/ingest_iea_ccus.py \
   dashboard/data/sources/iea-ccus-projects-database-2026.xlsx --retrieved 2026-08-03
 
-PYTHONDONTWRITEBYTECODE=1 .venv/bin/python scripts/ingest_gccsi_2025.py \
-  "/path/to/Global-Status-of-CCS-2025.pdf" --retrieved 2026-08-03
+PYTHONDONTWRITEBYTECODE=1 .venv/bin/python scripts/ingest_gccsi_2026.py \
+  "/path/to/Global-Status-of-CCS-2026.pdf" --retrieved 2026-12-29
 
 PYTHONDONTWRITEBYTECODE=1 .venv/bin/python scripts/ingest_london_register.py \
   dashboard/data/sources/london-register-2025.xlsx --retrieved 2026-08-03
@@ -45,7 +45,7 @@ PYTHONDONTWRITEBYTECODE=1 .venv/bin/python scripts/build_reliability_model.py
 BUILD_DATE=2026-08-03 PYTHONDONTWRITEBYTECODE=1 .venv/bin/python scripts/build_dashboard.py
 ```
 
-The dashboard build fails if required generated layers are missing or if the verified IEA 2026, GCCSI 2025 or London Register 2025 metadata regresses. Use `--snapshot YYYY-MM-DD` on the final command for a board snapshot.
+The dashboard build fails if required generated layers are missing or if the verified IEA 2026, GCCSI 2026 or London Register 2025 metadata regresses. A newer GCCSI edition is accepted, and a test fails if one is on file but not imported. Use `--snapshot YYYY-MM-DD` on the final command for a board snapshot.
 
 ## Companion baselines
 
@@ -55,9 +55,9 @@ Source: <https://www.iea.org/data-and-statistics/data-product/ccus-projects-data
 
 IEA coverage includes projects above 100,000 tCO₂/year and DAC above 1,000 tCO₂/year. It excludes low-climate-benefit utilisation, conventional internal urea use and naturally occurring CO₂ used for EOR. The authenticated official workbook contains 1,110 named projects, preserves partner, phase, hub, sector, capacity, milestone and reference fields, and states that project announcements are current through February 2026. Exact curated entity matches are accepted; plausible alias/component matches remain in the review queue. The 422-row public explorer feed is retained only as a reproducible fallback.
 
-### GCCSI Global Status of CCS 2025
+### GCCSI Global Status of CCS 2026
 
-The global headline is 77 operating facilities / 64 Mtpa, 47 in construction / 44 Mtpa, 610 in development and 734 in the total pipeline / 513 Mtpa, with data as of July 2025. The reproducible importer extracts the report's full 47-row in-construction appendix. GSR 2025 does not reproduce the all-stage country facility table, so the country map is visibly labelled GSR 2024 rather than silently mixed with the 2025 global totals.
+The global headline is 113 operating facilities / 68 Mtpa, 59 in construction / 56 Mtpa, 660 in development and 832 in the total pipeline / 522 Mtpa, with data as of July 2026. The importer extracts the report's complete operating and in-construction lists, which feed the headline figures and the world map. Edition labels on the page are read from `baselines/gccsi/metadata.json`, never typed in. The report does not list projects in development or map national strategies, so those come from GSR 2024 and GSR 2025 and are labelled so.
 
 ### London Register 2025
 

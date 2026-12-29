@@ -29,6 +29,7 @@ Design notes:
 
 from __future__ import annotations
 
+import csv
 import glob
 import html
 import json
@@ -133,6 +134,25 @@ def load_reference_countries():
     when absent so the GCCSI map layers render as "no data" rather than the
     build failing."""
     return _curation.load_reference_countries()
+
+
+def load_gccsi_baseline():
+    """The latest imported Global Status report: its edition plus its named
+    operating and in-construction facilities. Written by the ingest_gccsi_*
+    importer. Every edition label on the page is read from here, so importing a
+    new report moves the figures and their labels together. None if absent."""
+    base = os.path.join(DATA_DIR, "baselines", "gccsi")
+    try:
+        with open(os.path.join(base, "metadata.json"), encoding="utf-8") as f:
+            meta = json.load(f)
+        facilities = {}
+        for stage in ("operating", "construction"):
+            with open(os.path.join(base, f"{stage}-projects.csv"),
+                      encoding="utf-8-sig", newline="") as f:
+                facilities[stage] = list(csv.DictReader(f))
+    except FileNotFoundError:
+        return None
+    return {"edition": str(meta["edition"]), "data_asof": meta["data_asof"], **facilities}
 
 
 def load_funding_enrichment():
@@ -813,17 +833,22 @@ def map_storage_register(sref, plocs):
     return dict(out)
 
 
-def map_gccsi_country(ref_countries):
+def map_gccsi_country(ref_countries, baseline=None):
     """GCCSI Global-Status-of-CCS layer, per country: facility counts by
     lifecycle stage, stated capture capacity, national carbon-management-
     strategy status, and headline carbon price / incentive.
 
+    Operating, construction and operating capacity come from `baseline`, the
+    latest report, whose facility lists are complete: a country it does not list
+    has none. Only what that report leaves out (projects in development, policy,
+    carbon price) stays on the older country table, under its own edition.
+
     Returns {} if the country-level extraction file is absent, so those map
     layers simply render as "no data" rather than breaking the build."""
-    if not ref_countries:
+    if not ref_countries and not baseline:
         return {}
     out = {}
-    for row in ref_countries.get("countries", []):
+    for row in (ref_countries or {}).get("countries", []):
         out[row["country"]] = {
             "operating": row.get("operating"),
             "construction": row.get("construction"),
@@ -835,11 +860,38 @@ def map_gccsi_country(ref_countries):
             "carbon_price": row.get("carbon_price"),
             "note": row.get("note"),
         }
+    if baseline:
+        for entry in out.values():
+            entry.update(operating=0, construction=0, capacity_mtpa=None)
+        for stage in ("operating", "construction"):
+            for facility in baseline[stage]:
+                entry = out.setdefault(facility["country"], {"operating": 0, "construction": 0,
+                                                              "capacity_mtpa": None})
+                entry[stage] += 1
+                # Transport and storage sites have no capture capacity: blank, not zero.
+                if stage == "operating" and facility["capture_capacity_mtpa"]:
+                    entry["capacity_mtpa"] = round((entry["capacity_mtpa"] or 0)
+                                                   + float(facility["capture_capacity_mtpa"]), 3)
     return out
 
 
+def gccsi_editions(ref_countries, baseline):
+    """Which report edition each part of the GCCSI map layer comes from."""
+    rows = (ref_countries or {}).get("countries", [])
+
+    def newest(field):
+        return max((str(r[field]) for r in rows if r.get(field)), default="")
+
+    table = newest("edition")
+    return {"facilities": baseline["edition"] if baseline else table,
+            "development": table,
+            "policy": newest("policy_edition"),
+            "price": newest("carbon_price_edition")}
+
+
 def build_country_map_data(country_cnt, country_val, country_recs, sref,
-                            ref_countries, plocs, fprog=None, fx=None):
+                            ref_countries, plocs, fprog=None, fx=None,
+                            gccsi_baseline=None):
     """Merge the three source layers into one per-country record, keyed by
     country name and resolved to an ISO code for map rendering.
 
@@ -853,7 +905,7 @@ def build_country_map_data(country_cnt, country_val, country_recs, sref,
     Returns (merged, eu_aggregate, region_totals)."""
     news = map_news_activity(country_cnt, country_val, country_recs)
     storage = map_storage_register(sref, plocs)
-    gccsi = map_gccsi_country(ref_countries)
+    gccsi = map_gccsi_country(ref_countries, gccsi_baseline)
     funding = map_funding_programmes(fprog, fx or {})
     eu_aggregate = news.get("European Union")
 
@@ -915,7 +967,8 @@ def iso_week(d):
 
 
 def render(fresh, radar, stats, fx, fx_asof, build_dt, ref=None, sref=None,
-           ref_countries=None, plocs=None, fprog=None):
+           ref_countries=None, plocs=None, fprog=None, gccsi_baseline=None):
+    editions = gccsi_editions(ref_countries, gccsi_baseline)
     dates = sorted({r["briefing_date"] for r in fresh})
     span = f"{dates[0]} → {dates[-1]}" if dates else "no data"
 
@@ -963,7 +1016,8 @@ def render(fresh, radar, stats, fx, fx_asof, build_dt, ref=None, sref=None,
 
     # World map data (all 3 layers, merged but never blended — see the map_* docstrings above).
     map_data, eu_aggregate, region_totals = build_country_map_data(
-        country_cnt, country_val, country_recs, sref, ref_countries, plocs, fprog, fx)
+        country_cnt, country_val, country_recs, sref, ref_countries, plocs, fprog, fx,
+        gccsi_baseline)
 
     # --- View 2: where the money goes ---
     instr_val = Counter()
@@ -1215,10 +1269,11 @@ def render(fresh, radar, stats, fx, fx_asof, build_dt, ref=None, sref=None,
       '<button type="button" class="pill" data-mode="programmes">Total committed</button>'
       '<button type="button" class="pill" data-mode="drawdown">Awarded to date</button>'
       '</div></div>')
-    A('<div class="pillgroup"><div class="pillgrouphd">GCCSI Global Status of CCS 2024</div><div class="pillbar">'
+    A(f'<div class="pillgroup"><div class="pillgrouphd">GCCSI Global Status of CCS {esc(editions["facilities"])}</div><div class="pillbar">'
       '<button type="button" class="pill" data-mode="operating">Facilities operating</button>'
       '<button type="button" class="pill" data-mode="capacity">Capture capacity</button>'
-      '<button type="button" class="pill" data-mode="policy">National CCS policy</button>'
+      '<button type="button" class="pill" data-mode="policy">National CCS policy'
+      f'{"" if editions["policy"] == editions["facilities"] else " (" + esc(editions["policy"]) + " report)"}</button>'
       '</div></div>')
     A('<div class="pillgroup"><div class="pillgrouphd">Storage register (Imperial &amp; GCCSI)</div><div class="pillbar">'
       '<button type="button" class="pill" data-mode="storageclass">Type of storage</button>'
@@ -1312,10 +1367,8 @@ def render(fresh, radar, stats, fx, fx_asof, build_dt, ref=None, sref=None,
       'country\u2019s funding position.</p>')
     A('<p class="fnote"><b>How to read this map.</b> Shading is relative to the countries shown, not an '
       'absolute world scale, so a dark country leads <i>this</i> dataset rather than hitting some threshold. '
-      'Grey means no data for the selected measure, which is not the same as zero activity — GCCSI\u2019s '
-      'regional chapters often describe a country\u2019s projects in prose without giving a country-level '
-      'number, and those gaps are recorded in <code>known_gaps</code> in '
-      '<code>reference-baseline-countries.json</code> rather than filled with estimates. '
+      'What grey means depends on the measure, and the legend says which: for GCCSI facilities and capacity '
+      'it means none are operating there; for the other measures it means no data, which is not the same as zero. '
       'Storage-project dots are placed at indicative coordinates (good to a few tens of kilometres, which '
       'is under one pixel at this scale) and cover the storage register only — not every CCS facility '
       'worldwide. Where a project has both a GCCSI-reported and an Imperial-measured tonnage, the country '
@@ -1915,6 +1968,7 @@ def render(fresh, radar, stats, fx, fx_asof, build_dt, ref=None, sref=None,
     # country card, all client-side off one inline JSON island. No fetch, no CDN.
     A("""<script>
 (function(){
+  var ED = """ + json.dumps(editions) + """;
   var map = document.getElementById('ccs-map');
   var host = document.querySelector('.pillgroups');
   var dataEl = document.getElementById('ccs-map-data');
@@ -1965,13 +2019,15 @@ def render(fresh, radar, stats, fx, fx_asof, build_dt, ref=None, sref=None,
       source:'How much of the government funding above has actually been awarded, contracted or paid out, where a source publishes it. Only five programmes publish this. A country showing nothing has no published drawdown figure — which is not the same as having spent nothing.'},
     operating: {kind:'quant', path:'gccsi.operating', unit:'count', noun:'facilities',
       title:'Facilities operating',
-      source:'GCCSI Global Status of CCS 2024 — commercial CCS facilities in operation. Only countries the report gives an explicit number for are shaded; grey means the report did not state a country-level count, not that the country has none.'},
+      none:['None in operation', 'The report lists every operating facility, and none is in this country.'],
+      source:'GCCSI Global Status of CCS ' + ED.facilities + ' — facilities in operation, counted from the report’s full list. The count includes transport and storage sites as well as capture plants.'},
     capacity: {kind:'quant', path:'gccsi.capacity_mtpa', unit:'mtpa',
       title:'Capture capacity',
-      source:'GCCSI Global Status of CCS 2024 — CO₂ capture capacity in millions of tonnes per year (Mtpa), as stated in the report. Capacity is the nameplate design rate, not what was actually captured.'},
+      none:['No operating capture capacity', 'The report lists no operating capture capacity in this country.'],
+      source:'GCCSI Global Status of CCS ' + ED.facilities + ' — CO₂ capture capacity of operating facilities in millions of tonnes per year (Mtpa), added up from the report’s full list. Capacity is the nameplate design rate, not what was actually captured.'},
     policy: {kind:'cat-key', path:'gccsi.policy_status', map:POL,
       title:'National CCS policy',
-      source:'GCCSI Global Status of CCS 2024 — status of each country’s national carbon-management strategy or CCS roadmap.'},
+      source:'GCCSI Global Status of CCS ' + ED.policy + ' — status of each country’s national carbon-management strategy or CCS roadmap. Europe only.' + (ED.policy === ED.facilities ? '' : ' This is the latest edition with that review; the ' + ED.facilities + ' report does not repeat it.')},
     storageclass: {kind:'cat-count', fields:['storage.dedicated','storage.associated','storage.eor'],
       keys:['dedicated','associated','eor'], map:CLS,
       title:'Type of storage',
@@ -2023,7 +2079,7 @@ def render(fresh, radar, stats, fx, fx_asof, build_dt, ref=None, sref=None,
         el.style.fill = b < 0 ? '' : SCALE[b];
       });
       legendTitle = mode.title + ' per country' + (mode.unit==='aud' ? ' (Australian dollars)' : '');
-      legend.push(['#dfe6e9', 'No data reported', 'The source gives no figure for this country — which is not the same as zero.']);
+      legend.push(['#dfe6e9'].concat(mode.none || ['No data reported', 'The source gives no figure for this country — which is not the same as zero.']));
       for(var i=0;i<SCALE.length;i++){
         legend.push([SCALE[i], 'up to ' + fmtVal(max*((i+1)/SCALE.length), mode), '']);
       }
@@ -2062,6 +2118,11 @@ def render(fresh, radar, stats, fx, fx_asof, build_dt, ref=None, sref=None,
     }
     var src = document.querySelector('.mapsource');
     if(src) src.textContent = 'Showing: ' + mode.title + '. ' + mode.source;
+  }
+
+  // Marks a figure the latest report does not give, so an older one is shown.
+  function older(edition){
+    return edition && edition !== ED.facilities ? ' (' + edition + ' report)' : '';
   }
 
   function row(label, value){
@@ -2114,15 +2175,15 @@ def render(fresh, radar, stats, fx, fx_asof, build_dt, ref=None, sref=None,
     }
 
     var hasG = (g.operating!=null)||(g.construction!=null)||(g.pipeline!=null)||(g.capacity_mtpa!=null)||g.policy_status||g.carbon_price;
-    h += '<div class="cc-sec"><div class="cc-hd">GCCSI Global Status 2024</div>';
+    h += '<div class="cc-sec"><div class="cc-hd">GCCSI Global Status '+esc(ED.facilities)+'</div>';
     if(hasG){
       if(g.operating!=null)      h += row('Facilities operating', g.operating);
       if(g.construction!=null)   h += row('Under construction', g.construction);
-      if(g.pipeline!=null)       h += row('In development', g.pipeline);
-      if(g.capacity_mtpa!=null)  h += row('Capture capacity', g.capacity_mtpa + ' Mtpa');
-      if(g.policy_status && POL[g.policy_status]) h += row('National strategy', POL[g.policy_status].label);
-      if(g.carbon_price)         h += row('Carbon price / incentive', g.carbon_price);
-    } else { h += '<div class="cc-none">No country-level figure stated in the 2024 report.</div>'; }
+      if(g.pipeline!=null)       h += row('In development' + older(ED.development), g.pipeline);
+      if(g.capacity_mtpa!=null)  h += row('Capture capacity', (Math.round(g.capacity_mtpa*100)/100) + ' Mtpa');
+      if(g.policy_status && POL[g.policy_status]) h += row('National strategy' + older(ED.policy), POL[g.policy_status].label);
+      if(g.carbon_price)         h += row('Carbon price / incentive' + older(ED.price), g.carbon_price);
+    } else { h += '<div class="cc-none">No facilities listed for this country.</div>'; }
     h += '</div>';
 
     var projs = s.projects || [];
@@ -2361,11 +2422,12 @@ def main():
     ref = load_reference()
     sref = load_storage_baseline()
     ref_countries = load_reference_countries()
+    gccsi_baseline = load_gccsi_baseline()
     plocs = load_project_locations()
     fprog = load_funding_programmes()
     build_dt = os.environ.get("BUILD_DATE") or date.today().isoformat()
     body = render(fresh, radar, stats, fx, fx_asof, build_dt, ref, sref,
-                  ref_countries, plocs, fprog)
+                  ref_countries, plocs, fprog, gccsi_baseline)
     body = upgrade_body(body, fresh, build_dt)
     # `body` is: <title>…<style>…</style> + <div class="wrap">…</div>. Split the head
     # material from the body content at the wrap div to assemble a valid document.

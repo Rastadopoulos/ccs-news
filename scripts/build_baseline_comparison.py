@@ -63,6 +63,7 @@ def f(value: object) -> float | None:
 def main() -> int:
     iea = read_csv(BASE / "iea" / "projects.csv")
     gccsi = read_csv(BASE / "gccsi" / "construction-projects.csv")
+    gccsi_meta = json.loads((BASE / "gccsi" / "metadata.json").read_text(encoding="utf-8"))
     iea_meta = json.loads((BASE / "iea" / "metadata.json").read_text(encoding="utf-8"))
     named_iea = [r for r in iea if r["project_name"].strip()]
     iea_by_name = {norm(r["project_name"]): r for r in named_iea}
@@ -138,9 +139,10 @@ def main() -> int:
         for stage, status in (("operating", "Operational"), ("construction", "Under construction"), ("planned", "Planned"))
     ]
     aggregate.append({
-        "baseline": "GCCSI Global Status of CCS 2025",
-        "scope": "Global in-construction headline; 47 named construction facilities",
-        "stage": "construction", "projects": 47, "capacity_mtpa": 44,
+        "baseline": f"GCCSI {gccsi_meta['dataset']}",
+        "scope": f"Global in-construction headline; {len(gccsi)} named construction facilities",
+        "stage": "construction", "projects": gccsi_meta["global"]["construction_facilities"],
+        "capacity_mtpa": gccsi_meta["global"]["construction_capacity_mtpa"],
         "capacity_basis": "capture capacity headline; T&S facilities have no capture value",
     })
     write_csv(OUT / "project-differences.csv", diffs,

@@ -11,7 +11,8 @@ report with country-level data at full coverage; the regional chapters
 
 Two additional datasets are merged in from the regional chapters, hand-curated
 because they exist only as narrative or as a colour-coded figure:
-  * national CCS strategy status, read from Figure 4.4-1 (p.47)
+  * national CCS strategy status, read from the newest edition that maps it
+    (GSR 2025, p.22; the 2026 report has no such map)
   * headline carbon price / incentive, from the country policy sections
 
 Usage:
@@ -80,36 +81,32 @@ COUNTRY_FIX = {
 # sampling the figure's vector fills rather than by eye; the "published" and
 # "in-preparation" sets below are exhaustive for that map — every other European
 # country on it is filled "no strategy".
+EDITION = "2024"          # the PDF this script parses
+POLICY_EDITION = "2025"   # the edition the strategy map below was read from
+POLICY_PAGE = 22
 POLICY_STATUS = {
     "Norway": "published", "Denmark": "published", "United Kingdom": "published",
     "France": "published", "Switzerland": "published", "Austria": "published",
+    "Netherlands": "published", "Czechia": "published",
     "Sweden": "in-preparation", "Germany": "in-preparation", "Poland": "in-preparation",
-    "Iceland": "none", "Netherlands": "none", "Belgium": "none", "Italy": "none",
+    "Iceland": "none", "Belgium": "none", "Italy": "none",
     "Greece": "none", "Ireland": "none", "Finland": "none", "Spain": "none",
-    "Portugal": "none", "Czechia": "none", "Slovakia": "none", "Hungary": "none",
+    "Portugal": "none", "Slovakia": "none", "Hungary": "none",
     "Luxembourg": "none", "Slovenia": "none", "Croatia": "none", "Serbia": "none",
     "Romania": "none", "Bulgaria": "none", "Estonia": "none", "Latvia": "none",
     "Lithuania": "none",
 }
 
 POLICY_NOTE = {
-    "Iceland": ("Figure 4.4-1 (p.47) fills Iceland as 'no strategy', but the text on p.46 lists "
-                "Iceland among countries that 'adopted strategies and roadmaps'. That sentence is a "
-                "three-way disjunction and Iceland may belong to its 'refined their regulatory "
-                "frameworks' limb (p.48 records alignment with the EU CCS Directive in June 2024). "
-                "Unresolved in the source; shown as the figure has it."),
-    "Netherlands": ("Figure 4.4-1 (p.47) fills the Netherlands as 'no strategy' despite it being one of "
-                    "Europe's most advanced CCS jurisdictions in this same report (Porthos in "
-                    "construction, an ~EUR 86/t contract-for-difference). The figure tracks whether a "
-                    "single national carbon-management strategy document exists, not how much CCS is "
-                    "happening."),
-    "Belgium": ("'No strategy' at national level; p.48 records CO2 pipeline decrees adopted separately "
-                "by the Wallonian and Flemish parliaments in March 2024."),
-    "Poland": ("Figure 4.4-1 shows a strategy in preparation, though p.50 opens by noting 'limited policy "
-               "developments in CCS' in Poland. Both statements are the source's own."),
-    "Italy": ("'No strategy' as defined by the figure, despite substantial regulatory activity in 2024 — "
-              "the Energy Decree on CO2 storage licences (February) and the Infrastructure Decree "
-              "establishing a CCS Committee (June), both p.48."),
+    "Iceland": ("The 2025 map (p.22) shows no strategy. The 2024 report did too, although its text (p.46) "
+                "listed Iceland among countries that 'adopted strategies and roadmaps'. Unresolved in the "
+                "source; shown as the map has it."),
+    "Netherlands": "Changed from 'no strategy' in the 2024 report to 'published' in the 2025 report.",
+    "Czechia": "Changed from 'no strategy' in the 2024 report to 'published' in the 2025 report.",
+    "Belgium": ("'No strategy' at national level; the 2024 report (p.48) records CO2 pipeline decrees adopted "
+                "separately by the Wallonian and Flemish parliaments in March 2024."),
+    "Italy": ("'No strategy' as the map defines it, despite the regulatory activity in 2024 recorded in the "
+              "2024 report (p.48)."),
 }
 
 # Headline carbon price / public incentive, from the country policy sections.
@@ -326,6 +323,16 @@ def main():
             })
             c["cross_border"] = c.get("cross_border", 0) + 1
 
+    # A country the strategy map assesses is kept even with no facility listed;
+    # dropping it would show it as "not assessed".
+    for name in POLICY_STATUS:
+        countries.setdefault(name, {
+            "operating": 0, "construction": 0,
+            "advanced_development": 0, "early_development": 0,
+            "capacity_operating_mtpa": 0.0, "capacity_all_mtpa": 0.0,
+            "_facilities": [],
+        })
+
     out_rows = []
     for name in sorted(countries):
         c = countries[name]
@@ -344,14 +351,17 @@ def main():
             "capacity_all_stages_mtpa": round(c["capacity_all_mtpa"], 2) or None,
             "operating_facilities": c["_facilities"],
             "page": "57-79",
+            "edition": EDITION,
         }
         if name in POLICY_STATUS:
             row["policy_status"] = POLICY_STATUS[name]
-            row["policy_page"] = 47
+            row["policy_page"] = POLICY_PAGE
+            row["policy_edition"] = POLICY_EDITION
             if name in POLICY_NOTE:
                 row["policy_note"] = POLICY_NOTE[name]
         if name in CARBON_PRICE:
             row["carbon_price"], row["carbon_price_page"] = CARBON_PRICE[name]
+            row["carbon_price_edition"] = EDITION
         out_rows.append(row)
 
     # Validate against the counts the report states about itself.
@@ -369,8 +379,10 @@ def main():
     fields = ["country", "operating", "construction", "advanced_development",
               "early_development", "pipeline", "total_facilities",
               "cross_border_participation", "capacity_mtpa",
-              "capacity_all_stages_mtpa", "page", "policy_status", "policy_page",
-              "policy_note", "carbon_price", "carbon_price_page"]
+              "capacity_all_stages_mtpa", "page", "edition",
+              "policy_status", "policy_page", "policy_edition",
+              "policy_note", "carbon_price", "carbon_price_page",
+              "carbon_price_edition"]
     path = _curation.write_rows(OUT_CSV, fields, out_rows)
 
     print(f"\nwrote {path}")

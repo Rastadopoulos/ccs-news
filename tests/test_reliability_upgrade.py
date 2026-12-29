@@ -136,8 +136,9 @@ def test_iea_schema_licence_and_comparison_are_explicit():
     assert meta["coverage_thresholds"] == {
         "general_tco2_per_year": 100000, "direct_air_capture_tco2_per_year": 1000}
     assert comparison["never_blended"] is True
-    assert comparison["matched_projects"] == 1
-    assert comparison["likely_naming_candidates_for_review"] == 21
+    # NG3 was the one exact match; GSR 2026 lists it as operating, so it left the construction list.
+    assert comparison["matched_projects"] == 0
+    assert comparison["likely_naming_candidates_for_review"] == 36
     assert comparison["iea_unnamed_rows"] == 0
 
 
@@ -269,3 +270,17 @@ def test_edmonton_and_l10_events_map_to_their_own_projects():
     assert mapped["2026-05-26#04"] == mapped["2026-05-27#03"] == ""  # portfolio financing
     capacity_ids = {r["project_id"] for r in rows(DATA / "entities" / "capacities.csv")}
     assert "nl-l10-ccs" not in capacity_ids  # already counted within Aramis
+
+
+def test_gccsi_2026_lists_match_the_published_totals():
+    meta = json.loads((DATA / "baselines" / "gccsi" / "metadata.json").read_text(encoding="utf-8"))
+    for stage in ("operating", "construction"):
+        listed = rows(DATA / "baselines" / "gccsi" / f"{stage}-projects.csv")
+        assert len(listed) == meta["global"][f"{stage}_facilities"]
+        total = sum(float(r["capture_capacity_mtpa"] or 0) for r in listed)
+        assert abs(total - meta["global"][f"{stage}_capacity_mtpa"]) < 1
+
+
+def test_administration_is_not_recorded_as_a_cancellation():
+    signals = {(r["event_id"], r["lifecycle_stage"]) for r in rows(DATA / "entities" / "status-history.csv")}
+    assert ("2026-Q3#10", "cancelled") not in signals

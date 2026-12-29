@@ -69,8 +69,10 @@ def validate_current_baselines(model: dict) -> None:
     problems = []
     if model.get("iea", {}).get("edition") != "2026" or model.get("iea", {}).get("update_date") != "2026-03-27":
         problems.append("IEA baseline is not the verified 2026-03-27 edition")
-    if model.get("gccsi", {}).get("edition") != "2025" or model.get("gccsi", {}).get("data_asof") != "2025-07":
-        problems.append("GCCSI global baseline is not GSR 2025 / July 2025")
+    # A floor, not a pin: a newer edition is welcome, an older one is a regression.
+    gccsi = model.get("gccsi", {})
+    if str(gccsi.get("edition", "")) < "2026" or str(gccsi.get("data_asof", "")) < "2026-07":
+        problems.append("GCCSI global baseline is older than GSR 2026 / July 2026")
     london = model.get("london", {})
     if london.get("edition") != "2025" or london.get("summary", {}).get("year_end") != 2024:
         problems.append("London Register is not the 2025 edition with data through 2024")
@@ -143,6 +145,11 @@ CHANGES_SINCE = "2026-10-24"
 CHANGES_AS_OF = "2026-12-29"
 
 
+def month_year(value: str) -> str:
+    """'2026-07' -> 'July 2026'."""
+    return date.fromisoformat(f"{value}-01").strftime("%B %Y")
+
+
 def long_date(iso: str) -> str:
     d = date.fromisoformat(iso)
     return f"{d.day} {d:%B %Y}"
@@ -204,6 +211,8 @@ def upgrade_body(legacy: str, fresh: list[dict], build_date: str) -> str:
     coverage = model["coverage"]
     london = model["london"]
     gccsi = model["gccsi"]
+    gccsi_asof = month_year(gccsi["data_asof"])
+    gccsi_prev = gccsi["previous_edition"]
     comparison = model["baseline_comparison"]
     iea_meta = model["iea"]
     funding = model["funding"]
@@ -259,10 +268,10 @@ body{background:#f3f6f5;color:#17302d}.wrap{max-width:1240px}.rheader{padding:8p
     A('<div class="rkpis" aria-label="Headline measures">')
     A(kpi(f'{storage_summary["cumulative_all_storage_mt"]:.1f} Mt', 'Actual CO₂ stored',
           'London Register · cumulative all-storage · 46 projects · through 2024', '#deployment'))
-    A(kpi('64 Mtpa', 'Operating capture capacity',
-          'GCCSI GSR 2025 · 77 operating facilities · data July 2025 · nameplate', '#deployment'))
-    A(kpi('44 Mtpa', 'Under-construction capture capacity',
-          'GCCSI GSR 2025 · 47 facilities · FID not separately published · July 2025', '#deployment'))
+    A(kpi(f'{gccsi["global"]["operating_capacity_mtpa"]} Mtpa', 'Operating capture capacity',
+          f'GCCSI GSR {gccsi["edition"]} · {gccsi["global"]["operating_facilities"]} operating facilities · data {gccsi_asof} · nameplate', '#deployment'))
+    A(kpi(f'{gccsi["global"]["construction_capacity_mtpa"]} Mtpa', 'Under-construction capture capacity',
+          f'GCCSI GSR {gccsi["edition"]} · {gccsi["global"]["construction_facilities"]} facilities · FID not separately published · {gccsi_asof}', '#deployment'))
     # No advancing / slipping tile: the keyword matcher behind it misread stages. It can
     # return once curation/stage-changes.csv has been reviewed (see NOTES.md).
     A(kpi(f'{money(funding["ccs_specific_reported_programme_total_aud"])} / {money(funding["published_awards_lower_bound_aud"])}',
@@ -279,7 +288,7 @@ body{background:#f3f6f5;color:#17302d}.wrap{max-width:1240px}.rheader{padding:8p
     A(f'<div class="callout{"" if healthy else " bad"}"><b>{lead}</b> The latest briefing facts are from {esc(coverage["latest_fact_date"])}, {coverage["calendar_days_since_latest_facts"]} calendar days before this {esc(build_date)} build. {esc(note)}{caution} Retry candidates are retained in <code>dashboard/data/coverage/retry-candidates.json</code>.</div>')
     A('<div class="metricgrid">')
     A(f'<div class="metric"><strong>{source_counts.get("daily_news", 0)}</strong>Daily-news events<small>Fresh, deduplicated events; coverage {news_period}.</small></div>')
-    A(f'<div class="metric"><strong>{source_counts.get("periodic_report", 0)}</strong>Periodic-report records<small>GCCSI Q2 2026 batch; excluded from weekly newsflow trends.</small></div>')
+    A(f'<div class="metric"><strong>{source_counts.get("periodic_report", 0)}</strong>Periodic-report records<small>GCCSI Q2 and Q3 2026 quarterlies and the September–November China update; excluded from weekly newsflow trends.</small></div>')
     A(f'<div class="metric"><strong>{source_counts.get("external_iea_rows", 0):,}</strong>IEA baseline projects<small>Authenticated official 2026 workbook · {iea_meta["summary"]["named_project_rows"]:,} named rows · separate from news and GCCSI.</small></div>')
     A(f'<div class="metric"><strong>{source_counts.get("external_london_storage_projects", 0)}</strong>London storage projects<small>2025 register edition; annual series through 2024.</small></div></div>')
     A('<p class="source-note">Quarterly items without item-level URLs carry report-level GCCSI provenance. External baseline rows are never described as daily developments.</p>')
@@ -292,6 +301,7 @@ body{background:#f3f6f5;color:#17302d}.wrap{max-width:1240px}.rheader{padding:8p
         ('Germany awards its first CCS contracts', 'Holcim (Lägerdorf) and Schwenk (Rügen) won 15-year carbon contracts worth up to €2.65bn combined. These are ceilings, paid only against verified abatement.'),
         ('Projects advancing overseas', 'Broadwing, a 400 MW gas plant with CCS in Illinois, reached FID. The Netherlands granted L10-CCS a storage permit for almost 100 Mt.'),
         ('Australia', 'Australia and Singapore concluded a cross-border CCS agreement. INPEX took full control of Bonaparte CCS and moved it into FEED, and Woodside lifted its Angel CCS stake to about 40%.'),
+        ('Global baseline updated', f'The Global CCS Institute’s 2026 report counts {gccsi["global"]["operating_facilities"]} operating facilities with {gccsi["global"]["operating_capacity_mtpa"]} Mtpa of capture capacity, up from 77 and 64 Mtpa a year earlier. Facilities rose much faster than capacity.'),
         ('Funding figures corrected', f'CCS-specific programmes were A$131.59bn and are now {money(funding["ccs_specific_reported_programme_total_aud"])}, because Germany now counts only its CCS awards. Published awards were A$8.02bn and are now {money(funding["published_awards_lower_bound_aud"])}.'),
     ]
     for title, text in changes:
@@ -307,13 +317,13 @@ body{background:#f3f6f5;color:#17302d}.wrap{max-width:1240px}.rheader{padding:8p
       f'<tr><td>Under construction · capture</td><td class="num">{iea_stage_basis[("Under construction", "capture_capacity")][0]}</td><td class="num">{iea_stage_basis[("Under construction", "capture_capacity")][1]:.3f}</td></tr>'
       f'<tr><td>Under construction · storage injection</td><td class="num">{iea_stage_basis[("Under construction", "storage_injection_capacity")][0]}</td><td class="num">{iea_stage_basis[("Under construction", "storage_injection_capacity")][1]:.3f}</td></tr></table>'
       '<p class="compare-note">Edition/update: 27 Mar 2026; authenticated official workbook, with project announcements through February 2026. Coverage: projects above 100,000 tCO₂/yr; DAC above 1,000 tCO₂/yr; commercial projects may be included when capacity is unknown. Excludes low-climate-benefit utilisation, conventional internal urea use and naturally occurring CO₂ used for EOR.</p></div>')
-    A(f'<div class="baseline"><h3>GCCSI Global Status of CCS 2025</h3><span class="basis-tag">Official companion baseline</span>'
+    A(f'<div class="baseline"><h3>GCCSI {esc(gccsi["dataset"])}</h3><span class="basis-tag">Official companion baseline</span>'
       f'<table class="rtbl"><tr><th>Stage</th><th class="num">Facilities</th><th class="num">Capture Mtpa</th></tr>'
       f'<tr><td>Operating</td><td class="num">{gccsi["global"]["operating_facilities"]}</td><td class="num">{gccsi["global"]["operating_capacity_mtpa"]}</td></tr>'
       f'<tr><td>In construction</td><td class="num">{gccsi["global"]["construction_facilities"]}</td><td class="num">{gccsi["global"]["construction_capacity_mtpa"]}</td></tr>'
       f'<tr><td>In development</td><td class="num">{gccsi["global"]["development_facilities"]}</td><td class="num">—</td></tr>'
       f'<tr><td>Pipeline total</td><td class="num">{gccsi["global"]["pipeline_facilities"]}</td><td class="num">{gccsi["global"]["pipeline_capacity_mtpa"]}</td></tr></table>'
-      '<p class="compare-note">Edition/data: GSR 2025, July 2025. The current structured appendix covers all 47 in-construction facilities. The all-stage country map remains explicitly GSR 2024 because GSR 2025 does not reproduce that full country table.</p></div></div>')
+      f'<p class="compare-note">Edition/data: GSR {gccsi["edition"]}, as of {gccsi_asof}. It names all {gccsi["global"]["operating_facilities"]} operating and {gccsi["global"]["construction_facilities"]} in-construction facilities. The previous edition ({month_year(gccsi_prev["data_asof"])}) reported {gccsi_prev["operating_facilities"]} operating at {gccsi_prev["operating_capacity_mtpa"]} Mtpa and {gccsi_prev["construction_facilities"]} in construction at {gccsi_prev["construction_capacity_mtpa"]} Mtpa. {esc(gccsi["edition_note"])} The world map uses this edition for facilities and capacity; anything it does not publish by country is marked with the older report it comes from.</p></div></div>')
     A(f'<div class="callout"><b>Cross-baseline comparison is reviewable, not guessed.</b> Exact normalised IEA↔GCCSI names: {comparison["matched_projects"]}; rule-assisted same-country naming candidates awaiting human review: {comparison["likely_naming_candidates_for_review"]}; authenticated IEA named projects: {iea_meta["summary"]["named_project_rows"]}; GCCSI construction names without an exact IEA name match: {comparison["gccsi_only_named_projects"]}. Candidate matches are never silently accepted.</div>')
 
     A('<h3>How much annual CO₂ capacity is represented at each stage of development?</h3><div class="card">')
@@ -381,7 +391,8 @@ body{background:#f3f6f5;color:#17302d}.wrap{max-width:1240px}.rheader{padding:8p
 
     au = model["australia"]
     A('<h2 id="australia">4 · Australia benchmark</h2><p class="sectionlead">Authoritative stock measures lead; recent Australian news is an overlay only.</p><div class="metricgrid">')
-    A('<div class="metric"><strong>4.0 Mtpa</strong>Operating capture capacity<small>GCCSI GSR 2024 country table · one operating facility · nameplate · data 24 Jul 2024. Kept visibly older because no equivalent 2025 all-stage country table is published.</small></div>')
+    au_gccsi = model['gccsi']['australia_operating']
+    A(f'<div class="metric"><strong>{au_gccsi["capture_capacity_mtpa"]:.1f} Mtpa</strong>Operating capture capacity<small>GCCSI GSR {gccsi["edition"]} facilities list · {au_gccsi["facilities"]} operating facilities ({esc(", ".join(au_gccsi["names"]))}) · nameplate · data {gccsi_asof}.</small></div>')
     A(f'<div class="metric"><strong>{au["operating_storage_injection_nameplate_mtpa"]:.1f} Mtpa</strong>Operating storage-injection nameplate<small>Canonical Moomba + Gorgon subset · different basis from capture · source dates to Jul 2026.</small></div>')
     A(f'<div class="metric"><strong>{au["actual_annual_storage_mt_known_subset"]:.1f} Mt</strong>Known annual actual storage<small>Moomba disclosed subset only; Gorgon actual is missing and not treated as zero.</small></div>')
     A(f'<div class="metric"><strong>{au["projects_advancing_stage_in_observed_event_history"]}</strong>Observed recent stage advance<small>Canonical event history; recent news overlay, not the benchmark denominator.</small></div></div>')
@@ -479,7 +490,7 @@ body{background:#f3f6f5;color:#17302d}.wrap{max-width:1240px}.rheader{padding:8p
     A('<details><summary>Entity model and deduplication</summary><p>Stable project IDs link aliases, components, physical geography and status history. Only <code>entities/capacities.csv</code> is additive. Every news capacity is evidence only. Pathways, Morecambe, Carbon TerraVault and Padeswood repeat articles therefore cannot increase totals. Uncertain aliases remain in <code>crosswalk-review.csv</code>.</p></details>')
     A('<details><summary>Capacity bases</summary><p><b>Capture capacity</b> is CO₂ separated at a source. <b>Transport capacity</b> is network throughput. <b>Storage-injection capacity</b> is injection rate. <b>Removal purchase/offtake</b> is a procurement volume. <b>Cumulative storage resource</b> is a stock. These measures are never silently added.</p></details>')
     A('<details><summary>Funding categories and status weights</summary><p>CCS-specific and CCS-eligible programmes, published awards, actual spend, private investment, project capex, supplier contracts, cancelled capex and withdrawn public funding remain separate. Status weights are scenario assumptions only and produce “status-weighted reported value”, never “committed money”.</p></details>')
-    A('<details><summary>IEA, GCCSI and London Register scope</summary><p>IEA 2026 and GCCSI 2025 are companion project baselines and are not blended. Neither is audited financial data. The London Register 2025 is an annual actual-injection register through 2024; its all-storage total includes dedicated, associated and EOR projects, and some annual figures are averages derived from cumulative disclosures.</p></details>')
+    A(f'<details><summary>IEA, GCCSI and London Register scope</summary><p>IEA 2026 and GCCSI {gccsi["edition"]} are companion project baselines and are not blended. Neither is audited financial data. The London Register 2025 is an annual actual-injection register through 2024; its all-storage total includes dedicated, associated and EOR projects, and some annual figures are averages derived from cumulative disclosures.</p></details>')
     A('<details><summary>Monitoring/newsflow versus deployment momentum</summary><p>Article counts are labelled monitoring/newsflow volume and exclude periodic-report batches from weekly trends. Deployment momentum uses unique canonical stage-change evidence: FID, construction, commissioning, operation, schedule slip, suspension and cancellation.</p></details>')
     A('<details><summary>Collection and recall</summary><p>No verified news is only permitted when scheduled samplers are healthy. Impaired candidates are retained for retry. Recall uses adjudicated relevant candidates, reports precision and decision-relevant recall by geography/source/content, and treats Chapman capture–recapture as experimental because independence and equal-catchability assumptions are violated.</p></details>')
     A('</section>')

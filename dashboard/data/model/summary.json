@@ -1,16 +1,16 @@
 {
   "source_counts": {
     "daily_news": 424,
-    "periodic_report": 115,
+    "periodic_report": 213,
     "external_iea_rows": 1110,
-    "external_gccsi_construction_rows": 47,
+    "external_gccsi_construction_rows": 59,
     "external_london_storage_projects": 46
   },
   "legacy_load_stats": {
-    "total_loaded": 698,
-    "deduped": 668,
+    "total_loaded": 796,
+    "deduped": 766,
     "dropped_dupes": 30,
-    "fresh": 539,
+    "fresh": 637,
     "radar": 129
   },
   "funding": {
@@ -22,12 +22,12 @@
     "eu_bloc_included": true
   },
   "funding_event_unweighted_by_stage_aud": {
-    "allocated": 19768516900,
-    "announced": 21861056040,
+    "allocated": 23096180900,
+    "announced": 21901501400,
     "committed": 16348096711,
-    "spent": 163528000
+    "spent": 272158000
   },
-  "status_weighted_reported_value_aud": 36803276396,
+  "status_weighted_reported_value_aud": 39417765736,
   "status_weight_assumptions": {
     "announced": 0.25,
     "allocated": 0.75,
@@ -146,15 +146,15 @@
     "emissions_scale_comparison": "omitted \u2014 no defensible like-for-like industrial-emissions denominator in the local baselines"
   },
   "reconciliation": {
-    "global_events": 539,
-    "regional_events_sum": 539,
-    "global_additive_reported_value_aud": 65699247651,
-    "regional_additive_reported_value_aud": 65699247651,
+    "global_events": 637,
+    "regional_events_sum": 637,
+    "global_additive_reported_value_aud": 69175987011,
+    "regional_additive_reported_value_aud": 69175987011,
     "multi_country_rule": "one primary physical geography or Global/unallocated; display tags are non-additive"
   },
   "coverage": {
     "as_of": "2026-12-29",
-    "generated_at": "2026-12-29T15:36:23.680160+11:00",
+    "generated_at": "2026-12-29T19:06:19.785675+11:00",
     "status": "collection impaired",
     "latest_fact_date": "2026-12-29",
     "calendar_days_since_latest_facts": 0,
@@ -5644,16 +5644,26 @@
     "crosswalk_review_rows": 1081
   },
   "gccsi": {
-    "dataset": "Global Status of CCS 2025",
-    "edition": "2025",
-    "data_asof": "2025-07",
-    "retrieval_date": "2026-08-03",
+    "dataset": "Global Status of CCS 2026",
+    "edition": "2026",
+    "data_asof": "2026-07",
+    "retrieval_date": "2026-12-29",
     "source_url": "https://www.globalccsinstitute.com/resources/global-status-report/",
-    "pdf_url": "https://www.globalccsinstitute.com/wp-content/uploads/2025/10/Global-Status-of-CCS-2025-report-9-October.pdf",
-    "source_sha256": "67d52344a6bc5c5789cec1bdb212b2b37e8e969900a0c8f573075736cd35a84f",
-    "structured_scope": "The report's complete 47-facility in-construction appendix only.",
-    "country_scope_limitation": "GSR 2025 does not reproduce GSR 2024's all-stage country facilities table. The dashboard therefore labels its all-stage country layer GSR 2024 and its global/construction baseline GSR 2025; the vintages are never blended into one total.",
+    "source_sha256": "e7aba1b8db2fd3f5cecf19946f5555cdb5f52f471dafb1c2c7918ed4707c7c97",
+    "structured_scope": "The report's complete lists of 113 operating and 59 in-construction facilities.",
+    "country_scope_limitation": "GSR 2026 names operating and in-construction facilities only; projects in development are counted but not listed. The country map takes operating, construction and capacity from this edition; in-development counts stay GSR 2024 and are labelled so. Vintages are never added together.",
     "global": {
+      "operating_facilities": 113,
+      "operating_capacity_mtpa": 68,
+      "construction_facilities": 59,
+      "construction_capacity_mtpa": 56,
+      "development_facilities": 660,
+      "pipeline_facilities": 832,
+      "pipeline_capacity_mtpa": 522
+    },
+    "previous_edition": {
+      "edition": "2025",
+      "data_asof": "2025-07",
       "operating_facilities": 77,
       "operating_capacity_mtpa": 64,
       "construction_facilities": 47,
@@ -5662,25 +5672,42 @@
       "pipeline_facilities": 734,
       "pipeline_capacity_mtpa": 513
     },
-    "construction_rows": 47,
-    "construction_rows_with_capture_capacity": 34,
-    "canonical_matches": 7,
-    "crosswalk_review": 40,
+    "edition_note": "The report says new projects are smaller on average and many are transport or storage sites with no capture capacity. Yara Sluiskil, Greensand, Nucor and Baden moved to operating after the cut-off and are not in the operating count.",
+    "amendments_after_cutoff": {
+      "Yara Sluiskil Plant": "operating",
+      "INEOS Project Greensand Storage": "operating",
+      "NuCor Steel DRI": "operating",
+      "Regional Werke AG Baden CO2 Energie": "operating",
+      "Enhance Energy Origins Carbon Storage Hub": "construction"
+    },
+    "australia_operating": {
+      "facilities": 2,
+      "capture_capacity_mtpa": 5.7,
+      "names": [
+        "Chevron Gorgon",
+        "Santos Moomba"
+      ]
+    },
+    "operating_rows": 113,
+    "construction_rows": 59,
+    "construction_rows_with_capture_capacity": 45,
+    "canonical_matches": 12,
+    "crosswalk_review": 160,
     "not_audited_financial_data": true,
-    "methodology": "PDF table located by repeated column headings; capture capacities preserved as Mtpa; T&S rows remain blank."
+    "methodology": "PDF tables located by column headings; capacities kept as Mtpa; transport and storage rows stay blank; totals checked against the report."
   },
   "baseline_comparison": {
     "comparison_status": "official workbook ingested; exact matches separated from rule-assisted review candidates",
     "iea_source_form": "official_workbook",
-    "matched_projects": 1,
+    "matched_projects": 0,
     "match_method": "exact normalised project name only",
-    "likely_naming_candidates_for_review": 21,
-    "iea_only_named_projects": 1108,
-    "gccsi_only_named_projects": 46,
+    "likely_naming_candidates_for_review": 36,
+    "iea_only_named_projects": 1109,
+    "gccsi_only_named_projects": 59,
     "iea_unnamed_rows": 0,
-    "lifecycle_differences": 1,
+    "lifecycle_differences": 0,
     "capacity_differences": 0,
-    "likely_naming_or_scope_differences": "The authenticated workbook enables name-level review. 21 additional same-country rule-assisted naming candidates are listed separately and are not counted as matches until human adjudication; component/phase naming and differing source cut-off dates remain material.",
+    "likely_naming_or_scope_differences": "The authenticated workbook enables name-level review. 36 additional same-country rule-assisted naming candidates are listed separately and are not counted as matches until human adjudication; component/phase naming and differing source cut-off dates remain material.",
     "never_blended": true
   },
   "fx_asof": "2026-06-30"

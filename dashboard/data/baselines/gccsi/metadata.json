@@ -1,14 +1,24 @@
 {
-  "dataset": "Global Status of CCS 2025",
-  "edition": "2025",
-  "data_asof": "2025-07",
-  "retrieval_date": "2026-08-03",
+  "dataset": "Global Status of CCS 2026",
+  "edition": "2026",
+  "data_asof": "2026-07",
+  "retrieval_date": "2026-12-29",
   "source_url": "https://www.globalccsinstitute.com/resources/global-status-report/",
-  "pdf_url": "https://www.globalccsinstitute.com/wp-content/uploads/2025/10/Global-Status-of-CCS-2025-report-9-October.pdf",
-  "source_sha256": "67d52344a6bc5c5789cec1bdb212b2b37e8e969900a0c8f573075736cd35a84f",
-  "structured_scope": "The report's complete 47-facility in-construction appendix only.",
-  "country_scope_limitation": "GSR 2025 does not reproduce GSR 2024's all-stage country facilities table. The dashboard therefore labels its all-stage country layer GSR 2024 and its global/construction baseline GSR 2025; the vintages are never blended into one total.",
+  "source_sha256": "e7aba1b8db2fd3f5cecf19946f5555cdb5f52f471dafb1c2c7918ed4707c7c97",
+  "structured_scope": "The report's complete lists of 113 operating and 59 in-construction facilities.",
+  "country_scope_limitation": "GSR 2026 names operating and in-construction facilities only; projects in development are counted but not listed. The country map takes operating, construction and capacity from this edition; in-development counts stay GSR 2024 and are labelled so. Vintages are never added together.",
   "global": {
+    "operating_facilities": 113,
+    "operating_capacity_mtpa": 68,
+    "construction_facilities": 59,
+    "construction_capacity_mtpa": 56,
+    "development_facilities": 660,
+    "pipeline_facilities": 832,
+    "pipeline_capacity_mtpa": 522
+  },
+  "previous_edition": {
+    "edition": "2025",
+    "data_asof": "2025-07",
     "operating_facilities": 77,
     "operating_capacity_mtpa": 64,
     "construction_facilities": 47,
@@ -17,10 +27,27 @@
     "pipeline_facilities": 734,
     "pipeline_capacity_mtpa": 513
   },
-  "construction_rows": 47,
-  "construction_rows_with_capture_capacity": 34,
-  "canonical_matches": 7,
-  "crosswalk_review": 40,
+  "edition_note": "The report says new projects are smaller on average and many are transport or storage sites with no capture capacity. Yara Sluiskil, Greensand, Nucor and Baden moved to operating after the cut-off and are not in the operating count.",
+  "amendments_after_cutoff": {
+    "Yara Sluiskil Plant": "operating",
+    "INEOS Project Greensand Storage": "operating",
+    "NuCor Steel DRI": "operating",
+    "Regional Werke AG Baden CO2 Energie": "operating",
+    "Enhance Energy Origins Carbon Storage Hub": "construction"
+  },
+  "australia_operating": {
+    "facilities": 2,
+    "capture_capacity_mtpa": 5.7,
+    "names": [
+      "Chevron Gorgon",
+      "Santos Moomba"
+    ]
+  },
+  "operating_rows": 113,
+  "construction_rows": 59,
+  "construction_rows_with_capture_capacity": 45,
+  "canonical_matches": 12,
+  "crosswalk_review": 160,
   "not_audited_financial_data": true,
-  "methodology": "PDF table located by repeated column headings; capture capacities preserved as Mtpa; T&S rows remain blank."
+  "methodology": "PDF tables located by column headings; capacities kept as Mtpa; transport and storage rows stay blank; totals checked against the report."
 }

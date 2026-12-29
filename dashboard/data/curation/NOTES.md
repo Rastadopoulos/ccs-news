@@ -166,7 +166,12 @@ Per-country CCS facility counts, capture capacity, national strategy status and 
 price. **Generated** — rerun `scripts/gen_gccsi_countries.py` against the report PDF rather than
 editing by hand.
 
-Counts and capacity are parsed from the Global Status of CCS 2024 Section 5.0 Facilities List
+The map no longer uses this file's operating, construction or `capacity_mtpa` columns: those come from the
+latest report in `baselines/gccsi/`. It still supplies projects in development, strategy status and carbon
+price. `edition`, `policy_edition` and `carbon_price_edition` say which report each came from, and the
+dashboard prints them wherever they are older than the latest report.
+
+Counts and capacity in this file are parsed from the Global Status of CCS 2024 Section 5.0 Facilities List
 (pp.57-79), the report's only full-coverage country-level dataset. The parser locates that table by
 its column header rather than by page number, so a repaginated edition still works.
 
@@ -199,17 +204,14 @@ A facility is counted for its first-listed country.
 - **Petrobras Santos Basin** is listed at 10.6 Mtpa capture capacity but the regional chapter reports
   13 Mt injected in 2023 — injection includes reinjected produced CO₂, so it can exceed capture
   capacity.
-- **National strategy status covers Europe only** (Figure 4.4-1, p.47, read from the figure's vector
-  fills rather than by eye). Asia-Pacific, the Americas and the Middle East have substantial CCS
+- **National strategy status covers Europe only** (GSR 2025 map, p.22, read by eye from an enlarged copy). Asia-Pacific, the Americas and the Middle East have substantial CCS
   legislation described in prose — Japan's CCS Business Act, South Korea's CCUS Act, Indonesia's
   Presidential Regulation 14/2024, Brazil's Fuels of the Future law — but the report applies no
   comparable classification to them, so none is invented. A blank `policy_status` means **not
   assessed**, not "no policy".
-- **Two readings worth a human sense-check.** Figure 4.4-1 fills the **Netherlands** as "no strategy"
-  despite Porthos being under construction with an ~€86/t contract-for-difference; the figure tracks
-  whether a single national strategy document exists, not how much CCS is happening. And **Iceland**
-  is filled "no strategy" while p.46 lists it among countries that "adopted strategies and roadmaps"
-  — a genuine source contradiction, shown as the figure has it.
+- **A reading worth a human sense-check.** The 2025 map shows **Iceland** as "no strategy", while the 2024
+  report's text (p.46) lists it among countries that "adopted strategies and roadmaps". Shown as the map
+  has it.
 - **`carbon_price` is strictly a price or per-tonne rate.** Funding pots live in
   `funding-programmes.csv`; mixing them in here once made the UK's card read "Carbon price: £21.7bn
   over 25 years", which is a category error.
@@ -251,3 +253,29 @@ risks and unrelated wording as stage changes ("EU Commission" became commissioni
 - **Myrtle**: left out of the stage-change list by curator decision, though still operating in the
   register. In June 2026 the company planned to raise US$50m by year end; no completion was found by
   2026-12-29. Recheck.
+
+### GCCSI update, 2026-12-29
+
+- **Global baseline is now GSR 2026 (31 July 2026)**: 113 operating facilities at 68 Mtpa and 59 in
+  construction at 56 Mtpa. GSR 2025 had 77 at 64 and 47 at 44. Compare facility counts with care: new
+  projects are smaller, and transport and storage sites count as facilities with no capture capacity.
+- **Moves after the cut-off** (Yara Sluiskil, Greensand, Nucor and Baden to operating; Origins to
+  construction) are recorded but not added to the headline counts.
+- **Australia's operating capture capacity went from 4.0 to 5.7 Mtpa** because the 2026 list includes
+  Moomba (1.7) as well as Gorgon (4.0). It is a change of source edition, not a new project.
+- **The country map now uses GSR 2026** for facilities operating, under construction and operating
+  capture capacity, added up from the report's two complete facility lists (`baselines/gccsi/`). A country
+  that is not listed has none. GSR 2026 does not list projects in development, so those counts stay
+  GSR 2024, as do carbon prices; the country card marks each one "(2024 report)".
+- **National strategy status is now read from GSR 2025 (p.22)**, the latest edition with that map.
+  Against 2024, the Netherlands and Czechia moved from "no strategy" to "published". Countries with a
+  status but no listed facility (such as Czechia and Austria) were previously dropped; they are now kept.
+  `reference-baseline.json` stays on the older editions and does not feed the headline figures.
+- **Q3 2026 quarterly**: 88 records (`2026-Q3.jsonl`). Items already in the daily corpus were left out
+  after a manual check by organisation and event. The report's facility tables were not turned into events.
+- **China update, September-November 2026**: 10 records (`2026-Q4-china.jsonl`). The July-August update
+  adds nothing beyond the quarterly.
+- **Abadi**: GCCSI says construction began in July 2026, but later news has the investment decision still
+  pending (government deadline January 2027). Do not read it as FID taken.
+- **Cliff Head**: Pilot Energy is in voluntary administration. The project is at risk, not cancelled, so
+  the register stage is unchanged. Recheck.
