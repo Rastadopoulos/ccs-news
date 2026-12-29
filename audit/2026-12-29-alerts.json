@@ -1,5 +1,14 @@
 [
   {
+    "canonical_url": "https://admincode.alaleg.gov/api/rule/335-6-8-.20",
+    "raw_url": "https://admincode.alaleg.gov/api/rule/335-6-8-.20",
+    "headline": "Rule 335-6-8-.20 Class VI Well Operating Requirements - Alabama Administrative Code",
+    "source_domain": "alaleg.gov",
+    "publication_date": "2026-12-28T17:54:08+00:00",
+    "fuzzy_key": "20,335,administrative,alabama,class,code,operating,requirements,rule,vi,well",
+    "found_via": "google_alerts"
+  },
+  {
     "canonical_url": "https://barrons.com/market-data/stocks/c0m/interactive-chart?countrycode=de&iso=xham",
     "raw_url": "https://www.barrons.com/market-data/stocks/c0m/interactive-chart?countrycode=de&iso=xham",
     "headline": "CCS Abwicklungs AG Advanced Charts | C0M - Barron's",
@@ -33,6 +42,33 @@
     "source_domain": "com.my",
     "publication_date": "2026-12-28T05:20:30+00:00",
     "fuzzy_key": "bhd,capture,carbon,mapper,petronas,precise,sdn,storage",
+    "found_via": "google_alerts"
+  },
+  {
+    "canonical_url": "https://ecojusticecollaborative.org/beneath-the-surface-adms-class-vi-well-permits",
+    "raw_url": "https://ecojusticecollaborative.org/beneath-the-surface-adms-class-vi-well-permits/",
+    "headline": "Beneath the Surface—ADM's Class VI well permits · - Eco-Justice Collaborative",
+    "source_domain": "ecojusticecollaborative.org",
+    "publication_date": "2026-12-28T17:54:08+00:00",
+    "fuzzy_key": "adm,beneath,class,collaborative,eco,justice,permits,surface,vi,well",
+    "found_via": "google_alerts"
+  },
+  {
+    "canonical_url": "https://esgnews.com/bolivia-carbon-market-law-1818",
+    "raw_url": "https://esgnews.com/bolivia-carbon-market-law-1818/",
+    "headline": "Bolivia's New Law Puts Carbon Credits on a Public Registry - ESG News",
+    "source_domain": "esgnews.com",
+    "publication_date": "2026-12-28T15:55:19+00:00",
+    "fuzzy_key": "bolivia,carbon,credits,esg,law,new,news,public,puts,registry",
+    "found_via": "google_alerts"
+  },
+  {
+    "canonical_url": "https://esgnews.com/japan-ccs-guidelines-jogmec-handover",
+    "raw_url": "https://esgnews.com/japan-ccs-guidelines-jogmec-handover/",
+    "headline": "Japan Sets 10-Year Wait Before State Takes Over CO2 Storage Sites - ESG News",
+    "source_domain": "esgnews.com",
+    "publication_date": "2026-12-28T15:55:19+00:00",
+    "fuzzy_key": "10,before,co2,esg,japan,news,over,sets,sites,state,storage,takes,wait,year",
     "found_via": "google_alerts"
   },
   {
