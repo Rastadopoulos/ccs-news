@@ -223,16 +223,19 @@ A facility is counted for its first-listed country.
 
 ## stage-changes.csv
 
-**The dashboard reads this file, but uses only rows marked `reviewed`, and every row is still `draft`.**
-So no stage change from it is published yet. A person has to confirm a row and set `review_status` to
-`reviewed`; it then supplies the archive's "Project progress" label and can fill a key development card.
-It replaces the "advancing /
-slipping" headline, withdrawn on 2026-12-29 because the keyword matcher behind it counted targets,
+**All 24 rows were reviewed on 2026-12-29 and confirmed by the curator on 2026-12-30: 9 included, 15
+excluded.** The dashboard uses only rows marked both `include` and `reviewed`. Such a row supplies the
+archive's "Project progress" label and can fill a key development card. (An earlier version of this note
+said every row was still `draft`; that was wrong.) It replaces the "advancing / slipping" headline, withdrawn on 2026-12-29 because the keyword matcher behind it counted targets,
 risks and unrelated wording as stage changes ("EU Commission" became commissioning).
 
 - `proposal`: `include` = the record supports the stage change; `check` = it needs a decision or a
   better source; `exclude` = the matcher produced a signal, but no stage change happened.
-- `review_status` is `draft` on every row until a person confirms it.
+- `review_status`: a new row starts as `draft` and becomes `reviewed` only when a person confirms it.
+- Heidelberg Edmonton (`2026-08-24#06`) is included but has no archive label: its briefing item was tagged
+  `radar`, and the archive leaves those items out.
+- Recheck Carbon TerraVault I (`2026-11-05#02`): the linked headline reports a forced temporary shutdown,
+  while the exclusion rests on a CalMatters report of 2026-11-05 that is not linked in the file.
 - Covers only events already mapped to the 33 registered projects. Known gap: other projects, such as
   Bonaparte (entered FEED, October 2026), are not in the register, so their changes are absent.
 - Blank `effective_date` or `source_url` = not stated in the record.
