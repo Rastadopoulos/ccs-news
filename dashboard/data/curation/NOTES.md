@@ -216,13 +216,28 @@ A facility is counted for its first-listed country.
 
 ## stage-changes.csv
 
-**Draft, awaiting review. Nothing reads this file yet.** It is meant to replace the "advancing /
+**Part reviewed: 4 of 24 rows. Nothing reads this file yet.** It is meant to replace the "advancing /
 slipping" headline, withdrawn on 2026-12-29 because the keyword matcher behind it counted targets,
 risks and unrelated wording as stage changes ("EU Commission" became commissioning).
 
 - `proposal`: `include` = the record supports the stage change; `check` = it needs a decision or a
   better source; `exclude` = the matcher produced a signal, but no stage change happened.
 - `review_status` is `draft` on every row until a person confirms it.
-- Covers only events already mapped to the 30 registered projects. Known gap: other projects, such as
+- Covers only events already mapped to the 31 registered projects. Known gap: other projects, such as
   Bonaparte (entered FEED, October 2026), are not in the register, so their changes are absent.
 - Blank `effective_date` or `source_url` = not stated in the record.
+
+### Register corrections, 2026-12-29
+
+- **BKV**: the old "East Texas" entry described the two sites that started in 2026, Eagle Ford (0.090
+  Mtpa) and Cotton Cove (0.032). They now have their own entry. `us-bkv-east-texas` stays for the real
+  East Texas project (up to 0.07 Mtpa, internal FID December 2025, due H1 2027), which the GCCSI list
+  already points to. That is why the register went from 30 to 31.
+- **ACCSION**: moved from FID to `in development (pre-FID)`, a stage added for projects whose sources
+  report neither an FID nor an engineering stage. Its state-aid contract is not an FID.
+- **Xingzichuan**: moved to operating, and from capture to injection capacity, because its CO2 is
+  captured at Yulin, about 150 km away. The start year (2023) is medium confidence: press in late
+  December 2023 said start-up was imminent, and a later journal search extract gave December 2023.
+  Sources in 2024 give the site 0.36 Mtpa, probably including an earlier 0.10 phase; 0.26 is kept.
+- **Carbon TerraVault I**: stage unchanged. The November 2026 ruling against the county approval was not
+  final and injection was reported as continuing. Recheck; a final judgment could suspend it.

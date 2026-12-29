@@ -50,7 +50,7 @@ def test_capacity_table_uses_plain_language():
     html = (ROOT / "dashboard" / "index.html").read_text(encoding="utf-8")
     assert "How much annual CO₂ capacity is represented at each stage of development?" in html
     assert "Capture projects in construction could capture a combined <strong>8.78 million tonnes per year</strong>." in html
-    assert "Operating storage projects could inject a combined <strong>6.2 million tonnes per year</strong>." in html
+    assert "Operating storage projects could inject a combined <strong>6.46 million tonnes per year</strong>." in html
     assert "Nameplate Mtpa" not in html
 
 
@@ -254,3 +254,9 @@ def test_draft_stage_changes_are_well_formed():
         assert row["project_id"] in projects
         assert row["proposal"] in {"include", "check", "exclude"}
         assert (row["new_stage"] in reg.STAGES) == (row["proposal"] != "exclude"), row
+
+
+def test_bkv_operating_sites_are_separate_from_east_texas():
+    stage = {r["project_id"]: r["lifecycle_stage"] for r in rows(DATA / "entities" / "projects.csv")}
+    assert stage["us-bkv-eagle-ford-cotton-cove"] == "operating"
+    assert stage["us-bkv-east-texas"] != "operating"

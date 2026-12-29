@@ -45,12 +45,7 @@
     {
       "capacity_basis": "capture_capacity",
       "lifecycle_stage": "FID/financial close",
-      "nameplate_mtpa": 1.25
-    },
-    {
-      "capacity_basis": "capture_capacity",
-      "lifecycle_stage": "commissioning",
-      "nameplate_mtpa": 0.26
+      "nameplate_mtpa": 0.07
     },
     {
       "capacity_basis": "capture_capacity",
@@ -64,8 +59,13 @@
     },
     {
       "capacity_basis": "capture_capacity",
+      "lifecycle_stage": "in development (pre-FID)",
+      "nameplate_mtpa": 1.25
+    },
+    {
+      "capacity_basis": "capture_capacity",
       "lifecycle_stage": "operating",
-      "nameplate_mtpa": 0.42
+      "nameplate_mtpa": 0.422
     },
     {
       "capacity_basis": "capture_capacity",
@@ -100,7 +100,7 @@
     {
       "capacity_basis": "storage_injection_capacity",
       "lifecycle_stage": "operating",
-      "nameplate_mtpa": 6.2
+      "nameplate_mtpa": 6.46
     },
     {
       "capacity_basis": "storage_injection_capacity",
@@ -149,7 +149,7 @@
   },
   "coverage": {
     "as_of": "2026-12-29",
-    "generated_at": "2026-12-29T14:00:25.077943+11:00",
+    "generated_at": "2026-12-29T14:38:43.170578+11:00",
     "status": "collection impaired",
     "latest_fact_date": "2026-12-29",
     "calendar_days_since_latest_facts": 0,
@@ -689,7 +689,7 @@
       },
       {
         "date": "2026-12-29",
-        "status": "partial coverage",
+        "status": "normal coverage",
         "feeds": [
           {
             "source": "production candidates",
@@ -706,11 +706,11 @@
           {
             "source": "RSS floor",
             "scheduled": true,
-            "attempted": false,
-            "reachable": false,
-            "technical_status": "missing",
-            "articles_retrieved": 0,
-            "publication_dates_verified": 0,
+            "attempted": true,
+            "reachable": true,
+            "technical_status": "reachable",
+            "articles_retrieved": 5,
+            "publication_dates_verified": 5,
             "verification_failures": 0,
             "verification_unknown": 0,
             "file": "audit/2026-12-29-rss.json"
@@ -742,9 +742,9 @@
         ],
         "briefing_facts": 5,
         "facts_file_status": "reachable",
-        "articles_retrieved_across_samplers": 95,
-        "publication_dates_verified_across_samplers": 10,
-        "missing_scheduled_sampler_files": 1
+        "articles_retrieved_across_samplers": 100,
+        "publication_dates_verified_across_samplers": 15,
+        "missing_scheduled_sampler_files": 0
       }
     ],
     "retry_candidates": [

@@ -29,7 +29,7 @@ QUARTERLY_REPORT_URL = (
 )
 
 STAGES = {
-    "concept", "feasibility", "pre-FEED", "FEED", "permit application",
+    "concept", "feasibility", "in development (pre-FID)", "pre-FEED", "FEED", "permit application",
     "permitted", "FID/financial close", "construction", "commissioning",
     "operating", "suspended", "cancelled", "closed",
 }

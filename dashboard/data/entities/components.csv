@@ -9,7 +9,8 @@ ca-varme-heartland-capture-facility,ca-varme-heartland,capture facility,Varme He
 us-carbon-terravault-i-storage-site,us-carbon-terravault-i,storage site,Carbon TerraVault I,,United States,dedicated storage,commissioning
 us-el-dorado-capture-facility,us-el-dorado,capture facility,El Dorado CCS,,United States,dedicated storage,FEED
 us-stratos-capture-facility,us-stratos,capture facility,STRATOS DAC hub,,United States,dedicated storage,construction
-us-bkv-east-texas-capture-facility,us-bkv-east-texas,capture facility,BKV East Texas CCS,,United States,dedicated storage,operating
+us-bkv-eagle-ford-cotton-cove-capture-facility,us-bkv-eagle-ford-cotton-cove,capture facility,BKV Eagle Ford and Cotton Cove CCS,,United States,dedicated storage,operating
+us-bkv-east-texas-capture-facility,us-bkv-east-texas,capture facility,BKV East Texas CCS,,United States,dedicated storage,FID/financial close
 us-strategic-biofuels-storage-site,us-strategic-biofuels,storage site,Strategic Biofuels Louisiana Green Fuels,,United States,dedicated storage,permitted
 uk-morecambe-storage-site,uk-morecambe,storage site,MNZ / Morecambe Net Zero,,United Kingdom,dedicated storage,feasibility
 uk-hynet-protos-capture-facility,uk-hynet-protos,capture facility,HyNet Protos capture plant,uk-hynet,United Kingdom,dedicated storage,construction
@@ -17,12 +18,12 @@ uk-hynet-padeswood-capture-facility,uk-hynet-padeswood,capture facility,HyNet Pa
 uk-hynet-transport-network,uk-hynet,transport network,HyNet North West,,United Kingdom,dedicated storage,FID/financial close
 uk-northern-endurance-storage-site,uk-northern-endurance,storage site,Northern Endurance Partnership,,United Kingdom,dedicated storage,construction
 uk-drax-beccs-capture-facility,uk-drax-beccs,capture facility,Drax BECCS,,United Kingdom,dedicated storage,permit application
-dk-accsion-capture-facility,dk-accsion,capture facility,ACCSION Aalborg Portland,,Denmark,dedicated storage,FID/financial close
+dk-accsion-capture-facility,dk-accsion,capture facility,ACCSION Aalborg Portland,,Denmark,dedicated storage,in development (pre-FID)
 nl-aramis-storage-site,nl-aramis,storage site,Aramis CCS,,Netherlands,dedicated storage,permitted
 my-kasawari-capture-facility,my-kasawari,capture facility,Kasawari CCS,,Malaysia,associated reinjection,construction
 id-tangguh-ucc-capture-facility,id-tangguh-ucc,capture facility,Tangguh UCC,,Indonesia,associated reinjection,construction
 cn-tianchi-xinjiang-capture-facility,cn-tianchi-xinjiang,capture facility,Xinjiang Tianchi Energy CCUS,,China,dedicated storage,permit application
-cn-xingzichuan-capture-facility,cn-xingzichuan,capture facility,Yanchang Xingzichuan CO2-EOR,,China,EOR,commissioning
+cn-xingzichuan-storage-site,cn-xingzichuan,storage site,Yanchang Xingzichuan CO2-EOR,,China,EOR,operating
 cn-shengli-power-capture-facility,cn-shengli-power,capture facility,Shengli Power Plant CCUS,,China,EOR,FEED
 cn-baotou-chemical-capture-facility,cn-baotou-chemical,capture facility,China Energy Baotou Chemical capture,,China,utilisation,operating
 no-furu-daccs-capture-facility,no-furu-daccs,capture facility,Project Furu DACCS,,Norway,dedicated storage,construction

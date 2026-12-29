@@ -331,6 +331,7 @@ body{background:#f3f6f5;color:#17302d}.wrap{max-width:1240px}.rheader{padding:8p
         "commissioning": "{kind} projects being commissioned",
         "construction": "{kind} projects in construction",
         "feasibility": "{kind} projects at the feasibility stage",
+        "in development (pre-FID)": "{kind} projects in development without a reported FID",
         "operating": "Operating {kind_lower} projects",
         "permit application": "{kind} projects with permit applications",
         "permitted": "Permitted {kind_lower} projects",
