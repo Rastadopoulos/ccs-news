@@ -3,11 +3,178 @@
     "id": "2026-12-29#01",
     "briefing_date": "2026-12-29",
     "item_status": "fresh",
+    "section": "policy",
+    "headline": "Japan publishes final CCS storage guidelines: at least 10 years after injection before a site can pass to JOGMEC",
+    "summary": "Japan’s industry (METI) and environment ministries issued the operating guidelines for the CCS Business Act on 25 December. Operators can apply to abandon a site only after at least 10 years without injection, although METI may shorten this for very small volumes. JOGMEC then manages the site for 30 years. During injection, operators must set aside funds for monitoring, closure and emergencies, and pay JOGMEC an annual levy at an amount METI approves. The guidelines cover permits, monitoring, abandonment, financial security and fisheries coordination. For CO2CRC, this is a direct comparator for Australian post-closure liability and long-term monitoring rules. The terms come from press reports; the final METI text was not opened.",
+    "source": "ESG News; Sustainable Japan (26 Dec)",
+    "pub_date": "2026-12-28",
+    "url": "https://esgnews.com/japan-ccs-guidelines-jogmec-handover/",
+    "region": "APAC",
+    "countries": [
+      "Japan"
+    ],
+    "organisations": [
+      "METI",
+      "Ministry of the Environment Japan",
+      "JOGMEC"
+    ],
+    "org_types": [
+      "government",
+      "government",
+      "government"
+    ],
+    "instrument_type": "policy",
+    "value_chain": [
+      "storage",
+      "MMV-MRV"
+    ],
+    "amount": null,
+    "currency": null,
+    "amount_aud": null,
+    "commitment_status": "na",
+    "target_year": null,
+    "capacity_mtpa": null,
+    "co2crc_relevance": "high",
+    "co2crc_note": "A direct comparator for Australian post-closure liability, financial assurance and long-term monitoring rules, in a key potential CO2 export partner.",
+    "sentiment": null,
+    "tags": [],
+    "amount_period_years": null,
+    "funder_type": "none",
+    "amount_basis": null,
+    "extractor_note": "Terms from press reports; final METI text not opened. No yen amounts stated."
+  },
+  {
+    "id": "2026-12-29#02",
+    "briefing_date": "2026-12-29",
+    "item_status": "fresh",
+    "section": "policy",
+    "headline": "Iceland proposes clearer permit rules for CO₂ storage exploration",
+    "summary": "Iceland’s Ministry of Environment, Energy and Climate is consulting until 11 January 2027 on draft changes to exploration permits for geological CO₂ storage. The changes cover exploration such as surveys, research drilling and injection tests. They do not authorise commercial storage. Coverage links the proposal to Carbfix’s work at Grundartangi, where a 1,504 m research well was completed in October and injection tests are under way.",
+    "source": "Carbon Herald; Iceland Review",
+    "pub_date": "2026-12-28",
+    "url": "https://carbonherald.com/iceland-proposes-new-rules-for-co2-storage-exploration/",
+    "region": "Europe-UK",
+    "countries": [
+      "Iceland"
+    ],
+    "organisations": [
+      "Ministry of Environment, Energy and Climate (Iceland)",
+      "Carbfix"
+    ],
+    "org_types": [
+      "government",
+      "developer"
+    ],
+    "instrument_type": "policy",
+    "value_chain": [
+      "storage",
+      "mineralisation"
+    ],
+    "amount": null,
+    "currency": null,
+    "amount_aud": null,
+    "commitment_status": "na",
+    "target_year": null,
+    "capacity_mtpa": null,
+    "co2crc_relevance": "medium",
+    "co2crc_note": "Shows how a regulator separates exploration permits, including injection tests, from commercial storage approval.",
+    "sentiment": null,
+    "tags": [],
+    "amount_period_years": null,
+    "funder_type": "none",
+    "amount_basis": null,
+    "extractor_note": null
+  },
+  {
+    "id": "2026-12-29#03",
+    "briefing_date": "2026-12-29",
+    "item_status": "fresh",
+    "section": "policy",
+    "headline": "Netherlands could remove 5–17 Mt of CO₂ a year by 2040, short of the government’s 20–25 Mt planning need",
+    "summary": "A CE Delft study commissioned by the Dutch government puts realistic carbon removal potential at 5–17 Mt CO₂-eq a year by 2040, depending on market conditions, infrastructure and policy. Even the top of the range is below the 20–25 Mt a year assumed in the national removals roadmap. Biochar (about 3.3 Mt), waste-to-energy BECCS (2.5 Mt) and biobased construction (2.3 Mt) are the largest named contributors. Parliament is reported to be discussing the study on 13 January.",
+    "source": "Carbon Herald; CE Delft",
+    "pub_date": "2026-12-28",
+    "url": "https://carbonherald.com/netherlands-could-remove-17-million-tonnes-of-co2-a-year-by-2040-report/",
+    "region": "Europe-UK",
+    "countries": [
+      "Netherlands"
+    ],
+    "organisations": [
+      "CE Delft",
+      "Government of the Netherlands"
+    ],
+    "org_types": [
+      "research",
+      "government"
+    ],
+    "instrument_type": "other",
+    "value_chain": [
+      "BECCS",
+      "not-applicable"
+    ],
+    "amount": null,
+    "currency": null,
+    "amount_aud": null,
+    "commitment_status": "na",
+    "target_year": 2040,
+    "capacity_mtpa": null,
+    "co2crc_relevance": "low",
+    "co2crc_note": "A useful benchmark for how far realistic removals can fall short of national planning assumptions.",
+    "sentiment": null,
+    "tags": [],
+    "amount_period_years": null,
+    "funder_type": "none",
+    "amount_basis": null,
+    "extractor_note": "5-17 Mt CO2-eq/yr is an estimated national potential, not project capacity, so capacity_mtpa is null."
+  },
+  {
+    "id": "2026-12-29#04",
+    "briefing_date": "2026-12-29",
+    "item_status": "fresh",
+    "section": "technology",
+    "headline": "Physics-guided machine-learning model screens saline-aquifer CO₂ storage scenarios without repeated full simulations",
+    "summary": "Nazarbayev University researchers trained and tested models on 523 simulated 200-year scenarios for a heterogeneous carbonate saline aquifer. The best model (CatBoost) predicted supercritical, dissolved, residual and mineral trapping with test R² of about 0.92–0.94. The authors propose it for early site screening and sensitivity analysis. It rests on a single simulated aquifer model with no field validation, so transfer to real sites is untested. The study appears in Gas Science and Engineering.",
+    "source": "Phys.org, citing Gas Science and Engineering",
+    "pub_date": "2026-12-25",
+    "url": "https://phys.org/news/2026-12-screens-storage-scenarios-faster-full.html",
+    "region": "Global",
+    "countries": [
+      "Kazakhstan"
+    ],
+    "organisations": [
+      "Nazarbayev University"
+    ],
+    "org_types": [
+      "research"
+    ],
+    "instrument_type": "R&D",
+    "value_chain": [
+      "storage"
+    ],
+    "amount": null,
+    "currency": null,
+    "amount_aud": null,
+    "commitment_status": "na",
+    "target_year": null,
+    "capacity_mtpa": null,
+    "co2crc_relevance": "medium",
+    "co2crc_note": "Fast screening of trapping behaviour is relevant to storage characterisation, but the model needs field validation.",
+    "sentiment": null,
+    "tags": [],
+    "amount_period_years": null,
+    "funder_type": "none",
+    "amount_basis": null,
+    "extractor_note": "Single simulated carbonate aquifer model; journal article not opened. Kazakhstan has no matching REGIONS value, so Global is used."
+  },
+  {
+    "id": "2026-12-29#05",
+    "briefing_date": "2026-12-29",
+    "item_status": "fresh",
     "section": "markets",
-    "headline": "Climeworks Solutions reports a record 2026: 40 new carbon removal portfolio partnerships and more than 280,000 t delivered",
-    "summary": "Climeworks' portfolio arm says it signed 40 major carbon removal agreements in 2026 and delivered more than 280,000 t of removals across durable and nature-based pathways, over ten times its 2025 volume, with a 100% delivery rate.",
-    "source": "Startupticker; Indian Chemical News",
-    "pub_date": "2026-12-24",
+    "headline": "Climeworks Solutions reports a record 2026: 40 new portfolio partnerships and more than 280,000 t of removals delivered",
+    "summary": "Climeworks’ portfolio arm says it delivered more than ten times its 2025 volume across durable and nature-based removals, with a 100% delivery rate. The total is therefore not direct air capture tonnage. The figures are company-reported and reached us through secondary outlets; no primary Climeworks release was found.",
+    "source": "Startupticker; Indian Chemical News (24 Dec)",
+    "pub_date": "2026-12-28",
     "url": "https://www.startupticker.ch/en/news/climeworks-solutions-closes-record-year-with-40-new-carbon-removal-portfolio-partnerships",
     "region": "Europe-UK",
     "countries": [
@@ -30,22 +197,22 @@
     "target_year": null,
     "capacity_mtpa": null,
     "co2crc_relevance": "low",
-    "co2crc_note": "Signals how much CDR demand flows through blended portfolios rather than pure DAC offtakes, which matters for how Australian geological-storage CDR is priced and sold.",
+    "co2crc_note": "Shows removal demand flowing through blended portfolios rather than pure DAC offtakes.",
     "sentiment": null,
     "tags": [],
     "amount_period_years": null,
     "funder_type": "none",
     "amount_basis": null,
-    "extractor_note": "Company-reported figures via secondary outlets; no primary Climeworks release confirmed. Portfolio spans nature-based and durable removals, so value_chain DAC is an approximation. Dates rest on Google Alerts timestamps because WebFetch was blocked."
+    "extractor_note": "Company-reported via secondary outlets. Portfolio includes nature-based removals, so DAC is an approximation."
   },
   {
-    "id": "2026-12-29#02",
+    "id": "2026-12-29#06",
     "briefing_date": "2026-12-29",
     "item_status": "fresh",
     "section": "media",
-    "headline": "UK energy-from-waste operators react to the withdrawal of carbon capture support",
-    "summary": "ENDS Waste & Bioenergy carries EfW operators' reaction ('Either we believe in something or we don't') to the UK's withdrawal of carbon capture support. This follows the 10-year plan moving future CCS capital into housing.",
-    "source": "ENDS Waste & Bioenergy",
+    "headline": "UK energy-from-waste operators react to the loss of carbon capture support: “Either we believe in something or we don’t”",
+    "summary": "Trade coverage of the energy-from-waste sector’s response to the government’s withdrawal of carbon capture support, which followed the diversion of about £20 billion of CCS funding to housing (briefed 18 December). The article is paywalled and could not be read, so this rests on the headline only.",
+    "source": "ENDS Waste & Bioenergy [paywall]",
     "pub_date": "2026-12-24",
     "url": "https://www.endswasteandbioenergy.com/article/1978277/either-believe-something-dont-efw-operators-react-withdrawal-carbon-capture-funding",
     "region": "Europe-UK",
@@ -58,7 +225,7 @@
     "org_types": [
       "government"
     ],
-    "instrument_type": "policy",
+    "instrument_type": "other",
     "value_chain": [
       "capture"
     ],
@@ -69,7 +236,7 @@
     "target_year": null,
     "capacity_mtpa": null,
     "co2crc_relevance": "medium",
-    "co2crc_note": "Shows the industry backlash a policy reversal on CCS funding causes, a cautionary signal for Australia's own CCS support settings and investor confidence.",
+    "co2crc_note": "Shows how quickly industry confidence reacts when government CCS support is withdrawn.",
     "sentiment": "negative",
     "tags": [
       "paywall"
@@ -77,58 +244,98 @@
     "amount_period_years": null,
     "funder_type": "none",
     "amount_basis": null,
-    "extractor_note": "Paywalled and the article body could not be fetched; summary rests on the headline and alert snippet only."
+    "extractor_note": "Headline only; article paywalled and not read."
   },
   {
-    "id": "2026-12-29#03",
+    "id": "2026-12-29#07",
     "briefing_date": "2026-12-29",
     "item_status": "radar",
-    "section": "policy",
-    "headline": "US Congress passes the EMRTAI Authorization Act, which could open an EPA mining-technology programme to CO₂ mineralisation",
-    "summary": "Congress passed the EMRTAI Authorization Act; Carbon Herald reports a US$100m programme naming carbon mineralisation as eligible, although other sources cite US$10m. It is an authorisation, not an appropriation.",
-    "source": "QCIntel; Carbon Herald",
-    "pub_date": "2026-12-21",
-    "url": "https://www.qcintel.com/carbon/article/us-congress-passes-bill-that-could-bolster-co2-mineralisation-79990.html",
-    "region": "North America",
+    "section": "projects",
+    "headline": "Northern Lights confirms nine new CO₂ storage tanks are installed at Øygarden",
+    "summary": "The tanks, each 680 m³ and more than 30 m tall, are part of the Phase 2 expansion that lifts the Norwegian terminal to at least 5 Mtpa.",
+    "source": "QCIntel; Northern Lights",
+    "pub_date": "2026-12-22",
+    "url": "https://www.qcintel.com/carbon/article/northern-lights-adds-9-co2-storage-tanks-at-norwegian-terminal-80037.html",
+    "region": "Europe-UK",
     "countries": [
-      "United States"
+      "Norway"
     ],
     "organisations": [
-      "US Congress",
-      "EPA"
+      "Northern Lights"
     ],
     "org_types": [
-      "government",
-      "government"
+      "developer"
     ],
-    "instrument_type": "policy",
+    "instrument_type": "project-milestone",
     "value_chain": [
-      "mineralisation"
+      "transport",
+      "storage"
     ],
     "amount": null,
     "currency": null,
     "amount_aud": null,
     "commitment_status": "na",
     "target_year": null,
-    "capacity_mtpa": null,
-    "co2crc_relevance": "low",
-    "co2crc_note": "Federal recognition of CO₂ mineralisation pathways, of comparative interest to Australian mineral-carbonation R&D.",
+    "capacity_mtpa": 5,
+    "co2crc_relevance": "medium",
+    "co2crc_note": "A progress marker for the leading open-access cross-border CO2 terminal.",
     "sentiment": null,
     "tags": [],
     "amount_period_years": null,
     "funder_type": "none",
     "amount_basis": null,
-    "extractor_note": "Amount conflict ($100m vs $10m) left unresolved, so amount is null. Underlying news is dated 21 Dec, before the window."
+    "extractor_note": "At least 5 Mtpa is the total after Phase 2, not an increment."
   },
   {
-    "id": "2026-12-29#04",
+    "id": "2026-12-29#08",
+    "briefing_date": "2026-12-29",
+    "item_status": "radar",
+    "section": "projects",
+    "headline": "Egypt’s petroleum and environment ministers review an integrated CCUS pilot for heavy industry",
+    "summary": "The pilot would capture CO₂ from industries such as steel, fertiliser, cement and petrochemicals, and is examining depleted oil and gas wells for storage. A legal framework is in preparation. No cost, capacity or start date has been published.",
+    "source": "Egypt Independent",
+    "pub_date": "2026-12-22",
+    "url": "https://www.egyptindependent.com/petroleum-local-development-environment-ministers-discuss-integrated-ccus-project-in-egypt/",
+    "region": "Africa",
+    "countries": [
+      "Egypt"
+    ],
+    "organisations": [
+      "Ministry of Petroleum and Mineral Resources (Egypt)",
+      "Ministry of Local Development and Environment (Egypt)"
+    ],
+    "org_types": [
+      "government",
+      "government"
+    ],
+    "instrument_type": "project-milestone",
+    "value_chain": [
+      "whole-chain"
+    ],
+    "amount": null,
+    "currency": null,
+    "amount_aud": null,
+    "commitment_status": "announced",
+    "target_year": null,
+    "capacity_mtpa": null,
+    "co2crc_relevance": "low",
+    "co2crc_note": "An emerging jurisdiction drafting its first CCUS legal framework.",
+    "sentiment": null,
+    "tags": [],
+    "amount_period_years": null,
+    "funder_type": "none",
+    "amount_basis": null,
+    "extractor_note": null
+  },
+  {
+    "id": "2026-12-29#09",
     "briefing_date": "2026-12-29",
     "item_status": "radar",
     "section": "policy",
-    "headline": "US Water Resources Development Act 2026 would direct the EPA to revise Class VI rules so that more non-potable aquifers can be used for CO₂ injection",
-    "summary": "The bill passed both chambers and as of 21 Dec was awaiting the President's signature; it would let certain non-potable aquifers be exempted for CO₂ injection.",
-    "source": "Carbon Herald",
-    "pub_date": "2026-12-21",
+    "headline": "US water bill would direct the EPA to allow Class VI exemptions for some non-potable aquifers",
+    "summary": "The Water Resources Development Act of 2026 cleared Congress around 19–20 December. It would let certain non-potable aquifers be used for CO₂ injection wells. No confirmation of the President’s signature was found. Carbon Herald’s feed dates its article 28 December, but the underlying news falls before this window.",
+    "source": "Carbon Herald; US Senate (Sen. Cramer)",
+    "pub_date": "2026-12-28",
     "url": "https://carbonherald.com/u-s-water-bill-could-open-more-sites-for-co2-storage/",
     "region": "North America",
     "countries": [
@@ -153,53 +360,12 @@
     "target_year": null,
     "capacity_mtpa": null,
     "co2crc_relevance": "medium",
-    "co2crc_note": "US storage-permitting reform is a regulatory benchmark for Australian GHG storage regulation.",
+    "co2crc_note": "Would widen eligible US storage aquifers; relevant to groundwater-protection debates in Australia.",
     "sentiment": null,
     "tags": [],
     "amount_period_years": null,
     "funder_type": "none",
     "amount_basis": null,
-    "extractor_note": "Date approximate (search metadata)."
-  },
-  {
-    "id": "2026-12-29#05",
-    "briefing_date": "2026-12-29",
-    "item_status": "radar",
-    "section": "policy",
-    "headline": "South Korea moves to set common standards for ocean-based carbon removal demonstrations",
-    "summary": "KIOST and the Ministry of Oceans and Fisheries discussed seven evaluation criteria and a dedicated research and pilot permit framework for marine CDR at a 23 Dec conference in Busan.",
-    "source": "Asia Economy; Seoul Economic Daily",
-    "pub_date": "2026-12-23",
-    "url": "https://view.asiae.co.kr/en/article/2026122311532932457",
-    "region": "APAC",
-    "countries": [
-      "South Korea"
-    ],
-    "organisations": [
-      "KIOST",
-      "Ministry of Oceans and Fisheries"
-    ],
-    "org_types": [
-      "research",
-      "government"
-    ],
-    "instrument_type": "policy",
-    "value_chain": [
-      "marine-CDR"
-    ],
-    "amount": null,
-    "currency": null,
-    "amount_aud": null,
-    "commitment_status": "na",
-    "target_year": null,
-    "capacity_mtpa": null,
-    "co2crc_relevance": "low",
-    "co2crc_note": "A regional precedent for marine CDR permitting under the London Protocol, relevant to Australian Sea Dumping Act settings.",
-    "sentiment": null,
-    "tags": [],
-    "amount_period_years": null,
-    "funder_type": "none",
-    "amount_basis": null,
-    "extractor_note": null
+    "extractor_note": "Presidential signature not confirmed."
   }
 ]

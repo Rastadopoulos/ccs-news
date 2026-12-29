@@ -1,48 +1,40 @@
 # Partial coverage — CCS briefing — Tue 29 Dec 2026
 
-This run covers Thu 24 to Tue 29 Dec (Melbourne). The window goes back to the last briefing because of the Christmas and Boxing Day public holidays. Two new items could be placed in the window: Climeworks' record year for carbon-removal portfolio deals, and UK energy-from-waste operators reacting to the withdrawal of carbon capture support. This is a partial-coverage result, not a confirmed quiet day. Per-article date checks (WebFetch) were blocked again, neither email digest was available, and holiday-week news flow is very thin. Three near-misses from 21–23 Dec are listed under "Still on the radar": two US bills relevant to CO₂ storage and mineralisation, and a Korean move towards marine CDR verification standards.
+Six items fell inside the window, which runs from Thu 24 to Tue 29 Dec (Melbourne) because of the Christmas and Boxing Day holidays. The most relevant for CO2CRC is Japan’s final CCS storage guidelines, which set a wait of at least 10 years after injection before a site can pass to the state body JOGMEC. Iceland and the Netherlands also produced storage and carbon removal policy news.
+
+This edition replaces the one sent earlier today. Coverage is partial: article pages could not be opened to check dates, and neither email digest was available. Dates come from publisher feeds, alert timestamps and search results.
+
+## Policy
+
+- **Japan publishes final CCS storage guidelines: at least 10 years after injection before a site can pass to JOGMEC** — Japan’s industry (METI) and environment ministries issued the operating guidelines for the CCS Business Act on 25 December. Operators can apply to abandon a site only after at least 10 years without injection, although METI may shorten this for very small volumes. JOGMEC then manages the site for 30 years. During injection, operators must set aside funds for monitoring, closure and emergencies, and pay JOGMEC an annual levy at an amount METI approves. The guidelines cover permits, monitoring, abandonment, financial security and fisheries coordination. For CO2CRC, this is a direct comparator for Australian post-closure liability and long-term monitoring rules. The terms come from press reports; the final METI text was not opened. (ESG News; Sustainable Japan (26 Dec), 28 December 2026) [link](https://esgnews.com/japan-ccs-guidelines-jogmec-handover/)
+- **Iceland proposes clearer permit rules for CO₂ storage exploration** — Iceland’s Ministry of Environment, Energy and Climate is consulting until 11 January 2027 on draft changes to exploration permits for geological CO₂ storage. The changes cover exploration such as surveys, research drilling and injection tests. They do not authorise commercial storage. Coverage links the proposal to Carbfix’s work at Grundartangi, where a 1,504 m research well was completed in October and injection tests are under way. (Carbon Herald; Iceland Review, 28 December 2026) [link](https://carbonherald.com/iceland-proposes-new-rules-for-co2-storage-exploration/)
+- **Netherlands could remove 5–17 Mt of CO₂ a year by 2040, short of the government’s 20–25 Mt planning need** — A CE Delft study commissioned by the Dutch government puts realistic carbon removal potential at 5–17 Mt CO₂-eq a year by 2040, depending on market conditions, infrastructure and policy. Even the top of the range is below the 20–25 Mt a year assumed in the national removals roadmap. Biochar (about 3.3 Mt), waste-to-energy BECCS (2.5 Mt) and biobased construction (2.3 Mt) are the largest named contributors. Parliament is reported to be discussing the study on 13 January. (Carbon Herald; CE Delft, 28 December 2026) [link](https://carbonherald.com/netherlands-could-remove-17-million-tonnes-of-co2-a-year-by-2040-report/)
+
+## Technology
+
+- **Physics-guided machine-learning model screens saline-aquifer CO₂ storage scenarios without repeated full simulations** — Nazarbayev University researchers trained and tested models on 523 simulated 200-year scenarios for a heterogeneous carbonate saline aquifer. The best model (CatBoost) predicted supercritical, dissolved, residual and mineral trapping with test R² of about 0.92–0.94. The authors propose it for early site screening and sensitivity analysis. It rests on a single simulated aquifer model with no field validation, so transfer to real sites is untested. The study appears in Gas Science and Engineering. (Phys.org, citing Gas Science and Engineering, 25 December 2026) [link](https://phys.org/news/2026-12-screens-storage-scenarios-faster-full.html)
 
 ## Markets & strategy
 
-- **Climeworks Solutions reports a record 2026: 40 new carbon-removal portfolio partnerships and more than 280,000 t delivered** — Climeworks' portfolio arm says it delivered more than ten times its 2025 volume across durable and nature-based removals, with a 100% delivery rate. The figures are company-reported and reached us through secondary outlets; no primary Climeworks release was confirmed. (Startupticker 28 Dec; Indian Chemical News 24 Dec 2026) [link](https://www.startupticker.ch/en/news/climeworks-solutions-closes-record-year-with-40-new-carbon-removal-portfolio-partnerships)
+- **Climeworks Solutions reports a record 2026: 40 new portfolio partnerships and more than 280,000 t of removals delivered** — Climeworks’ portfolio arm says it delivered more than ten times its 2025 volume across durable and nature-based removals, with a 100% delivery rate. The total is therefore not direct air capture tonnage. The figures are company-reported and reached us through secondary outlets; no primary Climeworks release was found. (Startupticker; Indian Chemical News (24 Dec), 28 December 2026) [link](https://www.startupticker.ch/en/news/climeworks-solutions-closes-record-year-with-40-new-carbon-removal-portfolio-partnerships)
 
 ## Media sentiment & social licence
 
-- **UK energy-from-waste operators react to the withdrawal of carbon capture support: "Either we believe in something or we don't"** — Trade-press coverage of the EfW sector's reaction to the government withdrawing carbon capture support. This follows the UK's 10-year plan moving future CCS capital into housing, briefed on 18 Dec. The article is paywalled and its body could not be read, so this summary rests on the headline only. [paywall] (ENDS Waste & Bioenergy, 24 Dec 2026) [link](https://www.endswasteandbioenergy.com/article/1978277/either-believe-something-dont-efw-operators-react-withdrawal-carbon-capture-funding)
+- **UK energy-from-waste operators react to the loss of carbon capture support: “Either we believe in something or we don’t”** — Trade coverage of the energy-from-waste sector’s response to the government’s withdrawal of carbon capture support, which followed the diversion of about £20 billion of CCS funding to housing (briefed 18 December). The article is paywalled and could not be read, so this rests on the headline only. (ENDS Waste & Bioenergy [paywall], 24 December 2026) [link](https://www.endswasteandbioenergy.com/article/1978277/either-believe-something-dont-efw-operators-react-withdrawal-carbon-capture-funding)
 
 ## Still on the radar
 
-- **US Congress passes the EMRTAI Authorization Act, which could open an EPA mining-technology programme to CO₂ mineralisation** — Carbon Herald (24 Dec, Melbourne) frames it as a US$100 million programme whose bill text names carbon mineralisation as eligible. Other sources describe a much smaller US$10 million authorisation, so check the amount on Congress.gov before citing it. It is an authorisation, not an appropriation. (QCIntel, 21 Dec 2026; Carbon Herald, 24 Dec) [link](https://www.qcintel.com/carbon/article/us-congress-passes-bill-that-could-bolster-co2-mineralisation-79990.html)
-- **US Water Resources Development Act 2026 would direct the EPA to revise Class VI rules so that more non-potable aquifers can be used for CO₂ injection** — As of 21 Dec the bill had passed both chambers and was awaiting the President's signature. (Carbon Herald, ~21 Dec 2026) [link](https://carbonherald.com/u-s-water-bill-could-open-more-sites-for-co2-storage/)
-- **South Korea moves to set common standards for ocean-based carbon removal demonstrations** — KIOST and the Ministry of Oceans and Fisheries met in Busan on 23 Dec. Seven criteria were proposed, covering scientific validity, site suitability, ecosystem impact, removal effectiveness and risk management, alongside a dedicated research and pilot permit framework that refers to the London Protocol. (Asia Economy, 23 Dec 2026; Seoul Economic Daily) [link](https://view.asiae.co.kr/en/article/2026122311532932457)
+- **Northern Lights confirms nine new CO₂ storage tanks are installed at Øygarden** — The tanks, each 680 m³ and more than 30 m tall, are part of the Phase 2 expansion that lifts the Norwegian terminal to at least 5 Mtpa. (QCIntel; Northern Lights, 22 December 2026) [link](https://www.qcintel.com/carbon/article/northern-lights-adds-9-co2-storage-tanks-at-norwegian-terminal-80037.html)
+- **Egypt’s petroleum and environment ministers review an integrated CCUS pilot for heavy industry** — The pilot would capture CO₂ from industries such as steel, fertiliser, cement and petrochemicals, and is examining depleted oil and gas wells for storage. A legal framework is in preparation. No cost, capacity or start date has been published. (Egypt Independent, 22 December 2026) [link](https://www.egyptindependent.com/petroleum-local-development-environment-ministers-discuss-integrated-ccus-project-in-egypt/)
+- **US water bill would direct the EPA to allow Class VI exemptions for some non-potable aquifers** — The Water Resources Development Act of 2026 cleared Congress around 19–20 December. It would let certain non-potable aquifers be used for CO₂ injection wells. No confirmation of the President’s signature was found. Carbon Herald’s feed dates its article 28 December, but the underlying news falls before this window. (Carbon Herald; US Senate (Sen. Cramer), 28 December 2026; bill passed around 19–20 December) [link](https://carbonherald.com/u-s-water-bill-could-open-more-sites-for-co2-storage/)
 
 ## Technical coverage
 
-- **WebSearch (Step 2):** attempted and working, with 34 queries.
-  - **Aus/APAC:** Santos, Moomba and Otway; Australian opinion and critics; Kapture.
-  - **SE Asia:** Indonesia, Malaysia, Pertamina and Petronas.
-  - **Japan and Korea:** JOGMEC and KNOC; Korean marine CDR rules.
-  - **China:** a Chinese-language CCUS query.
-  - **India:** ONGC and NTPC.
-  - **Middle East:** ADNOC, Aramco and QatarEnergy.
-  - **Africa:** Egypt, South Africa and Sasol.
-  - **LatAm:** a Portuguese-language Petrobras query.
-  - **North America:** Class VI; Congress mineralisation (×2); EMRTAI; Deep Sky.
-  - **Europe and UK:** Northern Lights, Greensand, Porthos and Aramis; UK EfW funding (×2); Iceland storage rules; Netherlands CDR potential.
-  - **Multinational strategy:** TotalEnergies, Eni and BP; Mitsui, Sumitomo and JERA.
-  - **Transboundary:** LCO₂ carriers and shipping.
-  - **Technology and CDR:** DAC deals (×2); Climeworks (×2); CO₂-storage surrogate models (×2).
-  - **Sweeps:** a broad December CCS sweep, the Carbon Pulse ticker, Carbon Herald 26 Dec, and date-anchored searches for 28 and 29 Dec.
-- **WebFetch (per-article date check):** blocked. carbonherald.com, endswasteandbioenergy.com, phys.org, energyvoice.com, thealbertan.com and startupticker.ch failed DNS resolution because they are outside the session network allowlist. Dates rest on search-index metadata and RSS or Google Alerts timestamps. These hosts need to be allowed in the environment's network settings.
-- **Shelly Murrell weekly monitoring (Step 2b):** unavailable. No Outlook connector is present in this session.
-- **IEAGHG Weekly News (Step 2b-2):** unavailable. No Outlook connector is present in this session.
-- **RSS floor / Google Alerts (Step 2c):** ingested audit/2026-12-25-alerts.json (8 entries), 2026-12-26 to 2026-12-29 alerts (2, 2, 5 and 5 entries, largely repeats), 2026-12-25-rss.json (1 entry) and 2026-12-28-rss.json (1 entry), and rechecked 2026-12-24-rss.json. Most alert hits were job ads, stock tickers or market-report spam, and were marked irrelevant.
-- **Near-misses, not promoted:**
-  - Phys.org on a fast CO₂-storage scenario-screening model (25 Dec): the peer-reviewed citation could not be confirmed.
-  - Energy Voice's "Carbon capture players attempt to steady energy transition ship" (24 Dec): an industry overview whose body could not be read.
-  - Iceland's proposed rules for CO₂ storage exploration, a Netherlands CDR potential of up to 17 Mt/yr by 2040 (CE Delft), and Kapture's capture trial: none had a confirmable Carbon Herald publication date.
-  - Deep Sky's green loan from National Bank of Canada (9 Dec).
-  - Climeworks' "ten years of DAC" blog post (retrospective).
-- **Mode:** partial coverage, with 2 fresh items and 3 radar items. WebFetch date checks and both email digests were unavailable, so this cannot be called a verified quiet day.
+- **WebSearch:** working, 63 queries across Australia, SE Asia, Japan, Korea, China, India, the Middle East, Africa, Latin America, North America, and Europe and the UK, plus corporate strategy, cross-border CO₂ and shipping, removals, technology and opinion. No in-window items were found for Australia, China, India, the Middle East or Latin America.
+- **Article date checks (WebFetch):** blocked. All 10 pages tried, on seven sites, failed because the sites are outside the session’s network allowlist: carbonherald.com, esgnews.com, phys.org, startupticker.ch, energyvoice.com, endswasteandbioenergy.com and en.sedaily.com.
+- **Shelly Murrell weekly monitoring:** unavailable; the Outlook tools were not loaded in this session.
+- **IEAGHG Weekly News:** unavailable, for the same reason.
+- **RSS floor and Google Alerts:** read for 25–29 Dec. There were no RSS files for 26 or 27 Dec. Today’s RSS file supplied the feed dates for the Iceland, Netherlands and US water bill items.
+- **Left out:** a Carbon Pulse feature on US permitting reform and CCUS (date and link could not be confirmed); an Energy Voice CCS overview (24 Dec, body not readable); and a Fraser Institute critique of Alberta CCUS that resurfaced in the feeds but dates from August.
 
 — Auto-briefing
