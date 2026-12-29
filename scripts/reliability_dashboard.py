@@ -335,6 +335,7 @@ body{background:#f3f6f5;color:#17302d}.wrap{max-width:1240px}.rheader{padding:8p
         "operating": "Operating {kind_lower} projects",
         "permit application": "{kind} projects with permit applications",
         "permitted": "Permitted {kind_lower} projects",
+        "suspended": "Paused {kind_lower} projects",
     }
     for row in model["capacity_by_basis_and_stage"]:
         basis = row["capacity_basis"]

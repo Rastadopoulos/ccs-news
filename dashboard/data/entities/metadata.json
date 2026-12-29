@@ -1,12 +1,12 @@
 {
-  "canonical_entities": 31,
-  "canonical_projects_referenced_by_events": 29,
+  "canonical_entities": 33,
+  "canonical_projects_referenced_by_events": 31,
   "events": 694,
   "matched_events": 86,
   "unmatched_events": 607,
   "ambiguous_events": 1,
   "capacity_review_queue": 91,
-  "canonical_capacity_rows": 30,
+  "canonical_capacity_rows": 31,
   "source_type_counts": {
     "daily_news": 579,
     "periodic_report": 115

@@ -4,7 +4,7 @@ au-cliff-head-ccs,au-cliff-head-ccs-storage-site,storage_injection_capacity,1.0,
 au-gorgon-ccs,au-gorgon-ccs-storage-site,storage_injection_capacity,4.0,,nameplate,2026-07-28,operating,,high,au-gorgon-ccs-storage-site|storage_injection_capacity|2026-07-28
 au-carbonnet,au-carbonnet-storage-site,storage_injection_capacity,6.0,,reported proposed,2025-07-01,FEED,,medium,au-carbonnet-storage-site|storage_injection_capacity|2025-07-01
 ca-pathways,ca-pathways-capture-facility,capture_capacity,16.0,,announced,2026-05-28,feasibility,,medium,ca-pathways-capture-facility|capture_capacity|2026-05-28
-ca-meadowbrook,ca-meadowbrook-storage-site,storage_injection_capacity,0.5,,nameplate,2026-06-30,operating,,medium,ca-meadowbrook-storage-site|storage_injection_capacity|2026-06-30
+ca-meadowbrook,ca-meadowbrook-storage-site,storage_injection_capacity,0.5,,licensed Phase 1 maximum,2026-06-30,operating,https://carbonherald.com/bison-and-marubeni-launch-first-phase-of-alberta-ccs-hub-operations/,medium,ca-meadowbrook-storage-site|storage_injection_capacity|2026-06-30
 ca-varme-heartland,ca-varme-heartland-capture-facility,capture_capacity,0.185,,reported proposed,2026-07-01,FEED,,medium,ca-varme-heartland-capture-facility|capture_capacity|2026-07-01
 us-carbon-terravault-i,us-carbon-terravault-i-storage-site,storage_injection_capacity,1.46,,nameplate,2026-05-28,commissioning,,high,us-carbon-terravault-i-storage-site|storage_injection_capacity|2026-05-28
 us-el-dorado,us-el-dorado-capture-facility,capture_capacity,0.5,,reported proposed,2026-05-25,FEED,,medium,us-el-dorado-capture-facility|capture_capacity|2026-05-25
@@ -13,7 +13,7 @@ us-bkv-eagle-ford-cotton-cove,us-bkv-eagle-ford-cotton-cove-capture-facility,cap
 us-bkv-east-texas,us-bkv-east-texas-capture-facility,capture_capacity,0.07,,up to; forecast,2025-12-31,FID/financial close,https://www.sec.gov/Archives/edgar/data/1838406/000162828026015661/bkv-20251231.htm,medium,us-bkv-east-texas-capture-facility|capture_capacity|2025-12-31
 us-strategic-biofuels,us-strategic-biofuels-storage-site,storage_injection_capacity,1.0,,permitted,2026-07-02,permitted,,high,us-strategic-biofuels-storage-site|storage_injection_capacity|2026-07-02
 uk-morecambe,uk-morecambe-storage-site,storage_injection_capacity,3.0,,reported proposed,2026-06-12,feasibility,,high,uk-morecambe-storage-site|storage_injection_capacity|2026-06-12
-uk-hynet-protos,uk-hynet-protos-capture-facility,capture_capacity,0.37,,nameplate,2026-05-29,construction,,high,uk-hynet-protos-capture-facility|capture_capacity|2026-05-29
+uk-hynet-protos,uk-hynet-protos-capture-facility,capture_capacity,0.37,,nameplate,2026-05-29,construction,https://www.letsrecycle.com/news/construction-begins-at-protos-carbon-capture-plant-following-government-backing/,high,uk-hynet-protos-capture-facility|capture_capacity|2026-05-29
 uk-hynet-padeswood,uk-hynet-padeswood-capture-facility,capture_capacity,0.8,,nameplate,2026-06-11,construction,,high,uk-hynet-padeswood-capture-facility|capture_capacity|2026-06-11
 uk-northern-endurance,uk-northern-endurance-storage-site,storage_injection_capacity,23.0,,network storage design capacity,2026-07-27,construction,,high,uk-northern-endurance-storage-site|storage_injection_capacity|2026-07-27
 uk-drax-beccs,uk-drax-beccs-capture-facility,capture_capacity,8.0,,nameplate proposed,2026-06-09,permit application,,medium,uk-drax-beccs-capture-facility|capture_capacity|2026-06-09
@@ -29,3 +29,4 @@ no-furu-daccs,no-furu-daccs-capture-facility,capture_capacity,0.01,,nameplate,20
 se-stockholm-exergi,se-stockholm-exergi-capture-facility,capture_capacity,0.8,,nameplate,2026-06-01,construction,,high,se-stockholm-exergi-capture-facility|capture_capacity|2026-06-01
 au-myrtle,au-myrtle-utilisation-facility,utilisation_capacity,0.0025,,nameplate,2026-06-25,operating,,high,au-myrtle-utilisation-facility|utilisation_capacity|2026-06-25
 eu-nzia-2030,eu-nzia-2030-policy-target,policy_target_capacity,50.0,,legislated target,2026-07-01,operating,https://climate.ec.europa.eu/news-other-reads/news/eu-makes-good-progress-towards-its-2030-co2-injection-target-2026-05-28_en,high,eu-nzia-2030-policy-target|policy_target_capacity|2026-07-01
+ca-heidelberg-edmonton,ca-heidelberg-edmonton-capture-facility,capture_capacity,1.0,,planned nameplate; project on hold,2026-08-20,suspended,https://carbonherald.com/weak-carbon-pricing-halts-heidelberg-1-36b-edmonton-carbon-capture-facility/,medium,ca-heidelberg-edmonton-capture-facility|capture_capacity|2026-08-20

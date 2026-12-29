@@ -216,14 +216,14 @@ A facility is counted for its first-listed country.
 
 ## stage-changes.csv
 
-**Part reviewed: 4 of 24 rows. Nothing reads this file yet.** It is meant to replace the "advancing /
+**All 24 rows reviewed on 2026-12-29. Nothing reads this file yet.** It is meant to replace the "advancing /
 slipping" headline, withdrawn on 2026-12-29 because the keyword matcher behind it counted targets,
 risks and unrelated wording as stage changes ("EU Commission" became commissioning).
 
 - `proposal`: `include` = the record supports the stage change; `check` = it needs a decision or a
   better source; `exclude` = the matcher produced a signal, but no stage change happened.
 - `review_status` is `draft` on every row until a person confirms it.
-- Covers only events already mapped to the 31 registered projects. Known gap: other projects, such as
+- Covers only events already mapped to the 33 registered projects. Known gap: other projects, such as
   Bonaparte (entered FEED, October 2026), are not in the register, so their changes are absent.
 - Blank `effective_date` or `source_url` = not stated in the record.
 
@@ -241,3 +241,13 @@ risks and unrelated wording as stage changes ("EU Commission" became commissioni
   Sources in 2024 give the site 0.36 Mtpa, probably including an earlier 0.10 phase; 0.26 is kept.
 - **Carbon TerraVault I**: stage unchanged. The November 2026 ruling against the county approval was not
   final and injection was reported as continuing. Recheck; a final judgment could suspend it.
+- **Heidelberg Edmonton** (new, suspended, 1.0 Mtpa planned): put on hold in August 2026, not cancelled.
+  Its news had been matched to Shengli in China through the generic alias "1 mtpa ccus project", now removed.
+- **L10-CCS** (new, permitted): its capacity is blank on purpose. The permit allows up to 5 Mtpa, but
+  L10 is a storage site for Aramis, whose 22 Mtpa is already counted. No FID yet; first injection 2030-31.
+- **HyNet Protos**: expected start corrected from 2028 to 2029. Construction began in October 2025.
+- **Meadowbrook**: start corrected from 2026 to 2025. The 0.5 Mtpa is the licensed Phase 1 maximum;
+  actual injection is not published, and the first CO2 came from a small direct air capture plant.
+- **Myrtle**: left out of the stage-change list by curator decision, though still operating in the
+  register. In June 2026 the company planned to raise US$50m by year end; no completion was found by
+  2026-12-29. Recheck.

@@ -1,6 +1,6 @@
 {
   "as_of": "2026-12-29",
-  "generated_at": "2026-12-29T14:38:43.170578+11:00",
+  "generated_at": "2026-12-29T14:50:48.215778+11:00",
   "status": "collection impaired",
   "latest_fact_date": "2026-12-29",
   "calendar_days_since_latest_facts": 0,
@@ -584,16 +584,16 @@
           "attempted": true,
           "reachable": true,
           "technical_status": "reachable",
-          "articles_retrieved": 52,
+          "articles_retrieved": 45,
           "publication_dates_verified": 0,
-          "verification_failures": 0,
-          "verification_unknown": 52,
+          "verification_failures": 45,
+          "verification_unknown": 0,
           "file": "audit/2026-12-29-shadow.json"
         }
       ],
       "briefing_facts": 5,
       "facts_file_status": "reachable",
-      "articles_retrieved_across_samplers": 100,
+      "articles_retrieved_across_samplers": 93,
       "publication_dates_verified_across_samplers": 15,
       "missing_scheduled_sampler_files": 0
     }
@@ -5012,366 +5012,317 @@
     {
       "date": "2026-12-29",
       "source": "shadow sampler",
-      "url": "https://gasworld.com/story/sinopec-and-partners-launch-global-ccus-initiative/2258991.article",
-      "headline": "Sinopec and partners launch global CCUS initiative",
-      "verification_status": "unknown"
+      "url": "https://sustainablejapan.jp/2026/12/26/japan-ccs-law-guideline/134211",
+      "headline": "\u3010\u65e5\u672c\u3011\u7d4c\u7523\u7701\u30fb\u74b0\u5883\u7701\u3001CCS\u4e8b\u696d\u6cd5\u306e\u904b\u7528\u6307\u91dd\u516c\u8868\u3002\u76e3\u8996\u983b\u5ea6\u3084\u5f15\u5f53\u91d1\u7b97\u5b9a\u5f0f\u660e\u793a",
+      "verification_status": "unverified"
     },
     {
       "date": "2026-12-29",
       "source": "shadow sampler",
-      "url": "https://globalccsinstitute.com/wp-content/uploads/2026/05/GSR_2025_China.pdf",
-      "headline": "GSR 2025 China",
-      "verification_status": "unknown"
+      "url": "https://koran-jakarta.com/2026-12-27/lebih-dari-60-wilayah-kerja-migas-bakal-ditawarkan-pemerintah-hingga-2027",
+      "headline": "Lebih dari 60 Wilayah Kerja Migas Bakal Ditawarkan Pemerintah hingga 2027",
+      "verification_status": "unverified"
     },
     {
       "date": "2026-12-29",
       "source": "shadow sampler",
-      "url": "https://hartenergy.com/news/chinas-cnooc-launches-first-offshore-carbon-capture-project-195945",
-      "headline": "China's CNOOC launches first offshore carbon capture project",
-      "verification_status": "unknown"
-    },
-    {
-      "date": "2026-12-29",
-      "source": "shadow sampler",
-      "url": "https://dnv.com/news/2026/dnv-certifies-adnocs-west-aquifer-co2-storage-site-at-endorsement-stage",
-      "headline": "DNV certifies ADNOC's West Aquifer CO\u2082 storage site at endorsement stage",
-      "verification_status": "unknown"
-    },
-    {
-      "date": "2026-12-29",
-      "source": "shadow sampler",
-      "url": "https://guest.meed.com/gulf-invests-to-cut-carbon",
-      "headline": "Gulf invests to cut carbon",
-      "verification_status": "unknown"
-    },
-    {
-      "date": "2026-12-29",
-      "source": "shadow sampler",
-      "url": "https://guest.meed.com/oil-and-gas-faces-pressing-need-to-decarbonise",
-      "headline": "Oil and gas faces pressing need to decarbonise",
-      "verification_status": "unknown"
-    },
-    {
-      "date": "2026-12-29",
-      "source": "shadow sampler",
-      "url": "https://globalccsinstitute.com/wp-content/uploads/2026/05/GSR_2025_MEA.pdf",
-      "headline": "GSR 2025 MEA",
-      "verification_status": "unknown"
-    },
-    {
-      "date": "2026-12-29",
-      "source": "shadow sampler",
-      "url": "https://climatechangenews.com/2025/03/20/carbon-colonialism-malaysia-and-indonesia-plan-storage-hubs-for-asian-emissions",
-      "headline": "Carbon colonialism? Malaysia and Indonesia plan storage hubs for Asian emissions",
-      "verification_status": "unknown"
-    },
-    {
-      "date": "2026-12-29",
-      "source": "shadow sampler",
-      "url": "https://aogdigital.com/amp/news/509432-indonesia-moves-ahead-with-ccs-talks-with-us-oil-majors-eyes-petrochemical-project",
-      "headline": "Indonesia Moves Ahead with CCS Talks with US Oil Majors, Eyes Petrochemical Project",
-      "verification_status": "unknown"
-    },
-    {
-      "date": "2026-12-29",
-      "source": "shadow sampler",
-      "url": "https://ptqmagazines.digitalrefining.com/Decarbonisation-Technology-August-2026/10",
-      "headline": "Decarbonisation Technology August 2026 Issue",
-      "verification_status": "unknown"
-    },
-    {
-      "date": "2026-12-29",
-      "source": "shadow sampler",
-      "url": "https://gccc.beg.utexas.edu/files/gccc/research/goi/2026/1b.3%20Tomakomai_Japan%20CCS_Tanase_rev1.pdf",
-      "headline": "Tomakomai Japan CCS (Tanase)",
-      "verification_status": "unknown"
-    },
-    {
-      "date": "2026-12-29",
-      "source": "shadow sampler",
-      "url": "https://meti.go.jp/english/press/2025/0221_003.html",
-      "headline": "METI designates specified area offshore Tomakomai under CCS Business Act",
-      "verification_status": "unknown"
-    },
-    {
-      "date": "2026-12-29",
-      "source": "shadow sampler",
-      "url": "https://mayerbrown.com/en/insights/publications/2026/09/carbon-capture-transport-and-geological-storage-decree-no-130952026-is-published-regulating-these-activities-in-brazil",
-      "headline": "Carbon Capture, Transport and Geological Storage: Decree No. 13,095/2026 Is Published, Regulating These Activities in Brazil",
-      "verification_status": "unknown"
-    },
-    {
-      "date": "2026-12-29",
-      "source": "shadow sampler",
-      "url": "https://jpt.spe.org/from-law-to-operations-brazils-carbon-capture-framework-advances-toward-2026-deployment",
-      "headline": "From Law to Operations: Brazil's Carbon Capture Framework Advances Toward 2026 Deployment",
-      "verification_status": "unknown"
-    },
-    {
-      "date": "2026-12-29",
-      "source": "shadow sampler",
-      "url": "https://carbon-pulse.com?p=466546",
-      "headline": "Brazil's development bank approves $70 mln for corn ethanol CCS project",
-      "verification_status": "unknown"
-    },
-    {
-      "date": "2026-12-29",
-      "source": "shadow sampler",
-      "url": "https://worldoil.com/news/2026/9/7/africa-eyes-depleted-oil-and-gas-reservoirs-for-carbon-storage",
-      "headline": "Africa eyes depleted oil and gas reservoirs for carbon storage",
-      "verification_status": "unknown"
-    },
-    {
-      "date": "2026-12-29",
-      "source": "shadow sampler",
-      "url": "https://carbon-pulse.com/568951?site=cpp",
-      "headline": "COP31: South Africa eyes potential for carbon markets to support CCUS",
-      "verification_status": "unknown"
-    },
-    {
-      "date": "2026-12-29",
-      "source": "shadow sampler",
-      "url": "https://zawya.com/en/press-release/africa-press-releases/african-energy-week-aew-2026-to-explore-how-carbon-capture-and-storage-ccs-can-unlock-new-value-from-africas-oil-and-gas-assets-480909",
-      "headline": "African Energy Week (AEW) 2026 to explore how carbon capture and storage (CCS) can unlock new value from Africa's oil and gas assets",
-      "verification_status": "unknown"
-    },
-    {
-      "date": "2026-12-29",
-      "source": "shadow sampler",
-      "url": "https://asahi-kasei.com/news/2026/e260824-2",
-      "headline": "Contract Signed with JOGMEC for Design Work Related to Ship-Based Advanced CCS Project",
-      "verification_status": "unknown"
-    },
-    {
-      "date": "2026-12-29",
-      "source": "shadow sampler",
-      "url": "https://spglobal.com/energy/en/news-research/latest-news/energy-transition/100926-japan-eyes-commercial-phase-for-carbon-capture-with-help-of-policy-funding",
-      "headline": "Japan eyes commercial phase for carbon capture with help of policy funding",
-      "verification_status": "unknown"
-    },
-    {
-      "date": "2026-12-29",
-      "source": "shadow sampler",
-      "url": "https://marubeni.com/en/news/2025/info/00040.html",
-      "headline": "Marubeni: first phase operations commence at Meadowbrook Carbon Storage Hub",
-      "verification_status": "unknown"
-    },
-    {
-      "date": "2026-12-29",
-      "source": "shadow sampler",
-      "url": "https://oilandgas360.com/otal-ceo-patrick-pouyanne-says-the-north-sea-could-be-switched-from-a-depleting-oil-and-gas-basin-to-a-site-for-storing-co2",
-      "headline": "Total CEO Patrick Pouyanne says the North Sea could be switched from a depleting oil and gas basin to a site for storing CO2",
-      "verification_status": "unknown"
-    },
-    {
-      "date": "2026-12-29",
-      "source": "shadow sampler",
-      "url": "https://upstreamonline.com/carbon-capture/bp-to-slash-stake-in-flagship-uk-carbon-capture-project/2-1-1986025",
-      "headline": "BP to slash stake in flagship UK carbon capture project",
-      "verification_status": "unknown"
-    },
-    {
-      "date": "2026-12-29",
-      "source": "shadow sampler",
-      "url": "https://worldoil.com/news/2026/10/29/northern-endurance-partnership-completes-two-well-appraisal-campaign-in-uk-north-sea",
-      "headline": "Northern Endurance Partnership completes two-well appraisal campaign in UK North Sea",
-      "verification_status": "unknown"
-    },
-    {
-      "date": "2026-12-29",
-      "source": "shadow sampler",
-      "url": "https://cyprusshippingnews.com/2026/12/21/the-wisting-partnership-has-chosen-a-development-concept",
-      "headline": "The Wisting partnership has chosen a development concept",
-      "verification_status": "unknown"
-    },
-    {
-      "date": "2026-12-29",
-      "source": "shadow sampler",
-      "url": "https://oedigital.com/news/545212-wisting-development-moves-forward-with-fpso-concept-selection",
-      "headline": "Wisting Development Moves Forward with FPSO Concept Selection",
-      "verification_status": "unknown"
-    },
-    {
-      "date": "2026-12-29",
-      "source": "shadow sampler",
-      "url": "https://mobilityplaza.org/news/43574",
-      "headline": "Eni seals CCS partnership with BlackRock-backed GIP",
-      "verification_status": "unknown"
-    },
-    {
-      "date": "2026-12-29",
-      "source": "shadow sampler",
-      "url": "https://tandfonline.com/doi/full/10.1080/00908320.2025.2566714",
-      "headline": "Cross-Border CO2 Transport and Storage Networks in Europe through \"Arrangements\" under the London Protocol",
-      "verification_status": "unknown"
-    },
-    {
-      "date": "2026-12-29",
-      "source": "shadow sampler",
-      "url": "https://imo.org/en/OurWork/Environment/Pages/CCS-Default.aspx",
-      "headline": "Carbon Capture and Sequestration (IMO)",
-      "verification_status": "unknown"
-    },
-    {
-      "date": "2026-12-29",
-      "source": "shadow sampler",
-      "url": "https://gcaptain.com/northern-lights-expands-carbon-shipping-fleet-with-new-co2-carrier",
-      "headline": "Northern Lights Expands Carbon Shipping Fleet with New CO2 Carrier",
-      "verification_status": "unknown"
-    },
-    {
-      "date": "2026-12-29",
-      "source": "shadow sampler",
-      "url": "https://hellenicshippingnews.com/from-validation-to-scale-advancing-low-pressure-co%E2%82%82-shipping-for-the-next-generation-of-ccs",
-      "headline": "From validation to scale: Advancing low-pressure CO\u2082 shipping for the next generation of CCS",
-      "verification_status": "unknown"
-    },
-    {
-      "date": "2026-12-29",
-      "source": "shadow sampler",
-      "url": "https://bwenergylaw.com/blog/2026/08/epa-region-8s-uic-class-vi-permit-opens-up-co2-injection-in-colorado",
-      "headline": "EPA Region 8's UIC Class VI Permit Opens up CO2 Injection in Colorado",
-      "verification_status": "unknown"
-    },
-    {
-      "date": "2026-12-29",
-      "source": "shadow sampler",
-      "url": "https://milestone-es.com/About-Us/News-and-Events/Milestone-Environmental-Receives-Class-VI-Permit-to-Permanently-Store-Carbon-Dioxide-in-the-Permian-Basin",
-      "headline": "Milestone Environmental Receives Class VI Permit to Permanently Store Carbon Dioxide in the Permian Basin",
-      "verification_status": "unknown"
-    },
-    {
-      "date": "2026-12-29",
-      "source": "shadow sampler",
-      "url": "https://sec.gov/Archives/edgar/data/101594/000143774926008731/useg20260317_8k.htm",
-      "headline": "U.S. Energy Corp. 8-K: Final Investment Decision on Big Sky Carbon Hub processing facility",
-      "verification_status": "unknown"
-    },
-    {
-      "date": "2026-12-29",
-      "source": "shadow sampler",
-      "url": "https://energyvoice.com/renewables-energy-transition/ccs/608907/morecambe-net-zero",
-      "headline": "Opinion: Britain cannot reindustrialise on imports",
-      "verification_status": "unknown"
-    },
-    {
-      "date": "2026-12-29",
-      "source": "shadow sampler",
-      "url": "https://newswire.ca/news-releases/deep-sky-announces-direct-air-capture-carbon-removal-agreement-with-td-bank-group-advancing-canada-s-leadership-in-carbon-removal-899228119.html",
-      "headline": "Deep Sky Announces Direct Air Capture Carbon Removal Agreement with TD Bank Group, Advancing Canada's Leadership in Carbon Removal",
-      "verification_status": "unknown"
-    },
-    {
-      "date": "2026-12-29",
-      "source": "shadow sampler",
-      "url": "https://h2bulletin.com/lufthansa-group-signs-carbon-removal-deal-with-deep-sky-to-scale-direct-air-capture-credits",
-      "headline": "Lufthansa Group signs carbon removal deal with Deep Sky to scale direct air capture credits",
-      "verification_status": "unknown"
-    },
-    {
-      "date": "2026-12-29",
-      "source": "shadow sampler",
-      "url": "https://qcintel.com/ammonia/article/japanese-blue-ammonia-project-completes-carbon-capture-test-run-78358.html",
-      "headline": "Japanese blue ammonia project completes carbon capture test run",
-      "verification_status": "unknown"
-    },
-    {
-      "date": "2026-12-29",
-      "source": "shadow sampler",
-      "url": "https://iploca.com/app/uploads/2026/07/EU-Energy-Transition-Brief-2nd-quarter-26.pdf",
-      "headline": "EU Energy Transition Brief 2nd quarter 2026",
-      "verification_status": "unknown"
-    },
-    {
-      "date": "2026-12-29",
-      "source": "shadow sampler",
-      "url": "https://utilities-me.com/news/holcim-commissions-carbon-pilot",
-      "headline": "Holcim UAE and 44.01 commission Fujairah cement carbon capture pilot",
-      "verification_status": "unknown"
-    },
-    {
-      "date": "2026-12-29",
-      "source": "shadow sampler",
-      "url": "https://indexbox.io/blog/arcelormittal-completes-first-phase-of-carbon-capture-pilot-at-ghent-steel-plant",
-      "headline": "ArcelorMittal Completes First Phase of Carbon Capture Pilot at Ghent Steel Plant",
-      "verification_status": "unknown"
-    },
-    {
-      "date": "2026-12-29",
-      "source": "shadow sampler",
-      "url": "https://carbonherald.com/air-liquide-and-holcim-launch-industrial-scale-carbon-capture-pilot-for-cement",
-      "headline": "Air Liquide And Holcim Launch Industrial-Scale Carbon Capture Pilot For Cement",
-      "verification_status": "unknown"
-    },
-    {
-      "date": "2026-12-29",
-      "source": "shadow sampler",
-      "url": "https://gigantum.net/article/news/world/db9ec7ee63bced",
-      "headline": "Humber pipeline CO\u2082 capture plan ends after funding cut",
-      "verification_status": "unknown"
+      "url": "https://techcrunch.com/2026/12/28/energy-storage-had-a-big-2026-its-future-looks-even-brighter",
+      "headline": "Energy storage had a big 2026. Its future looks even brighter.",
+      "verification_status": "unverified"
     },
     {
       "date": "2026-12-29",
       "source": "shadow sampler",
       "url": "https://businessgreen.com/news/4540764/targets-cent-ferry-emissions-cuts-onboard-carbon-capture-tech",
       "headline": "P&O targets 40 per cent ferry emissions cuts using onboard carbon capture tech",
-      "verification_status": "unknown"
+      "verification_status": "blocked"
     },
     {
       "date": "2026-12-29",
       "source": "shadow sampler",
-      "url": "https://ipmnewsroom.org/carbon-sequestration-project-seeks-approval-for-start-of-pipeline-construction",
-      "headline": "Carbon sequestration project seeks approval for start of pipeline construction",
-      "verification_status": "unknown"
+      "url": "https://earth.com/climate/borrowing-a-tool-from-finance-researchers-create-a-risk-score-to-make-carbon-removal-markets-more-reliable",
+      "headline": "Borrowing a tool from finance, researchers create a risk score to make carbon removal markets more reliable",
+      "verification_status": "blocked"
     },
     {
       "date": "2026-12-29",
       "source": "shadow sampler",
-      "url": "https://extracteddaily.substack.com/p/extracted-daily-news-clips-121826",
-      "headline": "EXTRACTED: Daily News Clips 12/18/26",
-      "verification_status": "unknown"
+      "url": "https://mercomindia.com/carbon-capture-firm-catharos-acquires-energy-storage-company-flux-xii",
+      "headline": "Carbon Capture Firm Catharos Acquires Energy Storage Company Flux XII",
+      "verification_status": "blocked"
     },
     {
       "date": "2026-12-29",
       "source": "shadow sampler",
-      "url": "https://datacenternews.asia/story/atnorth-to-test-data-centre-heat-for-carbon-capture",
-      "headline": "atNorth to test data centre heat for carbon capture",
-      "verification_status": "unknown"
+      "url": "https://mercomcapital.com/carbon-capture-firm-catharos-acquires-energy-storage-company-flux-xii",
+      "headline": "Carbon Capture Firm Catharos Acquires Energy Storage Company Flux XII",
+      "verification_status": "blocked"
     },
     {
       "date": "2026-12-29",
       "source": "shadow sampler",
-      "url": "https://chinahydrogen.substack.com/p/petrochina-completes-construction",
-      "headline": "PetroChina Completes Construction of 2.64 GW Integrated \"Renewables + Coal-fired Power + CCUS\" Project",
-      "verification_status": "unknown"
+      "url": "https://carbonherald.com/u-s-water-bill-could-open-more-sites-for-co2-storage",
+      "headline": "U.S. Water Bill Could Open More Sites For CO2 Storage",
+      "verification_status": "blocked"
     },
     {
       "date": "2026-12-29",
       "source": "shadow sampler",
-      "url": "https://gojilin.gov.cn/2026/11/17/c_15031.htm",
-      "headline": "Major carbon dioxide pipeline enters operation in Jilin",
-      "verification_status": "unknown"
+      "url": "https://carbonherald.com/netherlands-could-remove-17-million-tonnes-of-co2-a-year-by-2040-report",
+      "headline": "Netherlands Could Remove 17 Million Tonnes Of CO2 A Year By 2040 - Report",
+      "verification_status": "blocked"
     },
     {
       "date": "2026-12-29",
       "source": "shadow sampler",
-      "url": "https://globaltimes.cn/page/202611/1374728.shtml",
-      "headline": "China's first offshore carbon injection project advances, targeting 1.75 million cubic meters of CO2 daily",
-      "verification_status": "unknown"
+      "url": "https://carbonherald.com/australian-startup-kapture-captures-85-of-co2-emissions-in-trial-sets-sights-on-data-center-boom",
+      "headline": "Australian Startup Kapture Captures 85% Of CO2 Emissions In Trial, Sets Sights On Data Center Boom",
+      "verification_status": "blocked"
     },
     {
       "date": "2026-12-29",
       "source": "shadow sampler",
-      "url": "https://downtoearth.org.in/climate-change/indias-rs-20000-crore-ccus-push-what-the-union-budgets-carbon-capture-bet-really-means",
-      "headline": "India's Rs 20,000-Crore Carbon Capture Push: Union Budget 2026-27's Green Initiative",
-      "verification_status": "unknown"
+      "url": "https://esgjournaljapan.com/domestic-news/59291",
+      "headline": "\u7d4c\u7523\u7701\u30fb\u74b0\u5883\u7701\u3001CCS\u4e8b\u696d\u6cd5\u306b\u57fa\u3065\u304f\u8caf\u7559\u4e8b\u696d\u306e\u30ac\u30a4\u30c9\u30e9\u30a4\u30f3\u3092\u516c\u8868 2030\u5e74\u4ee3\u521d\u982d\u306e\u4e8b\u696d\u958b\u59cb\u306b\u5411\u3051",
+      "verification_status": "blocked"
     },
     {
       "date": "2026-12-29",
       "source": "shadow sampler",
-      "url": "https://theprint.in/yourturn/subscriberwrites-budget-2026-high-weightage-to-ccus-and-its-linkage-to-india-eu-trade-agreement/2861552",
-      "headline": "SubscriberWrites: Budget 2026: High weightage to CCUS and its linkage to India-EU trade agreement",
-      "verification_status": "unknown"
+      "url": "https://co2crc.com.au/news-and-media-releases/insights-december-2026",
+      "headline": "CCS Insights Dec 2026: Challenges and new alliances",
+      "verification_status": "blocked"
+    },
+    {
+      "date": "2026-12-29",
+      "source": "shadow sampler",
+      "url": "https://rcnonline.com.br/geral/2026/12/2838992-captura-e-armazenamento-de-co-podem-reduzir-emissoes-da-industria.html",
+      "headline": "Captura e armazenamento de CO2 podem reduzir emiss\u00f5es da ind\u00fastria",
+      "verification_status": "blocked"
+    },
+    {
+      "date": "2026-12-29",
+      "source": "shadow sampler",
+      "url": "https://suaragarut.id/investasi-masela-kritik-iklim",
+      "headline": "Pemerintah Pacu Investasi Masela Rp364 Triliun di Tengah Kritik Iklim",
+      "verification_status": "blocked"
+    },
+    {
+      "date": "2026-12-29",
+      "source": "shadow sampler",
+      "url": "https://energyconnects.com/news/renewables/2026/december/bezos-rockefeller-back-startup-seeking-to-capture-co2-from-air",
+      "headline": "Bezos, Rockefeller Back Startup Seeking to Capture CO2 From Air",
+      "verification_status": "blocked"
+    },
+    {
+      "date": "2026-12-29",
+      "source": "shadow sampler",
+      "url": "https://newsbreak.com/news/5085597009169-construction-begins-on-google-backed-large-gas-plant-with-carbon-capture",
+      "headline": "Construction begins on Google-backed large gas plant with carbon capture",
+      "verification_status": "blocked"
+    },
+    {
+      "date": "2026-12-29",
+      "source": "shadow sampler",
+      "url": "https://agendadopoder.com.br/petrobras-paga-r-130-milhoes-a-universidades-para-monitorar-captura-de-carbono-no-rj",
+      "headline": "Petrobras paga R$ 130 milh\u00f5es a universidades para monitorar captura de carbono no RJ",
+      "verification_status": "blocked"
+    },
+    {
+      "date": "2026-12-29",
+      "source": "shadow sampler",
+      "url": "https://biobased-diesel.com/post/alby-ptx-sundsvall-energi-partner-to-develop-carbon-capture-for-esaf-production",
+      "headline": "Alby PtX, Sundsvall Energi partner to develop carbon capture for eSAF production",
+      "verification_status": "blocked"
+    },
+    {
+      "date": "2026-12-29",
+      "source": "shadow sampler",
+      "url": "https://japantimes.co.jp/environment/2026/12/06/energy/steel-carbon-capture-project",
+      "headline": "In Chiba, world's first carbon capture for steel faces cost and community challenges",
+      "verification_status": "unverified"
+    },
+    {
+      "date": "2026-12-29",
+      "source": "shadow sampler",
+      "url": "https://climainfo.org.br/2026/12/14/fundo-clima-retira-captura-de-carbono-para-petroleo-e-gas-da-pauta-de-investimentos",
+      "headline": "Fundo Clima retira captura de carbono para petr\u00f3leo e g\u00e1s da pauta de investimentos",
+      "verification_status": "unverified"
+    },
+    {
+      "date": "2026-12-29",
+      "source": "shadow sampler",
+      "url": "https://dailynewsegypt.com/2026/12/22/depleted-oil-and-gas-wells-could-store-heavy-industrys-carbon-under-egypts-pilot-plan",
+      "headline": "Depleted oil and gas wells could store heavy industry's carbon under Egypt's pilot plan",
+      "verification_status": "unverified"
+    },
+    {
+      "date": "2026-12-29",
+      "source": "shadow sampler",
+      "url": "https://masrawy.com/news/news_egypt/details/2026/12/22/3097614/\u0645\u0635\u0631-\u062a\u062f\u0631\u0633-\u062a\u062e\u0632\u064a\u0646-\u0627\u0644\u0643\u0631\u0628\u0648\u0646-\u0641\u064a-\u0627\u0644\u0622\u0628\u0627\u0631-\u0627\u0644\u0628\u062a\u0631\u0648\u0644\u064a\u0629-\u0648\u0627\u0644\u063a\u0627\u0632\u064a\u0629-\u0627\u0644\u0645\u0633\u062a\u0646\u0641\u062f\u0629",
+      "headline": "\u0645\u0635\u0631 \u062a\u062f\u0631\u0633 \u062a\u062e\u0632\u064a\u0646 \u0627\u0644\u0643\u0631\u0628\u0648\u0646 \u0641\u064a \u0627\u0644\u0622\u0628\u0627\u0631 \u0627\u0644\u0628\u062a\u0631\u0648\u0644\u064a\u0629 \u0648\u0627\u0644\u063a\u0627\u0632\u064a\u0629 \u0627\u0644\u0645\u0633\u062a\u0646\u0641\u062f\u0629",
+      "verification_status": "unverified"
+    },
+    {
+      "date": "2026-12-29",
+      "source": "shadow sampler",
+      "url": "https://wkzo.com/2026/12/02/britain-awards-five-carbon-capture-and-storage-licences",
+      "headline": "Britain awards five carbon capture and storage licences",
+      "verification_status": "unverified"
+    },
+    {
+      "date": "2026-12-29",
+      "source": "shadow sampler",
+      "url": "https://borneoflash.com/2026/11/30/potensi-penyimpanan-karbon-ri-capai-600-gigaton-terbesar-asean",
+      "headline": "Potensi Penyimpanan Karbon RI Capai 600 Gigaton, Terbesar ASEAN",
+      "verification_status": "unverified"
+    },
+    {
+      "date": "2026-12-29",
+      "source": "shadow sampler",
+      "url": "https://agbi.com/analysis/energy/2026/11/gulf-carbon-capture-outlook-slashed-as-hydrogen-projects-stall",
+      "headline": "Gulf carbon capture outlook slashed as hydrogen projects stall",
+      "verification_status": "unverified"
+    },
+    {
+      "date": "2026-12-29",
+      "source": "shadow sampler",
+      "url": "https://wsls.com/business/2026/11/05/australia-approves-seabed-site-where-a-japanese-company-will-store-carbon-pollution",
+      "headline": "Australia approves seabed site where a Japanese company will store carbon pollution",
+      "verification_status": "unverified"
+    },
+    {
+      "date": "2026-12-29",
+      "source": "shadow sampler",
+      "url": "https://pgjonline.com/news/2026/december/fluor-wins-engineering-procurement-contract-for-federated-co-operatives-carbon-capture-project-in-saskatchewan",
+      "headline": "Fluor wins EP contract for Federated Co-operatives carbon capture project in Saskatchewan",
+      "verification_status": "unverified"
+    },
+    {
+      "date": "2026-12-29",
+      "source": "shadow sampler",
+      "url": "https://deepskyclimate.com/blog/deep-sky-announces-direct-air-capture-carbon-removal-agreement-with-air-new-zealand",
+      "headline": "Deep Sky Announces Direct Air Capture Carbon Removal Agreement with Air New Zealand",
+      "verification_status": "unverified"
+    },
+    {
+      "date": "2026-12-29",
+      "source": "shadow sampler",
+      "url": "https://icelandreview.com/news/iceland-carbon-storage-exploration-permits-consultation-2026",
+      "headline": "Iceland Proposes Clearer Rules for Carbon Storage Exploration",
+      "verification_status": "unverified"
+    },
+    {
+      "date": "2026-12-29",
+      "source": "shadow sampler",
+      "url": "https://finance.detik.com/energi/d-8807489/pertamina-teken-mou-dengan-baker-hughes-jajaki-kolaborasi-teknologi-migas",
+      "headline": "Pertamina Teken MoU dengan Baker Hughes, Jajaki Kolaborasi Teknologi Migas",
+      "verification_status": "unverified"
+    },
+    {
+      "date": "2026-12-29",
+      "source": "shadow sampler",
+      "url": "https://jawapos.com/ekonomi/2612170313/pertamina-dan-baker-hughes-sepakati-mou-kolaborasi-teknologi-hulu-migas",
+      "headline": "Pertamina dan Baker Hughes Sepakati MoU Kolaborasi Teknologi Hulu Migas",
+      "verification_status": "unverified"
+    },
+    {
+      "date": "2026-12-29",
+      "source": "shadow sampler",
+      "url": "https://epa.gov/publicnotices/public-comments-sought-modification-two-existing-class-vi-injection-well-carbon",
+      "headline": "Public Comments Sought on Modification of Two Existing Class VI Carbon Storage Permits and two Draft Permits, Archer Daniels Midland",
+      "verification_status": "unverified"
+    },
+    {
+      "date": "2026-12-29",
+      "source": "shadow sampler",
+      "url": "https://gov.uk/government/publications/carbon-capture-usage-and-storage-decommissioning-fund-guidance/carbon-capture-usage-and-storage-decommissioning-fund-guidance",
+      "headline": "Carbon Capture, Usage, and Storage decommissioning fund guidance",
+      "verification_status": "unverified"
+    },
+    {
+      "date": "2026-12-29",
+      "source": "shadow sampler",
+      "url": "https://gasworld.com/story/mantel-brings-molten-borate-co2-capture-online-at-quebec-paper-mill/2264872.article",
+      "headline": "Mantel brings molten borate CO2 capture online at Quebec paper mill",
+      "verification_status": "unverified"
+    },
+    {
+      "date": "2026-12-29",
+      "source": "shadow sampler",
+      "url": "https://qcintel.com/ammonia/article/japanese-blue-ammonia-project-completes-carbon-capture-test-run-78358.html",
+      "headline": "Japanese blue ammonia project completes carbon capture test run",
+      "verification_status": "unverified"
+    },
+    {
+      "date": "2026-12-29",
+      "source": "shadow sampler",
+      "url": "https://carbonherald.com/uk-and-netherlands-sign-deal-to-advance-cross-border-co2-storage",
+      "headline": "UK And Netherlands Sign Deal To Advance Cross-Border CO2 Storage",
+      "verification_status": "blocked"
+    },
+    {
+      "date": "2026-12-29",
+      "source": "shadow sampler",
+      "url": "https://carbonherald.com/sweden-gives-malmo-co2-hub-strategic-status-in-major-carbon-capture-infrastructure-milestone",
+      "headline": "Sweden Gives Malm\u00f6 CO2 Hub Strategic Status In Major Carbon Capture Infrastructure Milestone",
+      "verification_status": "blocked"
+    },
+    {
+      "date": "2026-12-29",
+      "source": "shadow sampler",
+      "url": "https://esgnews.com/holcim-lagerdorf-carbon-contract-difference",
+      "headline": "Holcim Wins $2.1 Billion German Carbon Contract for L\u00e4gerdorf Capture Plant",
+      "verification_status": "blocked"
+    },
+    {
+      "date": "2026-12-29",
+      "source": "shadow sampler",
+      "url": "https://lexology.com/library/detail.aspx?g=c455d1be-f9cc-4c79-adb8-4a2e2e65ef88",
+      "headline": "Australia-Singapore CCS Bilateral Agreement facilitates cross-border CCS",
+      "verification_status": "blocked"
+    },
+    {
+      "date": "2026-12-29",
+      "source": "shadow sampler",
+      "url": "https://asiadaily.org/news/22468",
+      "headline": "Malaysia Launches CCUS Roadmap 2050 to Sell Carbon Storage Across Asia",
+      "verification_status": "blocked"
+    },
+    {
+      "date": "2026-12-29",
+      "source": "shadow sampler",
+      "url": "https://guest.meed.com/egypt-preparing-to-launch-the-countrys-first-ccs-project",
+      "headline": "Egypt prepares to launch first CCS project",
+      "verification_status": "blocked"
+    },
+    {
+      "date": "2026-12-29",
+      "source": "shadow sampler",
+      "url": "https://egyptoil-gas.com/news/egypt-explores-pilot-ccus-project-to-cut-industrial-emissions",
+      "headline": "Egypt Explores Pilot CCUS Project to Cut Industrial Emissions",
+      "verification_status": "blocked"
+    },
+    {
+      "date": "2026-12-29",
+      "source": "shadow sampler",
+      "url": "https://cnbcindonesia.com/news/20261023193805-4-779039/pertamina-hulu-energi-siap-jadi-pusat-penangkapan-karbon-di-asia",
+      "headline": "Pertamina Hulu Energi Siap Jadi Pusat Penangkapan Karbon di Asia",
+      "verification_status": "blocked"
+    },
+    {
+      "date": "2026-12-29",
+      "source": "shadow sampler",
+      "url": "https://theedgemalaysia.com/node/798228",
+      "headline": "PETRONAS seeks to bring forward first CO2 injection at Kasawari to 2027",
+      "verification_status": "blocked"
+    },
+    {
+      "date": "2026-12-29",
+      "source": "shadow sampler",
+      "url": "https://m.gmw.cn/2026-10/17/content_1304576385.htm",
+      "headline": "\u6211\u56fd\u9996\u4e2a\u767e\u4e07\u5428\u7ea7\u4f4e\u6d53\u5ea6CCUS\u5168\u94fe\u6761\u793a\u8303\u5de5\u7a0b\u5f00\u5de5",
+      "verification_status": "blocked"
     }
   ]
 }

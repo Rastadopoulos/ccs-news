@@ -260,3 +260,12 @@ def test_bkv_operating_sites_are_separate_from_east_texas():
     stage = {r["project_id"]: r["lifecycle_stage"] for r in rows(DATA / "entities" / "projects.csv")}
     assert stage["us-bkv-eagle-ford-cotton-cove"] == "operating"
     assert stage["us-bkv-east-texas"] != "operating"
+
+
+def test_edmonton_and_l10_events_map_to_their_own_projects():
+    mapped = {r["event_id"]: r["project_id"] for r in rows(DATA / "entities" / "event-crosswalk.csv")}
+    assert mapped["2026-08-24#06"] == "ca-heidelberg-edmonton"
+    assert mapped["2026-12-21#01"] == "nl-l10-ccs"
+    assert mapped["2026-05-26#04"] == mapped["2026-05-27#03"] == ""  # portfolio financing
+    capacity_ids = {r["project_id"] for r in rows(DATA / "entities" / "capacities.csv")}
+    assert "nl-l10-ccs" not in capacity_ids  # already counted within Aramis

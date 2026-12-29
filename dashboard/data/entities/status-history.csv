@@ -18,7 +18,7 @@ ca-varme-heartland,2026-07-01#07,2026-06-29,cancelled,negative,https://www.cbc.c
 us-strategic-biofuels,2026-07-02#01,2026-07-01,permitted,positive,https://www.businesswire.com/news/home/20260630121450/en/Strategic-Biofuels-Secures-Pivotal-Class-VI-Permit-Advancing-Louisianas-Next-Major-Clean-Energy-Project,medium,Stage signal extracted from event; current register remains curator-controlled.
 us-bkv-eagle-ford-cotton-cove,2026-07-02#02,2026-06-30,commissioning,positive,https://www.businesswire.com/news/home/20260630926298/en/BKV-Announces-Two-New-Carbon-Capture-and-Sequestration-Facilities-Now-Operational,medium,Stage signal extracted from event; current register remains curator-controlled.
 uk-hynet,2026-08-24#03,2026-08-21,commissioning,positive,https://www.energyvoice.com/renewables-energy-transition/ccs/602780/hynet-encyclis-erf/,medium,Stage signal extracted from event; current register remains curator-controlled.
-cn-shengli-power,2026-08-24#06,2026-08-18,cancelled,negative,https://edmonton.taproot.news/news/2026/08/18/carbon-capture-project-on-hold-at-edmonton-cement-plant,medium,Stage signal extracted from event; current register remains curator-controlled.
+ca-heidelberg-edmonton,2026-08-24#06,2026-08-18,cancelled,negative,https://edmonton.taproot.news/news/2026/08/18/carbon-capture-project-on-hold-at-edmonton-cement-plant,medium,Stage signal extracted from event; current register remains curator-controlled.
 uk-hynet,2026-08-26#02,2026-08-25,commissioning,positive,https://www.pipeline-journal.net/news/corinth-pipeworks-secures-contract-uk-hynet-carbon-capture-pipeline-project,medium,Stage signal extracted from event; current register remains curator-controlled.
 my-kasawari,2026-08-28#02,2026-08-27,commissioning,positive,https://dayakdaily.com/sarawaks-first-ccus-project-expected-to-begin-at-kasawari-in-2028/,medium,Stage signal extracted from event; current register remains curator-controlled.
 id-tangguh-ucc,2026-08-31#04,2026-08-28,commissioning,positive,https://www.petromindo.com/news/article/tangguh-ccus-set-to-become-first-ccs-project-registered-under-indonesia-japan-jcm,medium,Stage signal extracted from event; current register remains curator-controlled.
@@ -27,7 +27,7 @@ au-cliff-head-ccs,canonical-snapshot,2026-05-25,FEED,neutral,,medium,Current cur
 au-gorgon-ccs,canonical-snapshot,2026-07-28,operating,neutral,,high,Current curator-verified snapshot.
 au-carbonnet,canonical-snapshot,2026-07-28,FEED,neutral,,medium,Current curator-verified snapshot.
 ca-pathways,canonical-snapshot,2026-07-02,feasibility,neutral,,medium,Current curator-verified snapshot.
-ca-meadowbrook,canonical-snapshot,2026-06-30,operating,neutral,,medium,Current curator-verified snapshot.
+ca-meadowbrook,canonical-snapshot,2026-12-29,operating,neutral,https://carbonherald.com/bison-and-marubeni-launch-first-phase-of-alberta-ccs-hub-operations/,medium,Current curator-verified snapshot.
 ca-varme-heartland,canonical-snapshot,2026-07-01,FEED,neutral,,medium,Current curator-verified snapshot.
 us-carbon-terravault-i,canonical-snapshot,2026-05-28,commissioning,neutral,,high,Current curator-verified snapshot.
 us-el-dorado,canonical-snapshot,2026-05-25,FEED,neutral,,medium,Current curator-verified snapshot.
@@ -36,7 +36,7 @@ us-bkv-eagle-ford-cotton-cove,canonical-snapshot,2026-12-29,operating,neutral,ht
 us-bkv-east-texas,canonical-snapshot,2026-12-29,FID/financial close,neutral,https://www.sec.gov/Archives/edgar/data/1838406/000162828026015661/bkv-20251231.htm,medium,Current curator-verified snapshot.
 us-strategic-biofuels,canonical-snapshot,2026-07-02,permitted,neutral,,high,Current curator-verified snapshot.
 uk-morecambe,canonical-snapshot,2026-06-12,feasibility,neutral,,high,Current curator-verified snapshot.
-uk-hynet-protos,canonical-snapshot,2026-05-29,construction,neutral,,high,Current curator-verified snapshot.
+uk-hynet-protos,canonical-snapshot,2026-12-29,construction,neutral,https://www.letsrecycle.com/news/construction-begins-at-protos-carbon-capture-plant-following-government-backing/,high,Current curator-verified snapshot.
 uk-hynet-padeswood,canonical-snapshot,2026-06-11,construction,neutral,,high,Current curator-verified snapshot.
 uk-hynet,canonical-snapshot,2026-06-11,FID/financial close,neutral,,high,Current curator-verified snapshot.
 uk-northern-endurance,canonical-snapshot,2026-07-27,construction,neutral,,high,Current curator-verified snapshot.
@@ -53,3 +53,5 @@ no-furu-daccs,canonical-snapshot,2026-06-01,construction,neutral,,medium,Current
 se-stockholm-exergi,canonical-snapshot,2026-06-01,construction,neutral,,high,Current curator-verified snapshot.
 au-myrtle,canonical-snapshot,2026-06-25,operating,neutral,,high,Current curator-verified snapshot.
 eu-nzia-2030,canonical-snapshot,2026-07-01,operating,neutral,https://climate.ec.europa.eu/news-other-reads/news/eu-makes-good-progress-towards-its-2030-co2-injection-target-2026-05-28_en,high,Current curator-verified snapshot.
+ca-heidelberg-edmonton,canonical-snapshot,2026-12-29,suspended,neutral,https://carbonherald.com/weak-carbon-pricing-halts-heidelberg-1-36b-edmonton-carbon-capture-facility/,medium,Current curator-verified snapshot.
+nl-l10-ccs,canonical-snapshot,2026-12-29,permitted,neutral,https://carbonherald.com/eni-netherlands-ccus-receives-permanent-co2-storage-permit/,high,Current curator-verified snapshot.

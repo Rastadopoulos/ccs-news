@@ -47,6 +47,14 @@ CAPACITY_BASES = {
 BLOCKED_STAGE_SIGNALS = {
     ("ca-pathways", "FID/financial close"): "FID targeted late 2027/early 2028, not taken",
     ("nl-aramis", "commissioning"): "storage permitted; first injection targeted 2030-31",
+    ("nl-l10-ccs", "commissioning"): "storage permitted; first injection targeted 2030-31",
+}
+
+# Events whose text names a registered project they are not about. "" = no single project.
+EVENT_PROJECT_OVERRIDES = {
+    "2026-12-21#01": "nl-l10-ccs",  # L10-CCS permit; Aramis is mentioned as the transport route
+    "2026-05-26#04": "",  # Eni/GIP financing covers a CCS portfolio, not L10 alone
+    "2026-05-27#03": "",
 }
 
 
@@ -198,6 +206,9 @@ def main() -> int:
             if alias and re.search(r"(?:^| )" + re.escape(alias) + r"(?: |$)", haystack):
                 matches.append(project_id)
         matches = sorted(set(matches))
+        if record.get("id") in EVENT_PROJECT_OVERRIDES:
+            override = EVENT_PROJECT_OVERRIDES[record["id"]]
+            matches = [override] if override else []
         mapping_status = "matched" if len(matches) == 1 else ("ambiguous" if matches else "unmatched")
         project_id = matches[0] if len(matches) == 1 else ""
         if project_id:
