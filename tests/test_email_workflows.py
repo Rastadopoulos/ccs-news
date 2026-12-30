@@ -337,7 +337,7 @@ def test_reconcile_workflow_delivers_routine_branch_pushes():
     assert perms.get("contents") == "write"
     assert perms.get("actions") == "write"
 
-    run_text = _all_run_text(wf)
+    run_text = _all_run_text(wf, "reconcile")
     # Only routine-authored commits are ever merged to main.
     assert "ccs-news-routine@co2crc.com.au" in run_text
     assert "ccs-news-shadow@co2crc.com.au" in run_text

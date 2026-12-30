@@ -109,6 +109,16 @@ Run `scripts/ingest_london_register.py --latest`. It finds the newest edition, c
 
 Never resolve a queue by fuzzy guessing. Record alias/source/confidence and re-run generation.
 
+## Leftover routine branches
+
+Each run of a routine leaves a `claude/…` branch, and often an open pull request. After a delivery, `reconcile-routine-branch.yml` runs `scripts/cleanup_routine_branches.sh`. It deletes a branch only when its last commit is at least two days old, only routines wrote to it, it removes no file, every file version on it is in main's history and nobody commented on or reviewed its pull request. The deletion closes the pull request.
+
+A branch that stays older than that holds something main lacks. The run log gives the reason. Compare the file by hand before deleting it. To see the decisions without deleting anything:
+
+```sh
+DRY_RUN=1 bash scripts/cleanup_routine_branches.sh
+```
+
 ## Collection impairment
 
 Use the **Retry and backfill impaired collection days** GitHub workflow with the affected ISO date. The workflow re-runs the deterministic RSS floor and refreshes technical coverage. Candidates whose article verification is blocked must remain tagged for retry. A no-verified-news status is valid only when every scheduled sampler is present and healthy.
