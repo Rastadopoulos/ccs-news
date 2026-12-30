@@ -34,6 +34,8 @@ COUNTRY_ISO = {
     "Spain": "ES",
     "South Korea": "KR",
     "Brazil": "BR",
+    "Chile": "CL",
+    "Uruguay": "UY",
     "Finland": "FI",
     "Poland": "PL",
     "United Arab Emirates": "AE",
@@ -68,6 +70,7 @@ COUNTRY_ISO = {
     "Kuwait": "KW",
     "Mexico": "MX",
     # Assessed by the GCCSI strategy map, no facility listed.
+    "Cyprus": "CY",
     "Luxembourg": "LU", "Portugal": "PT", "Serbia": "RS", "Slovakia": "SK", "Slovenia": "SI",
     "Bolivia": "BO",
     "Guyana": "GY",
@@ -99,6 +102,7 @@ NON_COUNTRY_TOKENS = {"European Union"}
 # drops out of the regional totals — there is a test for this.
 CONTINENT_GROUPS = {
     "Canada": "Americas", "United States": "Americas",
+    "Chile": "Americas", "Uruguay": "Americas",
     "Colombia": "Americas", "Brazil": "Americas", "Mexico": "Americas",
 
     "Iceland": "Europe", "Norway": "Europe", "Sweden": "Europe", "Finland": "Europe",
@@ -131,6 +135,7 @@ CONTINENT_GROUPS = {
     "Kuwait": "Middle East & Africa", "Bahrain": "Middle East & Africa", "Libya": "Middle East & Africa",
 
     "Austria": "Europe",
+    "Cyprus": "Europe",
     "Luxembourg": "Europe", "Portugal": "Europe", "Serbia": "Europe",
     "Slovakia": "Europe", "Slovenia": "Europe",
     "Estonia": "Europe", "Ireland": "Europe",

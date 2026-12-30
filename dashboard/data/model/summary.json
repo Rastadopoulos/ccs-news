@@ -5,7 +5,7 @@
     "periodic_report": 212,
     "external_iea_rows": 1110,
     "external_gccsi_construction_rows": 59,
-    "external_london_storage_projects": 46
+    "external_london_storage_projects": 70
   },
   "legacy_load_stats": {
     "total_loaded": 819,
@@ -30,53 +30,53 @@
     },
     "ccs_specific_programmes": 9,
     "dedicated_limit_programmes": 3,
-    "dedicated_limit_aud": 29522877000,
+    "dedicated_limit_aud": 29420408066,
     "whole_programme_limit_programmes": 6,
-    "whole_programme_limit_aud": 67533100000,
+    "whole_programme_limit_aud": 67289626800,
     "eu_bloc_included": true
   },
   "funding_event_unweighted_by_stage_aud": {
-    "allocated": 21868375900,
-    "announced": 21901501400,
-    "committed": 16348096711,
-    "spent": 272158000
+    "allocated": 21437328271,
+    "announced": 21103770952,
+    "committed": 16367390137,
+    "spent": 279746140
   },
   "funding_event_by_region_and_category": [
     {
       "region": "Americas",
       "category": "cancelled_project_capex",
       "records": 1,
-      "reported_value_aud": 6885000000
+      "reported_value_aud": 6912450000
     },
     {
       "region": "Americas",
       "category": "ccs_public_funding_event",
       "records": 1,
-      "reported_value_aud": 8400000
+      "reported_value_aud": 8116200
     },
     {
       "region": "Americas",
       "category": "mixed_public_funding",
       "records": 2,
-      "reported_value_aud": 6152480000
+      "reported_value_aud": 6175416080
     },
     {
       "region": "Americas",
       "category": "private_investment",
       "records": 6,
-      "reported_value_aud": 315027000
+      "reported_value_aud": 316282990
     },
     {
       "region": "Americas",
       "category": "project_capex",
       "records": 2,
-      "reported_value_aud": 21081000000
+      "reported_value_aud": 20258450000
     },
     {
       "region": "Americas",
       "category": "withdrawn_or_redirected_public_funding",
       "records": 1,
-      "reported_value_aud": 283050000
+      "reported_value_aud": 284178500
     },
     {
       "region": "Asia-Pacific",
@@ -94,73 +94,73 @@
       "region": "Asia-Pacific",
       "category": "private_investment",
       "records": 3,
-      "reported_value_aud": 50880000
+      "reported_value_aud": 51063000
     },
     {
       "region": "Asia-Pacific",
       "category": "project_capex",
       "records": 8,
-      "reported_value_aud": 11559379800
+      "reported_value_aud": 11667985164
     },
     {
       "region": "Asia-Pacific",
       "category": "proposed_public_funding",
       "records": 1,
-      "reported_value_aud": 3580000000
+      "reported_value_aud": 3277620000
     },
     {
       "region": "EU bloc",
       "category": "mixed_public_funding",
       "records": 1,
-      "reported_value_aud": 996000000
+      "reported_value_aud": 982962000
     },
     {
       "region": "EU bloc",
       "category": "private_investment",
       "records": 1,
-      "reported_value_aud": 199200000
+      "reported_value_aud": 196592400
     },
     {
       "region": "Europe",
       "category": "ccs_public_funding_event",
       "records": 11,
-      "reported_value_aud": 13751586611
+      "reported_value_aud": 13559831612
     },
     {
       "region": "Europe",
       "category": "mixed_public_funding",
       "records": 3,
-      "reported_value_aud": 553182000
+      "reported_value_aud": 546307306
     },
     {
       "region": "Europe",
       "category": "private_investment",
       "records": 3,
-      "reported_value_aud": 1006540000
+      "reported_value_aud": 1012867130
     },
     {
       "region": "Europe",
       "category": "project_capex",
       "records": 1,
-      "reported_value_aud": 390000000
+      "reported_value_aud": 392696000
     },
     {
       "region": "Europe",
       "category": "withdrawn_or_redirected_public_funding",
       "records": 1,
-      "reported_value_aud": 390000000
+      "reported_value_aud": 392696000
     },
     {
       "region": "Middle East & Africa",
       "category": "private_investment",
       "records": 2,
-      "reported_value_aud": 126531000
+      "reported_value_aud": 127035470
     },
     {
       "region": "Several countries",
       "category": "ccs_public_funding_event",
       "records": 2,
-      "reported_value_aud": 371725600
+      "reported_value_aud": 366810148
     }
   ],
   "capacity_by_basis_and_stage": [
@@ -775,13 +775,13 @@
   "reconciliation": {
     "global_events": 652,
     "regional_events_sum": 652,
-    "global_additive_reported_value_aud": 67948182011,
-    "regional_additive_reported_value_aud": 67948182011,
+    "global_additive_reported_value_aud": 66777560000,
+    "regional_additive_reported_value_aud": 66777560000,
     "multi_country_rule": "one reviewed location, or a group for several countries, worldwide items or locations under review; display tags are non-additive"
   },
   "coverage": {
     "as_of": "2026-12-30",
-    "generated_at": "2026-12-30T14:52:23.421670+11:00",
+    "generated_at": "2026-12-30T16:46:10.354722+11:00",
     "status": "collection impaired",
     "latest_fact_date": "2026-12-30",
     "calendar_days_since_latest_facts": 0,
@@ -6116,34 +6116,47 @@
   },
   "london": {
     "dataset": "The London Register of Subsurface CO2 Storage",
-    "edition": "2025",
-    "update_date": "2025-11-12",
-    "zenodo_metadata_updated": "2025-12-22",
-    "retrieval_date": "2026-08-03",
-    "source_url": "https://zenodo.org/records/18016847",
-    "download_url": "https://zenodo.org/api/records/18016847/files/2-2025Nov12_LondonRegisterofSubsurfaceCO2Storage.xlsx/content",
+    "edition": "2026",
+    "update_date": "2026-10-15",
+    "retrieval_date": "2026-12-30",
+    "source_url": "https://zenodo.org/records/23400216",
+    "download_url": "https://zenodo.org/api/records/23400216/files/2_London%20Register%20Spreadsheet%202026.xlsx/content",
     "licence": "CC BY 4.0",
-    "doi": "10.5281/zenodo.18016847",
-    "source_filename": "london-register-2025.xlsx",
-    "source_sha256": "c3766fb41f37bc52aac2c27a3b12c5079822c2de5e2e3fc39a4e70328a027917",
-    "methodology": "Pivot sheet selected by Imperial for the public register; annual MtCO2 values. Some years are averages derived from cumulative disclosures. Not audited financial data.",
+    "doi": "10.5281/zenodo.23400216",
+    "source_filename": "london-register-2026.xlsx",
+    "source_sha256": "023b4cb74e45b03a0ae7b24048d3b3728311149a49153be04131057002d54053",
+    "methodology": "\u201cBy project\u201d sheet: one selected value for each project and year, in Mt CO2. Some years are averages derived from cumulative disclosures. Checked against the publisher's own totals. Not audited financial data.",
     "summary": {
-      "project_count": 46,
+      "project_count": 70,
+      "company_aggregates": 1,
       "year_start": 1996,
-      "year_end": 2024,
-      "cumulative_all_storage_mt": 384.597621,
-      "latest_annual_all_storage_mt": 33.218509,
-      "latest_annual_projects_with_value": 22,
+      "year_end": 2025,
+      "annual_year": 2024,
+      "cumulative_all_storage_mt": 421.712714,
+      "cumulative_to_annual_year_mt": 385.547102,
+      "latest_annual_all_storage_mt": 43.583409,
+      "latest_annual_projects_with_value": 49,
       "latest_annual_projects_recorded_zero": 0,
-      "latest_annual_projects_missing": 24,
+      "latest_annual_projects_missing": 21,
+      "incomplete_year": {
+        "year": 2025,
+        "mt": 36.165612,
+        "projects_with_value": 29
+      },
+      "oil_recovery_basis_mt": {
+        "net": 126.341419,
+        "gross": 112.475783,
+        "received": 7.477,
+        "not_stated": 100.863879
+      },
       "by_storage_class": {
         "dedicated": {
-          "projects": 14,
-          "cumulative_mt": 54.391728,
-          "latest_annual_mt": 2.708927,
-          "latest_annual_projects_with_value": 8,
+          "projects": 34,
+          "cumulative_mt": 70.864633,
+          "latest_annual_mt": 6.805873,
+          "latest_annual_projects_with_value": 23,
           "latest_annual_projects_recorded_zero": 0,
-          "latest_annual_projects_missing": 6
+          "latest_annual_projects_missing": 11
         },
         "associated": {
           "projects": 1,
@@ -6154,14 +6167,23 @@
           "latest_annual_projects_missing": 0
         },
         "eor": {
-          "projects": 31,
-          "cumulative_mt": 326.515893,
-          "latest_annual_mt": 29.899582,
-          "latest_annual_projects_with_value": 13,
+          "projects": 35,
+          "cumulative_mt": 347.158081,
+          "latest_annual_mt": 36.167536,
+          "latest_annual_projects_with_value": 25,
           "latest_annual_projects_recorded_zero": 0,
-          "latest_annual_projects_missing": 18
+          "latest_annual_projects_missing": 10
         }
       }
+    },
+    "previous_edition": {
+      "edition": "2025",
+      "doi": "10.5281/zenodo.18016847",
+      "project_count": 46,
+      "year_end": 2024,
+      "cumulative_all_storage_mt": 384.597621,
+      "latest_annual_all_storage_mt": 33.218509,
+      "latest_annual_projects_with_value": 22
     }
   },
   "iea": {
@@ -6321,5 +6343,5 @@
     "likely_naming_or_scope_differences": "The authenticated workbook enables name-level review. 36 additional same-country rule-assisted naming candidates are listed separately and are not counted as matches until human adjudication; component/phase naming and differing source cut-off dates remain material.",
     "never_blended": true
   },
-  "fx_asof": "2026-06-30"
+  "fx_asof": "2026-12-29"
 }

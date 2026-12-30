@@ -134,26 +134,10 @@ differently, so the automatic headline dedup misses it. Known live examples: the
 org + project + rough magnitude before treating it as new money, and record the link in
 `dashboard/data/curation/funding-enrichment.csv` rather than deleting the record.
 
-### FX_RATES — fixed reference rates to A$ (as of 2026-06-30; ASSUMPTION, editable)
-> These are **fixed** so trendlines reflect real commitment shifts, not FX noise. Values are approximate
-> reference rates and should be reviewed/corrected by Finance. The dashboard states this assumption.
+### FX_RATES — official exchange rates to A$
+> One set of rates, for one day, is applied to every amount. The rates, their date and their sources are in `dashboard/data/fx_rates.json`.
+> A workflow refreshes them each Friday with `scripts/update_fx_rates.py`. Do not type rates in by hand.
 
-```
-AUD 1.000
-USD 1.530
-EUR 1.660
-GBP 1.950
-CAD 1.120
-NOK 0.148
-JPY 0.01040
-CNY 0.2120
-SGD 1.140
-BRL 0.2800
-INR 0.01790
-AED 0.4170
-SAR 0.4080
-DKK 0.2230
-```
 `amount_aud = amount × FX_RATES[currency]`, rounded to whole A$.
 
 ## COUNTRY / ORG NOTES

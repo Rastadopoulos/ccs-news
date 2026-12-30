@@ -1,0 +1,8 @@
+order,name,country,gccsi_name,missing,next_step,reviewed
+1,Brevik CCS,Norway,Heidelberg Materials Brevik CCS,"No annual captured amount was found. The CO₂ is stored at Northern Lights, whose injection is shown above",Ask the operator for the first full year,2026-12-30
+2,Uthmaniyah,Saudi Arabia,Saudi Aramco Uthmaniyah,"The register repeats 0.8 Mt for every year, which equals the design capacity. It is not evidence of a yearly measurement",Look for operator reporting,2026-12-30
+3,Al Reyadah,United Arab Emirates,ADNOC Al-Reyadah,"The register repeats 0.8 Mt for every year, which equals the design capacity. It is not evidence of a yearly measurement",Look for operator reporting,2026-12-30
+4,Qilu-Shengli,China,Sinopec Qilu-Shengli,The register reports the whole Shengli oil field and not this project,Look for project reporting,2026-12-30
+5,Longdong Energy Base,China,China Huaneng Group Longdong Energy Base,No annual figure was found,Look for operator reporting,2026-12-30
+6,Donaldsonville,United States,CF Industries Donaldsonville,No annual figure was found,Check the EPA data for 2025 when they are released,2026-12-30
+7,Eastern Wyoming Sequestration Hub,United States,Tallgrass Energy Eastern Wyoming Sequestration Hub,No annual figure was found,Check the EPA data for 2025 when they are released,2026-12-30

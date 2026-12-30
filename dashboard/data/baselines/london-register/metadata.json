@@ -1,33 +1,46 @@
 {
   "dataset": "The London Register of Subsurface CO2 Storage",
-  "edition": "2025",
-  "update_date": "2025-11-12",
-  "zenodo_metadata_updated": "2025-12-22",
-  "retrieval_date": "2026-08-03",
-  "source_url": "https://zenodo.org/records/18016847",
-  "download_url": "https://zenodo.org/api/records/18016847/files/2-2025Nov12_LondonRegisterofSubsurfaceCO2Storage.xlsx/content",
+  "edition": "2026",
+  "update_date": "2026-10-15",
+  "retrieval_date": "2026-12-30",
+  "source_url": "https://zenodo.org/records/23400216",
+  "download_url": "https://zenodo.org/api/records/23400216/files/2_London%20Register%20Spreadsheet%202026.xlsx/content",
   "licence": "CC BY 4.0",
-  "doi": "10.5281/zenodo.18016847",
-  "source_filename": "london-register-2025.xlsx",
-  "source_sha256": "c3766fb41f37bc52aac2c27a3b12c5079822c2de5e2e3fc39a4e70328a027917",
-  "methodology": "Pivot sheet selected by Imperial for the public register; annual MtCO2 values. Some years are averages derived from cumulative disclosures. Not audited financial data.",
+  "doi": "10.5281/zenodo.23400216",
+  "source_filename": "london-register-2026.xlsx",
+  "source_sha256": "023b4cb74e45b03a0ae7b24048d3b3728311149a49153be04131057002d54053",
+  "methodology": "“By project” sheet: one selected value for each project and year, in Mt CO2. Some years are averages derived from cumulative disclosures. Checked against the publisher's own totals. Not audited financial data.",
   "summary": {
-    "project_count": 46,
+    "project_count": 70,
+    "company_aggregates": 1,
     "year_start": 1996,
-    "year_end": 2024,
-    "cumulative_all_storage_mt": 384.597621,
-    "latest_annual_all_storage_mt": 33.218509,
-    "latest_annual_projects_with_value": 22,
+    "year_end": 2025,
+    "annual_year": 2024,
+    "cumulative_all_storage_mt": 421.712714,
+    "cumulative_to_annual_year_mt": 385.547102,
+    "latest_annual_all_storage_mt": 43.583409,
+    "latest_annual_projects_with_value": 49,
     "latest_annual_projects_recorded_zero": 0,
-    "latest_annual_projects_missing": 24,
+    "latest_annual_projects_missing": 21,
+    "incomplete_year": {
+      "year": 2025,
+      "mt": 36.165612,
+      "projects_with_value": 29
+    },
+    "oil_recovery_basis_mt": {
+      "net": 126.341419,
+      "gross": 112.475783,
+      "received": 7.477,
+      "not_stated": 100.863879
+    },
     "by_storage_class": {
       "dedicated": {
-        "projects": 14,
-        "cumulative_mt": 54.391728,
-        "latest_annual_mt": 2.708927,
-        "latest_annual_projects_with_value": 8,
+        "projects": 34,
+        "cumulative_mt": 70.864633,
+        "latest_annual_mt": 6.805873,
+        "latest_annual_projects_with_value": 23,
         "latest_annual_projects_recorded_zero": 0,
-        "latest_annual_projects_missing": 6
+        "latest_annual_projects_missing": 11
       },
       "associated": {
         "projects": 1,
@@ -38,13 +51,22 @@
         "latest_annual_projects_missing": 0
       },
       "eor": {
-        "projects": 31,
-        "cumulative_mt": 326.515893,
-        "latest_annual_mt": 29.899582,
-        "latest_annual_projects_with_value": 13,
+        "projects": 35,
+        "cumulative_mt": 347.158081,
+        "latest_annual_mt": 36.167536,
+        "latest_annual_projects_with_value": 25,
         "latest_annual_projects_recorded_zero": 0,
-        "latest_annual_projects_missing": 18
+        "latest_annual_projects_missing": 10
       }
     }
+  },
+  "previous_edition": {
+    "edition": "2025",
+    "doi": "10.5281/zenodo.18016847",
+    "project_count": 46,
+    "year_end": 2024,
+    "cumulative_all_storage_mt": 384.597621,
+    "latest_annual_all_storage_mt": 33.218509,
+    "latest_annual_projects_with_value": 22
   }
 }

@@ -11,7 +11,9 @@ One set of rules for the model, the page, the map and the downloadable table:
 
 from __future__ import annotations
 
+import json
 from collections import Counter
+from pathlib import Path
 
 # What each programme's limit can be used for. `adds` marks a group whose rows may be summed.
 LIMIT_GROUP = {
@@ -108,6 +110,17 @@ def period_of(row: dict) -> str:
     if years:
         return f"{years} years" + (f" from {start}" if start else "")
     return f"From {start}" if start else (f"To {end}" if end else "")
+
+
+FX_FILE = Path(__file__).resolve().parent.parent / "dashboard" / "data" / "fx_rates.json"
+
+
+def rates_for(day: str) -> tuple[dict, str]:
+    """The newest exchange rates dated on or before `day`, so that rebuilding an edition gives the same amounts.
+    An edition older than every set on file uses the oldest set."""
+    history = json.loads(FX_FILE.read_text(encoding="utf-8"))["history"]
+    used = max((h for h in history if h["as_of"] <= day), key=lambda h: h["as_of"], default=history[0])
+    return used["rates"], used["as_of"]
 
 
 def to_aud(amount: object, currency: str | None, fx: dict) -> int | None:

@@ -18,6 +18,7 @@ import pytest
 
 import build_dashboard as bd
 import _countries
+import _curation
 
 
 # ---------------------------------------------------------------- unit layer
@@ -300,10 +301,11 @@ def test_real_build_labels_baseline_vintages_and_legacy_map_subset(real_build, m
     # An older report may still be the named source of a funding programme, never of a facility figure.
     facilities = page[page.index('id="deployment"'):page.index('id="funding"')]
     assert "Global Status of CCS 2024" not in facilities
-    assert '"facilities": "2026", "development": "2024", "policy": "2025", "price": "2024"' in page
-    assert "Historical project locations — incomplete coverage" in page
-    assert "Its coverage differs from the current London Register, which contains 46 projects" in page
-    assert "This is not a worldwide total" in page
+    assert '"facilities": "2026", "policy": "2025"}' in page
+    assert "(2024 report)" not in page and "Historical project locations" not in page
+    with open(os.path.join(bd.DATA_DIR, "baselines/london-register/metadata.json"), encoding="utf-8") as fh:
+        entries = json.load(fh)["summary"]["project_count"]
+    assert f"of the {entries} entries in the current London Register" in page
 
 
 def test_real_data_has_no_unknown_currencies(real_build, monkeypatch):
@@ -376,42 +378,44 @@ def test_split_compound_handles_plain_and_compound_names():
     assert _countries.split_compound("") == []
 
 
-def test_map_storage_register_splits_compound_country_to_both():
-    """'United States/Canada' (Great Plains Synfuel -> Weyburn-Midale) must credit
-    BOTH countries, not be dropped or arbitrarily assigned to just one."""
-    sref = bd.load_storage_baseline()
-    plocs = bd.load_project_locations()
-    storage = bd.map_storage_register(sref, plocs)
-    assert storage["United States"]["eor"] >= 1
-    assert storage["Canada"]["eor"] >= 1
-    for country in ("United States", "Canada"):
-        names = {p["name"] for p in storage[country]["projects"]}
-        assert "Great Plains Synfuel -> Weyburn-Midale" in names
+def register_and_sites():
+    import _curation
+    return bd.load_london_register(), _curation.read_rows("register-sites.csv")
 
 
-def test_map_storage_register_keeps_the_two_tonnage_bases_apart():
-    """measured_total_mt (Imperial, actual) and reported_total_mt (GCCSI,
-    reported) must be accumulated separately and never summed into one figure."""
-    sref = bd.load_storage_baseline()
-    storage = bd.map_storage_register(sref, bd.load_project_locations())
-    no = storage["Norway"]
-    assert no["measured_total_mt"] == pytest.approx(25.0)   # Sleipner 18.5 + Snohvit 6.5
-    assert no["reported_total_mt"] == pytest.approx(20.0)   # Sleipner 20 + Northern Lights 0
-    assert no["measured_total_mt"] != no["reported_total_mt"]
+def test_map_storage_sites_match_the_current_register():
+    """Every entry counts for its country, and every recorded position belongs to an entry
+    in the edition in use. A renamed project would otherwise lose its dot without warning."""
+    register, sites = register_and_sites()
+    storage = bd.map_storage_sites(register, sites)
+    assert sum(e[k] for e in storage.values() for k in ("dedicated", "associated", "eor")) == len(register)
+    names = [s["register_project"] for s in sites]
+    assert len(names) == len(set(names)) and set(names) <= {r["project_name"] for r in register}
+    assert sum(p["lat"] is not None for e in storage.values() for p in e["projects"]) == len(sites)
+
+
+def test_map_shows_no_tonnage_from_the_older_site_dataset():
+    """National totals come only from the London Register."""
+    register, sites = register_and_sites()
+    merged, _, _ = bd.build_country_map_data({}, {}, {}, register, None, sites)
+    _, payload = bd.country_contour_map(merged)
+    assert not re.search("measured|reported_mt", payload)
+    norway = sum(float(r["cumulative_stored_mt"]) for r in register if r["country"] == "Norway")
+    assert json.loads(payload)["countries"]["Norway"]["register"]["cumulative_mt"] == pytest.approx(norway, abs=0.01)
 
 
 def test_every_storage_project_has_map_coordinates():
     """A project on the register with no coordinates silently disappears from the
     map, which would misrepresent where storage is actually happening."""
     sref = bd.load_storage_baseline()
-    plocs = bd.load_project_locations() or {"locations": {}}
+    plocs = _curation.load_project_locations() or {"locations": {}}
     missing = [p["name"] for p in sref["projects"] if p["name"] not in plocs["locations"]]
     assert not missing, f"storage projects with no map coordinates: {missing}"
 
 
 def test_project_coordinates_are_plausible():
     """Guard against transposed or sign-flipped lat/lon, the classic mapping bug."""
-    plocs = bd.load_project_locations()
+    plocs = _curation.load_project_locations()
     for name, loc in plocs["locations"].items():
         assert -90 <= loc["lat"] <= 90, f"{name}: latitude out of range"
         assert -180 <= loc["lon"] <= 180, f"{name}: longitude out of range"
@@ -559,32 +563,27 @@ def test_region_totals_roll_up_countries():
 
 
 def test_country_contour_map_renders_shapes_pins_and_payload():
-    sref = bd.load_storage_baseline()
-    plocs = bd.load_project_locations()
+    register, sites = register_and_sites()
     merged, _, _ = bd.build_country_map_data(
         {"Norway": 4}, {"Norway": 10.0},
         {"Norway": [{"amount_aud": 10, "commitment_status": "committed"}]},
-        sref, None, plocs)
+        register, None, sites)
     svg, payload = bd.country_contour_map(merged)
     assert 'id="ccs-map"' in svg
     assert 'data-country="Norway"' in svg
     assert 'class="pin pin-dedicated"' in svg
     data = json.loads(payload.replace("\\u003c", "<"))
     assert "Norway" in data["countries"]
-    assert data["countries"]["Norway"]["storage"]["dedicated"] == 3
+    assert data["countries"]["Norway"]["storage"]["dedicated"] == sum(
+        r["country"] == "Norway" and r["storage_class"] == "dedicated" for r in register) > 0
 
 
 def test_contour_map_draws_each_project_pin_once():
-    """The one cross-border project is credited to two countries in the data but
-    is a single physical site — it must not be drawn, or counted by eye, twice."""
-    sref = bd.load_storage_baseline()
-    plocs = bd.load_project_locations()
-    fresh_counts = {c: 1 for c in ("United States", "Canada")}
-    merged, _, _ = bd.build_country_map_data(
-        fresh_counts, {c: 0.0 for c in fresh_counts},
-        {c: [] for c in fresh_counts}, sref, None, plocs)
+    register, sites = register_and_sites()
+    merged, _, _ = bd.build_country_map_data({}, {}, {}, register, None, sites)
     svg, _ = bd.country_contour_map(merged)
-    assert svg.count('data-project="Great Plains Synfuel -&gt; Weyburn-Midale"') == 1
+    drawn = re.findall(r'data-project="([^"]+)"', svg)
+    assert len(drawn) == len(set(drawn)) == len(sites)
 
 
 def test_map_payload_is_safely_escaped_for_inline_script():
@@ -639,37 +638,12 @@ def test_dashboard_avoids_conflating_news_items_with_projects(real_build, monkey
         assert banned not in page, f"imprecise wording resurfaced: {banned!r}"
 
 
-def test_region_rollup_does_not_double_count_cross_border_projects():
-    """A project shared by two countries is credited to both in the per-country
-    layer, by design. Any roll-up must therefore deduplicate by project name —
-    otherwise Great Plains -> Weyburn-Midale adds its 32.2 Mt to the Americas
-    twice, and the regions stop summing to the world total."""
-    sref = bd.load_storage_baseline()
-    plocs = bd.load_project_locations()
-    merged, _, regions = bd.build_country_map_data({}, {}, {}, sref, None, plocs)
-
-    # The shared project really is credited to both countries.
-    us_names = {p["name"] for p in merged["United States"]["storage"]["projects"]}
-    ca_names = {p["name"] for p in merged["Canada"]["storage"]["projects"]}
-    assert us_names & ca_names, "expected a cross-border project in the fixture data"
-
-    # Every region counts each project once, and the regions sum to the truth.
-    truth_names, truth_mt = set(), {}
-    for p in sref["projects"]:
-        truth_names.add(p["name"])
-        truth_mt[p["name"]] = p.get("measured_actual_cumulative_mt")
-
-    assert sum(r["storage_projects"] for r in regions.values()) == len(truth_names)
-    expected_total = sum(v for v in truth_mt.values() if isinstance(v, (int, float)))
-    assert sum(r["measured_mt"] for r in regions.values()) == pytest.approx(
-        round(expected_total, 2), abs=0.05)
-
-    # And specifically: the Americas must not carry the shared project twice.
-    americas_names = set()
-    for d in merged.values():
-        if d["region"] == "Americas":
-            americas_names.update(p["name"] for p in d["storage"].get("projects", []))
-    assert regions["Americas"]["storage_projects"] == len(americas_names)
+def test_region_rollup_adds_up_to_the_register():
+    register, sites = register_and_sites()
+    _, _, regions = bd.build_country_map_data({}, {}, {}, register, None, sites)
+    assert sum(r["storage_projects"] for r in regions.values()) == len(register)
+    total = sum(float(r["cumulative_stored_mt"]) for r in register)
+    assert sum(r["measured_mt"] for r in regions.values()) == pytest.approx(total, abs=0.05)
 
 
 # ------------------------------------------------- GCCSI country-level layer
@@ -698,8 +672,9 @@ def test_curation_notes_document_every_dataset_and_its_caveats():
     notes_path = os.path.join(_curation.CSV_DIR, "NOTES.md")
     assert os.path.exists(notes_path), "curation/NOTES.md is missing"
     notes = open(notes_path, encoding="utf-8").read().lower()
-    for dataset in ("funding-programmes.csv", "funding-enrichment.csv",
-                    "project-locations.csv", "gccsi-countries.csv"):
+    listed = sorted(n for n in os.listdir(_curation.CSV_DIR) if n.endswith(".csv"))
+    assert {"funding-programmes.csv", "funding-enrichment.csv", "project-locations.csv", "gccsi-countries.csv"} <= set(listed)
+    for dataset in listed:
         assert dataset in notes, f"NOTES.md does not cover {dataset}"
     # The caveats that stop numbers being misread must survive the migration.
     for topic in ("nameplate", "norway", "europe only", "drawdown",
@@ -712,7 +687,6 @@ def test_map_gccsi_country_exposes_all_four_metric_layers():
     us = layer["United States"]
     assert us["operating"] == 19
     assert us["capacity_mtpa"] and us["capacity_mtpa"] > 0
-    assert us["carbon_price"]
     # Policy status is Europe-only in the source; the US must not be given one.
     assert us.get("policy_status") is None
     assert layer["Norway"]["policy_status"] == "published"
@@ -728,7 +702,8 @@ def test_map_facilities_come_from_the_latest_gccsi_report():
     assert not set(layer) - set(_countries.COUNTRY_ISO) - {"European Union"}
     assert layer["Australia"]["operating"] == 2 and layer["Australia"]["capacity_mtpa"] == 5.7
     assert layer["Japan"]["operating"] == 0 and layer["Japan"]["capacity_mtpa"] is None
-    assert layer["Japan"]["pipeline"] == 11  # not in the 2026 report, kept from 2024
+    # Nothing in development or priced comes from the older country table.
+    assert not {"pipeline", "carbon_price"} & {k for c in layer.values() for k in c}
 
 
 def test_a_newer_gccsi_report_on_file_must_be_imported():
@@ -790,9 +765,10 @@ def test_displaced_markers_keep_a_leader_back_to_the_true_location():
 def test_real_map_markers_are_all_individually_clickable():
     """End-to-end: no two rendered markers on the real map may sit closer than
     the minimum gap, or the Gulf cluster becomes unpickable again."""
+    register, sites = register_and_sites()
     merged, _, _ = bd.build_country_map_data(
-        {}, {}, {}, bd.load_storage_baseline(),
-        bd.load_reference_countries(), bd.load_project_locations())
+        {}, {}, {}, register,
+        bd.load_reference_countries(), sites)
     svg, _ = bd.country_contour_map(merged)
     centres = [(float(x), float(y)) for x, y in
                re.findall(r'cx="([-\d.]+)" cy="([-\d.]+)" r="3\.4"', svg)]
@@ -806,9 +782,10 @@ def test_microdot_suppressed_where_the_country_already_has_pins():
     """Qatar carries a project pin; drawing its microstate ring underneath adds
     a collision and tells the reader nothing new. Bahrain has no project, so it
     keeps its ring."""
+    register, sites = register_and_sites()
     merged, _, _ = bd.build_country_map_data(
-        {}, {}, {}, bd.load_storage_baseline(),
-        bd.load_reference_countries(), bd.load_project_locations())
+        {}, {}, {}, register,
+        bd.load_reference_countries(), sites)
     svg, _ = bd.country_contour_map(merged)
     qatar = re.findall(r'<g class="marker" data-country="Qatar"[^>]*>(.*?)</g>', svg, re.S)
     assert qatar and not any("microdot" in g for g in qatar)
@@ -818,8 +795,9 @@ def test_microdot_suppressed_where_the_country_already_has_pins():
 def test_markers_carry_an_enlarged_hit_target():
     """The visible dot stays small so the map reads cleanly; a transparent
     larger circle does the clicking."""
+    register, sites = register_and_sites()
     merged, _, _ = bd.build_country_map_data(
-        {}, {}, {}, bd.load_storage_baseline(), None, bd.load_project_locations())
+        {}, {}, {}, register, None, sites)
     svg, _ = bd.country_contour_map(merged)
     assert 'class="hit"' in svg
     assert svg.count('class="hit"') == svg.count('<g class="marker"')
@@ -1081,19 +1059,20 @@ def test_page_is_one_consistent_width(real_build, monkeypatch):
     bd.main()
     page = out_html.read_text()
 
-    assert ".wrap{max-width:1180px" in page, "the page column is not the map's width"
+    assert ".wrap{max-width:75rem;" in page, "the page column is not the map's width"
     # The breakout is gone; the map card is now an ordinary card.
     assert "transform:translateX(-50%)" not in page
-    assert ".mapcard{padding:20px}" in page
+    assert ".mapcard{" not in page, "the map must not sit in a card of its own"
     # overflow-x:hidden only existed to contain that breakout, and it masks real
     # overflow bugs rather than fixing them.
     assert "overflow-x:hidden" not in page
 
-    # Bar charts scale with their container, text included. Without a cap a 12px
-    # label renders at ~26px in a 1140px card.
-    assert ".chart{display:block;margin:0 auto;max-width:820px}" in page
-    assert ".worldmap{max-width:none}" in page, "the map must still fill its column"
+    # Chart labels are HTML text in rem units, so they never scale with the container.
+    charts = page[page.index('<div class="multiples">'):page.index('id="storage-readiness"')]
+    assert "<svg" not in charts and ".col{flex:1 1 0;max-width:3.25rem;" in page
+    assert ".worldmap{display:block;width:100%;" in page, "the map must still fill its column"
 
-    # A wrapped flex row stretches its last items; the two leftover KPIs each
-    # ballooned to half the page before this became an auto-fill grid.
-    assert "grid-template-columns:repeat(auto-fill,minmax(200px,1fr))" in page
+    # A wrapped flex row stretches its last items. The key figures use a fixed grid:
+    # three in one band, then two rows of full width.
+    assert ".rkpis{display:grid;grid-template-columns:repeat(3,1fr)" in page
+    assert ".rkpi:nth-of-type(n+4){grid-column:1/-1" in page

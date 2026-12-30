@@ -118,7 +118,7 @@ def test_each_headline_indicator_states_definition_source_and_date(page):
 
 def test_indicator_values_come_from_the_current_metadata(page):
     g = MODEL["gccsi"]["global"]
-    values = re.findall(r'<span class="rkv">([^<]+)</span>', page)
+    values = [re.sub("<[^>]+>", "", v) for v in re.findall(r'<span class="rkv">(.+?)</span>', page)]
     assert values == [f'{g["operating_facilities"]:,}', ed.tonnes(g["operating_capacity_mtpa"], True),
                       ed.tonnes(g["construction_capacity_mtpa"], True),
                       ed.tonnes(MODEL["london"]["summary"]["cumulative_all_storage_mt"]),
@@ -153,13 +153,13 @@ def test_australian_table_keeps_design_actual_and_units_apart(page):
 
 def test_london_annual_coverage_counts_populated_records_only(page):
     s = MODEL["london"]["summary"]
-    annual = [r for r in rows("baselines/london-register/annual-storage.csv") if r["year"] == str(s["year_end"])]
+    annual = [r for r in rows("baselines/london-register/annual-storage.csv") if r["year"] == str(s["annual_year"])]
     known = [float(r["actual_stored_mt"]) for r in annual if r["actual_stored_mt"] != ""]
     assert len(known) == s["latest_annual_projects_with_value"] < s["project_count"]
     assert sum(known) == pytest.approx(s["latest_annual_all_storage_mt"])
     shown = ed.reader_text(section(page, "deployment"))
-    assert f"annual storage figures for {len(known)} projects" in shown
-    assert not re.search(rf"{s['project_count']} projects[^.]*totalling", shown)
+    assert f"annual storage figures for {len(known)} entries" in shown
+    assert not re.search(rf"{s['project_count']} (projects|entries)[^.]*totalling", shown)
 
 
 def test_missing_register_values_stay_blank():
@@ -182,7 +182,7 @@ def test_selected_register_is_labelled_partial_beside_the_world_figure(text):
 
 
 def test_capture_and_injection_capacity_are_separate_columns(page):
-    table = page[page.index("Selected projects only"):page.index("How much geological CO₂ storage has been recorded?")]
+    table = page[page.index("Selected projects only"):page.index("</table>", page.index("Selected projects only"))]
     assert "Annual capture capacity" in table and "Annual injection capacity" in table
     assert "<tfoot>" not in table
 
@@ -498,7 +498,9 @@ def test_tables_have_column_headings(page):
 
 
 def test_page_is_self_contained_and_links_are_web_addresses(page):
-    assert not re.search(r"<(script|img|iframe)[^>]+src=|<link[^>]+stylesheet|@import|url\(\s*['\"]?http", page)
+    # The logo is stored in the page. Nothing may be loaded from a file or an address.
+    assert re.findall(r"""<img[^>]+src=["']([^"',]*)""", page) == ["data:image/svg+xml;base64"] * 2
+    assert not re.search(r"<(script|iframe)[^>]+src=|<link[^>]+stylesheet|@import|url\(\s*['\"]?http", page)
     links = re.findall(r'href="([^"]*)"', page)
     assert all(x.startswith(("#", "https://", "http://")) for x in links)
 
