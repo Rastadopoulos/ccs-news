@@ -1328,12 +1328,8 @@ def render(fresh, radar, stats, fx, fx_asof, build_dt, ref=None, sref=None,
     # own tracking together with the GCCSI and Imperial datasets, so the pills are
     # grouped by WHO produced each number rather than by what it measures.
     news_period = editorial.month_range(r["briefing_date"] for r in fresh)
-    A('<h2 id="map">6 · CCS activity around the world</h2>')
-    A('<p class="sectionlead">Select an indicator to compare countries. The map uses separate international '
-      'datasets for operating facilities, capture capacity, geological storage and government support. The '
-      'source and reporting period are shown for each selection.</p>'
-      '<p class="sectionlead">A source record that covers several countries may appear under each of them. '
-      'Regional totals below count each source record once.</p>')
+    A(design.section(6, "map", "CCS activity around the world", "Where is CCS happening, and what is known about each country?",
+                     "Choose an indicator and a country. The map, the ranking and the country profile all use the same data."))
     A('<div class="card mapcard">')
 
     def pills(heading, *buttons):
@@ -1356,32 +1352,43 @@ def render(fresh, radar, stats, fx, fx_asof, build_dt, ref=None, sref=None,
             ("privatenew", "Private investment and loans"),
             ("projectcosts", "Estimated project costs")))
     A('</div>')
-    A('<div class="maptools"><label class="mapselect">Find a country<input type="search" id="ccs-country-search" list="ccs-country-names" autocomplete="off"></label>'
+    A('<div class="maptools"><label class="mapselect measureselect">Indicator <select id="ccs-measure"></select></label>'
+      '<label class="mapselect">Find a country<input type="search" id="ccs-country-search" list="ccs-country-names" autocomplete="off"></label>'
       '<datalist id="ccs-country-names"></datalist>'
-      '<label class="mapselect">Country details <select id="ccs-country-select">'
+      '<label class="mapselect">Country <select id="ccs-country-select">'
       '<option value="">Worldwide summary</option></select></label>'
       '<button type="button" class="btn" id="ccs-map-reset">Reset the map</button>'
       '<span class="source-note" id="ccs-map-message" role="status"></span></div>')
-    A('<div class="maplayout">')
+    A('<div class="viewbar" id="ccs-views" role="tablist" aria-label="Country explorer" hidden>'
+      + "".join(f'<button type="button" class="viewbtn" role="tab" id="ccs-tab-{k}" data-view="{k}" aria-controls="ccs-view-{k}" aria-selected="{"true" if k == "map" else "false"}">{v}</button>'
+                for k, v in (("map", "Map"), ("ranking", "Ranking"), ("profile", "Country profile"))) + '</div>')
+    A('<p id="ccs-active" class="ccsactive" aria-live="polite"></p>')
+    A('<div id="ccs-view-map" role="tabpanel" aria-labelledby="ccs-tab-map"><div class="maplayout">')
     svg, payload = country_contour_map(map_data)
     # The legend and the source stay directly under the map, beside the country summary.
     A(f'<div class="mapwrap">{svg}<div class="maplegend"></div><p class="mapsource" aria-live="polite"></p></div>')
     placed = {pr["name"] for d in map_data.values() for pr in d["storage"].get("projects", []) if pr["lat"] is not None}
     # The published summary is written by reliability_dashboard from the current baselines.
     A('<aside class="countrycard" id="ccs-country-card" aria-live="polite"><!--WORLD-CARD--></aside>')
-    A('</div>')
+    A('</div></div>')
     A(f'<script type="application/json" id="ccs-map-data">{payload}</script>')
-    A('<details id="ccs-country-list"><summary>The selected measure as a list</summary>'
+    A('<div id="ccs-view-ranking" role="tabpanel" aria-labelledby="ccs-tab-ranking" hidden><div id="ccs-ranking"></div>'
+      '<details id="ccs-country-list"><summary>Every country in a table that can be sorted</summary>'
       '<div class="tablewrap" tabindex="0" role="region" aria-label="Countries and the selected measure"><table class="rtbl sortable"><caption></caption><thead><tr>'
       '<th scope="col" aria-sort="none"><button type="button" data-sort="name">Country</button></th>'
-      '<th scope="col" class="num" aria-sort="none"><button type="button" data-sort="value">Value</button></th></tr></thead><tbody></tbody></table></div></details>')
-    A('<noscript><p class="covernote">The interactive map needs scripts. The tables in sections 3 to 5 and the regional table below contain the main figures.</p></noscript>')
+      '<th scope="col" class="num" aria-sort="none"><button type="button" data-sort="value">Value</button></th></tr></thead><tbody></tbody></table></div>'
+      '<p><button type="button" class="export" id="ccs-list-export">Download this measure (CSV)</button></p></details></div>')
+    A('<div id="ccs-view-profile" role="tabpanel" aria-labelledby="ccs-tab-profile" hidden><p class="profileback"><button type="button" class="btn" id="ccs-profile-back">Back to the map</button></p>'
+      '<p id="ccs-profile-empty">Choose a country above to see its facilities, storage, funding, policy and recent developments.</p><div id="ccs-profile"></div></div>')
+    A(f'<details id="country-profiles"><summary>Profiles of {len(map_data)} countries</summary><!--PROFILES--></details>')
+    A('<noscript><p class="covernote">The interactive map needs scripts. The country profiles above, the tables in sections 3 to 5 and the regional table below contain the figures.</p></noscript>')
     A('</div>')
     if UNREVIEWED:
         A(f'<p class="fnote warnnote">{len(UNREVIEWED)} recently recorded financial '
           f'{editorial.plural(len(UNREVIEWED), "amount has", "amounts have")} not yet been reviewed. The government '
           'funding and private investment indicators on this map may therefore be overstated.</p>')
     A('<details class="mapnotes"><summary>How to read this map</summary>'
+      '<p>A source record that covers several countries may appear under each of them. The regional totals below count each source record once.</p>'
       '<p>Shading compares the countries in the selected dataset with each other. The legend below the map explains every colour and pattern for the '
       'selected measure. A recorded zero, an amount that has not been published, a country outside the dataset and a measure that does not apply are drawn differently.</p>'
       '<p>Funding limits cover the full life of each programme and are not annual budgets. Limits for CCS alone and limits that also cover other technologies are separate measures. '
@@ -2001,6 +2008,8 @@ def render(fresh, radar, stats, fx, fx_asof, build_dt, ref=None, sref=None,
   var IEA = """ + json.dumps(editorial.long_date(iea[1]["update_date"]) if iea else "") + """;
   var N_REGISTER = """ + json.dumps(len(london_rows or [])) + """;
   var LONDON = """ + json.dumps(london_vintage()) + """;
+  var ASOF = """ + json.dumps(editorial.month_year(gccsi_baseline["data_asof"]) if gccsi_baseline and gccsi_baseline.get("data_asof") else "") + """;
+  var RATES = """ + json.dumps(editorial.long_date(fx_asof) if fx_asof else "") + """;
   var select = document.getElementById('ccs-country-select');
   var SCALE = """ + json.dumps(design.BLUES) + """;
   var STAGES = """ + json.dumps({k: {"color": color, "label": label, "def": ""} for (k, label), color in
@@ -2033,68 +2042,68 @@ def render(fresh, radar, stats, fx, fx_asof, build_dt, ref=None, sref=None,
   // `missing` says why a country has no value: a recorded zero, nothing published,
   // outside the dataset, or a measure that does not apply. It is never drawn as zero by default.
   var MODES = {
-    operating: {kind:'quant', path:'gccsi.operating', unit:'count', one:'facility', many:'facilities',
+    operating: {kind:'quant', when:ED.facilities + ' report, ' + ASOF, path:'gccsi.operating', unit:'count', one:'facility', many:'facilities',
       title:'Operating CCS facilities', shade:'a larger number of operating facilities',
       missing:function(){ return 'zero'; },
       text:{zero:['None recorded', 'The report lists every facility it counts as operating, and none is in this country.']},
       source:'Global CCS Institute, Global Status of CCS ' + ED.facilities + '. Facilities include capture, transport and storage sites.'},
-    capacity: {kind:'quant', path:'gccsi.capacity_mtpa', unit:'mtpa',
+    capacity: {kind:'quant', when:ED.facilities + ' report, ' + ASOF, path:'gccsi.capacity_mtpa', unit:'mtpa',
       title:'Annual operating capture capacity', shade:'higher annual capture capacity',
       missing:function(d){ return get(d,'gccsi.operating') > 0 ? 'unpublished' : 'zero'; },
       text:{zero:['None recorded', 'The report lists no operating facility in this country.'],
             unpublished:['No capture capacity published', 'Facilities operate here, but the report gives no capture capacity for them. Some only transport or store CO₂.']},
       source:'Global CCS Institute, Global Status of CCS ' + ED.facilities + '. Design capacity of operating facilities. Actual annual capture may be lower.'},
-    policy: {kind:'category', path:'gccsi.policy_status', map:POL,
+    policy: {kind:'category', when:ED.policy + ' report', partial:'The review covers European countries only.', path:'gccsi.policy_status', map:POL,
       title:'National CCS policy status', 
       missing:function(d){ return d && d.region === 'Europe' ? 'unpublished' : 'outside'; },
       text:{unpublished:['No status published', 'The review gives no status for this European country.'],
             outside:['Outside the review', 'The review covers European countries only.']},
       source:'Global CCS Institute, Global Status of CCS ' + ED.policy + '.' + (ED.policy === ED.facilities ? '' : ' This is the latest edition containing that review.')},
-    register: {kind:'quant', path:'register.cumulative_mt', unit:'mt',
+    register: {kind:'quant', when:LONDON.start + '–' + LONDON.end + ', ' + LONDON.edition + ' edition', partial:'The register does not cover every storage project.', path:'register.cumulative_mt', unit:'mt',
       title:'Recorded CO₂ storage by country', shade:'more recorded storage since ' + LONDON.start,
       missing:function(){ return 'outside'; },
       text:{outside:['No project in the register', 'The register contains no storage project in this country. This does not establish that no CO₂ has been stored.']},
       source:'London Register of Subsurface CO₂ Storage, ' + LONDON.edition + ' edition. Cumulative storage from ' + LONDON.start + ' to ' + LONDON.end + ' across ' + N_REGISTER + ' entries, including storage associated with enhanced oil recovery.' + (LONDON.partial ? ' Figures for ' + LONDON.partial + ' are incomplete.' : '')},
-    storageclass: {kind:'main', fields:['storage.dedicated','storage.associated','storage.eor'],
+    storageclass: {kind:'main', when:LONDON.start + '–' + LONDON.end + ', ' + LONDON.edition + ' edition', partial:'The register does not cover every storage project.', fields:['storage.dedicated','storage.associated','storage.eor'],
       keys:['dedicated','associated','eor'], map:CLS,
       title:'Main storage type by number of register entries',
       missing:function(){ return 'outside'; },
       text:{outside:['No project in the register', 'The register contains no storage project in this country. This does not establish that no CO₂ has been stored.']},
       source:'London Register of Subsurface CO₂ Storage, ' + LONDON.edition + ' edition. The colour shows the type with the most entries and not the most CO₂. CO2CRC derived the dedicated and associated categories.'},
-    limits: {kind:'quant', path:'funding.dedicated_aud', unit:'aud',
+    limits: {kind:'quant', when:'Lifetime limits, exchange rates of ' + RATES, partial:'Only countries with a programme that CO2CRC tracks can have a value.', path:'funding.dedicated_aud', unit:'aud',
       title:'Separate published limits for CCS', shade:'larger published limits',
       missing:function(d){ return programmes(d).length ? 'unpublished' : 'outside'; },
       text:{unpublished:['No separate limit for CCS', 'A programme is tracked, but no limit for CCS alone can be added. Select the country to see why.'],
             outside:['No programme tracked', 'CO2CRC does not track a funding programme in this country. This does not mean that none exists.']},
       source:'Published government sources compiled by CO2CRC. The amounts are the most that can be paid over the life of each programme, and match the first row of the funding table.'},
-    eligible: {kind:'quant', path:'funding.whole_aud', unit:'aud',
+    eligible: {kind:'quant', when:'Lifetime limits, exchange rates of ' + RATES, partial:'Only countries with a programme that CO2CRC tracks can have a value.', path:'funding.whole_aud', unit:'aud',
       title:'Limits that also cover other technologies', shade:'larger published limits',
       missing:function(d){ return programmes(d).length ? 'inapplicable' : 'outside'; },
       text:{inapplicable:['Not applicable', 'Programmes are tracked here, but none has a published limit shared with other technologies.'],
             outside:['No programme tracked', 'CO2CRC does not track a funding programme in this country. This does not mean that none exists.']},
       source:'Published government sources and Global CCS Institute reports, compiled by CO2CRC. The CCS share is not published, so these are not CCS amounts. European Union-wide programmes are not mapped.'},
-    decisions: {kind:'category', path:'funding.stage', map:STAGES,
+    decisions: {kind:'category', when:'Latest decision found for each country', partial:'Only countries with a programme that CO2CRC tracks can have a value.', path:'funding.stage', map:STAGES,
       title:'Most advanced funding decision found',
       missing:function(d){ return programmes(d).length ? 'unpublished' : 'inapplicable'; },
       text:{unpublished:['No decision found', 'A programme is tracked, but no selection, award or contract was found.'],
             inapplicable:['Not applicable', 'CO2CRC does not track a funding programme in this country.']},
       source:'Published government sources compiled by CO2CRC. The colour shows a stage and not an amount. Amounts at different stages are listed for each country and are not added.'},
-    developments: {kind:'quant', path:'news.developments', unit:'count', one:'source record', many:'source records',
+    developments: {kind:'quant', when:PERIOD, partial:'Values reflect what CO2CRC monitors and records. They are not a measure of all activity in a country.', path:'news.developments', unit:'count', one:'source record', many:'source records',
       title:'Source records', shade:'more source records',
       missing:function(){ return 'zero'; },
       text:{zero:['None recorded', 'No relevant development was identified in the sources monitored. This does not establish that there was no activity.']},
       source:'CO2CRC monitoring, ' + PERIOD + '. Several records can describe one event or project. A record covering several countries appears under each of them.'},
-    publicnew: {kind:'quant', path:'news.public_aud', unit:'aud',
+    publicnew: {kind:'quant', when:PERIOD, partial:'Values reflect what CO2CRC monitors and records. They are not a measure of all activity in a country.', path:'news.public_aud', unit:'aud',
       title:'Government announcements for CCS', shade:'larger announced amounts',
       missing:function(){ return 'unpublished'; },
       text:{unpublished:['No amount recorded', 'No amount was recorded for this country in the period.']},
       source:'CO2CRC monitoring, ' + PERIOD + '. Amounts for CCS only, from announcements in a single country. They can be ceilings and may also form part of a programme limit.'},
-    privatenew: {kind:'quant', path:'news.private_aud', unit:'aud',
+    privatenew: {kind:'quant', when:PERIOD, partial:'Values reflect what CO2CRC monitors and records. They are not a measure of all activity in a country.', path:'news.private_aud', unit:'aud',
       title:'Private investment and loans', shade:'larger reported amounts',
       missing:function(){ return 'unpublished'; },
       text:{unpublished:['No amount recorded', 'No amount was recorded for this country in the period.']},
       source:'CO2CRC monitoring, ' + PERIOD + '. Company investment, venture funding and lending reported for CCS in a single country.'},
-    projectcosts: {kind:'quant', path:'news.capex_aud', unit:'aud',
+    projectcosts: {kind:'quant', when:PERIOD, partial:'Values reflect what CO2CRC monitors and records. They are not a measure of all activity in a country.', path:'news.capex_aud', unit:'aud',
       title:'Estimated project costs', shade:'larger reported costs',
       missing:function(){ return 'unpublished'; },
       text:{unpublished:['No amount recorded', 'No amount was recorded for this country in the period.']},
@@ -2191,7 +2200,46 @@ def render(fresh, radar, stats, fx, fx_asof, build_dt, ref=None, sref=None,
     }
     var src = document.querySelector('.mapsource');
     if(src) src.textContent = 'Source: ' + mode.source;
-    list(mode);
+    active = modeKey;
+    if(measure) measure.value = modeKey;
+    var now = document.getElementById('ccs-active');
+    if(now) now.innerHTML = '<b>' + esc(mode.title) + '</b> · ' + esc(mode.when);
+    list(mode); rank(mode);
+  }
+
+  // The same readings, in order. Only quantities are ranked. Equal values share a rank, and a missing value has none.
+  function rank(mode){
+    var host = document.getElementById('ccs-ranking'); if(!host) return;
+    var rows = Object.keys(DATA).sort().map(function(name){ var r = reading(mode, DATA[name]); r.name = name; return r; });
+    function pick(r){ return '<button type="button" class="linkbtn" data-name="' + esc(r.name) + '"' + (r.name === pinnedCountry ? ' aria-current="true"' : '') + '>' + esc(r.name) + '</button>'; }
+    var have = rows.filter(function(r){ return !r.state; }), without = rows.filter(function(r){ return r.state; }), h = '';
+    if(mode.kind === 'quant'){
+      have.sort(function(a, b){ return b.value - a.value || a.name.localeCompare(b.name); });
+      var max = have.length ? have[0].value : 1;
+      var line = function(r){
+        var place = 1 + have.filter(function(x){ return x.value > r.value; }).length, tied = have.filter(function(x){ return x.value === r.value; }).length > 1;
+        return '<li' + (r.name === pinnedCountry ? ' class="on"' : '') + '><span class="place"' + (tied ? ' title="Equal rank"' : '') + '>' + (tied ? '=' : '') + place + '</span>' + pick(r) + '<div class="track"><i style="width:' + (100 * r.value / max).toFixed(2) + '%"></i><span>' + esc(r.text) + '</span></div></li>';
+      };
+      h += '<ol class="rank">' + have.slice(0, 15).map(line).join('') + '</ol>';
+      if(have.length > 15) h += '<details' + (have.slice(15).some(function(r){ return r.name === pinnedCountry; }) ? ' open' : '') + '><summary>' + (have.length - 15) + ' more countries with a value</summary><ol class="rank">' + have.slice(15).map(line).join('') + '</ol></details>';
+      h += '<p class="source-note">Bars start at zero. Equal values share a rank, marked “=”.</p>';
+    } else {
+      h += '<p>This indicator is a category and not a quantity, so countries are grouped and not ranked.</p>';
+      Object.keys(mode.map).forEach(function(k){
+        var group = have.filter(function(r){ return r.text === mode.map[k].label; });
+        if(group.length) h += '<div class="group"><h4><span class="sw" style="background:' + mode.map[k].color + '"></span>' + esc(mode.map[k].label) + ' (' + group.length + ')</h4><p>' + group.map(pick).join(' ') + '</p></div>';
+      });
+    }
+    if(without.length){
+      h += '<details><summary>' + without.length + ' countries without a value</summary>';
+      ['zero','unpublished','outside','inapplicable'].forEach(function(k){
+        var group = without.filter(function(r){ return r.state === k; });
+        if(group.length) h += '<p><b>' + esc(mode.text[k][0]) + '</b> (' + group.length + '). ' + esc(mode.text[k][1]) + '</p><p>' + group.map(pick).join(' ') + '</p>';
+      });
+      h += '</details>';
+    }
+    h += '<p class="source-note">' + (mode.partial ? esc(mode.partial) + ' ' : '') + 'Source: ' + esc(mode.source) + '</p>';
+    host.innerHTML = h;
   }
 
   // The same values as the map, for every country in the data, in a table that can be sorted.
@@ -2228,8 +2276,10 @@ def render(fresh, radar, stats, fx, fx_asof, build_dt, ref=None, sref=None,
       order = {key:key, down: order.key === key ? !order.down : key === 'value'};
       list(shownMode); 
     }
-    if(pick){ pin(pick.getAttribute('data-name'), pick); card.scrollIntoView({block:'nearest'}); }
+    if(pick) openProfile(pick.getAttribute('data-name'));
   });
+  var ranking = document.getElementById('ccs-ranking');
+  if(ranking) ranking.addEventListener('click', function(e){ var pick = e.target.closest('[data-name]'); if(pick) openProfile(pick.getAttribute('data-name')); });
 
   // Marks a figure the latest report does not give, so an older one is shown.
   function older(edition){
@@ -2248,6 +2298,7 @@ def render(fresh, radar, stats, fx, fx_asof, build_dt, ref=None, sref=None,
     var h = isPinned
       ? '<button type="button" class="cc-unpin linkbtn">Return to the worldwide summary</button>'
       : '';
+    if(isPinned) h += '<button type="button" class="btn cc-profile" data-name="' + esc(d.name) + '">Open the full profile</button>';
     h += '<div class="cc-name">'+esc(d.name)+'</div><div class="cc-region">'+esc(d.region)+'</div>';
     var n = d.news || {}, g = d.gccsi || {}, f = d.funding || {}, r = d.register || {};
 
@@ -2308,14 +2359,63 @@ def render(fresh, radar, stats, fx, fx_asof, build_dt, ref=None, sref=None,
   }
 
   var defaultCard = card ? card.innerHTML : '';
+  var take = document.getElementById('ccs-list-export');
+  if(take) take.addEventListener('click', function(){
+    var mode = shownMode, head = [['Country', mode.title, 'Unit', 'Note', 'Period or edition', 'Source']];
+    var unit = {aud:'Australian dollars', mtpa:'Million tonnes a year', mt:'Million tonnes', count:mode.many || ''}[mode.unit] || 'Category';
+    Object.keys(DATA).sort().forEach(function(n){ var x = reading(mode, DATA[n]); head.push([n, x.state ? '' : (known(x.value) ? x.value : x.text), unit, x.state ? x.text : '', mode.when, mode.source]); });
+    window.co2crcDownload('co2crc-countries-' + active + '.csv', head);
+  });
   var pinnedCountry = null;
 
   function unpin(){
+    if(view === 'profile') show('map', false);
     pinnedCountry = null;
     if(card){ card.innerHTML = defaultCard; card.classList.remove('pinned'); }
     if(select) select.value = '';
     if(search) search.value = '';
     map.querySelectorAll('.hot').forEach(function(e){ e.classList.remove('hot'); });
+    showProfile(null); if(shownMode) rank(shownMode); remember(false);
+  }
+
+  // Three views of one selection. The address holds the country, the view and the indicator, so it can be shared or saved.
+  var active = 'operating', view = 'map', quiet = false, tabs = document.getElementById('ccs-views'), measure = document.getElementById('ccs-measure');
+  var shelf = document.getElementById('country-profiles'), stage = document.getElementById('ccs-profile'), empty = document.getElementById('ccs-profile-empty');
+  function slug(n){ return n.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+  function address(){ return '#map/' + (pinnedCountry ? slug(pinnedCountry) : 'world') + '/' + view + '/' + active; }
+  function remember(push){
+    if(quiet || location.hash === address()) return;
+    try { history[push ? 'pushState' : 'replaceState'](history.state, '', address()); } catch(err) {}
+  }
+  function showProfile(name){
+    if(!stage) return;
+    while(stage.firstChild) shelf.appendChild(stage.firstChild);
+    var article = name && document.getElementById('country-' + slug(name));
+    if(article) stage.appendChild(article);
+    empty.hidden = !!article;
+  }
+  function show(name, push){
+    view = name;
+    if(tabs) [].slice.call(tabs.children).forEach(function(b){ var on = b.getAttribute('data-view') === name; b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; });
+    ['map','ranking','profile'].forEach(function(v){ var el = document.getElementById('ccs-view-' + v); if(el) el.hidden = v !== name; });
+    document.getElementById('ccs-active').hidden = name === 'profile';
+    remember(push);
+  }
+  function openProfile(name){
+    pin(name); show('profile', true);
+    var h = stage.querySelector('h3'); if(h){ h.focus({preventScroll:true}); document.getElementById('ccs-view-profile').scrollIntoView({block:'start'}); }
+  }
+  // An address such as #map/australia/ranking/capacity sets all three. Unknown parts are ignored.
+  function follow(){
+    var parts = []; try { parts = decodeURIComponent(location.hash).split('/'); } catch(err) {}
+    if(parts[0] !== '#map' || parts.length < 2) return;
+    quiet = true;
+    var name = Object.keys(DATA).filter(function(n){ return slug(n) === parts[1]; })[0];
+    var b = MODES[parts[3]] && host.querySelector('[data-mode="' + parts[3] + '"]'); if(b) choose(b);
+    if(name) pin(name); else if(pinnedCountry) unpin();
+    show(['map','ranking','profile'].indexOf(parts[2]) >= 0 ? parts[2] : name ? 'profile' : 'map', false);
+    quiet = false;
+    document.getElementById(view === 'profile' ? 'ccs-view-profile' : 'map').scrollIntoView({behavior:'instant', block:'start'});
   }
 
   // Where the reader was before choosing a country, so that closing it returns there.
@@ -2327,7 +2427,7 @@ def render(fresh, radar, stats, fx, fx_asof, build_dt, ref=None, sref=None,
     pinnedCountry = name;
     if(from) origin = from;
     if(select) select.value = name;
-    showCountry(name, true);
+    showCountry(name, true); showProfile(name); if(shownMode) rank(shownMode); remember(false);
     map.querySelectorAll('.hot').forEach(function(e){ e.classList.remove('hot'); });
     map.querySelectorAll('[data-country]').forEach(function(e){
       if(e.getAttribute('data-country') === name) e.classList.add('hot');
@@ -2357,6 +2457,7 @@ def render(fresh, radar, stats, fx, fx_asof, build_dt, ref=None, sref=None,
   });
   if(card){
     card.addEventListener('click', function(e){
+      var full = e.target.closest('.cc-profile'); if(full){ openProfile(full.getAttribute('data-name')); return; }
       if(e.target.closest('.cc-unpin')){ if(!origin) origin = select; leave(); }
     });
   }
@@ -2415,7 +2516,30 @@ def render(fresh, radar, stats, fx, fx_asof, build_dt, ref=None, sref=None,
   });
 
   var first = host.querySelector('[data-mode="operating"]') || host.querySelector('.pill');
+  if(measure){
+    [].slice.call(host.querySelectorAll('.pillgroup')).forEach(function(g){
+      var set = document.createElement('optgroup'); set.label = g.querySelector('.pillgrouphd').textContent;
+      [].slice.call(g.querySelectorAll('.pill')).forEach(function(b){ set.appendChild(new Option(b.textContent, b.getAttribute('data-mode'))); });
+      measure.appendChild(set);
+    });
+    measure.addEventListener('change', function(){ choose(host.querySelector('[data-mode="' + measure.value + '"]')); remember(false); });
+  }
+  host.addEventListener('click', function(e){ if(e.target.closest('.pill')) remember(false); });
+  if(tabs){
+    tabs.hidden = false; shelf.hidden = true;
+    tabs.addEventListener('click', function(e){ var b = e.target.closest('[data-view]'); if(b) show(b.getAttribute('data-view'), true); });
+    tabs.addEventListener('keydown', function(e){
+      var all = [].slice.call(tabs.children), at = all.indexOf(document.activeElement), to = {ArrowRight:at + 1, ArrowLeft:at - 1, Home:0, End:all.length - 1}[e.key];
+      if(at < 0 || to === undefined) return;
+      e.preventDefault(); to = all[(to + all.length) % all.length]; to.focus(); show(to.getAttribute('data-view'), true);
+    });
+  }
+  var back = document.getElementById('ccs-profile-back');
+  if(back) back.addEventListener('click', function(){ show('map', true); document.getElementById('ccs-tab-map').focus({preventScroll:true}); document.getElementById('ccs-views').scrollIntoView({block:'start'}); });
+  quiet = true; show('map', false);
   if(first) choose(first);
+  quiet = false;
+  window.addEventListener('hashchange', follow); window.addEventListener('popstate', follow); follow();
 })();
 </script>""")
     A('</div>')
@@ -2450,7 +2574,8 @@ def main():
     fprog = {"programmes": built["programmes"], "decisions": built["decisions"]}
     body = render(fresh, radar, stats, fx, fx_asof, build_dt, ref, sref,
                   ref_countries, sites, fprog, gccsi_baseline, load_london_register(), load_iea(), load_carbon_prices(build_dt))
-    body = upgrade_body(body, fresh, build_dt, built)
+    # The evidence index is written beside the page it describes, so a trial build elsewhere never changes the project.
+    body = upgrade_body(body, fresh, build_dt, built, os.path.join(os.path.dirname(OUT_HTML), "data", "model"))
     # `body` is: <title>…<style>…</style> + <div class="wrap">…</div>. Split the head
     # material from the body content at the wrap div to assemble a valid document.
     page = ("<!doctype html><html lang=en><head><meta charset=utf-8>"

@@ -14,18 +14,18 @@ The primary unit is a stable canonical entity: project chain, capture facility, 
 
 The published titles are in `scripts/reliability_dashboard.py`; wording rules are in `EDITORIAL_STYLE_GUIDE.md`.
 
-The page opens with the lead story and the key figures. The sections follow.
+The page has three levels. It opens with the key figures, the week, the lead story and CO2CRC's assessment. “Explore the data” holds the charts, projects, funding and country explorer. “Evidence and methodology” holds the source library and definitions. The sections keep their numbers and addresses.
 
 1. About this edition: sources, reporting dates and monitoring coverage.
 2. Key developments since the last edition.
 3. Global CCS deployment and storage performance: official figures first, then the smaller CO2CRC register, labelled as partial.
 4. Australia's position in global CCS deployment.
 5. Government funding and commercial investment, with strict category separation.
-6. World map and regional table; country credit for cross-border projects must not be added together.
+6. Country explorer (map, ranking and country profile) and regional table; country credit for cross-border projects must not be added together.
 7. Policy commitments, regulation and upcoming deadlines.
 8. Technology developments and emerging research.
 9. Media and community perspectives, using media, opinion and community records only.
-10. Source library and developments archive.
+10. Source library, which lists every document behind the page, and the developments archive.
 11. Definitions, data sources and methodology.
 
 ## Integrity rules

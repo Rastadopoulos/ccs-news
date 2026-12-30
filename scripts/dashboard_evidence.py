@@ -287,9 +287,9 @@ def performance(c) -> str:
         '<h3 class="q" id="performance">How much CO₂ have individual projects actually handled?</h3>'
         f'<p>Published annual figures exist for only some projects. The {ed.count_word(len(panels))} below were chosen because an operator, a regulator or the London Register reports them. '
         'They are not a sample of the industry and must not be added to make a world total.</p>'
-        '<figure class="chart"><figcaption><b>Annual quantities vary widely between projects and years</b>'
+        f'<details id="performance-chart"><summary>Annual quantities for {ed.count_word(len(panels))} projects (charts)</summary><figure class="chart"><figcaption><b>Annual quantities vary widely between projects and years</b>'
         f'<span>Million tonnes of CO₂ a year, on one scale from 0 to {rounded(top, 1)}. Striped columns are partial years.{missing}</span></figcaption>'
-        f'<div class="multiples">{charts}</div></figure>'
+        f'<div class="multiples">{charts}</div></figure></details>'
         + cite(c, "Operating performance of selected projects", performance_sources(c), "Figures are shown as published. CO2CRC calculated a share of design rate only where measure, unit and period match.",
                "Cite operating performance of selected projects")
         + details("Latest annual figure for each project in the chart", table(["Project", "Latest full year, or latest figure", "Share of design rate"], summary, caption="Latest annual figure"), "performance-latest")
@@ -306,22 +306,30 @@ def performance(c) -> str:
         + '<p class="source-note">Gorgon and Moomba are also shown in <a href="#australia">section 4</a>.</p>')
 
 
-def small_series(p: dict, rows: list[dict], top: float) -> str:
+def columns_of(rows: list[dict], top: float, name: str) -> str:
     recent = rows[-8:]
     marks = [{"label": o["label"].replace("20", "", 1) if "–" in o["label"] else f'’{o["label"][2:]}', "value": o["mt"], "muted": not o["full"],
               "text": "n/a" if o["mt"] is None else "0" if o["mt"] == 0 else str(rounded(o["mt"], 3 if o["mt"] < 0.01 else 2 if o["mt"] < 0.995 else 1)),
               "title": f'{o["shown"]}: {"no figure published" if o["mt"] is None else quantity(o)}'} for o in recent]
+    return columns(marks, top, name)
+
+
+def small_series(p: dict, rows: list[dict], top: float) -> str:
+    recent = rows[-8:]
     kinds = ed.join_list(list(dict.fromkeys(MEASURE[o["measure"]].split(",")[0].lower() for o in recent)))
     unit = "CO₂e" if any(o["unit"] == "CO2e" for o in recent) else "CO₂"
-    return f'<div class="multiple"><h4>{esc(p["name"])}</h4><p>{esc(kinds.capitalize())}, {unit}</p>{columns(marks, top, p["name"])}</div>'
+    return f'<div class="multiple"><h4>{esc(p["name"])}</h4><p>{esc(kinds.capitalize())}, {unit}</p>{columns_of(rows, top, p["name"])}</div>'
 
 
 # ----------------------------------------------------------- scale of emissions
 
 def scale_rows(c) -> tuple[list[dict], dict] | None:
     """Capture capacity beside annual emissions. Rows are taken from one report, and the all-stage row already contains the others."""
-    years = {r["year"]: r for r in c.data["carbon-budget"].rows if as_number(r["fossil_mt"])}
-    observed = [y for y in years if y < c.build_date[:4]]
+    budget = c.data["carbon-budget"]
+    years = {r["year"]: r for r in budget.rows if as_number(r["fossil_mt"])}
+    # A budget ends with a projection for its own year. It stays a projection after New Year, until a newer budget is imported.
+    last = getattr(budget, "entry", {}).get("latest_observation") or "9999"
+    observed = [y for y in years if y < c.build_date[:4] and y <= last]
     if not observed:
         return None
     base, g = years[max(observed)], c.gccsi["global"]
@@ -338,17 +346,12 @@ def emissions_scale(c) -> str:
     rows, base = found
     asof, total = month_year(c.gccsi["data_asof"]), float(base["fossil_mt"])
     source = c.data["carbon-budget"].source
+    from dashboard_charts import emissions
     return (
-        '<h3 class="q" id="emissions-scale">How large is CCS compared with global emissions?</h3>'
-        f'<p>Operating facilities could capture up to {tonnes(rows[0]["mt"], True)} in {asof}. That design capacity was equivalent in scale to about {percent(rows[0]["mt"], total, 2)} of the '
-        f'{rounded(total / 1000, 1)} billion tonnes of CO₂ emitted worldwide in {base["year"]}. Actual capture and net reductions depend on operating performance, energy use and storage outcomes.</p>'
-        + table(["Capture facilities", f"Design capacity, {asof}", f'Equivalent share of {base["year"]} emissions'],
-                [[esc(r["scope"]), mt(r["mt"], 0, True), percent(r["mt"], total, 2)] for r in rows], numeric=(1, 2),
-                caption="An illustration of scale, not a share of emissions captured or avoided")
-        + cite(c, "Scale of capture capacity compared with global emissions", [(ed_gccsi(c), c.gccsi["source_url"]), source],
-               f'CO2CRC divided annual design capture capacity by fossil and industrial CO₂ emissions in {base["year"]}. The dates differ.', "Cite scale of capture capacity")
-        + f'<p class="source-note">Emissions: {link(source)}. They cover fossil fuels, industry and cement production, and exclude land-use change. '
-        f'The capacity and emissions figures have different dates. Capacity also includes some CO₂ from biomass and from the air, which these emissions leave out. The last row already contains the others and is not a forecast.</p>'
+        '<h3 class="q" id="emissions-scale">How large is CCS compared with global emissions?</h3>' + emissions(c, rows, base, source)
+        + f'<p>Global fossil and industrial emissions reached {rounded(total / 1000, 0)} billion tonnes of CO₂ in {base["year"]}. Operating facilities had a combined design capture capacity of {tonnes(rows[0]["mt"], True)} in {asof}. '
+        'Actual capture and avoided emissions depend on operating performance, energy use and storage outcomes.</p>'
+        '<p class="source-note">Emissions cover fossil fuels, industry and cement production, and exclude land-use change.</p>'
         + carbon_cycle(c, base) + country_context(c))
 
 
@@ -447,7 +450,7 @@ def readiness(c) -> str:
     return (
         '<h3 class="q" id="storage-readiness">Is geological storage infrastructure keeping pace with capture development?</h3>'
         '<p>For the European Union, the published figures describe different things. Targets, applications and expected permits show intent. They do not show how much CO₂ can be stored now.</p>'
-        + table(["Measure", "Amount", "By", "What it means", "Source"], rows, numeric=(1,), caption="European Union: from policy to delivery")
+        + details(f"European Union: from policy to delivery ({len(rows)} rows)", table(["Measure", "Amount", "By", "What it means", "Source"], rows, numeric=(1,), caption="European Union: from policy to delivery", stack=True))
         + cite(c, "European Union storage readiness", sources + ([("London Register of Subsurface CO₂ Storage", c.london["source_url"])] if stored else []), "The rows cover different groups of projects and are not subtracted from each other.",
                "Cite European Union storage readiness")
         + '<p class="source-note">CO2CRC does not calculate a shortfall. The applications, funded projects and storage sites are different groups. Some projects may appear in more than one row. '
@@ -483,7 +486,7 @@ def storage_projects(c) -> str:
         return ""
     active = [r for r in held.values() if r["active"] == "yes"]
     return ('<h3 class="q" id="storage-projects">What has been announced, permitted and measured in Norway?</h3>'
-            + table(["Storage project", "Announced rate", "Permission", "Measured", "Scope"], rows, caption="Announced rates, permits and measured quantities are different things")
+            + details(f"{len(rows)} Norwegian storage projects compared", table(["Storage project", "Announced rate", "Permission", "Measured", "Scope"], rows, caption="Announced rates, permits and measured quantities are different things", stack=True))
             + cite(c, "Norwegian storage projects", list(sources) + [("London Register of Subsurface CO₂ Storage", c.london["source_url"])], "", "Cite Norwegian storage projects")
             + (f'<p class="source-note">The Directorate lists {len(active)} active CO₂ storage licences, of which {sum(r["kind"].startswith("Exploitation") for r in active)} {ed.plural(sum(r["kind"].startswith("Exploitation") for r in active), "is an exploitation licence", "are exploitation licences")}. '
                "The others allow exploration only. A licence does not establish that CO₂ is being injected.</p>" if active else ""))
@@ -517,10 +520,10 @@ def safeguard(c) -> str:
                  f'It was registered on {long_date(r["registered"])}. Source: {link(credits.source)}. A credit is issued under a method with its own deductions, so the number of credits is not the amount of CO₂ injected.</p>')
     return ('<h3 class="q" id="safeguard">Emissions of the facilities that host Gorgon and Moomba</h3>'
             '<p>The Safeguard Mechanism sets a limit, called a baseline, on the emissions of large facilities. The figures cover the whole gas facility and not only its CCS project.</p>'
-            + table(["Facility", "Compliance year", "Covered emissions", "Baseline", "ACCUs surrendered", "SMCs issued", "Net emissions"], rows, numeric=(2, 3, 4, 5, 6), caption="Tonnes of CO₂e, except credits. One credit represents one tonne of CO₂e")
+            + details("Safeguard position of both facilities", table(["Facility", "Compliance year", "Covered emissions", "Baseline", "ACCUs surrendered", "SMCs issued", "Net emissions"], rows, numeric=(2, 3, 4, 5, 6), caption="Tonnes of CO₂e, except credits. One credit represents one tonne of CO₂e", stack=True))
             + cite(c, "Safeguard position of the facilities that host Gorgon and Moomba", [data.source, credits.source], "", "Cite Safeguard facility data")
             + '<p class="source-note">ACCUs are Australian carbon credit units. SMCs are Safeguard Mechanism credits, issued when emissions are below the baseline. Neither measures CO₂ stored. '
-            f"{esc(next_due(c, 'cer-safeguard'))}</p>{text}")
+            f"{esc(next_due(c, 'cer-safeguard'))}</p>" + (details("Credits issued to CCS projects", text) if text else ""))
 
 
 def us_awards(c) -> str:
@@ -598,7 +601,7 @@ def nearby(c) -> str:
     return ('<h3 class="q" id="nearby">Industrial facilities near identified CO₂ infrastructure</h3>'
             f'<p>This is a trial for one storage site, at Decatur in Illinois. It counts other facilities that reported direct CO₂ emissions of at least 100,000 tonnes in {year}. '
             'Being close does not mean that a facility could use the site. Distance says nothing about pipeline routes, spare capacity, cost, demand or permits.</p>'
-            + table(["Straight-line distance", "Facilities", f"Reported CO₂ emissions, {year}"], bands, numeric=(1, 2), caption="Each row includes the facilities in the row above")
+            + details(f"Facilities within 200 km ({len(bands)} distances)", table(["Straight-line distance", "Facilities", f"Reported CO₂ emissions, {year}"], bands, numeric=(1, 2), caption="Each row includes the facilities in the row above"))
             + cite(c, "Industrial facilities near the Decatur storage site", [data.source], "CO2CRC calculated straight-line distances from the coordinates that facilities report.", "Cite facilities near the Decatur storage site")
             + details("The nearest facilities", table(["Facility", "Distance", f"CO₂ emissions, {year}"], listed, numeric=(1, 2), caption="The 12 nearest facilities")
                       + f'<p class="source-note">Source: {link(data.source)}. Positions are those reported for each facility, not the centre of a state or country. The source plant at Decatur is left out.</p>', "nearby-list"))
@@ -623,13 +626,13 @@ def research(c) -> str:
                              source_link(p["journal"], "", p["published"], p["source_url"]) + f'{NOTE.format("<br>DOI " + esc(p["doi"]) + "<br>Read as: " + esc(p["basis"].lower().replace(". ", "; ")) + ".<br>" + esc(p["status"]) + "." + news)}'])
         out.append('<h3 class="q" id="research-evidence">What does recent research show?</h3>'
                    '<p>Each paper is listed with the type of evidence it offers. A simulation shows what a model predicts. A field observation shows what happened at one site.</p>'
-                   + table(["Paper", "Main finding", "Limits", "Source"], rows, caption="Reviewed research papers", wide=True)
+                   + details(f"{len(c.papers)} reviewed papers", table(["Paper", "Main finding", "Limits", "Source"], rows, caption="Reviewed research papers", stack=True))
                    + cite(c, "Reviewed research papers", [(f'{p["authors"]} ({p["published"][:4]}). {p["title"]}. {p["journal"]}', "https://doi.org/" + p["doi"]) for p in c.papers], "", "Cite reviewed research papers"))
     if c.reviews:
-        out.append('<h3 class="q" id="technical-reports">Technical reports</h3>' + table(
+        out.append(details(f"{len(c.reviews)} technical reports", table(
             ["Report", "Main finding", "Limits", "Where to find it"],
             [[f'<b>{esc(r["title"])}</b><br>{NOTE.format(esc(r["prepared_by"]))}', esc(r["finding"]) + "." + f'<br>{NOTE.format(esc(r["kind"]))}', esc(r["limitation"]) + ".",
-              source_link(r["locator"], "", r["published"], r["source_url"])] for r in c.reviews], caption="Reports from the IEA Greenhouse Gas R&D Programme (IEAGHG)", wide=True))
+              source_link(r["locator"], "", r["published"], r["source_url"])] for r in c.reviews], caption="Reports from the IEA Greenhouse Gas R&D Programme (IEAGHG)", stack=True), "technical-reports"))
     patents = [r for r in c.data["ccs-patents"].rows if as_number(r["patents"]) is not None]
     if patents:
         # Applications are published long after they are filed, so the newest years always look low.
@@ -662,5 +665,5 @@ def freshness(c) -> str:
         when = ed.source_date(seen) if seen[:2] == "20" and len(seen) in (4, 7, 10) and "–" not in seen else seen
         rows.append([link(d.source), esc(when) or "None", long_date(entry["last_successful_check"]) if entry.get("last_successful_check") else "Never",
                      esc(OUTCOME.get(d.status, d.status))])
-    return details("Other datasets: latest figures and last successful check", table(["Dataset", "Latest period or date", "Last successful check", "Result"], rows, caption="Datasets that CO2CRC reads directly") +
+    return details(f"{len(rows)} other datasets: latest figures and last successful check", table(["Dataset", "Latest period or date", "Last successful check", "Result"], rows, caption="Datasets that CO2CRC reads directly") +
                    '<p class="source-note">A check that finds nothing new does not count as a CCS development.</p>', "dataset-checks") if rows else ""

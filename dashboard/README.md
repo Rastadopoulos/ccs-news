@@ -6,6 +6,10 @@
 
 - `scripts/dashboard_editorial.py`: labels, number and date formats, definitions, coverage wording, reporting period, citations and the list of internal terms that must not be published.
 - `scripts/reliability_dashboard.py`: every section except the map.
+- `scripts/dashboard_opening.py`: the figures at the top, the week, the bigger picture, the lead story and the print brief's calculations.
+- `scripts/dashboard_charts.py`: every chart. Each one is drawn, tabled, exported and cited from one list of rows.
+- `scripts/dashboard_explorer.py`: the country profiles below the map.
+- `scripts/dashboard_library.py`: the evidence index, the source library and the citation text.
 - `scripts/dashboard_design.py`: colours, type, tables, charts, citations, navigation, printing and the page script.
 - `scripts/dashboard_evidence.py`: operating performance, emissions, storage readiness, US and EU awards, and research.
 - `scripts/_sources.py` and `scripts/refresh_sources.py`: reading, checking and refreshing the additional datasets. The build itself never uses the network.
@@ -15,6 +19,26 @@
 - `data/curation/`: reviewed wording and curated data. See [`data/curation/NOTES.md`](data/curation/NOTES.md).
 
 "Since the last edition" is worked out from the newest file in `snapshots/` dated before the build. The build prints `! editorial review` lines for anything a person should check.
+
+## The evidence index
+
+While a section is written, every source link and citation in it is recorded as a claim: section, place on the page, statement, page or table, link and calculation. The library is built last, from that list and the event archive.
+
+| File | One row for each | Main fields |
+|---|---|---|
+| `data/curation/evidence-documents.csv` | reviewed document | `doc_id`, type, publisher or authors, title, edition, DOI, address, other addresses, publication date, period covered, licence, aliases, review date |
+| `data/model/evidence-documents.csv` | document in the library | the same, with countries, projects, archive records, corrections and the number of claims |
+| `data/model/evidence-links.csv` | claim on the page | `doc_id`, section, anchor, claim, printed page, viewer page, link, calculation |
+| `data/model/evidence-report.json` | build | counts, links without a document, missing titles and missing dates |
+
+- A document is identified by its DOI, or by its address without the page number. Editions stay apart. Documents are never joined because their titles are similar.
+- The files in `data/model/` are written by the build. Correct a title or date in `data/curation/evidence-documents.csv`.
+- The index never feeds a figure. Adding a document cannot change a total, and the archive keeps its own count.
+- After each build read `evidence-report.json`. `unresolved_links` and `cited_without_reviewed_entry` should be empty, and a test fails if they are not.
+
+## Keeping the design in weekly builds
+
+The weekly workflow runs the same commands, so it needs no extra step. Without new reviewed rows, the week's section uses records that meet the selection rule and says that they had no separate review. A lead story, chart or profile whose data are missing is left out, not filled in.
 
 ## Architecture
 

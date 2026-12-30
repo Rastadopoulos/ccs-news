@@ -268,7 +268,7 @@ def test_gorgon_share_is_not_described_as_use_of_capacity(page, built):
     latest = built["summary"]["australia"]["latest"]["au-gorgon-ccs"]
     share = rd.share_injected(latest["annual_injection"], latest["available_for_injection"])
     au = ed.reader_text(section(page, "australia"))
-    assert share and f"or {share}" in au
+    assert share and f"{share}. In the 2025–26 financial year, Gorgon CCS injected 1,456,124 tonnes CO₂e of the 5,545,286 tonnes CO₂e" in au
     assert "does not measure use of design capacity or compliance" in au
 
 
@@ -602,7 +602,7 @@ def test_first_saturday_of_2027(simulate):
     new = item(1, "2026-12-31")
     out = simulate(when, [new], [linked(new, "Example Hub")], {"as_of": when, "days": [day("2026-12-24"), HOLIDAY, day("2027-01-01", ("production candidates", "shadow sampler"), "missing")]})
     text = common(out, when)
-    assert "since the previous archived board edition of 26 December 2026" in text and "extended reporting period" not in text
+    assert "covers 7 days of developments since the previous archived board briefing, from after 26 December 2026 to 2 January 2027" in text
     assert "25 December 2026" in text and "1 January 2027" in text and "public holiday" in text
     assert "CO2CRC (2027)" in out and "2 January 2027 edition" in out
     assert "Final investment decision reported: Norway" in ed.reader_text(section(out, "changed"))
@@ -657,11 +657,13 @@ def test_a_new_international_edition(simulate):
     text = common(out, "2027-10-16")
     assert "130 Operating CCS facilities worldwide" in text and "July 2027" in text
     assert "Global Status of CCS 2027" in out and "10.5281/zenodo.99999999" in out
-    assert "Between July 2026 and July 2027, the Global CCS Institute count of operating facilities rose by about 15%." in text
+    assert "The number of operating CCS facilities grew by 15%, while capture capacity increased by 18%." in text and "July 2026 to July 2027" in text
     assert "113 → 130" in text and "68 → 80 Mt/year" in text and "77 → 113" not in text
     assert text.index("113 → 130") < text.index("130 Operating CCS facilities worldwide")
     # Totals for single projects keep the years their own rows cover, so they are not part of this check.
     shown = section(out, "deployment")
+    # The annual chart draws the rows themselves, which end in 2025 in this simulation.
+    shown = shown[:shown.index('id="history-storage"')] + shown[shown.index("Capture capacity at every stage since 2010"):]
     shown = ed.reader_text(shown[:shown.index('id="performance"')] + shown[shown.index('id="storage-readiness"'):])
     assert "1996–2026" in text and "1996–2025" not in shown and "are incomplete" not in shown and "so far" not in shown
     assert "zenodo.23400216" not in "".join(re.findall(r'data-cite="([^"]*)"', out))

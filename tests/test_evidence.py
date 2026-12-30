@@ -10,6 +10,7 @@ import pytest
 import _sources
 import dashboard_design as design
 import dashboard_editorial as ed
+import dashboard_opening as opening
 import dashboard_evidence as ev
 import reliability_dashboard as rd
 from test_dashboard_editorial import ROOT, rows, section
@@ -181,13 +182,16 @@ def edition_with(c, now, old):
 
 
 @pytest.mark.parametrize("now, old, words", [
-    ((113, 68), (77, 64), "Operating facility numbers grew faster than capture capacity."), ((80, 90), (77, 64), "Capture capacity grew faster than operating facility numbers."),
-    ((80, 60), (77, 64), "Operating facility numbers grew while capture capacity did not."), ((70, 40), (77, 64), "Operating facility numbers fell by less than capture capacity."),
-    ((70, 66), (77, 64), "Capture capacity and operating facility numbers moved apart."), ((70, 64), (77, 64), "Capture capacity and operating facility numbers moved apart."),
-    ((77, 64), (77, 64), "Operating facility numbers and capture capacity changed at the same rate.")])
+    ((113, 68), (77, 64), "The number of operating CCS facilities grew by 47%, while capture capacity increased by 6%."),
+    ((80, 90), (77, 64), "The number of operating CCS facilities grew by 4%, while capture capacity increased by 41%."),
+    ((80, 60), (77, 64), "The number of operating CCS facilities grew by 4%, while capture capacity decreased by 6%."),
+    ((70, 40), (77, 64), "The number of operating CCS facilities fell by 9%, while capture capacity decreased by 38%."),
+    ((70, 66), (77, 64), "The number of operating CCS facilities fell by 9%, while capture capacity increased by 3%."),
+    ((70, 64), (77, 64), "The number of operating CCS facilities fell by 9%, while capture capacity did not change."),
+    ((77, 64), (77, 64), "The number of operating CCS facilities did not change, and capture capacity did not change.")])
 def test_the_lead_describes_what_the_numbers_do(c, now, old, words):
     pair = rd.annual_change(edition_with(c, now, old))
-    assert rd.lead_headline(*pair) == words
+    assert opening.headline(*pair) == words
 
 
 def test_the_lead_uses_unrounded_values_and_needs_a_base(c, page):
@@ -195,9 +199,12 @@ def test_the_lead_uses_unrounded_values_and_needs_a_base(c, page):
     assert sites["change"] == 36 / 77 and amount["change"] == 4 / 64 and design.signed(sites["change"]) == "+47%" and design.signed(amount["change"]) == "+6%"
     for old in ((0, 64), (77, None), (None, None)):
         assert rd.annual_change(edition_with(c, (113, 68), old)) is None
-    lead = page[page.index('<section class="lead"'):page.index('class="rkpis"')]
-    assert "Year in review, July 2025 to July 2026" in lead and "77 → 113" in lead and "64 → 68 Mt/year" in lead and "<table" in lead
-    assert "transport or store CO₂" in lead and 'href="#deployment"' in lead and page.count(rd.lead_headline(sites, amount)) == 2  # the page and its printed brief
+    lead = page[page.index('<section class="picture"'):page.index('class="rkpis"')]
+    assert "July 2025 to July 2026" in lead and "77 → 113" in lead and "64 → 68 Mt/year" in lead and "<table" in lead
+    assert "transport or store CO₂" in lead and 'href="#deployment"' in lead and page.count(opening.headline(sites, amount)) == 2  # the page and its printed brief
+    assert "Two horizontal bars that both start at zero" in lead and "Growth in operating facilities and capture capacity" in lead
+    # The calculation in the citation can be repeated by hand.
+    assert "(113 − 77) ÷ 77 = 46.7532%" in lead and "(68 − 64) ÷ 64 = 6.25%" in lead
 
 
 def test_bars_share_a_scale_that_includes_zero():

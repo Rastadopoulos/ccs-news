@@ -31,7 +31,7 @@ CSS = "<style>" + TOKENS + """
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:4.5rem}
 body{margin:0;background:var(--white);color:var(--ink);font:1.0625rem/1.5 var(--sans);font-variant-numeric:tabular-nums;overflow-wrap:break-word}
-.wrap{max-width:75rem;margin:0 auto;padding:1.5rem 1.5rem 4rem}
+.wrap{max-width:75rem;margin:0 auto;padding:1rem 1.5rem 4rem}
 a{color:var(--blue);text-underline-offset:.15em}
 a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:3px solid var(--burgundy);outline-offset:2px;border-radius:2px}
@@ -54,29 +54,46 @@ h4{font-size:1rem;margin:0}
 .primary{background:var(--blue);color:var(--white)!important}
 .primary:hover{background:#004A75}
 
-.masthead{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.25rem}
-.logo{display:block;height:3.5rem;width:auto}
-.edition{display:flex;align-items:center;gap:1.25rem;text-align:right}
-.edition p{margin:0;font-size:.9375rem;color:var(--slate)}
-.rheader{padding:0 0 1rem;border-bottom:3px solid var(--blue)}
-.rheader h1{font-size:2.5rem;letter-spacing:-.01em;margin:0;max-width:22ch}
-.rsub{font-size:1.125rem;color:var(--slate);margin:.5rem 0 0}
+.masthead{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.5rem 1.75rem}
+.logo{display:block;height:3.25rem;width:auto}
+.rheader{padding:0 0 .75rem;border-bottom:3px solid var(--blue)}
+.rheader h1{font-size:1.875rem;letter-spacing:-.01em;margin:0}
+.rheader h1 .short{display:none}
+.wrap .rsub{font-size:1rem;color:var(--slate);margin:.25rem 0 0;max-width:none}
 
-.sectionnav{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:.25rem 1.5rem;margin-bottom:1.5rem;background:var(--white);border-bottom:1px solid var(--rule);font-size:.9375rem}
+.sectionnav{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:.25rem 1.5rem;margin-bottom:1.25rem;background:var(--white);border-bottom:1px solid var(--rule);font-size:.9375rem}
 .sectionnav a,.navall summary{display:flex;align-items:center;min-height:2.75rem;padding:.25rem .125rem;font-weight:700}
 .wrap .navnow{flex:1;min-width:0;max-width:none;margin:0;color:var(--slate);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .navall summary{cursor:pointer;color:var(--blue);list-style:none}
 .navall summary::-webkit-details-marker{display:none}
 .navall summary:after{content:"";width:.5rem;height:.5rem;margin:-.25rem 0 0 .5rem;border:solid var(--blue);border-width:0 2px 2px 0;transform:rotate(45deg)}
 .navall[open] summary:after{margin-top:.25rem;transform:rotate(225deg)}
-.navpanel{position:absolute;left:0;right:0;top:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem 2rem;padding:1.25rem;background:var(--white);border:1px solid var(--grey);border-top:0;max-height:calc(100vh - 4rem);overflow:auto}
+.navpanel{position:absolute;left:0;right:0;top:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem 2rem;padding:1.25rem;background:var(--white);border:1px solid var(--grey);border-top:0;max-height:calc(100vh - 4rem);max-height:calc(100dvh - 4rem);overflow:auto;overscroll-behavior:contain}
 .navpanel h2{font-size:.9375rem;margin:0 0 .25rem;padding:0 0 .25rem;border:0;border-bottom:1px solid var(--rule);color:var(--slate)}
 .navpanel ul{list-style:none;margin:0;padding:0}
 .navpanel a{font-weight:400}
 .navpanel a[aria-current]{font-weight:700;color:var(--ink)}
+.band{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1.5rem;margin:3.5rem 0 0;padding:.75rem 1rem;background:var(--blue);color:var(--white)}
+.wrap .band p{margin:0;font-size:1.25rem;font-weight:700}
+.band+h2{margin-top:1rem;border-top:0}
+.question{font-weight:700;margin-bottom:.25rem}
+.jump{display:flex;flex-wrap:wrap;gap:0 1.25rem;margin:0 0 1rem;padding:0;list-style:none}
+.jump a{display:inline-flex;align-items:center;min-height:2.75rem}
+.glance{font-size:1.125rem;margin:0 0 1.25rem;max-width:none}
+.glance b{font-size:1.75rem;color:var(--blue);margin-right:.25rem}
+.week h2,.picture h2{font-size:1.5rem;margin:0 0 .25rem;padding:0;border:0}
+.week .when{color:var(--slate);margin-bottom:.75rem}
+.week .cards{margin:.5rem 0 .75rem}
+.picture{margin-top:1.75rem;padding-top:1.25rem;border-top:1px solid var(--grey)}
+.picture .lead{padding:0;align-items:start}
+.picture .lead h3{margin-top:0}
+.uses{margin-top:.25rem}
+@media(pointer:fine) and (min-width:56.0625rem){.wrap .library-row .uses>summary,.wrap .evidence-row .uses>summary{padding:.25rem 0;min-height:1.75rem}.wrap #evidence-table .uses{border:0;margin:0;padding:0}#evidence-table .citation-choice>summary{min-height:1.75rem}}
+.uses ul{margin:.25rem 0;padding-left:1.25rem}
+.uses li{margin:0 0 .25rem}
 
-.lead{display:grid;grid-template-columns:55fr 45fr;gap:2.5rem;align-items:center;padding:.5rem 0 2rem}
-.lead h2{font-size:1.875rem;margin:.25rem 0 .75rem;padding:0;border:0;max-width:30ch}
+.lead{display:grid;grid-template-columns:50fr 50fr;gap:2.5rem;align-items:center;padding:.5rem 0 2rem}
+.lead h2{margin:.25rem 0 .75rem;padding:0;border:0;max-width:34ch}
 .lead>*,.cards>*,.multiples>*{min-width:0}
 .kicker{margin:0!important;font-size:.9375rem;font-weight:700;color:var(--burgundy)}
 .lead .more{margin:0}
@@ -98,6 +115,72 @@ h4{font-size:1rem;margin:0}
 .col i{display:block;margin:2px auto 0;width:min(1.5rem,72%);background:var(--blue);border-radius:3px 3px 0 0}
 .col i.muted{background:repeating-linear-gradient(135deg,#6BA5C9 0 3px,var(--white) 3px 6px);border:1px solid var(--blue);border-bottom:0}
 .col .none{color:var(--slate)}
+.fig{margin:1rem 0 1.5rem;padding-top:.75rem;border-top:2px solid var(--ink)}
+.fig figcaption>b{display:block;font-size:1.0625rem}
+.fig figcaption span{display:block;font-size:.875rem;color:var(--slate);max-width:72ch}
+.fig .plot{margin:1rem 0 .5rem}
+.fig>.source-note{margin-bottom:.25rem}
+.fig .tools{display:flex;flex-wrap:wrap;gap:0 1.25rem;align-items:flex-start}
+.fig .tools>details{flex:0 1 auto}
+.fig .tools>details[open]{flex:1 0 100%}
+.wrap .fig .tools>details:not(.citation-choice){border:0}
+.fig .tools>details{min-width:0;max-width:100%}
+.fig .tools>details[open]{flex:1 0 100%}
+.keys{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;margin:.5rem 0;padding:0;list-style:none;font-size:.9375rem}
+.keys li{display:flex;align-items:center;gap:.5rem;margin:0}
+.keys i{flex:none;width:1.25rem;height:1rem}
+.f-blue{background-color:var(--blue)}
+.f-teal{background:repeating-linear-gradient(135deg,var(--teal) 0 5px,#007380 5px 8px)}
+.f-coral{background:radial-gradient(circle at 3px 3px,var(--ink) 1.2px,transparent 1.4px) 0 0/6px 6px var(--coral)}
+.f-mid{background:repeating-linear-gradient(90deg,#2B7CAE 0 4px,#6BA5C9 4px 8px)}
+.f-pale{background:var(--white);box-shadow:inset 0 0 0 2px var(--blue)}
+.f-part{background:repeating-linear-gradient(135deg,var(--blue) 0 3px,var(--white) 3px 7px);box-shadow:inset 0 0 0 1px var(--blue)}
+.hrow{display:grid;grid-template-columns:13rem 1fr;gap:.25rem 1rem;align-items:center;margin:0 0 .75rem}
+.hrow .track{height:1.75rem;padding-right:7.5rem;background:none;border-left:2px solid var(--ink);display:flex;align-items:center;gap:.5rem}
+.hrow .track i{display:block;flex:none;height:100%;min-width:3px;border-radius:0 3px 3px 0}
+.hrow .track span{white-space:nowrap;font-weight:700}
+.hrow small{display:block;font-size:.875rem;color:var(--slate)}
+.stack{display:flex;height:3rem;gap:2px}
+.stack i{display:block;min-width:4px}
+.stacklab{display:flex;flex-wrap:wrap;gap:.75rem 2rem;margin:.75rem 0 0;padding:0;list-style:none}
+.stacklab li{display:flex;gap:.625rem;margin:0}
+.stacklab i{flex:none;width:1.25rem;height:1.25rem;margin-top:.125rem}
+.stacklab b{display:block}
+.years{display:flex;align-items:flex-end;gap:2px;height:15rem;border-bottom:2px solid var(--ink);padding-top:1.5rem}
+.years .y{position:relative;flex:1 1 0;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end}
+.years .y i{display:block}
+.years .y i:first-of-type{border-radius:3px 3px 0 0}
+.zoomed .y b,.zoomed .ticks em{display:block!important}
+.years .y b{font-size:.875rem;line-height:1.2;text-align:center;white-space:nowrap;margin:0 -1rem .125rem}
+.years.short{height:5rem;padding-top:1.25rem;border-bottom-width:1px}
+.years.short .y b{font-weight:400}
+.ticks{display:flex;gap:2px;font-size:.875rem;color:var(--slate)}
+.ticks span{flex:1 1 0;min-width:0;text-align:center;white-space:nowrap;overflow:visible}
+.ticks span em{display:block;margin:0 -1.5rem;font-style:normal}
+.ticks span:first-child em{margin-left:-.75rem}
+.ticks span:last-child em{margin-right:-.75rem}
+.trio .ticks span em{margin:0}
+.range{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0 0}
+.range button,.viewbtn{min-height:2.75rem;padding:.375rem .875rem;border:1px solid var(--slate);border-radius:3px;background:var(--white);color:var(--ink);cursor:pointer}
+.range button[aria-pressed=true],.viewbtn[aria-pressed=true],.viewbtn[aria-selected=true]{background:var(--blue);border-color:var(--blue);color:var(--white)}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem 2rem}
+.trio>*{min-width:0}
+.trio h4{margin-bottom:.25rem}
+.panels{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem 2rem;margin:1rem 0}
+.panels>div{border-top:2px solid var(--blue);padding-top:.5rem;min-width:0}
+.panels h3,.panels h4{font-size:1rem;margin:0 0 .25rem}
+.panels .big{font-size:1.5rem;font-weight:700;color:var(--blue);margin:0 0 .25rem}
+.panels p{font-size:.9375rem;margin-bottom:.25rem}
+.bigfact{font-size:1.125rem}
+.bigfact b{display:block;font-size:2.25rem;line-height:1.2;color:var(--blue)}
+.sites{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem 3rem;margin:1rem 0}
+.site{min-width:0;border-top:3px solid var(--blue);padding-top:.75rem;scroll-margin-top:4rem}
+.site h3{margin:0 0 .25rem}
+.site dl,.facts{margin:0 0 .75rem}
+.site dl div,.facts div{display:grid;grid-template-columns:11rem 1fr;gap:.125rem 1rem;padding:.5rem 0;border-bottom:1px solid var(--rule)}
+.site dt,.facts dt{font-weight:700;font-size:.9375rem}
+.site dd,.facts dd{margin:0}
+.site .share{height:1.25rem;display:flex;background:var(--pale);box-shadow:inset 0 0 0 1px var(--grey);margin:.25rem 0}
 .col small{display:block;font-size:.875rem;color:var(--slate);border-top:1px solid var(--grey);padding-top:.125rem;letter-spacing:-.02em}
 
 .rkpis{display:grid;grid-template-columns:repeat(3,1fr);margin:0;border-top:1px solid var(--grey)}
@@ -124,8 +207,10 @@ details>summary{cursor:pointer;font-weight:700;color:var(--blue)}
 .wrap details[open]:not(.citation-choice,.how,.navall,.rowmore){padding-bottom:1rem}
 .citation-choice,.how{display:inline-block;vertical-align:top;margin:0 1.25rem .25rem 0;font-size:.9375rem;max-width:100%}
 .citation-choice[open],.how[open]{display:block}
+#evidence-table .citation-choice{display:block;margin:0}
 .citation-choice>summary,.how>summary{display:inline-flex;align-items:center;min-height:2.75rem;text-decoration:underline;text-underline-offset:.15em}
 .citebar{display:flex;flex-wrap:wrap;gap:.5rem;margin:.25rem 0 1rem}
+.citebar .cite{max-width:100%}
 .citebar .citetext{flex:1 0 100%;width:100%;padding:.75rem;border:1px solid var(--grey);border-radius:3px;background:var(--white);font-size:.9375rem!important;resize:vertical}
 .citemsg{flex:1 0 100%;font-size:.875rem;color:var(--slate)}
 .citation{padding-left:1rem;border-left:3px solid var(--rule);overflow-wrap:anywhere}
@@ -140,6 +225,7 @@ details>summary{cursor:pointer;font-weight:700;color:var(--blue)}
 .rtbl tr>*:last-child{padding-right:.25rem}
 .rtbl tr.sub th{background:var(--pale);padding:.5rem .75rem}
 .rtbl tfoot th,.rtbl tfoot td{border-top:2px solid var(--grey);font-weight:700}
+.sticky td:first-child,.sticky thead th:first-child,.sticky tfoot th:first-child{position:sticky;left:0;z-index:1;background:var(--white);box-shadow:1px 0 0 var(--rule);padding-right:.75rem}
 .term{color:inherit;text-decoration:underline dotted}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin:1rem 0 1.5rem}
 .cards.two{grid-template-columns:repeat(2,1fr)}
@@ -178,8 +264,41 @@ details>summary{cursor:pointer;font-weight:700;color:var(--blue)}
 .pager label{margin-left:auto}
 .pager select{min-height:2.75rem;margin-left:.25rem}
 .empty{padding:1.5rem;background:var(--pale)}
+.viewbar{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 .75rem}
+.viewbtn{font-weight:700!important}
+.viewbtn span{font-weight:400}
+.viewbtn.gone{display:none}
+.wrap .morefilters,.wrap .downloads{border:0!important}
+.morefilters{grid-column:1/-1}
+.morefilters .filters{padding:.5rem 0 0}
+.downloads[open]{flex:1 0 100%}
+.wrap .library-row details,.wrap .evidence-row details{border:0}
+.libreturn{font-weight:700}
+.profile h3{margin:0 0 .25rem;font-size:1.5rem;outline-offset:.25rem;overflow-wrap:anywhere}
+.profile+.profile{margin-top:2rem;padding-top:1rem;border-top:3px solid var(--blue)}
+.profilegrid{display:grid;grid-template-columns:1fr 1fr;gap:0 2.5rem}
+.profilegrid section{min-width:0;border-top:1px solid var(--rule);padding:.75rem 0 1rem}
+.profilegrid h4{margin:0;font-size:1.0625rem}
+.profilegrid p{margin:.25rem 0 .5rem}
+.profilegrid ul{margin:.25rem 0 .5rem;padding-left:1.125rem}
+.profilegrid li{overflow-wrap:anywhere}
+.ccsactive{margin:0 0 .75rem}
+.measureselect{display:none}
+.rank{list-style:none;margin:0;padding:0}
+.rank li{display:grid;grid-template-columns:2.5rem 12rem 1fr;gap:0 1rem;align-items:center;margin:0;padding:0;max-width:none}
+.rank li.on{background:var(--tint)}
+.rank .place{text-align:right;font-variant-numeric:tabular-nums}
+.linkbtn[aria-current]{font-weight:700!important}
+.group h4{display:flex;align-items:center;gap:.625rem;margin:1rem 0 0}
+.group .sw{width:1.25rem;height:1.25rem;border:1px solid var(--grey)}
+.group .linkbtn,#ccs-ranking details .linkbtn{margin-right:1rem}
+.rank .track{height:1.25rem;padding-right:9rem;background:none;border-left:2px solid var(--ink);display:flex;align-items:center;gap:.5rem}
+.rank .track i{display:block;flex:none;height:100%;min-width:3px;background:var(--blue)}
+.rank .track span{white-space:nowrap}
+.howto{max-width:72ch}
 .rowmore{display:none}
 
+html:not(.js) :is(button,.maptools,.pillgroups,.ccsactive){display:none}
 .pillgroups{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem 1.5rem;margin:0 0 1rem}
 .pillgrouphd{font-size:.875rem;font-weight:700;color:var(--slate);margin:0 0 .25rem}
 .pillbar{display:flex;flex-direction:column;border-top:1px solid var(--rule)}
@@ -208,7 +327,7 @@ details>summary{cursor:pointer;font-weight:700;color:var(--blue)}
 .pin-dedicated{fill:var(--blue)}
 .pin-associated{fill:var(--coral);stroke:var(--ink)}
 .pin-eor{fill:var(--teal)}
-.countrycard{border-top:3px solid var(--blue);padding:.75rem 0;font-size:.9375rem;max-height:40rem;overflow-y:auto}
+.countrycard{border-top:3px solid var(--blue);padding:.75rem 0;font-size:.9375rem;max-height:32rem;overflow-y:auto}
 .cc-name{font-size:1.25rem;font-weight:700}
 .cc-region,.cc-none,.cc-proj-m,.cc-hint{color:var(--slate);font-size:.875rem}
 .cc-sec{margin-top:.75rem;padding-top:.5rem;border-top:1px solid var(--rule)}
@@ -230,16 +349,16 @@ details>summary{cursor:pointer;font-weight:700;color:var(--blue)}
 .printbrief{display:none}
 
 @media(max-width:70rem){.pillgroups{grid-template-columns:repeat(2,1fr)}.filters{grid-template-columns:repeat(3,1fr)}.cards,.three{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:56rem){.lead,.maplayout{grid-template-columns:1fr;gap:1.5rem}.multiples{grid-template-columns:repeat(2,1fr)}.navpanel{grid-template-columns:repeat(2,1fr)}.chain{grid-template-columns:repeat(2,1fr)}.countrycard{max-height:none}
+@media(max-width:56rem){.lead,.maplayout,.sites{grid-template-columns:1fr;gap:1.5rem}.panels{grid-template-columns:repeat(2,1fr)}.rheader h1{font-size:1.625rem}.multiples{grid-template-columns:repeat(2,1fr)}.navpanel{grid-template-columns:repeat(2,1fr)}.chain{grid-template-columns:repeat(2,1fr)}.countrycard{max-height:none}
 .rkpis{grid-template-columns:1fr}.rkpi,.rkpi:nth-of-type(n+4){display:grid;grid-template-columns:minmax(8.5rem,1fr) 2fr;column-gap:1.25rem;padding:1rem 0 .5rem;border-left:0;border-top:1px solid var(--rule)}.rkpi:first-of-type{border-top:0}.rkpi .rkv{grid-row:1/span 5}.rkpi>:not(.rkv){grid-column:2}.rkpi .rkl{margin-top:0}}
 @media(max-width:40rem){
 .wrap{padding:1rem 1rem 3rem}
-.masthead{margin-bottom:.75rem}.logo{height:2.5rem}.edition{gap:.75rem}.edition p{font-size:.875rem}.edition .btn{padding:.375rem .625rem;font-size:.9375rem}
-.rheader h1{font-size:1.625rem}.rsub{font-size:1rem}.rheader{padding-bottom:.75rem}
-.sectionnav{margin-bottom:.75rem}.sectionnav>a{display:none}
-.lead{padding:.25rem 0 1.25rem}.lead h2{font-size:1.5rem}
+.masthead{grid-template-columns:auto 1fr;gap:.25rem 1rem}.logo{height:2.25rem}#print-brief{justify-self:end;padding:.25rem .75rem;font-size:.9375rem}.masthead>div{grid-row:2;grid-column:1/-1}
+.rheader h1{font-size:1.5rem}.rheader h1 .short{display:inline}.rheader h1 .full{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.wrap .rsub{font-size:.9375rem;margin:0}.rheader{padding-bottom:.5rem}
+.sectionnav{margin-bottom:.75rem}.sectionnav>a:not(.libreturn){display:none}.week h2,.picture h2{font-size:1.375rem}.band{margin-top:2.5rem}.trio,.panels{grid-template-columns:1fr}.hrow{grid-template-columns:1fr;gap:0}.hrow .track{height:1.5rem}.site dl div,.facts div{grid-template-columns:1fr}.years{height:12rem}.rank li{grid-template-columns:2rem 1fr}.rank .track{grid-column:2}
+.lead{padding:.25rem 0 1.25rem}
 h2{font-size:1.5rem;margin-top:2.5rem}h3{font-size:1.125rem}.sectionlead{font-size:1.0625rem}
-.multiples,.cards,.cards.two,.three,.chain,.navpanel{grid-template-columns:1fr}.pillgroups{gap:1rem .75rem}.pill{padding:.375rem .375rem}
+.multiples,.cards,.cards.two,.three,.chain,.navpanel{grid-template-columns:1fr}.years:not(.zoomed) .close b,.ticks:not(.zoomed) .close em{display:none}.pillgroups{display:none}.measureselect{display:block}.mapselect{flex-basis:100%}.profilegrid{grid-template-columns:1fr}.rank li{grid-template-columns:2.25rem 1fr;gap:0 .5rem}.rank .track{grid-column:2;height:1rem;margin-bottom:.375rem}
 .filters{grid-template-columns:1fr 1fr}.filters .search{grid-column:1/-1}
 .rkpi,.rkpi:nth-of-type(n+4){grid-template-columns:7.25rem 1fr}.rkv b{font-size:1.875rem}.rkv{font-size:.9375rem}
 .pager label{margin-left:0}
@@ -248,17 +367,19 @@ h2{font-size:1.5rem;margin-top:2.5rem}h3{font-size:1.125rem}.sectionlead{font-si
 #evidence-table .evidence-row{display:grid;grid-template-columns:1fr;padding:.75rem 0;border-bottom:1px solid var(--grey)}
 #evidence-table td{display:block;padding:.125rem 0;border:0}
 #evidence-table td:nth-child(2){order:-1;font-weight:700}
-.js #evidence-table .evidence-row:not(.open) .meta,.js #evidence-table .evidence-row:not(.open) td:nth-child(3){display:none}
+#evidence-table .library-row{display:grid;grid-template-columns:1fr;padding:.75rem 0;border-bottom:1px solid var(--grey)}
+.js #evidence-table .evidence-row:not(.open) .meta,.js #evidence-table tr:not(.open) td:nth-child(3),.js #evidence-table tr:not(.open) td:nth-child(4),.js #evidence-table tr:not(.open) .citation-choice{display:none}
+.stackrows thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.stackrows .rtbl,.stackrows tbody,.stackrows tr{display:block;min-width:0!important}.stackrows tr{padding:.5rem 0;border-bottom:1px solid var(--grey)}.stackrows td{display:block;border:0;padding:.125rem 0;text-align:left!important}.stackrows td[data-h]:not(:first-child):before{content:attr(data-h) ": ";font-weight:700;color:var(--slate);font-size:.875rem}.stackrows caption{display:block}.stackrows caption:after{content:none!important}
 .rowmore{display:block;grid-row:9}
 }
-@media(max-width:22rem){.filters{grid-template-columns:1fr}.edition p{display:none}}
+@media(max-width:22rem){.filters{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media print{
 @page{size:A4;margin:14mm}
 *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 body{font-size:10pt}.wrap{max-width:none;padding:0}
 .rtbl caption:after{content:none!important}.some .rtbl,.many .rtbl{min-width:0}
-.sectionnav,.filters,.results,.pager,.citation-choice,.how,.export,.btn,.skip,.maptools,.pillgroups,.find,.rowmore,.linkbtn{display:none!important}
+.sectionnav,.filters,.results,.pager,.viewbar,.range,.band button,.jump,#evidence-other,.citation-choice,.how,.export,.btn,.skip,.maptools,.pillgroups,.find,.rowmore,.linkbtn{display:none!important}
 .tablewrap{overflow:visible}.wide .rtbl{min-width:0}.rtbl{font-size:8pt}thead{display:table-header-group}tr,.rkpi,.devcard,.multiple,.hbar{break-inside:avoid}h2,h3{break-after:avoid}
 .brief .wrap>:not(.printbrief){display:none!important}
 .brief .printbrief{display:block}
@@ -279,15 +400,17 @@ def logo(alt: str = "CO2CRC") -> str:
 
 
 def table(head: list[str], rows: list[list[str]], foot: list[str] | None = None,
-          caption: str = "", numeric: tuple[int, ...] = (), wide: bool = False) -> str:
+          caption: str = "", numeric: tuple[int, ...] = (), wide: bool = False, stack: bool = False) -> str:
     """A labelled table. Cells are HTML; `numeric` columns are right-aligned.
 
-    A row with one cell is a heading for the rows below it.
+    A row with one cell is a heading for the rows below it. With `stack`, each row becomes a labelled summary on a phone.
+    Otherwise a table that needs sideways scrolling keeps its first column in view.
     """
     def cell(tag: str, i: int, value: str, scope: str = "") -> str:
         align = ' class="num"' if i in numeric else ""
-        return f"<{tag}{scope}{align}>{value}</{tag}>"
-    out = [f'<div class="tablewrap{" wide" if wide else " many" if len(head) > 4 else " some" if len(head) == 4 else ""}" tabindex="0" role="region" aria-label="{esc(re.sub("<[^>]+>", "", caption) or "Table")}"><table class="rtbl">']
+        name = f' data-h="{esc(re.sub("<[^>]+>", "", head[i]))}"' if stack and tag == "td" else ""
+        return f"<{tag}{scope}{align}{name}>{value}</{tag}>"
+    out = [f'<div class="tablewrap{" wide" if wide else " many" if len(head) > 4 else " some" if len(head) == 4 else ""}{" stackrows" if stack else " sticky" if wide or len(head) > 3 else ""}" tabindex="0" role="region" aria-label="{esc(re.sub("<[^>]+>", "", caption) or "Table")}"><table class="rtbl">']
     if caption:
         out.append(f"<caption>{caption}</caption>")
     out.append("<thead><tr>" + "".join(cell("th", i, h, ' scope="col"') for i, h in enumerate(head)) + "</tr></thead><tbody>")
@@ -302,6 +425,9 @@ def table(head: list[str], rows: list[list[str]], foot: list[str] | None = None,
 
 def cite(c, item: str, sources: list[tuple[str, str]], note: str = "", label: str = "") -> str:
     """One control with two citations: this publication, and every source behind the figure."""
+    if getattr(c, "library", None):
+        c.library.cited(c.at, item, sources, note)
+        sources = [(c.library.reference(name, url), "") for name, url in sources]
     named = label or f"Cite {item[:1].lower() + item[1:] if item[1:2].islower() else item}"
     return (f'<details class="citation-choice"><summary aria-label="{esc(named)}">Cite</summary><div class="citebar">'
             f'<button type="button" class="cite" data-cite="{esc(ed.citation(c.build_date, item))}">Cite this dashboard</button>'
@@ -355,11 +481,12 @@ def columns(marks: list[dict], top: float, name: str) -> str:
 
 
 SECTIONS = (
-    ("Overview", (("freshness", "About this edition"), ("changed", "Key developments"))),
-    ("Deployment", (("deployment", "Deployment and storage"), ("australia", "Australia"), ("funding", "Funding and investment"), ("map", "World map"))),
+    ("Executive overview", (("freshness", "About this edition"), ("changed", "Key developments"))),
+    ("Explore the data", (("deployment", "Deployment and storage"), ("australia", "Australia"), ("funding", "Funding and investment"), ("map", "Country explorer"))),
     ("Policy and research", (("policy", "Policy"), ("technology", "Technology"), ("social", "Media and community"))),
-    ("Evidence", (("evidence", "Source library"), ("methodology", "Methods"))),
+    ("Evidence and methodology", (("evidence", "Source library"), ("methodology", "Methods"))),
 )
+NAMES = tuple(item for _, items in SECTIONS for item in items)
 
 
 def navigation() -> str:
@@ -371,8 +498,19 @@ def navigation() -> str:
             links.append(f'<li><a href="#{anchor}">{n} · {esc(label)}</a></li>')
         groups.append(f"<div><h2>{esc(title)}</h2><ul>{''.join(links)}</ul></div>")
     return ('<nav class="sectionnav" aria-label="Sections"><p class="navnow"><span class="sr-only">Current section: </span><span id="nav-now">Overview</span></p>'
-            '<a href="#australia">Australia</a><a href="#evidence">Source library</a><a href="#methodology">Methods</a>'
+            '<a class="libreturn" id="library-return" href="#evidence" hidden>Back to library search</a>'
+            '<a href="#data">Explore the data</a><a href="#australia">Australia</a><a href="#evidence">Source library</a>'
             f'<details class="navall"><summary>All sections</summary><div class="navpanel">{"".join(groups)}</div></details></nav>')
+
+
+def band(title: str, anchor: str) -> str:
+    """The start of a deeper reading level."""
+    return (f'<div class="band" id="{esc(anchor)}"><p>{esc(title)}</p><button type="button" class="btn expandall" aria-pressed="false" hidden>Expand all details</button></div>')
+
+
+def section(number: int, anchor: str, title: str, question: str, answer: str = "") -> str:
+    """A numbered section opens with its key question and a short answer. `answer` is HTML."""
+    return (f'<h2 id="{esc(anchor)}">{number} · {esc(title)}</h2><p class="question">{esc(question)}</p>' + (f'<p class="sectionlead">{answer}</p>' if answer else ""))
 
 
 PAGE_SCRIPT = """<script>
@@ -389,6 +527,21 @@ document.documentElement.classList.add('js');
     if(opened) el.scrollIntoView();
   }
   window.addEventListener('hashchange', reveal); reveal();
+
+  // Every disclosure that holds data. Menus, citations and filters are left alone.
+  var PANELS = '.wrap details:not(.citation-choice):not(.how):not(.navall):not(.morefilters):not(.downloads):not(.uses)';
+  var expanders = [].slice.call(document.querySelectorAll('.expandall'));
+  function setAll(open){ [].slice.call(document.querySelectorAll(PANELS)).forEach(function(d){ d.open = open; }); }
+  expanders.forEach(function(b){
+    b.hidden = false;
+    b.addEventListener('click', function(){
+      var open = b.getAttribute('aria-pressed') !== 'true', before = b.getBoundingClientRect().top;
+      setAll(open);
+      expanders.forEach(function(x){ x.setAttribute('aria-pressed', open ? 'true' : 'false'); x.textContent = open ? 'Collapse details' : 'Expand all details'; });
+      // The reader stays where they are, with focus on the same button.
+      window.scrollBy({top:b.getBoundingClientRect().top - before, behavior:'instant'});
+    });
+  });
 
   var menu = document.querySelector('.navall'), summary = menu && menu.querySelector('summary');
   function closeMenu(refocus){ if(menu && menu.open){ menu.open = false; if(refocus) summary.focus(); } }
@@ -411,30 +564,34 @@ document.documentElement.classList.add('js');
       if(link.getAttribute('href') === location.hash) reveal();
     } else if(menu && menu.open && !menu.contains(e.target)) closeMenu(false);
     var b = e.target.closest('.cite'); if(!b) return;
-    // The text is always shown and selected, so it can be copied by hand
-    // when the browser gives an offline file no clipboard access.
-    var bar = b.parentNode, box = bar.querySelector('.citetext');
-    if(!box){
-      box = document.createElement('textarea');
-      box.className = 'citetext'; box.readOnly = true;
-      box.setAttribute('aria-label', 'Citation text');
-      bar.appendChild(box);
-      var note = document.createElement('span');
-      note.className = 'citemsg'; note.setAttribute('role', 'status');
-      box.insertAdjacentElement('afterend', note);
+    var bar = b.parentNode, text = b.getAttribute('data-cite'), msg = bar.querySelector('.citemsg'), view = bar.querySelector('.viewcite');
+    if(!msg){
+      msg = document.createElement('span'); msg.className = 'citemsg'; msg.setAttribute('role', 'status'); bar.appendChild(msg);
+      view = document.createElement('button'); view.type = 'button'; view.className = 'linkbtn viewcite'; view.textContent = 'View citation'; bar.appendChild(view);
+      view.addEventListener('click', function(){ var box = field(); box.hidden = !box.hidden; view.textContent = box.hidden ? 'View citation' : 'Hide citation'; });
     }
-    box.value = b.getAttribute('data-cite');
-    box.rows = Math.min(12, 2 + box.value.split('\\n').length * 2);
-    var msg = box.nextElementSibling;
-    box.focus(); box.select();
+    function field(){
+      var box = bar.querySelector('.citetext');
+      if(!box){
+        box = document.createElement('textarea'); box.className = 'citetext'; box.readOnly = true; box.hidden = true;
+        box.setAttribute('aria-label', 'Citation text'); bar.appendChild(box);
+      }
+      return box;
+    }
+    var box = field();
+    box.value = text; box.rows = Math.min(12, 2 + text.split('\\n').length * 2);
+    // When the browser allows no copying, the text is shown and selected in place, without moving the page.
     function manual(){
-      var ok = false;
+      var ok = false, was = box.hidden;
+      box.hidden = false; box.focus({preventScroll:true}); box.select();
       try { ok = document.execCommand('copy'); } catch(err) {}
-      msg.textContent = ok ? 'Citation copied.' : 'Select the text above and copy it.';
+      if(ok){ box.hidden = was; b.focus({preventScroll:true}); done(); return; }
+      view.textContent = 'Hide citation';
+      msg.textContent = 'This browser did not allow copying. The citation is selected below. Press Ctrl+C, or Command+C on a Mac.';
     }
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(box.value).then(function(){ msg.textContent = 'Citation copied.'; }, manual);
-    } else manual();
+    function done(){ msg.textContent = ''; setTimeout(function(){ msg.textContent = 'Citation copied'; }, 30); }
+    if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, manual);
+    else manual();
   });
 
   // The short brief is a separate layout. The page returns to normal when printing ends or is cancelled.
@@ -442,10 +599,32 @@ document.documentElement.classList.add('js');
   if(print){
     print.hidden = false;
     print.addEventListener('click', function(){ document.documentElement.classList.add('brief'); window.print(); });
+    var opened = [];
+    window.addEventListener('beforeprint', function(){
+      if(document.documentElement.classList.contains('brief')) return;
+      // The full report prints with its tables open, and closes them again afterwards.
+      opened = [].slice.call(document.querySelectorAll(PANELS)).filter(function(d){ return !d.open; });
+      opened.forEach(function(d){ d.open = true; });
+    });
     window.addEventListener('afterprint', function(){
+      opened.forEach(function(d){ d.open = false; }); opened = [];
       if(document.documentElement.classList.contains('brief')){ document.documentElement.classList.remove('brief'); print.focus(); }
     });
   }
+
+  [].slice.call(document.querySelectorAll('.range')).forEach(function(bar){
+    bar.hidden = false;
+    bar.addEventListener('click', function(e){
+      var b = e.target.closest('button'); if(!b) return;
+      [].slice.call(bar.querySelectorAll('button')).forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      var years = +b.getAttribute('data-years'), box = bar.closest('.fig');
+      [].slice.call(box.querySelectorAll('.years,.ticks')).forEach(function(row){
+        var all = [].slice.call(row.children);
+        all.forEach(function(x, i){ x.hidden = !!years && i < all.length - years; });
+        row.classList.toggle('zoomed', !!years);
+      });
+    });
+  });
 
   var find = document.getElementById('revision-search');
   if(find) find.addEventListener('input', function(){
@@ -464,13 +643,16 @@ document.documentElement.classList.add('js');
     if(/^[=+\\-@]/.test(v)) v="'"+v;
     return '"'+v.replace(/"/g,'""')+'"';
   }
-  function save(lines,name){
-    var url=URL.createObjectURL(new Blob(['\\ufeff'+lines.join('\\r\\n')],{type:'text/csv;charset=utf-8'}));
+  function save(lines,name){ file('\\ufeff'+lines.join('\\r\\n'),name,'text/csv;charset=utf-8'); }
+  function file(text,name,type){
+    var url=URL.createObjectURL(new Blob([text],{type:type}));
     var a=document.createElement('a'); a.href=url; a.download=name;
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function(){URL.revokeObjectURL(url);},1000);
   }
   function line(values){ return values.map(cell).join(','); }
+  // The map uses the same download, so its values get the same protection and attribution.
+  window.co2crcDownload=function(name,rows){ save(rows.map(function(r,i){ return line(r.concat(i?'CO2CRC, __EDITION__ edition':'Compiled by')); }),name); };
   [].slice.call(document.querySelectorAll('[data-export]')).forEach(function(b){
     b.addEventListener('click',function(){
       var name=b.getAttribute('data-export'), data=JSON.parse(document.getElementById(name+'-data').textContent);
@@ -478,95 +660,205 @@ document.documentElement.classList.add('js');
     });
   });
 
+  /*citations*/
+  // Reference formats. Corporate authors stay whole, blank details are left out and nothing is invented.
+  var BIB={'Journal article':'article','Report':'techreport','Technical report':'techreport','Government report':'techreport','Operator report':'techreport','Quarterly industry report':'techreport','Periodic industry report':'techreport','Conference paper':'inproceedings'};
+  var RIS={'Journal article':'JOUR','Report':'RPRT','Technical report':'RPRT','Government report':'RPRT','Operator report':'RPRT','Quarterly industry report':'RPRT','Periodic industry report':'RPRT','Conference paper':'CPAPER','Dataset':'DATA','Official register':'DATA','Award record':'DATA','News article':'NEWS','News or industry report':'NEWS','Media report or commentary':'NEWS','Legislation':'STAT'};
+  function people(d){
+    if(d.ty!=='Journal article') return d.pb?[d.pb]:[];
+    return d.pb.split(/,\\s*|\\s+and\\s+/).filter(Boolean);
+  }
+  function titleOf(d){ return d.ti||('[Title not recorded] '+(d.ds||d.id)); }
+  function noteOf(d){
+    return [d.pe&&('Period covered: '+d.pe),d.st,d.ac?('Accessed '+d.ac):d.re?('Recorded by CO2CRC on '+d.re):''].filter(Boolean).join('. ');
+  }
+  function tex(v){
+    return String(v).replace(/\\s+/g,' ').trim().replace(/[\\\\{}&%$#_~^]/g,function(c){
+      return {'\\\\':'\\\\textbackslash{}','~':'\\\\textasciitilde{}','^':'\\\\textasciicircum{}'}[c]||'\\\\'+c; });
+  }
+  function bibtex(d){
+    var type=BIB[d.ty]||'misc', month=/^\\d{4}-(\\d\\d)/.exec(d.dt||'');
+    var who=people(d).map(function(p){ return d.ty==='Journal article'?(p==='others'?p:p.indexOf(' ')>0&&p.indexOf(',')<0?'{'+tex(p)+'}':tex(p)):'{'+tex(p)+'}'; }).join(' and ');
+    var f=[['author',who],['title','{'+tex(titleOf(d))+'}']];
+    if(type==='article') f.push(['journal',tex((d.jo||'').split(', volume')[0])]);
+    if(type==='techreport') f.push(['institution','{'+tex(d.pb||'')+'}'],['type',tex(d.ty)]);
+    if(type==='misc') f.push(['howpublished',tex(d.ty)]);
+    f.push(['edition',d.ed&&tex(d.ed)],['year',(d.dt||'').slice(0,4)],['month',month&&String(+month[1])],['doi',d.doi],['url',d.doi?'https://doi.org/'+d.doi:d.url&&d.url.replace(/[{}\\\\]/g,encodeURIComponent)],['note',tex(noteOf(d))]);
+    return '@'+type+'{'+d.id+',\\n'+f.filter(function(x){return x[1]&&x[1]!=='{}';}).map(function(x){return '  '+x[0]+' = {'+x[1]+'}';}).join(',\\n')+'\\n}\\n';
+  }
+  function ris(d){
+    var out=[['TY',RIS[d.ty]||'ELEC'],['ID',d.id]];
+    people(d).forEach(function(p){ out.push(['AU',p]); });
+    out.push(['TI',titleOf(d)]);
+    if(d.jo) out.push(['T2',d.jo.split(', volume')[0]]);
+    if(d.ty!=='Journal article') out.push(['PB',d.pb]);
+    out.push(['ET',d.ed],['PY',(d.dt||'').slice(0,4)],['DA',(d.dt||'').replace(/-/g,'/')],['DO',d.doi],['UR',d.doi?'https://doi.org/'+d.doi:d.url],['LA',d.lg],['Y2',(d.ac||'').replace(/-/g,'/')],['N1',noteOf(d)]);
+    return out.filter(function(x){return x[1];}).map(function(x){return x[0]+'  - '+String(x[1]).replace(/\\s+/g,' ').trim();}).join('\\r\\n')+'\\r\\nER  - \\r\\n';
+  }
+  /*end citations*/
+
   var filters=document.getElementById('evidence-filters'); if(!filters) return;
-  var rows=[].slice.call(document.querySelectorAll('.evidence-row'));
-  var count=document.getElementById('visible-count'), empty=document.getElementById('evidence-empty'), tableBox=document.getElementById('evidence-list');
-  var pager=document.getElementById('evidence-pager'), size=document.getElementById('page-size'), where=document.getElementById('page-now');
-  var previous=document.getElementById('page-previous'), next=document.getElementById('page-next'), active=document.getElementById('active-filters');
-  var fields=[].slice.call(filters.querySelectorAll('select,input')), KEY='co2crc-library-__DATE__';
-  var found=rows, page=0;
-  var latest=rows.reduce(function(m,r){var d=r.dataset.date||'';return d>m?d:m;},'');
+  var DOCS={}; JSON.parse(document.getElementById('library-data').textContent).forEach(function(d){ DOCS[d.id]=d; });
+  var archive=[].slice.call(document.querySelectorAll('.evidence-row'));
+  var documents=[].slice.call(document.querySelectorAll('.library-row')).concat(archive.filter(function(r){return r.dataset.first;}));
+  var every=[].slice.call(document.querySelectorAll('.library-row')).concat(archive), body=document.getElementById('library-documents');
+  var said=document.querySelector('.archive-status'), empty=document.getElementById('evidence-empty'), tableBox=document.getElementById('evidence-list');
+  var pager=document.getElementById('evidence-pager'), size=document.getElementById('page-size'), where=document.getElementById('page-now'), other=document.getElementById('evidence-other');
+  var previous=document.getElementById('page-previous'), next=document.getElementById('page-next'), active=document.getElementById('active-filters'), back=document.getElementById('library-return');
+  var downloads=['evidence-export','evidence-bibtex','evidence-ris'].map(function(id){return document.getElementById(id);}), saved=document.getElementById('evidence-saved');
+  size.insertBefore(new Option('10'),size.firstChild); size.value='25';
+  var fields=[].slice.call(filters.querySelectorAll('select,input')), views=[].slice.call(document.querySelectorAll('.viewbtn[data-library]')), KEY='co2crc-library-__DATE__';
+  var found=[], page=0, view='all', left=null;
+  var latest=archive.reduce(function(m,r){var d=r.dataset.date||'';return d>m?d:m;},'');
+  function fmt(n){ return n.toLocaleString('en-AU'); }
+  function noun(n){ return view==='all' ? (n===1?'document':'documents') : (n===1?'archive record':'archive records'); }
   function daysBetween(a,b){return Math.round((new Date(a+'T00:00:00Z')-new Date(b+'T00:00:00Z'))/86400000);}
   function isDefault(f){ return f.tagName==='SELECT' ? f.value==='all' : !f.value; }
+  function inView(f,v){ var l=f.closest('label').getAttribute('data-view'); return !l||l===(v||view); }
+  // The same steps as the index: subscripts, accents, case and punctuation make no difference.
+  function fold(v){ return String(v||'').normalize('NFKD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^\\p{L}\\p{N}_./]+/gu,' ').trim(); }
   function remember(){
-    var state={page:page,size:size.value}; fields.forEach(function(f){state[f.name]=f.value;});
+    var state={page:page,size:size.value,view:view}; fields.forEach(function(f){state[f.name]=f.value;});
     try { sessionStorage.setItem(KEY,JSON.stringify(state)); } catch(err) {}
+  }
+  function tools(r){
+    if(r._tools) return; r._tools=true;
+    var b=document.createElement('button'); b.type='button'; b.className='rowmore linkbtn'; b.textContent='More about this source';
+    b.setAttribute('aria-expanded','false'); b.setAttribute('aria-label','More about this source: '+r.querySelector('.source-title').textContent);
+    var holder=document.createElement('td'); holder.className='rowmore'; holder.appendChild(b); r.appendChild(holder);
+    var d=DOCS[r.dataset.doc]; if(!d) return;
+    var box=document.createElement('details'); box.className='citation-choice';
+    box.innerHTML='<summary>Cite</summary><div class="citebar"><button type="button" class="cite">Copy citation</button><button type="button" class="export" data-one="bibtex">BibTeX</button><button type="button" class="export" data-one="ris">RIS</button></div>';
+    box.querySelector('summary').setAttribute('aria-label','Cite '+titleOf(d)); box.querySelector('.cite').setAttribute('data-cite',d.ci);
+    r.children[4].appendChild(box);
   }
   function show(){
     var per=+size.value, pages=Math.max(1,Math.ceil(found.length/per));
     page=Math.min(Math.max(page,0),pages-1);
     var from=page*per, visible=found.slice(from,from+per);
-    rows.forEach(function(r){r.hidden=true;});
-    visible.forEach(function(r){
-      r.hidden=false;
-      if(!r.querySelector('.rowmore')){
-        var b=document.createElement('button'); b.type='button'; b.className='rowmore linkbtn'; b.textContent='More about this record';
-        b.setAttribute('aria-expanded','false');
-        b.setAttribute('aria-label','More about this record: '+r.querySelector('.source-title').textContent);
-        var holder=document.createElement('td'); holder.className='rowmore'; holder.appendChild(b); r.appendChild(holder);
-      }
-    });
-    where.textContent=found.length ? 'Records '+(from+1).toLocaleString('en-AU')+' to '+(from+visible.length).toLocaleString('en-AU')+'. Page '+(page+1)+' of '+pages : '';
+    every.forEach(function(r){r.hidden=true;});
+    visible.forEach(function(r){ r.hidden=false; tools(r); body.appendChild(r); });
+    where.textContent=found.length ? 'Page '+(page+1)+' of '+pages : '';
+    said.innerHTML=found.length ? 'Showing '+fmt(from+1)+'–'+fmt(from+visible.length)+' of <b>'+fmt(found.length)+'</b> '+noun(found.length)+'.' : 'Showing <b>0</b> '+noun(0)+'.';
     previous.disabled=page===0; next.disabled=page>=pages-1;
     pager.hidden=!found.length; tableBox.hidden=!found.length; empty.hidden=!!found.length;
+    downloads.forEach(function(b){b.disabled=!found.length;}); saved.textContent='';
     remember();
   }
-  function matching(){
-    var values={}; fields.forEach(function(s){values[s.name]=s.value;});
-    var words=(values.q||'').toLowerCase().split(/\\s+/).filter(Boolean);
-    return rows.filter(function(r){
-      if(values.time==='7 days'&&daysBetween(latest,r.dataset.date)>6) return false;
-      if(values.time==='30 days'&&daysBetween(latest,r.dataset.date)>29) return false;
-      if(values.time==='90 days'&&daysBetween(latest,r.dataset.date)>89) return false;
-      if(values.region!=='all'&&r.dataset.region!==values.region&&(r.dataset.countries||'').split('|').indexOf(values.region)<0) return false;
-      if(['lifecycle','sector','source'].some(function(k){return values[k]!=='all'&&r.dataset[k]!==values[k];})) return false;
-      if(values.component!=='all'&&(r.dataset.component||'').split('|').indexOf(values.component)<0) return false;
-      if(!words.length) return true;
-      var text=r._text||(r._text=r.textContent.toLowerCase());
-      return words.every(function(w){return text.indexOf(w)>=0;});
+  function text(r){
+    if(r._text) return r._text;
+    if(r.dataset.s){ var i=r.dataset.s.indexOf(' | '); return r._text=[r.dataset.s.slice(0,i),r.dataset.s]; }
+    var d=DOCS[r.dataset.doc]||{};
+    return r._text=[fold(r.querySelector('.source-title').textContent+' '+(r.dataset.project||'')),fold([].slice.call(r.children,0,5).map(function(c){return c.textContent;}).join(' ')+' '+(r.dataset.publisher||'')+' '+(d.doi||''))];
+  }
+  function has(list,v){ return (list||'').split('|').indexOf(v)>=0; }
+  function matching(v){
+    var values={}; fields.forEach(function(s){values[s.name]=inView(s,v)?s.value:(s.tagName==='SELECT'?'all':'');});
+    var words=fold((values.q||'').replace(/https?:\\/\\/(dx\\.)?doi\\.org\\//i,'')).split(' ').map(function(w){return w.replace(/^[./]+|[./]+$/g,'');}).filter(Boolean);
+    var out=(v==='all'?documents:archive).filter(function(r){
+      var d=r.dataset;
+      if(values.time!=='all'&&daysBetween(latest,d.date)>=parseInt(values.time,10)) return false;
+      if(values.region!=='all'&&d.region!==values.region&&!has(d.countries,values.region)) return false;
+      if(['lifecycle','sector','source','group','publisher'].some(function(k){return values[k]!=='all'&&d[k]!==values[k];})) return false;
+      if(['component','project','section'].some(function(k){return values[k]!=='all'&&!has(d[k],values[k]);})) return false;
+      if(values.year!=='all'&&(d.year||(d.published||'').slice(0,4))!==values.year) return false;
+      var t=words.length&&text(r);
+      return !words.length||words.every(function(w){return t[1].indexOf(w)>=0;});
     });
+    if(v==='all'&&words.length){
+      // Documents named by the words come before documents that only mention them.
+      var score=function(r){ var t=text(r)[0]; return words.every(function(w){return t.indexOf(w)>=0;})?0:1; };
+      out=out.map(function(r,i){return [score(r),i,r];}).sort(function(a,b){return a[0]-b[0]||a[1]-b[1];}).map(function(x){return x[2];});
+    }
+    return out;
   }
   function apply(keep){
-    found=matching(); if(!keep) page=0;
-    count.textContent=found.length.toLocaleString('en-AU');
-    var used=fields.filter(function(f){return !isDefault(f);}).map(function(f){
-      return f.closest('label').firstChild.textContent.trim()+': '+(f.tagName==='SELECT'?f.options[f.selectedIndex].text:f.value);
+    fields.forEach(function(f){ f.closest('label').hidden=!inView(f); });
+    views.forEach(function(b){ b.setAttribute('aria-pressed',b.getAttribute('data-library')===view?'true':'false'); });
+    found=matching(view); if(!keep) page=0;
+    var used=fields.filter(function(f){return inView(f)&&!isDefault(f);}).map(function(f){
+      return f.closest('label').firstChild.textContent.trim().replace(/^Search.*/,'Search')+': '+(f.tagName==='SELECT'?f.options[f.selectedIndex].text:f.value);
     });
     active.textContent=used.length ? 'Active filters. '+used.join('; ') : 'No filters are active.';
     show();
+    var rest=view==='all'?'archive':'all', n=used.length?matching(rest).length:0;
+    other.hidden=!n;
+    other.firstChild.textContent=rest==='archive' ? fmt(n)+(n===1?' archive record also matches':' archive records also match')+'. Show the developments archive' : fmt(n)+(n===1?' document also matches':' documents also match')+'. Show all evidence';
   }
+  function look(v){ view=v; apply(); }
   function clear(){ fields.forEach(function(f){ f.value=f.tagName==='SELECT'?'all':''; }); apply(); }
-  function turn(step){ page+=step; show(); var top=document.getElementById('evidence-results'); top.scrollIntoView({block:'start'}); }
-  filters.addEventListener('change',function(){apply();}); filters.addEventListener('input',function(){apply();});
+  // A country profile opens the library with that country selected.
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('[data-library-country]'); if(!a) return;
+    fields.forEach(function(f){ f.value=f.tagName==='SELECT'?'all':''; if(f.name==='region'){ f.value=a.getAttribute('data-library-country'); if(f.selectedIndex<0) f.value='all'; } });
+    look('all');
+  });
+  function turn(step){ page+=step; show(); document.getElementById('evidence-results').scrollIntoView({block:'start'}); }
+  views.forEach(function(b){ b.addEventListener('click',function(){look(b.getAttribute('data-library'));}); });
+  other.firstChild.addEventListener('click',function(){ look(view==='all'?'archive':'all'); views[view==='all'?0:1].focus(); });
+  // Typing is handled as it happens. Handling it again when the box loses focus would redraw the list under the reader's click.
+  filters.addEventListener('change',function(e){ if(e.target.tagName==='SELECT') apply(); }); filters.addEventListener('input',function(e){ if(e.target.tagName!=='SELECT') apply(); });
   size.addEventListener('change',function(){page=0;show();});
   previous.addEventListener('click',function(){turn(-1);}); next.addEventListener('click',function(){turn(1);});
   document.getElementById('evidence-clear').addEventListener('click',clear);
   document.getElementById('evidence-clear-empty').addEventListener('click',function(){clear();fields[0].focus();});
   document.getElementById('evidence-table').addEventListener('click',function(e){
+    var one=e.target.closest('[data-one]');
+    if(one){ var d=DOCS[one.closest('tr').dataset.doc]; if(one.getAttribute('data-one')==='ris') file(ris(d),d.id+'.ris','application/x-research-info-systems;charset=utf-8'); else file(bibtex(d),d.id+'.bib','application/x-bibtex;charset=utf-8'); return; }
+    var inside=e.target.closest('a[href^="#"]');
+    if(inside){ left=inside; back.hidden=false; remember(); return; }
     var b=e.target.closest('button.rowmore'); if(!b) return;
     var open=b.closest('tr').classList.toggle('open');
-    b.textContent=open?'Show less':'More about this record'; b.setAttribute('aria-expanded',open?'true':'false');
+    b.textContent=open?'Show less':'More about this source'; b.setAttribute('aria-expanded',open?'true':'false');
+  });
+  back.addEventListener('click',function(e){
+    e.preventDefault(); back.hidden=true;
+    var to=left&&!left.closest('tr').hidden?left:document.getElementById('evidence-results');
+    history.pushState(null,'','#evidence');
+    to.scrollIntoView({block:'center'}); if(to.focus) to.focus({preventScroll:true});
   });
   try {
-    var saved=JSON.parse(sessionStorage.getItem(KEY)||'null');
-    if(saved){ fields.forEach(function(f){ if(saved[f.name]!=null) f.value=saved[f.name]; if(f.tagName==='SELECT'&&f.selectedIndex<0) f.value='all'; });
-      size.value=saved.size||'25'; if(size.selectedIndex<0) size.value='25'; page=+saved.page||0; }
+    var kept=JSON.parse(sessionStorage.getItem(KEY)||'null');
+    if(kept){ fields.forEach(function(f){ if(kept[f.name]!=null) f.value=kept[f.name]; if(f.tagName==='SELECT'&&f.selectedIndex<0) f.value='all'; });
+      size.dataset.kept='1'; size.value=kept.size||'25'; if(size.selectedIndex<0) size.value='25'; page=+kept.page||0; view=kept.view==='archive'?'archive':'all'; }
   } catch(err) {}
+  if(!size.dataset.kept&&window.matchMedia('(max-width:48rem)').matches) size.value='10';
   document.getElementById('evidence-controls').hidden=false;
   apply(true);
 
   var LABELS=__LABELS__;
   function label(kind,v){ return (LABELS[kind]&&LABELS[kind][v])||v; }
+  // Each document once, in the order shown, for every page of results.
+  function cited(){ var seen={}; return found.map(function(r){return DOCS[r.dataset.doc];}).filter(function(d){ if(!d||seen[d.id]) return false; seen[d.id]=1; return true; }); }
+  function references(make,name,type){
+    var list=cited(); if(!list.length) return;
+    file(list.map(make).join('\\r\\n'),name,type);
+    var without=view==='archive'?found.filter(function(r){return !DOCS[r.dataset.doc];}).length:0;
+    saved.textContent=fmt(list.length)+(list.length===1?' document':' documents')+' saved'+(view==='archive'?' from '+fmt(found.length)+' records'+(without?'. '+fmt(without)+' records have no document to cite':''):'')+'.';
+  }
+  document.getElementById('evidence-bibtex').addEventListener('click',function(){ references(bibtex,'co2crc-ccs-evidence-__DATE__.bib','application/x-bibtex;charset=utf-8'); });
+  document.getElementById('evidence-ris').addEventListener('click',function(){ references(ris,'co2crc-ccs-evidence-__DATE__.ris','application/x-research-info-systems;charset=utf-8'); });
   document.getElementById('evidence-export').addEventListener('click',function(){
-    var lines=[line(['Recorded by CO2CRC','Period covered by the periodic report','Original publication date','Original title','Country or region','All countries covered','Related project or initiative','Register link','Development stage','Project progress','Part of the CCS chain',
-      'Publisher','Source type','Source link','Periodic report and page','Reported amount (original currency)','Currency','Funding status','Reported capacity (million tonnes per year)','Correction reference','Attribution'])];
-    // Every record that matches the filters, not only the page on screen.
-    found.forEach(function(r){
-      var d=r.dataset;
-      lines.push(line([d.recorded,d.period,d.published,r.querySelector('.source-title').textContent,label('region',d.region),(d.countries||'').split('|').join('; '),d.project,d.register,label('lifecycle',d.lifecycle),d.progress,
-        d.component.split('|').map(function(v){return label('component',v);}).join('; '),d.publisher,d.kind,d.url,d.report,d.amount,d.currency,d.status,d.capacity,d.correction,'CO2CRC source library, __EDITION__ edition']));
-    });
-    save(lines,'co2crc-ccs-developments-__DATE__.csv');
+    if(!found.length) return;
+    var lines;
+    if(view==='all'){
+      lines=[line(['Document reference','Evidence type','Publisher or authors','Title','Published in','Edition','Publication date','Period covered','DOI','Link','Language','Conditions of use','Checking status','Date accessed','Date recorded by CO2CRC','Related projects','Countries','Used in','Pages and tables used','Archive records','Correction reference','Attribution'])];
+      cited().forEach(function(d){
+        lines.push(line([d.id,d.ty,d.pb,d.ti||(d.ds?'Title not recorded. Described as: '+d.ds:'Title not recorded'),d.jo,d.ed,d.dt,d.pe,d.doi,d.url,d.lg,d.ri,d.st,d.ac,d.re,d.pr,d.co,d.se,d.pl,d.n,d.cr,'CO2CRC source library, __EDITION__ edition']));
+      });
+      save(lines,'co2crc-ccs-evidence-__DATE__.csv');
+    } else {
+      lines=[line(['Recorded by CO2CRC','Period covered by the periodic report','Original publication date','Original title','Country or region','All countries covered','Related project or initiative','Register link','Development stage','Project progress','Part of the CCS chain',
+        'Publisher','Source type','Source link','Periodic report and page','Reported amount (original currency)','Currency','Funding status','Reported capacity (million tonnes per year)','Correction reference','Document reference','Attribution'])];
+      // Every record that matches the filters, not only the page on screen.
+      found.forEach(function(r){
+        var d=r.dataset;
+        lines.push(line([d.recorded,d.period,d.published,r.querySelector('.source-title').textContent,label('region',d.region),(d.countries||'').split('|').join('; '),d.project,d.register,label('lifecycle',d.lifecycle),d.progress,
+          d.component.split('|').map(function(v){return label('component',v);}).join('; '),d.publisher,d.kind,d.url,d.report,d.amount,d.currency,d.status,d.capacity,d.correction,d.doc,'CO2CRC source library, __EDITION__ edition']));
+      });
+      save(lines,'co2crc-ccs-developments-__DATE__.csv');
+    }
+    saved.textContent=fmt(lines.length-1)+' '+noun(lines.length-1)+' saved.';
   });
 })();
 </script>"""

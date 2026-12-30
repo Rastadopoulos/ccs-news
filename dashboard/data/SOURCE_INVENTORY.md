@@ -17,6 +17,9 @@
 | EDGAR, Global Energy Monitor | not imported | none | none | Parsers and tests exist. Access needs a browser or a form. |
 | Clean Air Task Force | not imported | none | none | All rights reserved. Used only to find projects. |
 | Performance, storage, research and award reviews | reviewed 30 Dec 2026 | `curation/performance-*.csv`, `storage-*.csv`, `research-evidence.csv`, `technical-reports.csv`, `us-award-scope.csv`, `sector-mapping.csv` | dashboard only | Human review; see `curation/NOTES.md`. |
+| Evidence documents | reviewed 30 Dec 2026 | `curation/evidence-documents.csv` | `model/evidence-documents.csv`, `evidence-links.csv`, `evidence-report.json` | Human review of titles, dates and addresses. The three model files are written by the build. |
+| GCCSI report history | GSR 2024 stages as restated in GSR 2025, then GSR 2025 and 2026 | `curation/gccsi-history.csv` | dashboard only | Add a row for each new report. GSR 2019, 2021, 2022, 2023 and the full GSR 2024 could not be read. |
+| Developments of the week | edition of 30 Dec 2026 | `curation/weekly-developments.csv` | dashboard only | Human review each week. Used only in the edition it names. |
 | Authoritative monitor | registry v1 | `config/authoritative-sources.yml` | `data/monitoring/` in GitHub Actions | Weekly fingerprints; human review when structured extraction is unsafe. |
 
 Checksums, retrieval dates, methodology and limitations live in each baseline's `metadata.json`.

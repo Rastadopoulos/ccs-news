@@ -21,7 +21,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "dashboard" / "data" / "baselines" / "gccsi"
-SOURCE_URL = "https://www.globalccsinstitute.com/resources/global-status-report/"
+SOURCE_URL = "https://www.globalccsinstitute.com/wp-content/uploads/2026/10/Global-Status-of-CCS-2026-report-Global-CCS-Institute.pdf"
 VINTAGE = "2026-07"
 
 # Printed in the report (executive summary and pp.7-8), as of 31 July 2026.
@@ -37,6 +37,8 @@ PREVIOUS = {
     "construction_facilities": 47, "construction_capacity_mtpa": 44,
     "development_facilities": 610, "pipeline_facilities": 734,
     "pipeline_capacity_mtpa": 513,
+    # The full 2025 report is no longer offered at a direct address. Its executive summary states every value above.
+    "source_url": "https://www.globalccsinstitute.com/wp-content/uploads/2025/10/GSR-2025-Executive-Summary-21-October.pdf",
 }
 # "Major amendments received after the cut-off date" (p.57). The headline counts
 # above do not include these moves.
