@@ -155,7 +155,7 @@ def coverage_for(day: str) -> dict:
 # -------------------------------------------------------------------- model
 
 def compute(day: str) -> dict:
-    fx, fx_asof = legacy.load_fx()
+    fx, fx_asof = legacy.load_fx(day)
     fresh, radar, stats = legacy.load_records(fx, day)
     crosswalk = {r["event_id"]: r for r in read_csv(DATA / "entities" / "event-crosswalk.csv")}
     legacy.attach_places(fresh, crosswalk)
@@ -240,7 +240,12 @@ def compute(day: str) -> dict:
     } for (basis, stage), group in sorted(capacity_groups.items())]
 
     performance = performance_by(day)
-    au_caps = [r for r in capacities if projects[r["project_id"]]["primary_country"] == "Australia"]
+
+    def australian(project_id: str) -> bool:
+        """Performance is also kept for projects in other countries that are not in the selected register."""
+        return projects.get(project_id, {}).get("primary_country") == "Australia"
+
+    au_caps = [r for r in capacities if australian(r["project_id"])]
     australia = {
         "construction_or_fid_capacity_mtpa_by_basis": {
             basis: sum_known(r["nameplate_mtpa"] for r in au_caps
@@ -249,10 +254,10 @@ def compute(day: str) -> dict:
         },
         "facility_performance": [
             {**r, "name": projects[r["project_id"]]["canonical_name"]} for r in performance
-            if projects[r["project_id"]]["primary_country"] == "Australia"],
+            if australian(r["project_id"])],
         "latest": {pid: {m: row for m in ("annual_injection", "available_for_injection", "cumulative_injection")
                          if (row := latest_disclosure(performance, pid, m))}
-                   for pid in sorted({r["project_id"] for r in performance if projects[r["project_id"]]["primary_country"] == "Australia"})},
+                   for pid in sorted({r["project_id"] for r in performance if australian(r["project_id"])})},
         "policy_support": "Safeguard Mechanism crediting and federal/state storage title, environment and sea-dumping frameworks",
         "emissions_scale_comparison": "omitted — no defensible like-for-like industrial-emissions denominator in the local baselines",
     }

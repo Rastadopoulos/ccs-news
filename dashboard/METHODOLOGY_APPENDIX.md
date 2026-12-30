@@ -27,7 +27,7 @@ in a news record is evidence and is never added. Policy targets are held separat
   committed or spent 100%, cancelled or not applicable 0%. The weights are assumptions, not estimates of probability. They
   are in `STATUS_WEIGHT` in `scripts/build_dashboard.py`. Run `build_reliability_model.py --internal-scenario` to print the value. It adds
   grants, investments and project costs, so it is not a forecast. It is not written to any file and must not be published.
-- No total is made of awards, because published decisions are at different stages. Exchange rates are fixed in `data/fx_rates.json`.
+- No total is made of awards, because published decisions are at different stages. One day's official exchange rates, in `data/fx_rates.json`, apply to every amount.
 
 ## Geography
 
@@ -63,3 +63,12 @@ added. `build_dashboard.py` refuses to write a snapshot for such a date.
   as commissioning.
 - The status-weighted funding scenario and the lower bound for awards. Both added unlike amounts.
 - Collection diagnostics, match counts and feed-level failures. They remain in `data/coverage/`, `data/entities/` and `audit/`.
+
+## Additional datasets
+
+- The build reads only accepted copies dated on or before the edition, so an older edition is built without later data.
+- Operator and regulator figures come first. The London Register fills other years. Financial and calendar years are never joined.
+- Global Carbon Budget figures are converted from carbon to CO₂ with 3.664. The row for the year of publication is a projection and is not used.
+- Our World in Data and the Global Carbon Project share one lineage. They are not independent confirmation of each other.
+- EPA sequestered mass is a balance and can be negative. It is kept and shown as published.
+- Distances use great circles between published positions. A country centre or an approximate position is never used.

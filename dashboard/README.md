@@ -6,6 +6,9 @@
 
 - `scripts/dashboard_editorial.py`: labels, number and date formats, definitions, coverage wording, reporting period, citations and the list of internal terms that must not be published.
 - `scripts/reliability_dashboard.py`: every section except the map.
+- `scripts/dashboard_design.py`: colours, type, tables, charts, citations, navigation, printing and the page script.
+- `scripts/dashboard_evidence.py`: operating performance, emissions, storage readiness, US and EU awards, and research.
+- `scripts/_sources.py` and `scripts/refresh_sources.py`: reading, checking and refreshing the additional datasets. The build itself never uses the network.
 - `scripts/_funding.py`: how government support is classified and added up.
 - `scripts/build_reliability_model.py`: `compute(day)` works out every table for an edition date. The page uses it directly.
 - `scripts/build_dashboard.py`: loads the data, draws the map and writes the page. Its older numbered views are still in the file but are not published.
@@ -48,8 +51,7 @@ PYTHONDONTWRITEBYTECODE=1 .venv/bin/python scripts/ingest_iea_ccus.py \
 PYTHONDONTWRITEBYTECODE=1 .venv/bin/python scripts/ingest_gccsi_2026.py \
   "/path/to/Global-Status-of-CCS-2026.pdf" --retrieved 2026-12-29
 
-PYTHONDONTWRITEBYTECODE=1 .venv/bin/python scripts/ingest_london_register.py \
-  dashboard/data/sources/london-register-2025.xlsx --retrieved 2026-08-03
+PYTHONDONTWRITEBYTECODE=1 .venv/bin/python scripts/ingest_london_register.py --latest
 
 PYTHONDONTWRITEBYTECODE=1 .venv/bin/python scripts/build_entity_register.py
 PYTHONDONTWRITEBYTECODE=1 .venv/bin/python scripts/build_baseline_comparison.py
@@ -60,7 +62,19 @@ PYTHONDONTWRITEBYTECODE=1 .venv/bin/python scripts/build_dashboard.py
 
 Run `export BUILD_DATE=YYYY-MM-DD` first, so that the register, the model and the page use the same edition date.
 
-The dashboard build fails if required generated layers are missing or if an international dataset is older than IEA 2026, GCCSI 2026 or London Register 2025. Newer editions are accepted, and a test fails if one is on file but not imported. Use `--snapshot YYYY-MM-DD` on the final command for a board snapshot.
+The dashboard build fails if required generated layers are missing or if an international dataset is older than IEA 2026, GCCSI 2026 or London Register 2026. Newer editions are accepted, and a test fails if one is on file but not imported. Use `--snapshot YYYY-MM-DD` on the final command for a board snapshot.
+
+### Additional datasets
+
+Sixteen datasets from 13 publishers are described in the `datasets` list of `config/authoritative-sources.yml`. The accepted copies and `manifest.json` are in `data/sources/accepted/`.
+
+```sh
+.venv/bin/python scripts/refresh_sources.py --list
+.venv/bin/python scripts/refresh_sources.py --dry-run
+.venv/bin/python scripts/refresh_sources.py --source norway-injection
+```
+
+A release replaces the accepted copy only when its structure, units, keys and coverage pass. See [`../docs/reliability-operations.md`](../docs/reliability-operations.md).
 
 ## Companion baselines
 
@@ -72,13 +86,13 @@ IEA coverage includes projects above 100,000 tCO₂/year and DAC above 1,000 tCO
 
 ### GCCSI Global Status of CCS 2026
 
-The global headline is 113 operating facilities / 68 Mtpa, 59 in construction / 56 Mtpa, 660 in development and 832 in the total pipeline / 522 Mtpa, with data as of July 2026. The importer extracts the report's complete operating and in-construction lists, which feed the headline figures and the world map. Edition labels on the page are read from `baselines/gccsi/metadata.json`, never typed in. The report does not list projects in development or map national strategies, so those come from GSR 2024 and GSR 2025 and are labelled so.
+The global headline is 113 operating facilities / 68 Mtpa, 59 in construction / 56 Mtpa, 660 in development and 832 in the total pipeline / 522 Mtpa, with data as of July 2026. The importer extracts the report's complete operating and in-construction lists, which feed the headline figures and the world map. Edition labels on the page are read from `baselines/gccsi/metadata.json`, never typed in. The report does not list projects in development or map national strategies, so planned projects come from the IEA database, and strategy status from GSR 2025, which is labelled so.
 
-### London Register 2025
+### London Register 2026
 
-Source: DOI `10.5281/zenodo.18016847`, CC BY 4.0. The current downloadable workbook contains 46 projects and annual series through 2024. The independent sum is 384.597621 Mt cumulative all-storage and 33.218509 Mt in 2024. Dedicated, associated reinjection and EOR remain separate. Some annual figures are averages derived from cumulative disclosures, as documented in the source.
+Source: DOI `10.5281/zenodo.23400216`, CC BY 4.0, published 15 October 2026. The workbook contains 70 entries, one of which is a company total, and 421.712714 Mt for 1996–2025. The year 2025 is incomplete (36.2 Mt from 29 entries). The latest complete year is 2024: 43.583409 Mt from 49 entries, with the rest blank and not zero. Dedicated, associated and enhanced oil recovery volumes remain separate. `--latest` downloads the newest edition from Zenodo and `--check` only looks for one. The importer reads the edition from the Zenodo record and stops if the entries do not add up to the publisher's totals.
 
-Only 22 of the 46 projects have a figure for 2024; the rest are blank, not zero. The register also supplies national totals on the map. The older `storage-baseline.json` remains only for the map's selected historical sites and is labelled incomplete. It is not a headline source.
+The register supplies every storage figure and dot on the map. `storage-baseline.json` no longer feeds the page.
 
 ## Capacity, funding and geography rules
 

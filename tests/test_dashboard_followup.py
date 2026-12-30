@@ -222,7 +222,10 @@ def test_amounts_name_their_rate_and_unconverted_ones_say_so(page):
             assert float(r["exchange_rate_to_aud"]) > 0 and r["exchange_rate_date"], r["record_id"]
             assert float(r["amount_aud"]) == pytest.approx(float(r["original_amount"]) * float(r["exchange_rate_to_aud"]), abs=1)
         assert r["source"], r["record_id"]
-    assert any(r["currency"] == "SEK" and r["amount_aud"] == "" for r in evidence(page))
+        if r["original_amount"] != "":
+            assert (r["amount_aud"] != "") == (r["currency"] in FX), r["record_id"]
+    # A currency without a rate stays unconverted. It is never treated as zero or as Australian dollars.
+    assert _funding.to_aud(100, "XXX", FX) is None
 
 
 # -------------------------------------------------- 4. operator disclosures
@@ -355,8 +358,8 @@ def test_display_aliases_change_the_label_and_not_the_source(page):
     for r in rows("curation/display-aliases.csv"):
         assert ed.display_name(r["original"]) == r["display"] and r["basis"], r
         assert r["display"] == " ".join(r["display"].split())
-    assert "Crotia" not in page
-    assert "CO₂ EOR Project Croatia" in json.dumps(embedded(page, "ccs-map-data"), ensure_ascii=False)
+    names = json.dumps(embedded(page, "ccs-map-data"), ensure_ascii=False)
+    assert "Snøhvit" in names and "Snohvit" not in names and "Chevron Gorgon" not in names
 
 
 # --------------------------------------------- 7. text, map and public data
@@ -395,11 +398,105 @@ def test_rendered_text_uses_public_wording(page):
     assert ed.prohibited_terms(ed.reader_text(page)) == []
 
 
-def test_the_historical_layer_is_labelled_incomplete(page):
+def test_the_map_uses_current_sources_only(page):
+    """National strategy status is the one exception: no later report publishes it, so its year is shown."""
     shown = ed.reader_text(section(page, "map"))
-    assert "Historical project locations — incomplete coverage" in shown
-    assert "do not cover every CCS facility" in shown and "indicative" in shown
-    assert "Hatching means" not in page
+    assert "Historical project locations" not in shown and "Hatching means" not in page
+    assert "do not cover every storage site" in shown and "indicative" in shown
+    assert "National CCS policy status (2025)" in shown
+    countries = embedded(page, "ccs-map-data")["countries"]
+    planned = [r for r in rows("baselines/iea/projects.csv") if r["source_status"] == "Planned" and r["capacity_basis"] == "capture_capacity"]
+    assert countries["Australia"]["iea"]["planned"] == sum(r["country"] == "Australia" for r in planned) > 0
+    assert not {"pipeline", "carbon_price"} & {k for c in countries.values() for k in c["gccsi"]}
+
+
+def test_carbon_prices_are_dated_and_sourced(page):
+    listed = rows("curation/carbon-prices.csv")
+    countries = embedded(page, "ccs-map-data")["countries"]
+    for r in listed:
+        assert all(r[k] for k in ("measure", "value", "as_of", "source_name", "source_url", "reviewed")), r
+        assert r["as_of"] <= r["reviewed"]
+        shown = [c for c in r["applies_in"].split("|") if c in countries]
+        assert shown and all(r["value"] in [p["value"] for p in countries[c]["prices"]] for c in shown), r
+        assert all(p["source"] and p["type"] and p["jurisdiction"] for c in shown for p in countries[c]["prices"])
+    assert set(bd.load_carbon_prices("2020-01-01")) == set()
+
+
+# ------------------------------------------------ always the latest edition
+
+REGISTER = json.loads((DATA / "baselines/london-register/metadata.json").read_text(encoding="utf-8"))
+
+
+def test_the_imported_register_matches_the_publishers_totals():
+    import ingest_london_register as reg
+    workbook, details = reg.newest_local()
+    record = json.loads(details.read_text(encoding="utf-8"))
+    assert record["doi"] == REGISTER["doi"], "a newer register is on file but not imported"
+    projects, annual, summary = reg.parse_workbook(workbook, record)
+    assert summary == REGISTER["summary"]
+    assert [p["project_name"] for p in projects] == [r["project_name"] for r in rows("baselines/london-register/projects.csv")]
+    assert len(annual) == len(projects) * (summary["year_end"] - summary["year_start"] + 1)
+
+
+def test_an_import_that_does_not_add_up_is_refused(monkeypatch):
+    import ingest_london_register as reg
+    workbook, details = reg.newest_local()
+    published = reg.published_totals(workbook)
+    monkeypatch.setattr(reg, "published_totals", lambda path: {**published, "annual": published["annual"] + 1})
+    with pytest.raises(ValueError, match="published totals"):
+        reg.parse_workbook(workbook, json.loads(details.read_text(encoding="utf-8")))
+
+
+def test_an_incomplete_year_is_never_shown_as_a_full_year(page):
+    s = REGISTER["summary"]
+    shown, partial = ed.reader_text(section(page, "deployment")), s["incomplete_year"]
+    assert s["annual_year"] < partial["year"] == s["year_end"]
+    assert f'Recorded for {s["annual_year"]}' in shown and f'Recorded for {partial["year"]}' not in shown
+    assert f'Figures for {partial["year"]} are incomplete' in shown and "not a full-year total" in shown
+
+
+def zenodo(edition="2026", doi="10.5281/zenodo.1", views=1):
+    return json.dumps({"id": 1, "doi": doi, "stats": {"views": views}, "metadata": {"publication_date": f"{edition}-10-15", "license": {"id": "cc-by-4.0"}},
+                       "files": [{"key": f"Register {edition}.xlsx", "size": 1, "checksum": "md5:x", "links": {"self": "https://example.org"}}]}).encode()
+
+
+def test_the_monitor_reports_new_editions_and_not_page_views():
+    import monitor_authoritative_sources as mon
+    assert mon.canonical_bytes(zenodo(), "zenodo") == mon.canonical_bytes(zenodo(views=999), "zenodo")
+    assert mon.canonical_bytes(zenodo(), "zenodo") != mon.canonical_bytes(zenodo("2027", "10.5281/zenodo.2"), "zenodo")
+    source = next(s for s in json.loads(mon.REGISTRY.read_text())["sources"] if s["id"] == "london-register-zenodo")
+    assert source["mode"] == "zenodo" and source["dataset"] == "london"
+    assert source["url"].split("/")[-1] != REGISTER["doi"].split(".")[-1], "watch every version, not one edition"
+
+
+def test_one_unreachable_source_does_not_stop_the_monitor(monkeypatch):
+    import monitor_authoritative_sources as mon
+
+    def slow(*args, **kwargs):
+        raise OSError("timed out")
+    monkeypatch.setattr(mon.urllib.request, "urlopen", slow)
+    assert mon.look({"url": "https://example.org", "mode": "page"})["error"] == "timed out"
+
+
+def test_a_newer_edition_is_disclosed_until_it_is_imported(tmp_path, monkeypatch, simulate):
+    def monitor(edition, published):
+        path = tmp_path / "latest.json"
+        path.write_text(json.dumps({"results": [{"id": "london-register-zenodo", "title": "London Register", "dataset": "london",
+                                                 "newest": {"edition": edition, "published": published, "url": "https://doi.org/10.5281/zenodo.2"}}]}))
+        return path
+    summary = {"london": REGISTER}
+    monkeypatch.setattr(rd, "MONITOR", monitor(REGISTER["edition"], "2026-10-15"))
+    assert rd.newer_editions(summary, "2027-10-16") == []
+    monkeypatch.setattr(rd, "MONITOR", monitor("2099", "2027-10-12"))
+    assert rd.newer_editions(summary, "2027-10-01") == []
+    out = ed.reader_text(simulate("2027-10-16", editions=("2027-10-09",)))
+    assert "a 2099 edition was published on 12 October 2027. It has not yet been incorporated" in out
+
+
+def test_the_register_check_never_depends_on_the_local_hour():
+    """GitHub starts scheduled runs hours late. The earlier check skipped every such run."""
+    text = (ROOT / ".github/workflows/imperial-register-check.yml").read_text()
+    assert "ingest_london_register.py --check" in text and "date +%H" not in text
 
 
 # ------------------------------------------- 8. links, dates and citations
@@ -447,10 +544,14 @@ def check_short_lines(lines, titles):
         assert not re.search(r"\b(FID|FEED|MoU|Mtpa|BECCS|DACCS|JOGMEC)\b", re.sub(r"\([^)]*\)", "", line.rsplit(" (", 1)[0])), line
 
 
-def test_short_lists_use_reviewed_public_wording(page, built):
-    lines = short_lines(page)
-    assert len(lines) > 10
-    check_short_lines(lines, {" ".join(r["headline"].split()) for r in built["fresh"]})
+def test_short_lists_use_reviewed_public_wording(page, built, simulate):
+    """The current edition is checked whatever its length: a quiet week is valid and must not block it.
+    A fixed edition with many items proves that the check reads something."""
+    titles = {" ".join(r["headline"].split()) for r in built["fresh"]}
+    check_short_lines(short_lines(page), titles)
+    busy = short_lines(simulate("2026-12-30", editions=("2026-10-24",)))
+    assert len(busy) > 10
+    check_short_lines(busy, titles)
 
 
 def test_model_scores_are_explained_and_not_turned_into_accuracy(page):
@@ -550,20 +651,25 @@ def test_a_new_international_edition(simulate):
         g.update(edition="2027", dataset="Global Status of CCS 2027", data_asof="2027-07-31", retrieval_date="2027-10-12", edition_note="")
         g["global"] = {**g["global"], "operating_facilities": 130, "operating_capacity_mtpa": 80}
         london = summary["london"]
-        london.update(edition="2026", doi="10.5281/zenodo.99999999", retrieval_date="2027-01-05")
-        london["summary"].update(year_end=2025)
+        london.update(edition="2027", doi="10.5281/zenodo.99999999", retrieval_date="2027-10-05")
+        london["summary"].update(year_end=2026, annual_year=2026, incomplete_year=None)
     out = simulate("2027-10-16", change=newer, editions=("2027-10-09",))
     text = common(out, "2027-10-16")
     assert "130 Operating CCS facilities worldwide" in text and "July 2027" in text
     assert "Global Status of CCS 2027" in out and "10.5281/zenodo.99999999" in out
-    assert "130 operating CCS facilities in July 2027, compared with 113 in July 2026" in text
-    assert "1996–2025" in text and "1996–2024" not in ed.reader_text(section(out, "deployment"))
-    assert "zenodo.18016847" not in "".join(re.findall(r'data-cite="([^"]*)"', out))
+    assert "Between July 2026 and July 2027, the Global CCS Institute count of operating facilities rose by about 15%." in text
+    assert "113 → 130" in text and "68 → 80 Mt/year" in text and "77 → 113" not in text
+    assert text.index("113 → 130") < text.index("130 Operating CCS facilities worldwide")
+    # Totals for single projects keep the years their own rows cover, so they are not part of this check.
+    shown = section(out, "deployment")
+    shown = ed.reader_text(shown[:shown.index('id="performance"')] + shown[shown.index('id="storage-readiness"'):])
+    assert "1996–2026" in text and "1996–2025" not in shown and "are incomplete" not in shown and "so far" not in shown
+    assert "zenodo.23400216" not in "".join(re.findall(r'data-cite="([^"]*)"', out))
 
 
 def test_an_older_international_edition_is_refused(built):
     old = copy.deepcopy(built["summary"])
-    old["london"]["edition"] = "2024"
+    old["london"]["edition"] = "2025"
     with pytest.raises(ValueError, match="London"):
         rd.validate_current_baselines(old)
 
@@ -634,3 +740,72 @@ def test_an_old_edition_cannot_be_archived_with_new_datasets(monkeypatch, tmp_pa
 def test_the_weekly_job_uses_one_edition_date_for_every_step():
     steps = (ROOT / ".github" / "workflows" / "weekly-audit.yml").read_text(encoding="utf-8")
     assert steps.index('export BUILD_DATE="${SNAP}"') < steps.index("build_entity_register.py")
+
+
+# ---------------------------------------------------------- exchange rates
+
+def bank_tables(usd="0.6500", day="29-Dec-2026", ecb_day="2026-12-29"):
+    import update_fx_rates as f
+    history = json.loads(f.OUT.read_text(encoding="utf-8"))["history"][-1:]
+    old = history[0]["rates"]
+    units = {**{c: f"{1 / old[c]:.4f}" for c in f.RBA}, "USD": usd}
+    rba = "Units," + ",".join(units) + f"\n{day}," + ",".join(units.values()) + "\n30-Dec-2026" + "," * len(units) + "\n"
+    euro = {"AUD": 1.6, **{c: 1.6 / old[c] for c in f.ECB}}
+    return rba, f"<Cube time='{ecb_day}'>" + "".join(f"<Cube currency='{c}' rate='{v:.4f}'/>" for c, v in euro.items()), history
+
+
+def test_exchange_rates_come_from_the_latest_complete_day():
+    import update_fx_rates as f
+    rba, ecb, history = bank_tables()
+    old, new = history[0]["rates"], f.build(rba, ecb, history)
+    assert new["as_of"] == "2026-12-29" and set(new["rates"]) >= set(old)
+    assert new["rates"]["USD"] == pytest.approx(1 / 0.65, rel=1e-5)
+    assert new["rates"]["NOK"] == pytest.approx(old["NOK"], rel=1e-3)
+    assert new["rates"]["SAR"] == pytest.approx(new["rates"]["USD"] / 3.75, rel=1e-5)
+
+
+@pytest.mark.parametrize("change", [{"usd": "6.5"}, {"ecb_day": "2026-11-01"}])
+def test_implausible_exchange_rates_are_refused(change):
+    import update_fx_rates as f
+    with pytest.raises(ValueError):
+        f.build(*bank_tables(**change))
+
+
+def test_every_amount_uses_the_rates_on_file(page):
+    stored = json.loads((DATA / "fx_rates.json").read_text(encoding="utf-8"))
+    dates = [h["as_of"] for h in stored["history"]]
+    assert dates == sorted(set(dates))
+    for h in stored["history"]:
+        assert set(h["rates"]) == {"AUD"} | {c for s in stored["sources"].values() for c in s["currencies"]}
+    rates, asof = _funding.rates_for(EDITION)
+    assert f'official exchange rates of {ed.long_date(asof)}' in ed.reader_text(page)
+    for r in evidence(page):
+        if r["amount_aud"] != "":
+            assert float(r["exchange_rate_to_aud"]) == rates[r["currency"]] and r["exchange_rate_date"] == asof
+    used = {r["currency"] for name in ("funding-programmes", "funding-decisions") for r in rows(f"curation/{name}.csv") if r["currency"]}
+    assert used <= set(rates)
+
+
+def test_new_rates_never_change_an_earlier_edition(tmp_path, monkeypatch, simulate):
+    """The Friday refresh adds a set. Rebuilding last week's edition must still use last week's rates."""
+    import update_fx_rates as f
+    stored = json.loads(f.OUT.read_text(encoding="utf-8"))["history"][:1]
+    later = {"as_of": "2027-01-08", "ecb_date": "2027-01-07", "rates": {c: r * 1.1 if c != "AUD" else r for c, r in stored[0]["rates"].items()}}
+    assert f.add(stored, stored[0]) is stored
+    monkeypatch.setattr(f, "OUT", tmp_path / "fx_rates.json")
+    monkeypatch.setattr(_funding, "FX_FILE", f.OUT)
+    f.save(f.add(stored, later))
+    assert _funding.rates_for("2027-01-07") == (stored[0]["rates"], stored[0]["as_of"]) and _funding.rates_for("2027-01-09")[1] == "2027-01-08"
+    before = ed.reader_text(simulate("2027-01-02", editions=("2026-12-30",)))
+    after = ed.reader_text(simulate("2027-01-09", editions=("2027-01-02",)))
+    assert "official exchange rates of 29 December 2026" in before and "The previous edition used the rates" not in before
+    assert "official exchange rates of 8 January 2027" in after and "The previous edition used the rates of 29 December 2026" in after
+    total = re.search(r"These limits total (A\$[\d.]+ billion)", before).group(1)
+    assert f"would total {total}, compared with" in after
+
+
+def test_the_weekly_rate_refresh_is_tested_before_it_is_saved():
+    """Bad rates must stop here. Otherwise Saturday's own tests would block the whole edition."""
+    text = (ROOT / ".github/workflows/exchange-rates.yml").read_text()
+    assert text.index("update_fx_rates.py") < text.index("pytest tests/") < text.index("git commit")
+    assert "resend" not in text.lower() and "workflow run" not in text

@@ -1,0 +1,62 @@
+name: Exchange rates — weekly refresh
+
+# Adds the latest official exchange rates to dashboard/data/fx_rates.json, so that each Saturday
+# edition converts every amount at that week's rates. The dashboard build itself never goes online.
+#
+# Friday 08:17 UTC is Friday evening in Melbourne, after the Reserve Bank's 4 pm rates. The Saturday
+# build starts at 22:00 UTC, which leaves room for GitHub starting this run hours late.
+#
+# If the banks cannot be reached, a rate looks wrong or a test fails, nothing is saved and this run
+# turns red. The Saturday edition then uses the previous week's rates and shows their date.
+# It sends no email and starts no other workflow.
+
+on:
+  schedule:
+    - cron: '17 8 * * 5'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install PyYAML feedparser pytest
+
+      - name: Fetch and check the latest rates
+        run: |
+          for attempt in 1 2 3; do
+            python3 scripts/update_fx_rates.py && exit 0
+            echo "Attempt ${attempt} failed"
+            sleep 60
+          done
+          exit 1
+
+      - name: Test the dashboard with the new rates
+        run: python3 -m pytest tests/ -q
+
+      - name: Save the rates
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dashboard/data/fx_rates.json
+          if git diff --cached --quiet; then
+            echo "No newer rates."
+            exit 0
+          fi
+          git commit -m "data: exchange rates $(TZ=Australia/Melbourne date +%Y-%m-%d)"
+          git pull --rebase --autostash
+          git push origin HEAD:main

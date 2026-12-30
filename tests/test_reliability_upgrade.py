@@ -49,11 +49,12 @@ def test_capacity_is_basis_specific_and_article_duplicates_cannot_add():
 def test_capacity_table_uses_plain_language():
     html = (ROOT / "dashboard" / "index.html").read_text(encoding="utf-8")
     assert "Selected projects only: design capacity by development stage. This is not a worldwide total." in html
+    html_all, html = html, html[html.index("Selected projects only: design capacity"):]
     row = re.search(r"<tr><td>Under construction</td>(.*?)</tr>", html).group(1)
     assert "8.8 Mt/year" in row
     row = re.search(r"<tr><td>Operating</td>(.*?)</tr>", html).group(1)
     assert "6.5 Mt/year" in row
-    assert "Nameplate Mtpa" not in html
+    assert "Nameplate Mtpa" not in html_all
 
 
 def test_funding_categories_and_cancellations_are_separate():
@@ -170,8 +171,10 @@ def test_current_baseline_validation_rejects_stale_metadata():
 
 def test_storage_labels_distinguish_scope_measure_and_vintage():
     page = (ROOT / "dashboard" / "index.html").read_text()
-    for marker in ("384.6 million tonnes", "Cumulative storage, 1996–2024", "46 projects",
-                   "annual storage figures for 22 projects", "averages derived from cumulative disclosures",
+    s = json.loads((ROOT / "dashboard/data/baselines/london-register/metadata.json").read_text())["summary"]
+    for marker in (f'{s["cumulative_all_storage_mt"]:.1f} million tonnes', f'Cumulative storage, {s["year_start"]}–{s["year_end"]}',
+                   f'{s["project_count"]} entries', f'annual storage figures for {s["latest_annual_projects_with_value"]} entries',
+                   "averages derived from cumulative disclosures",
                    "Dedicated geological storage", "Associated storage", "Enhanced oil recovery"):
         assert marker in page
     revisions = page[page.index('id="revisions"'):]

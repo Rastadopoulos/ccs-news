@@ -12,10 +12,14 @@ import json
 import re
 import sys
 from collections import Counter, defaultdict
+from datetime import date
 from pathlib import Path
 from types import SimpleNamespace
 
+import dashboard_design as design
 import dashboard_editorial as ed
+import dashboard_evidence as ev
+from dashboard_design import CSS, PAGE_SCRIPT, cite, how, public_json, table  # noqa: F401
 from dashboard_editorial import (  # noqa: F401  (tests and callers use these names here)
     NO_BRIEFING_DAYS, as_number, count_word, coverage_note, esc, long_date, money, month_range,
     month_year, mt, percent, plural, read_csv, source_link, term, tonnes)
@@ -38,7 +42,9 @@ REQUIRED = (
     *(DATA / "curation" / f"{name}.csv" for name in (
         "edition-briefs", "technology-briefs", "policy-milestones", "australia-policy",
         "facility-performance", "revisions", "stage-changes", "funding-programmes", "funding-decisions", "funding-notes",
-        "australia-projects", "assessment-points", "source-updates", "periodic-reports", "reader-headlines", "media-review")),
+        "australia-projects", "assessment-points", "source-updates", "periodic-reports", "reader-headlines", "media-review",
+        "performance-projects", "performance-gaps", "us-award-scope", "storage-readiness", "storage-projects", "research-evidence",
+        "technical-reports", "sector-mapping")),
 )
 IEA_NAME = "International Energy Agency"
 GCCSI_NAME = "Global CCS Institute"
@@ -56,27 +62,10 @@ def validate_current_baselines(model: dict) -> None:
     if str(gccsi.get("edition", "")) < "2026" or str(gccsi.get("data_asof", "")) < "2026-07":
         problems.append("GCCSI global baseline is older than GSR 2026 / July 2026")
     london = model.get("london", {})
-    if str(london.get("edition", "")) < "2025" or (london.get("summary", {}).get("year_end") or 0) < 2024:
-        problems.append("London Register is older than the 2025 edition with data through 2024")
+    if str(london.get("edition", "")) < "2026" or (london.get("summary", {}).get("year_end") or 0) < 2025:
+        problems.append("London Register is older than the 2026 edition with data through 2025")
     if problems:
         raise ValueError("; ".join(problems))
-
-
-CSS = """<style>
-body{background:#f3f6f5;color:#17302d}.wrap{max-width:1240px}.rheader{padding:8px 0 22px;border-bottom:3px solid #0b6b5b}.rheader h1{max-width:850px;font-size:clamp(30px,5vw,52px);line-height:1.02;letter-spacing:-.035em}.rdeck{font-size:17px;max-width:850px;color:#4c6661}.sectionnav{position:sticky;top:0;z-index:60;margin:0 -20px 20px;padding:9px 20px;display:flex;gap:8px;overflow-x:auto;background:rgba(243,246,245,.96);border-bottom:1px solid #cfdad7;backdrop-filter:blur(8px)}.sectionnav a{white-space:nowrap;text-decoration:none;color:#305d55;font-size:12px;font-weight:700;padding:5px 8px;border-radius:6px}.sectionnav a:hover,.sectionnav a:focus{background:#dfece8}.rkpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:20px 0 8px}.rkpi{display:flex;flex-direction:column;min-height:148px;padding:16px;background:#fff;border:1px solid #d7e1de;border-radius:12px;text-decoration:none;color:inherit}.rkpi:hover{border-color:#0b6b5b}.rkv{font-size:22px;line-height:1.15;font-weight:760;color:#0b6b5b}.rkl{font-size:14px;font-weight:700;margin-top:4px}.rkb{font-size:11px;color:#60736f;margin-top:auto;padding-top:10px}.sectionlead{max-width:850px;color:#5b706b}.callout{background:#e7f2ef;border-left:4px solid #0b6b5b;border-radius:0 9px 9px 0;padding:13px 16px}.callout.bad{background:#fff1ee;border-color:#b23b35}.metricgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.metric{background:#fff;border:1px solid #d7e1de;border-radius:10px;padding:14px}.metric strong{font-size:23px;color:#0b6b5b;display:block}.metric small{display:block;color:#60736f;margin-top:7px}.basis-tag{display:inline-block;border-radius:5px;padding:2px 6px;font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;background:#e2eeeb;color:#275c52}.basis-tag.derived{background:#fff2d9;color:#7b5716}.baselinegrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.baseline{background:#fff;border:1px solid #d7e1de;border-radius:10px;padding:16px}.baseline h3{text-transform:none;letter-spacing:0;color:#17302d;font-size:16px}.compare-note{font-size:12px;color:#60736f;border-top:1px solid #e1e8e6;margin-top:12px;padding-top:10px}.rtbl{width:100%;border-collapse:collapse;font-size:13px}.rtbl th,.rtbl td{text-align:left;padding:8px 9px;border-bottom:1px solid #e1e8e6;vertical-align:top}.rtbl th{color:#4e6661;font-size:11px;text-transform:uppercase;letter-spacing:.04em}.rtbl .num{text-align:right;font-variant-numeric:tabular-nums}.lowconf{background:#fff8ea}.filters{display:flex;gap:9px;flex-wrap:wrap;align-items:end;padding:12px;background:#e7efed;border-radius:9px;margin:12px 0}.filters label{font-size:11px;font-weight:700;color:#4e6661}.filters select{display:block;margin-top:3px;padding:7px 8px;border:1px solid #bfcfcb;background:white;border-radius:6px;max-width:170px}.archive-status{margin-left:auto;font-size:12px;color:#4e6661}.archive-wrap{max-height:620px;overflow:auto;border:1px solid #d7e1de;background:#fff;border-radius:9px}.evidence-row[hidden]{display:none}.signal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.signal{background:#fff;border:1px solid #d7e1de;border-radius:9px;padding:13px}.signal a{font-weight:700;color:#155f52}.signal p{font-size:12px;color:#586d68}.method details,.method>details{background:#fff;border:1px solid #d7e1de;border-radius:9px;padding:11px 14px;margin:8px 0}.method summary{font-weight:750;cursor:pointer}.source-note{font-size:11px;color:#60736f}.correction{border-left:3px solid #c79024}.mapcard{border-color:#cbdad6}.pill.active{background:#0b6b5b}.derived-note{color:#7b5716;background:#fff8ea;padding:8px;border-radius:6px}.footer-note{margin-top:30px;font-size:12px;color:#60736f}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
-.rsub{font-size:20px;color:#2c4d47;margin:6px 0 4px}.rpub{font-size:14px;font-weight:700;color:#0b6b5b;margin:0 0 12px}.rlinks{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;margin:10px 0 0}.rlinks a,.wrap p a,.rtbl a,.cards a,.rkpi a{color:#155f52}.covernote{font-size:13px;color:#4c6661;max-width:850px;margin:12px 0 0;padding-left:11px;border-left:3px solid #9dbbb4}.covernote.gap{border-left-color:#c79024}
-.rkd{font-size:12.5px;color:#3f5752;margin:7px 0 0}.rkpi .rkb{line-height:1.45}.cite{align-self:flex-start;border:1px solid #bfcfcb;background:#fff;color:#305d55;border-radius:6px;font:inherit;font-size:11px;font-weight:700;padding:3px 8px;margin-top:9px;cursor:pointer}.cite:hover{border-color:#0b6b5b}.citebox{display:block;width:100%;margin-top:7px;padding:7px;border:1px solid #bfcfcb;border-radius:6px;font:12px/1.45 inherit;color:#17302d;background:#fbfdfc;resize:vertical}.citemsg{display:block;font-size:11px;color:#4c6661;margin-top:4px}
-.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.citebar{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}.citebar .cite{margin-top:0}.citebar .citebox,.citebar .citemsg{flex-basis:100%;margin-top:0}.rkpi .citebar{margin-top:9px}.assess{background:#fff;border:1px solid #d7e1de;border-left:4px solid #0b6b5b;border-radius:0 10px 10px 0;padding:14px 18px;margin:18px 0}.assess h2{margin:0 0 6px;font-size:18px}.assess ol{margin:0;padding-left:20px;font-size:14px}.assess li{margin:0 0 8px;line-height:1.5}.rtbl tr.sub th,.rtbl tr.sub td{background:#eef4f2;font-weight:700;text-transform:none;letter-spacing:0;font-size:12.5px;color:#17302d}.wide .rtbl{min-width:980px}.devcard{background:#fff;border:1px solid #d7e1de;border-radius:10px;padding:16px;display:flex;flex-direction:column}.devcard h3{text-transform:none;letter-spacing:0;color:#17302d;font-size:16px;line-height:1.3;margin:0 0 8px}.devcard p{margin:0 0 9px;font-size:13.5px}.devcard .lbl{display:block;font-size:11px;font-weight:750;color:#0b6b5b}.devcard .src{margin:auto 0 0;padding-top:8px;border-top:1px solid #e1e8e6;font-size:12px;color:#4c6661}.also{margin:8px 0 0;padding-left:19px;font-size:13.5px}.also li{margin:0 0 6px}
-.wrap h3.q{text-transform:none;letter-spacing:0;color:#17302d;font-size:17px;margin:26px 0 8px}.chain{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin:12px 0;padding:0;list-style:none}.chain li{position:relative;background:#fff;border:1px solid #d7e1de;border-top:3px solid #0b6b5b;border-radius:8px;padding:11px 12px;font-size:12.5px;color:#4c6661}.chain b{display:block;color:#17302d;font-size:14px;margin-bottom:3px}.chain li:not(:last-child):after{content:"→";position:absolute;right:-18px;top:38%;color:#0b6b5b;font-weight:700}
-.tablewrap{overflow-x:auto;background:#fff;border:1px solid #d7e1de;border-radius:10px;padding:4px 12px;margin:10px 0}.rtbl caption{text-align:left;font-weight:700;font-size:13px;padding:9px 0 5px;color:#17302d}.rtbl tfoot th,.rtbl tfoot td{border-top:2px solid #cfdad7;font-weight:700}.rtbl thead th,.pillgrouphd{text-transform:none;letter-spacing:0;font-size:12px}.term{text-decoration:underline dotted;text-underline-offset:3px;color:inherit!important}.export{border:1px solid #0b6b5b;background:#0b6b5b;color:#fff;border-radius:6px;font:inherit;font-size:12px;font-weight:700;padding:7px 11px;cursor:pointer}.filters input[type=search]{display:block;margin-top:3px;padding:7px 8px;border:1px solid #bfcfcb;border-radius:6px;font:inherit;font-weight:400;width:190px}.empty{padding:16px;color:#4c6661}.defs dt{font-weight:700;margin-top:9px}.defs dd{margin:1px 0 0;color:#4c6661}.defs dt:target,.defs dt:target+dd{background:#fff2d9}h2,.defs dt,details{scroll-margin-top:52px}
-@media(max-width:860px){.cards{grid-template-columns:1fr}.chain{grid-template-columns:1fr 1fr}.chain li:after{display:none}}
-@media(max-width:500px){.chain{grid-template-columns:1fr}.rsub{font-size:17px}}
-@media(max-width:1080px){.rkpis{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:950px){.metricgrid{grid-template-columns:repeat(2,1fr)}.signal-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:720px){.rkpis{grid-template-columns:1fr 1fr}.baselinegrid{grid-template-columns:1fr}.sectionnav{top:0}.rtbl{font-size:12px}.rtbl th,.rtbl td{padding:7px 6px}}
-@media(max-width:500px){.wrap{padding-left:14px;padding-right:14px}.rkpis,.cards,.metricgrid,.signal-grid{grid-template-columns:1fr}.rkpi{min-height:120px}.rheader h1{font-size:34px}.sectionnav{margin-left:-14px;margin-right:-14px;padding-left:14px}.archive-wrap{max-height:520px}}
-@media print{.sectionnav,.filters,.cite,.export,.mapselect{display:none}.archive-wrap{max-height:none;overflow:visible}.rkpi,.metric,.baseline{break-inside:avoid}}
-</style>"""
 
 
 # ------------------------------------------------------------- page building
@@ -95,28 +84,6 @@ def _scripts(legacy: str) -> str:
     return suffix[:-6] if suffix.endswith("</div>") else suffix
 
 
-def table(head: list[str], rows: list[list[str]], foot: list[str] | None = None,
-          caption: str = "", numeric: tuple[int, ...] = (), wide: bool = False) -> str:
-    """A labelled table. Cells are HTML; `numeric` columns are right-aligned.
-
-    A row with one cell is a heading for the rows below it.
-    """
-    def cell(tag: str, i: int, value: str, scope: str = "") -> str:
-        align = ' class="num"' if i in numeric else ""
-        return f"<{tag}{scope}{align}>{value}</{tag}>"
-    out = [f'<div class="tablewrap{" wide" if wide else ""}" tabindex="0" role="region" aria-label="{esc(re.sub("<[^>]+>", "", caption) or "Table")}"><table class="rtbl">']
-    if caption:
-        out.append(f"<caption>{caption}</caption>")
-    out.append("<thead><tr>" + "".join(cell("th", i, h, ' scope="col"') for i, h in enumerate(head)) + "</tr></thead><tbody>")
-    for row in rows:
-        out.append(f'<tr class="sub"><th scope="colgroup" colspan="{len(head)}">{row[0]}</th></tr>' if len(row) == 1 else
-                   "<tr>" + "".join(cell("td", i, v) for i, v in enumerate(row)) + "</tr>")
-    out.append("</tbody>")
-    if foot:
-        out.append("<tfoot><tr>" + "".join(cell("th" if i == 0 else "td", i, v) for i, v in enumerate(foot)) + "</tr></tfoot>")
-    return "".join(out) + "</table></div>"
-
-
 def names(rows: list[dict]) -> str:
     return ", ".join(f'<a href="{esc(r["url"])}" target="_blank" rel="noopener">{esc(r["name"])}</a>'
                      if r["url"] else esc(r["name"]) for r in rows)
@@ -130,6 +97,7 @@ def load_context(fresh: list[dict], build_date: str, built: dict | None = None) 
     if built is None:
         from build_reliability_model import compute
         built = compute(build_date)
+    from build_reliability_model import performance_by
     model = built["summary"]
     validate_current_baselines(model)
 
@@ -150,7 +118,7 @@ def load_context(fresh: list[dict], build_date: str, built: dict | None = None) 
         r["_report"] = reports.get(crosswalk.get(r.get("id"), {}).get("report_id"))
     changes = {r["event_id"]: r for r in curated("stage-changes")
                if r["proposal"] == "include" and r["review_status"] == "reviewed" and r["new_stage"]}
-    return SimpleNamespace(
+    c = SimpleNamespace(
         fresh=fresh, build_date=build_date, model=model, projects=projects, crosswalk=crosswalk,
         capacities=read_csv(DATA / "entities" / "capacities.csv"),
         commitments=[r for r in built["commitments"] if not r["duplicate_of"]],
@@ -163,7 +131,7 @@ def load_context(fresh: list[dict], build_date: str, built: dict | None = None) 
         technology=curated("technology-briefs"), milestones=sourced("policy-milestones"),
         au_policy=sourced("australia-policy"), au_projects=[r for r in curated("australia-projects") if _funding.dated_by(r, build_date, "evidence_date")],
         funding_notes=sourced("funding-notes"), points=ed.valid_briefs(curated("assessment-points"), build_date),
-        updates=[r for r in curated("source-updates") if r["published"] <= build_date],
+        updates=[r for r in curated("source-updates") if r["published"] <= build_date] + newer_editions(model, build_date),
         revisions=[r for r in curated("revisions") if r["edition_date"] <= build_date],
         reports=reports, reversals=ed.reversals(fresh, crosswalk, changes),
         titles={r["event_id"]: r for r in curated("reader-headlines")},
@@ -177,13 +145,8 @@ def load_context(fresh: list[dict], build_date: str, built: dict | None = None) 
         coverage=model["coverage"], gccsi=model["gccsi"], iea=model["iea"], london=model["london"],
         funding=model["funding"], counts=model["source_counts"],
     )
-
-
-def cite(c: SimpleNamespace, item: str, sources: list[tuple[str, str]], note: str = "") -> str:
-    """Two citations: this publication, and every source behind the figure."""
-    return ('<div class="citebar">'
-            f'<button type="button" class="cite" data-cite="{esc(ed.citation(c.build_date, item))}">Cite this dashboard</button>'
-            f'<button type="button" class="cite" data-cite="{esc(ed.evidence_citation(sources, note))}">Cite the underlying evidence</button></div>')
+    ev.attach(c, curated, sourced, performance_by(build_date))
+    return c
 
 
 def src_gccsi(c) -> tuple[str, str]:
@@ -239,29 +202,88 @@ def basis_london(c) -> str:
     return f'{LONDON_NAME}, {c.london["edition"]} edition, data {s["year_start"]}–{s["year_end"]}'
 
 
+def incomplete_note(c) -> str:
+    """Says so when the register's last year is still being reported."""
+    year = c.london["summary"]["incomplete_year"]
+    return f'Figures for {year["year"]} are incomplete. ' if year else ""
+
+
 # ----------------------------------------------------------- header, indicators
 
 def header(c) -> str:
-    found = ed.assess_coverage(c.coverage)
-    gap = " gap" if found["gaps"] else ""
     return (
-        f'<header class="rheader" id="top"><div class="eyebrow">{ed.PUBLISHER}</div><h1>{ed.PUBLICATION}</h1>'
-        f'<p class="rsub">{ed.SUBTITLE}</p>'
-        f'<p class="rpub">Published by {ed.PUBLISHER} | Updated <time datetime="{esc(c.build_date)}">{long_date(c.build_date)}</time></p>'
-        '<p class="rdeck">This weekly publication tracks the development of carbon capture and storage (CCS) worldwide. '
-        'It draws on international project databases, government announcements, company disclosures, scientific research '
-        'and industry reporting.</p>'
-        '<p class="rdeck">It distinguishes operating facilities from proposed developments, announced funding from actual '
-        'expenditure, and the capacity to capture CO₂ from the quantities reported as stored underground.</p>'
-        '<p class="rlinks"><a href="#freshness">About this edition</a><a href="#data-sources">Data sources</a>'
-        '<a href="#how-to-cite">How to cite this publication</a><a href="#methodology">Definitions and methodology</a></p>'
-        f'<p class="covernote{gap}"><b>Coverage.</b> {esc(ed.coverage_line(c.coverage))} <a href="#freshness">Details</a></p></header>'
-        '<nav class="sectionnav" aria-label="Sections">'
-        + "".join(f'<a href="#{anchor}">{i} {label}</a>' for i, (anchor, label) in enumerate((
-            ("freshness", "About"), ("changed", "Key developments"), ("deployment", "Deployment and storage"),
-            ("australia", "Australia"), ("funding", "Funding and investment"), ("map", "World map"),
-            ("policy", "Policy"), ("technology", "Technology"), ("social", "Media and community"),
-            ("evidence", "Source library"), ("methodology", "Methodology")), 1)) + "</nav>")
+        '<header class="rheader" id="top"><div class="masthead">' + design.logo(ed.PUBLISHER)
+        + f'<div class="edition"><p>Updated <time datetime="{esc(c.build_date)}">{long_date(c.build_date)}</time></p>'
+        '<button type="button" class="btn" id="print-brief" hidden>Print brief</button></div></div>'
+        f'<h1>{ed.PUBLICATION}</h1><p class="rsub">{ed.SUBTITLE}</p></header>' + design.navigation())
+
+
+# --------------------------------------------------------------- lead story
+
+def annual_change(c) -> list[dict] | None:
+    """Facilities and capacity in two successive reports, or None when either has no usable base."""
+    now, old = c.gccsi["global"], c.gccsi.get("previous_edition") or {}
+    out = []
+    for key, name, unit in (("operating_facilities", "Operating facilities", ""), ("operating_capacity_mtpa", "Annual capture capacity", " Mt/year")):
+        a, b = as_number(now.get(key)), as_number(old.get(key))
+        if a is None or not b:
+            return None
+        out.append({"name": name, "old": b, "new": a, "change": (a - b) / b, "values": f"{b:g} → {a:g}{unit}", "unit": unit})
+    return out
+
+
+def lead_headline(sites: dict, amount: dict) -> str:
+    if sites["change"] > amount["change"]:
+        return ("Operating facility numbers grew faster than capture capacity." if amount["change"] > 0 else
+                "Operating facility numbers grew while capture capacity did not." if sites["change"] > 0 else "Operating facility numbers fell by less than capture capacity.")
+    if sites["change"] < amount["change"]:
+        return "Capture capacity grew faster than operating facility numbers." if sites["change"] > 0 else "Capture capacity and operating facility numbers moved apart."
+    return "Operating facility numbers and capture capacity changed at the same rate."
+
+
+def change_sentence(c, sites: dict, amount: dict) -> str:
+    def moved(i: dict) -> str:
+        size = f'{abs(int(ed.growth(i["new"], i["old"])[:-1]))}%'
+        return "did not change" if i["change"] == 0 else f'{"rose" if i["change"] > 0 else "fell"} by about {size}'
+    was, asof = month_year(c.gccsi["previous_edition"]["data_asof"]), month_year(c.gccsi["data_asof"])
+    return (f'Between {was} and {asof}, the {GCCSI_NAME} count of operating facilities {moved(sites)}. Their reported annual capture capacity {moved(amount)}.')
+
+
+LEAD_NOTE = "The count includes facilities that transport or store CO₂, so it can grow without a matching increase in capture capacity."
+
+
+def lead_sources(c) -> list[tuple[str, str]]:
+    old = c.gccsi["previous_edition"]
+    return [src_gccsi(c), (f'{GCCSI_NAME}, Global Status of CCS {old["edition"]}, {month_year(old["data_asof"])} data', old.get("source_url") or "")]
+
+
+def weekly_lead(c) -> dict | None:
+    """An assessment point that an editor gave order 0 leads the page while its event is in the reporting period."""
+    return next((p for p in assessment_points(c) if p["order"] == 0 and p["recent"]), None)
+
+
+def lead_story(c) -> str:
+    """The first finding on the page. Its figures are always calculated from the two editions."""
+    point, pair = weekly_lead(c), annual_change(c)
+    limited = f' <a href="#freshness">{esc(ed.coverage_line(c.coverage))}</a>' if ed.assess_coverage(c.coverage)["gaps"] else ""
+    if point:
+        return (f'<section class="lead" aria-labelledby="lead"><div><p class="kicker">CO2CRC assessment · This reporting period</p><h2 id="lead">{esc(point["heading"])}.</h2>'
+                f'<p>{esc(point["text"])}{limited}</p><p class="more"><a href="#{point["section"]}">Read more in {esc(point["label"].lower())}</a></p></div></section>')
+    if not pair:
+        return ""
+    sites, amount = pair
+    was, asof = month_year(c.gccsi["previous_edition"]["data_asof"]), month_year(c.gccsi["data_asof"])
+    rows = [[esc(i["name"]), f'{i["old"]:g}{i["unit"]}', f'{i["new"]:g}{i["unit"]}', esc(design.signed(i["change"]))] for i in pair]
+    return (
+        '<section class="lead" aria-labelledby="lead"><div>'
+        f'<p class="kicker">CO2CRC assessment · Year in review, {was} to {asof}</p><h2 id="lead">{esc(lead_headline(sites, amount))}</h2>'
+        f'<p>{esc(change_sentence(c, sites, amount))} {LEAD_NOTE}</p>'
+        f'<p class="source-note">Source: {source_link(GCCSI_NAME, url=c.gccsi["source_url"])}, reports of {c.gccsi["previous_edition"]["edition"]} and {esc(c.gccsi["edition"])}</p>'
+        '<p class="more"><a href="#deployment">Read more about deployment in section 3</a></p>'
+        + cite(c, "Change in operating facilities and capture capacity", lead_sources(c), "CO2CRC calculated the percentages from the published values.", "Cite change in operating facilities and capture capacity")
+        + '</div><div><figure class="chart"><figcaption><b>Change in one year</b>'
+        f'<span>Percentage change from {was} to {asof}. Both bars start at zero.</span></figcaption>{design.change_bars(pair)}</figure>'
+        '<details><summary>Values in a table</summary>' + table(["Measure", was, asof, "Change"], rows, numeric=(1, 2, 3), caption="Operating facilities and capture capacity") + "</details></div></section>")
 
 
 def programme_statement(c) -> str:
@@ -280,46 +302,57 @@ def funding_sources(c, group: str = "") -> list[tuple[str, str]]:
 
 
 def fx_note(c) -> str:
-    return f'Converted to Australian dollars at fixed reference rates of {long_date(c.model["fx_asof"])}. See the programme table in section 5.'
+    return f'Converted to Australian dollars at official exchange rates of {long_date(c.model["fx_asof"])}. See the programme table in section 5.'
 
 
-def indicators(c) -> str:
+def key_figures(c) -> list[dict]:
+    """The five headline figures. The page and the printed brief both use this list."""
     g, s, f = c.gccsi["global"], c.london["summary"], c.funding
     asof = month_year(c.gccsi["data_asof"])
     gccsi_src = source_link(GCCSI_NAME, url=c.gccsi["source_url"]) + f', {esc(c.gccsi["dataset"])}, data to {asof}'
     eor = s["by_storage_class"]["eor"]
-
-    def card(value: str, label: str, text: str, source: str, citation: str) -> str:
-        return (f'<article class="rkpi"><span class="rkv">{esc(value)}</span><span class="rkl">{esc(label)}</span>'
-                f'<p class="rkd">{text}</p><span class="rkb">Source: {source}</span>{citation}</article>')
-
     stored = f'Recorded geological CO₂ storage, {s["year_start"]}–{s["year_end"]}'
+    limits = "CCS-specific government programmes with separate published limits"
+    return [
+        {"value": f'{g["operating_facilities"]:,}', "label": "Operating CCS facilities worldwide", "source": gccsi_src, "sources": [src_gccsi(c)],
+         "text": f"Commercial facilities in {asof}, including transport and storage sites.",
+         "how": f'The {GCCSI_NAME} classified {g["operating_facilities"]:,} commercial CCS facilities as operating. One development can include several facilities.', "cite": "Cite operating CCS facilities"},
+        {"value": tonnes(g["operating_capacity_mtpa"], True), "label": "Global operating CO₂ capture capacity", "source": gccsi_src, "sources": [src_gccsi(c)],
+         "text": f"Design capacity in {asof}. Actual annual capture may be lower.",
+         "how": "This is the combined rate that operating capture facilities were built to achieve. It is not a measured amount of CO₂.", "cite": "Cite operating capture capacity"},
+        {"value": tonnes(g["construction_capacity_mtpa"], True), "label": "Additional capture capacity under construction", "source": gccsi_src, "sources": [src_gccsi(c)],
+         "item": "CO₂ capture capacity under construction", "text": f'Design capacity in {asof}, at {g["construction_facilities"]:,} facilities.',
+         "how": "Some facilities under construction are transport or storage sites with no capture capacity.", "cite": "Cite capture capacity under construction"},
+        {"value": tonnes(s["cumulative_all_storage_mt"]), "label": stored, "sources": [src_london(c)],
+         "source": source_link("London Register", url=c.london["source_url"]) + f', {c.london["edition"]} edition, data to {s["year_end"]}',
+         "text": f'A total over many years, not an annual rate. {incomplete_note(c)}About {percent(eor["cumulative_mt"], s["cumulative_all_storage_mt"], 0)} is associated with enhanced oil recovery and may include recycled CO₂.',
+         "how": f'This is the total of {s["project_count"]} entries in the London Register. Entries come from operator and government reports.', "cite": "Cite recorded geological CO₂ storage"},
+        {"value": f'{f["dedicated_limit_programmes"]} of {f["ccs_specific_programmes"]}', "label": limits, "sources": funding_sources(c, "dedicated"), "note": "CO2CRC added the limits. " + fx_note(c),
+         "source": f'<a href="#funding">CO2CRC programme table</a>, {long_date(c.build_date)}',
+         "text": esc(f'These limits total {money(f["dedicated_limit_aud"])} over the programmes’ lifetimes. They are not payments. ' if f["dedicated_limit_aud"] else "")
+         + "The list is not a complete account of government support.",
+         "how": "The other programmes have no separate limit that can be added. Section 5 explains why each amount is or is not included.", "cite": "Cite government programmes with separate limits"},
+    ]
+
+
+def split_value(value: str) -> str:
+    """The number large and its unit beside it."""
+    number, _, unit = value.partition(" ")
+    if unit.startswith("of "):
+        return f"<b>{esc(value)}</b>"
+    return f"<b>{esc(number)}</b>" + (f" {esc(unit)}" if unit else "")
+
+
+def indicators(c) -> str:
     return (
-        '<section class="rkpis" aria-label="Headline indicators">'
-        + card(f'{g["operating_facilities"]:,}', "Operating CCS facilities worldwide",
-               f'The {GCCSI_NAME} classified {g["operating_facilities"]:,} commercial CCS facilities as operating in {asof}. '
-               'These include capture, transport and storage infrastructure.', gccsi_src,
-               cite(c, "Operating CCS facilities worldwide", [src_gccsi(c)]))
-        + card(tonnes(g["operating_capacity_mtpa"], True), "Global operating CO₂ capture capacity",
-               f'The combined design capacity of operating capture facilities worldwide, as reported in {asof}. '
-               'Actual annual capture may be lower.', gccsi_src,
-               cite(c, "Global operating CO₂ capture capacity", [src_gccsi(c)]))
-        + card(tonnes(g["construction_capacity_mtpa"], True), "Additional capture capacity under construction",
-               f'The {GCCSI_NAME} identified {g["construction_facilities"]:,} CCS facilities under construction in {asof}. '
-               'Some are transport or storage sites with no capture capacity.', gccsi_src,
-               cite(c, "CO₂ capture capacity under construction", [src_gccsi(c)]))
-        + card(tonnes(s["cumulative_all_storage_mt"]), stored,
-               f'Recorded by {s["project_count"]} projects in the London Register. About {percent(eor["cumulative_mt"], s["cumulative_all_storage_mt"], 0)} is associated with '
-               'enhanced oil recovery and may include recycled CO₂.',
-               source_link("London Register", url=c.london["source_url"]) + f', {c.london["edition"]} edition, data to {s["year_end"]}',
-               cite(c, stored, [src_london(c)]))
-        + card(f'{f["dedicated_limit_programmes"]} of {f["ccs_specific_programmes"]}', "CCS-specific government programmes with separate published limits",
-               esc(f'These limits total {money(f["dedicated_limit_aud"])} over the programmes’ lifetimes. ' if f["dedicated_limit_aud"] else "")
-               + 'The other programmes have no separate limit that can be added. The list is not a complete account of government support.',
-               f'<a href="#funding">CO2CRC programme table</a>, {long_date(c.build_date)}',
-               cite(c, "CCS-specific government programmes with separate published limits", funding_sources(c, "dedicated"), "CO2CRC added the limits. " + fx_note(c)))
-        + '</section><p class="source-note">One megatonne (Mt) is one million tonnes. Annual capacity describes how much CO₂ a '
-        'facility is designed to process in a year. Recorded storage is the total quantity reported over many years.</p>')
+        '<p class="source-note units">One megatonne (Mt) is one million tonnes. Mt/year is an annual rate. Mt alone is a total.</p>'
+        '<section class="rkpis" aria-label="Headline indicators">' + "".join(
+            f'<article class="rkpi"><span class="rkv">{split_value(k["value"])}</span><span class="rkl">{esc(k["label"])}</span><p class="rkd">{k["text"]}</p>'
+            f'<span class="rkb">Source: {k["source"]}</span><div>{how(esc(k["how"]))}{cite(c, k.get("item", k["label"]), k["sources"], k.get("note", ""), k["cite"])}</div></article>'
+            for k in key_figures(c)) + "</section>")
+
+
+ANNUAL_POINT = "Infrastructure expanded faster than capture capacity"
 
 
 def assessment_points(c) -> list[dict]:
@@ -329,18 +362,21 @@ def assessment_points(c) -> list[dict]:
                "recent": any(ed.in_period(r, c.period) for r in c.fresh if r.get("id") in ed._ids(p["event_ids"]))} for p in c.points]
     sites, amount = (ed.growth(g[k], old.get(k)) for k in ("operating_facilities", "operating_capacity_mtpa"))
     if sites and amount and int(sites[:-1]) - int(amount[:-1]) >= 10 and int(amount[:-1]) >= 0:
-        points.append({"order": 1, "heading": "Infrastructure expanded faster than capture capacity", "section": "deployment", "label": "Section 3", "recent": False,
+        points.append({"order": 1, "heading": ANNUAL_POINT, "section": "deployment", "label": "Section 3", "recent": False,
                        "text": f'From {month_year(old["data_asof"])} to {month_year(c.gccsi["data_asof"])} the {GCCSI_NAME} count of operating facilities grew by about {sites}. '
                                f'Annual capture capacity grew by about {amount}. New transport and storage facilities can raise the count without adding capture capacity.'})
     if s["latest_annual_projects_missing"]:
+        partial = s["incomplete_year"]
+        so_far = f'For {partial["year"]} it has {partial["projects_with_value"]} so far. ' if partial else ""
         points.append({"order": 4, "heading": "Reported storage remains incomplete", "section": "deployment", "label": "Section 3", "recent": False,
-                       "text": f'The London Register has {s["year_end"]} values for {s["latest_annual_projects_with_value"]} of its {s["project_count"]} projects. '
+                       "text": f'The London Register has {s["annual_year"]} values for {s["latest_annual_projects_with_value"]} of its {s["project_count"]} entries. {so_far}'
                                f'Differences in period, scope and measurement prevent a direct comparison with {c.gccsi["data_asof"][:4]} capture capacity.'})
     return sorted(points, key=lambda p: p["order"])
 
 
 def assessment(c) -> str:
-    points = assessment_points(c)
+    first = weekly_lead(c)
+    points = [p for p in assessment_points(c) if p["heading"] != (first or {"heading": ANNUAL_POINT if annual_change(c) else ""})["heading"]]
     if not points:
         return ""
     return ('<section class="assess" aria-labelledby="assessment"><h2 id="assessment">CO2CRC assessment</h2><ol>' + "".join(
@@ -362,6 +398,9 @@ def section_about(c) -> str:
     previous = "None before this edition" if c.period["first_edition"] else long_date(start)
     out = ['<h2 id="freshness">1 · About this edition and its coverage</h2>',
            f'<p>This edition includes developments recorded up to {long_date(c.latest_record) if c.latest_record else "an unconfirmed date"}. {esc(coverage_note(c.coverage))}</p>',
+           '<p class="sectionlead">This weekly publication follows carbon capture and storage (CCS) worldwide. It keeps operating facilities apart from proposals, announced funding apart from '
+           'spending, and the capacity to capture CO₂ apart from the quantities recorded as stored.</p>',
+           '<p><a href="#data-sources">Data sources</a> · <a href="#how-to-cite">How to cite this publication</a> · <a href="#definitions">Definitions</a> · <a href="#revisions">Corrections</a></p>',
            f'<p>The archive holds {records_phrase(c)}. A source record is one article, announcement or report entry. Several records can describe the same event, so the number of records is not '
            'the number of events or projects.</p>',
            table(["Date or period", "This edition", "Meaning"], [
@@ -370,8 +409,10 @@ def section_about(c) -> str:
                ["Comparison period", f'{"From" if c.period["first_edition"] else "After"} {long_date(start)}, up to {long_date(c.build_date)}', "Used for “key developments” and other lists of recent items."],
                ["Monitoring check", window, "The weekdays for which CO2CRC checked that its searches and news feeds ran."],
                ["Full archive", esc(c.news_period), "Used for the map, regional table and source library."]], caption="Dates and periods used in this edition")]
+    checked = max((d.entry["last_successful_check"] for d in c.data.values() if d.entry.get("last_successful_check")), default="")
+    if checked:
+        out.insert(2, f"<p>CO2CRC last read its official datasets successfully on {long_date(checked)}.</p>")
     s = c.london["summary"]
-    newer = {u["source_id"]: u for u in c.updates}
     out.append(table(
         ["Dataset", "Used for", "Period covered", "Edition or update"],
         [[source_link(f'{GCCSI_NAME}, {c.gccsi["dataset"]}', url=c.gccsi["source_url"]), "Facilities and capture capacity",
@@ -379,15 +420,46 @@ def section_about(c) -> str:
          [source_link(f'{IEA_NAME}, CCUS Projects Database', url=c.iea["product_url"]), "Facilities and capture capacity",
           iea_through(c), f'Updated {long_date(c.iea["update_date"])}'],
          [source_link(LONDON_NAME, url=c.london["source_url"]), "Recorded geological CO₂ storage",
-          f'{s["year_start"]}–{s["year_end"]}', f'{esc(c.london["edition"])} edition'
-          + (f'<br><span class="source-note">{source_link(newer["london-register"]["public_note"], url=newer["london-register"]["url"])}</span>'
-             if "london-register" in newer and newer["london-register"]["newer_edition"] > c.london["edition"] else "")],
+          f'{s["year_start"]}–{s["year_end"]}', f'{esc(c.london["edition"])} edition' + (f'<br><span class="source-note">{incomplete_note(c).strip()}</span>' if s["incomplete_year"] else "")],
          ["CO2CRC monitoring and reviewed records", "Developments, funding, policy and technology",
           esc(c.news_period), long_date(c.build_date)]],
         caption="The reporting date of each dataset differs from the date of this edition"))
+    out.append(ev.freshness(c))
+    # Normally empty. A newer edition found by the source monitor is disclosed until it is imported.
+    for u in c.updates:
+        out.append(f'<p class="covernote gap">{source_link(u["public_note"], url=u["url"])}</p>')
     if c.build_date < datasets_added(c.model):
         out.append('<p class="callout bad">This page was rebuilt for an earlier date. It uses international datasets that CO2CRC added after that date, so it does not reproduce what was known then.</p>')
     return "".join(out)
+
+
+MONITOR = DATA / "monitoring" / "latest.json"
+
+
+def newer_editions(model: dict, build_date: str) -> list[dict]:
+    """Editions the weekly source monitor found that are newer than the ones in use. Read from its saved report, never online."""
+    if not MONITOR.exists():
+        return []
+    out = []
+    for row in json.loads(MONITOR.read_text(encoding="utf-8"))["results"]:
+        found = row.get("newest") or {}
+        used = model.get(row.get("dataset", ""), {})
+        if not found or found["published"] > build_date or not used or found["edition"] <= str(used["edition"]):
+            continue
+        out.append({"source_id": row["id"], "name": row["title"], "newer_edition": found["edition"], "status": "not yet incorporated", "url": found["url"],
+                    "public_note": f'{row["title"]}: a {found["edition"]} edition was published on {long_date(found["published"])}. It has not yet been incorporated in this publication.'})
+    return out
+
+
+def rate_effect(c) -> str:
+    """What the weekly change of exchange rates did to the funding total. Empty when both editions use the same rates."""
+    before = c.period["start"]
+    rates, asof = _funding.rates_for(before)
+    if c.period["first_edition"] or not asof <= before or asof == c.model["fx_asof"] or not c.funding["dedicated_limit_aud"]:
+        return ""
+    then = _funding.reconcile(c.programmes, rates)["summary"]["dedicated_limit_aud"]
+    return (f'The previous edition used the rates of {long_date(asof)}. At those rates, the separate limits for CCS listed here would total {money(then)}, '
+            f'compared with {money(c.funding["dedicated_limit_aud"])} at current rates. ')
 
 
 def datasets_added(model: dict) -> str:
@@ -428,11 +500,22 @@ def also_from(item: dict) -> str:
     return "; " + source_link(item["also_source_name"], "", item["also_source_date"], item["also_source_url"])
 
 
-def development_card(item: dict) -> str:
+def where_when(c, item: dict) -> str:
+    """Jurisdiction and date of the event, when a record states them."""
+    ids = item.get("event_ids") or []
+    ids = ed._ids(ids) if isinstance(ids, str) else list(ids)
+    records = [r for r in c.fresh if r.get("id") in ids]
+    places = list(dict.fromkeys(ed.REGION.get(p, p) for i in ids if (p := c.places.get(i))))
+    dates = [r["pub_date"] for r in records if r.get("pub_date")]
+    text = ". ".join(x for x in (", ".join(places), f"Published {ed.source_date(min(dates))}" if dates else "") if x)
+    return f'<p class="where">{esc(text)}</p>' if text else ""
+
+
+def development_card(c, item: dict) -> str:
     why = (f'<p><span class="lbl">Why it matters (CO2CRC analysis)</span>{esc(item["why_it_matters"])}</p>'
            if item["why_it_matters"] else "")
     undated = "" if item["source_date"] or not item.get("when") else f', {esc(item["when"])}'
-    return (f'<article class="devcard"><h3>{esc(item["headline"])}</h3><p>{esc(item["summary"])}</p>{why}<p class="src">Source: '
+    return (f'<article class="devcard"><h3>{esc(item["headline"])}</h3>{where_when(c, item)}<p>{esc(item["summary"])}</p>{why}<p class="src">Source: '
             f'{source_link(item["source_name"], item["source_type"], item["source_date"], item["source_url"])}{undated}{also_from(item)}</p></article>')
 
 
@@ -448,13 +531,27 @@ def also_recorded(items: list[dict], limit: int = 8) -> str:
         f'<p class="source-note">{more:,} more {plural(more, "record is", "records are")} in the <a href="#evidence">source library</a>.</p>' if more > 0 else "")
 
 
-def section_changes(c) -> str:
-    auto = deployment_card(c)
-    cards, others = ed.select_developments(c.fresh, c.period, c.briefs, c.stage_rows, limit=5 if auto else 6, reviewed=c.titles, places=c.places, follows=c.reversals)
+def selected_developments(c) -> tuple[list[dict], list[dict]]:
+    """Reviewed developments in order of importance, and the rest of the period."""
+    cards, others = ed.select_developments(c.fresh, c.period, c.briefs, c.stage_rows, limit=6, reviewed=c.titles, places=c.places, follows=c.reversals)
     for item in cards + others:
         if item["origin"] == "record" and not item["source_url"]:
             item["source_url"] = c.crosswalk.get(item["event_ids"][0], {}).get("item_url", "")
-    cards = ([auto] if auto else []) + cards
+    return cards, others
+
+
+def section_changes(c) -> str:
+    auto = deployment_card(c)
+    cards, others = selected_developments(c)
+    # The annual change already leads the page, so it is not repeated here.
+    if auto and weekly_lead(c):
+        cards = [auto] + cards
+    if (date.fromisoformat(c.build_date) - date.fromisoformat(c.model["fx_asof"])).days > 10:
+        print("  ! exchange rates are more than 10 days old: check the weekly exchange rate workflow", file=sys.stderr)
+    if MONITOR.exists():
+        for row in json.loads(MONITOR.read_text(encoding="utf-8"))["results"]:
+            if row.get("copy_in_use_outdated"):
+                print(f'  ! newer data: {row["title"]} differs from the copy in use', file=sys.stderr)
     for note in ed.review_warnings(c.build_date, c.briefs, c.technology, c.milestones, c.period,
                                    sum(i["origin"] == "record" for i in cards), c.au_projects, c.updates,
                                    sum(c.crosswalk.get(r.get("id"), {}).get("geography_scope") == "unreviewed" for r in c.fresh)):
@@ -462,7 +559,10 @@ def section_changes(c) -> str:
     out = ['<h2 id="changed">2 · Key developments since the last edition</h2>',
            f'<p class="sectionlead">{esc(ed.period_sentence(c.period))}</p>']
     if cards:
-        out.append('<div class="cards">' + "".join(development_card(i) for i in cards) + "</div>")
+        out.append('<div class="cards">' + "".join(development_card(c, i) for i in cards[:3]) + "</div>")
+        if cards[3:]:
+            out.append(f"<details><summary>{len(cards) - 3} more reviewed {plural(len(cards) - 3, 'development')}</summary>"
+                       '<div class="cards">' + "".join(development_card(c, i) for i in cards[3:]) + "</div></details>")
     else:
         out.append("<p>No developments meeting the selection criteria were identified in the sources monitored during this period.</p>")
     if others:
@@ -488,7 +588,7 @@ def section_deployment(c) -> str:
         '<h2 id="deployment">3 · Global CCS deployment and storage performance</h2>',
         f'<p class="sectionlead">The {GCCSI_NAME} counted {g["operating_facilities"]:,} operating facilities in {asof}, with capacity to capture '
         f'{tonnes(g["operating_capacity_mtpa"], True)}. The London Register records {tonnes(s["cumulative_all_storage_mt"])} of CO₂ stored '
-        f'from {s["year_start"]} to {s["year_end"]}. These figures cover different years and cannot be divided to calculate how fully facilities are used.</p>',
+        f'from {s["year_start"]} to {s["year_end"]}. {incomplete_note(c)}These figures cover different years and cannot be divided to calculate how fully facilities are used.</p>',
         '<h3 class="q">How many CCS facilities are operating worldwide?</h3>',
         table(["Measure", f"{IEA_NAME} (IEA)", GCCSI_NAME],
               [["Publication", f'{source_link(c.iea["dataset"] + " " + c.iea["edition"], url=c.iea["product_url"])}, updated {long_date(c.iea["update_date"])}',
@@ -515,7 +615,7 @@ def section_deployment(c) -> str:
         '<li><b>Storage and monitoring</b>The behaviour of the injected CO₂ is monitored and assessed.</li></ol>'
         '<p>The same tonne of CO₂ may pass through capture, transport and injection infrastructure. Adding the capacities of these '
         'stages would count it several times.</p>',
-        selected_register(c), storage(c),
+        ev.emissions_scale(c), storage(c), ev.performance(c), ev.readiness(c), selected_register(c),
         '<h3 class="q">Why do international CCS databases report different figures?</h3>',
         f'<p>The {IEA_NAME} and the {GCCSI_NAME} maintain separate databases. They apply different inclusion criteria, classify project '
         'components differently and update their information at different times. A single development may include a capture facility, a '
@@ -557,7 +657,7 @@ def selected_register(c) -> str:
     operating = sum(r["value"] for r in capture["operating"])
     shown = len({e["name"] for group in (capture, inject) for entries in group.values() for e in entries})
     text = (
-        '<h3 class="q">Development stages of selected CCS projects monitored by CO2CRC</h3>'
+        f'<h3 class="q" id="watchlist">CO2CRC watchlist: {len(c.projects)} selected projects and initiatives</h3>'
         '<p>CO2CRC maintains a separate register of selected projects, infrastructure developments and policy initiatives for detailed '
         f'monitoring. It has {n} entries, of which {shown} have a published capture or injection capacity and appear in the table. CO2CRC chose the entries at its '
         'discretion and has not published formal selection criteria. The register covers only part of the global industry and is not a statistically representative sample.</p>'
@@ -576,7 +676,7 @@ def selected_register(c) -> str:
 
 def storage(c) -> str:
     s = c.london["summary"]
-    total, end = s["cumulative_all_storage_mt"], s["year_end"]
+    total, end, year, partial, basis = s["cumulative_all_storage_mt"], s["year_end"], s["annual_year"], s["incomplete_year"], s["oil_recovery_basis_mt"]
     order = [k for k in ed.STORAGE_CLASS if k in s["by_storage_class"]]
     cls = s["by_storage_class"]
     rows = [[f'<b>{ed.STORAGE_CLASS[k][0]}</b><br><span class="source-note">{ed.STORAGE_CLASS[k][1]}</span>', str(cls[k]["projects"]),
@@ -586,24 +686,29 @@ def storage(c) -> str:
     return (
         '<h3 class="q">How much geological CO₂ storage has been recorded?</h3>'
         f'<p>The {esc(c.london["edition"])} edition of the {source_link(LONDON_NAME, url=c.london["source_url"])} records a cumulative '
-        f'{tonnes(total)} of CO₂ from {s["project_count"]} projects between {s["year_start"]} and {end}. Approximately '
+        f'{tonnes(total)} of CO₂ in {s["project_count"]} entries between {s["year_start"]} and {end}. '
+        + (f'{count_word(s["company_aggregates"]).capitalize()} of the entries is a company total covering several sites. ' if s["company_aggregates"] == 1 else "")
+        + incomplete_note(c) + 'Approximately '
         f'{percent(cls["eor"]["cumulative_mt"], total, 0)} of this volume is associated with {term("eor", "enhanced oil recovery")}, where CO₂ is injected into '
         f'oil reservoirs to increase production. Dedicated geological storage accounts for approximately {percent(cls["dedicated"]["cumulative_mt"], total, 0)}.</p>'
-        + table(["Storage category", "Projects", f'Cumulative storage, {s["year_start"]}–{end}', "Share", f"Recorded for {end}, and number of projects"],
+        + table(["Storage category", "Entries", f'Cumulative storage, {s["year_start"]}–{end}', "Share", f"Recorded for {year}, and number of entries"],
                 rows, ["Total", str(s["project_count"]), mt(total), "100%", f'{mt(s["latest_annual_all_storage_mt"])} from {have}'],
                 caption="Recorded geological CO₂ storage, by category", numeric=(1, 2, 3, 4))
         + cite(c, "Recorded geological CO₂ storage, by category", [src_london(c)],
                "CO2CRC derived the dedicated and associated categories from the storage type of each project.")
-        + '<details><summary>Figures to two decimal places</summary>' + table(["Storage category", f'Cumulative storage, {s["year_start"]}–{end}', f"Recorded for {end}"],
+        + '<details><summary>Figures to two decimal places</summary>' + table(["Storage category", f'Cumulative storage, {s["year_start"]}–{end}', f"Recorded for {year}"],
             [[ed.STORAGE_CLASS[k][0], mt(cls[k]["cumulative_mt"], 2), mt(cls[k]["latest_annual_mt"], 2)] for k in order],
             ["Total", mt(total, 2), mt(s["latest_annual_all_storage_mt"], 2)], numeric=(1, 2)) + '<p>Each figure is rounded once from the source value. Rounded parts may therefore not add exactly to the rounded total.</p></details>'
-        + f'<p>For {end}, the register contains annual storage figures for {have} projects, totalling {tonnes(s["latest_annual_all_storage_mt"])}. '
+        + f'<p>{f"The latest complete year is {year}. " if partial else ""}For {year}, the register contains annual storage figures for {have} entries, totalling {tonnes(s["latest_annual_all_storage_mt"])}. '
         f'The other {s["latest_annual_projects_missing"]} have no figure for that year. They may have closed, may have started later or may not have published a figure. '
-        + (f'{count_word(zero).capitalize()} {plural(zero, "project")} recorded zero. ' if zero else "")
+        + (f'{count_word(zero).capitalize()} {plural(zero, "entry", "entries")} recorded zero. ' if zero else "")
+        + (f'For {partial["year"]}, {partial["projects_with_value"]} entries have reported {tonnes(partial["mt"])} so far. This is not a full-year total and cannot be compared with {year}. ' if partial else "")
         + 'Some historical values are averages derived from cumulative disclosures and are not direct annual measurements.</p>'
         '<p class="source-note">The register identifies enhanced oil recovery projects. CO2CRC derived the other two categories from each project\'s storage type, '
         'so individual classifications carry some uncertainty.</p>'
-        '<p class="source-note">Accounting for enhanced oil recovery varies by project. Some reported volumes include CO₂ that returns with the oil and is injected again. The register does not separate new from recycled CO₂ for every project. '
+        '<p class="source-note">Accounting for enhanced oil recovery varies by project. Some reported volumes include CO₂ that returns with the oil and is injected again. '
+        f'Of the {tonnes(cls["eor"]["cumulative_mt"])} in this category, {tonnes(basis["net"])} is reported as net storage. A further {tonnes(basis["gross"])} is injected CO₂ with no deduction for recycling, '
+        f'{tonnes(basis["received"])} is CO₂ received for injection, and the source of the other {tonnes(basis["not_stated"])} does not state how it was measured. '
         'These volumes are not independently verified reductions in emissions. Tonnes captured, injected, retained underground and avoided as net emissions are different measures.</p>')
 
 
@@ -729,7 +834,7 @@ def section_australia(c) -> str:
     if gorgon and as_number(gorgon["capacity_mtpa"]) and as_number(gorgon["capacity_mtpa"]) != as_number(gorgon["announced_capacity_mtpa"]):
         out.append(f'<p class="source-note">Sources differ on Gorgon. The IEA database lists an announced capture capacity of {gorgon["announced_capacity_mtpa"]} Mt/year and its own '
                    f'estimate of {gorgon["capacity_mtpa"]} Mt/year. The percentage of global capacity above uses {GCCSI_NAME} figures throughout.</p>')
-    out.append(performance_history(c))
+    out += [performance_history(c), ev.safeguard(c)]
     briefs = [b for b in ed.valid_briefs(c.briefs, c.build_date) if b["placement"] in ("australia", "both")
               and ed.recorded_in_period(b, c.fresh, c.period)]
     briefs.sort(key=lambda b: int(b["priority"]) if b["placement"] == "australia" else 2)
@@ -812,7 +917,7 @@ def section_funding(c) -> str:
              ("Documented payments were found only for " + esc(ed.join_list(sorted({d["country"] for d in paid}))) + ", and are listed below. " if paid else "") + "For other programmes, expenditure is recorded as unknown."]],
             caption="Government support for CCS", numeric=(1,)),
         cite(c, "Government support for CCS", unique_sources(c.programmes) + unique_sources(c.decisions), fx_note(c)),
-        programme_tables(c), funding_bridge(c),
+        programme_tables(c), funding_bridge(c), ev.us_awards(c), ev.eu_projects(c),
         '<h3 class="q">What has been reported in individual announcements?</h3>',
         f'<p>The amounts below come from individual announcements recorded in {esc(c.news_period)} and from periodic industry reports. They describe different things, may overlap and should not be added together.</p>']
     rows = []
@@ -830,7 +935,9 @@ def section_funding(c) -> str:
           money(r["reported_value_aud"]), esc(r["commitment_status"].capitalize()),
           share if r["ccs_specific_share_known"].startswith("no ") else "Not stated in the record"] for r in largest], numeric=(1,))
         + "<p>The approximately US$7 billion Tangguh development in Indonesia includes gas production and carbon capture infrastructure. The available information does not identify the cost of CCS alone.</p></details>")
-    out.append(f'<p class="source-note">Amounts are converted to Australian dollars at fixed reference rates of {long_date(c.model["fx_asof"])}, so later currency movements do not change the comparison. '
+    out.append(f'<p class="source-note">Amounts are converted to Australian dollars at official exchange rates of {long_date(c.model["fx_asof"])}, whatever the date of the announcement. '
+               'The rates come mainly from the <a href="https://www.rba.gov.au/statistics/frequency/exchange-rates.html" target="_blank" rel="noopener">Reserve Bank of Australia</a> and are updated each week. '
+               f'{esc(rate_effect(c))}'
                'CO2CRC does not track every government programme.</p>')
     return "".join(out)
 
@@ -871,13 +978,7 @@ def programme_tables(c) -> str:
         + '</details><details id="funding-decisions"><summary>Selections, awards, contracts and payments</summary>' + table(
         ["Project or programme", "Stage", "Amount", "Australian dollars", "Conditions and payment", "Explanation", "Source"], decisions,
         caption="Documented decisions. Amounts at different stages are not added together", numeric=(3,), wide=True)
-        + '</details><p><button type="button" class="export" id="funding-export">Download the funding evidence (CSV)</button></p>'
-        + f'<script type="application/json" id="funding-data">{public_json([list(c.reconciliation[0]), *(list(r.values()) for r in c.reconciliation)])}</script>')
-
-
-def public_json(value: object) -> str:
-    """JSON that cannot close the script element it is placed in."""
-    return json.dumps(value, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+        + "</details>" + design.export("funding", "Download the funding evidence (CSV)", list(c.reconciliation[0]), [list(r.values()) for r in c.reconciliation]))
 
 
 def funding_bridge(c) -> str:
@@ -887,7 +988,7 @@ def funding_bridge(c) -> str:
         rows = [[esc(n["item"]), esc(ed.amount_text(n["amount"], n["currency"]) or "See the table"), esc(n["treatment"]),
                  esc(n["explanation"]) + (f'<br><span class="source-note">{source_link(n["source_name"], "", n["source_date"], n["source_url"])}</span>' if n["source_url"] else "")]
                 for n in sorted((n for n in c.funding_notes if n["topic"] == topic), key=lambda n: int(n["order"]))]
-        out.append(f"<h3 class=\"q\">How the {esc(topic)} figures relate</h3>" + table(["Item", "Amount", "Where it is counted", "Explanation"], rows, numeric=(1,)))
+        out.append(f"<details><summary>How the {esc(topic)} figures relate</summary>" + table(["Item", "Amount", "Where it is counted", "Explanation"], rows, numeric=(1,), caption=f"{esc(topic)} funding, from the overall limit to its parts") + "</details>")
     return "".join(out)
 
 
@@ -921,7 +1022,7 @@ def worldwide_card(c) -> str:
         + row("Annual operating capture capacity", mt(g["operating_capacity_mtpa"], 0, True))
         + f'</div><div class="cc-sec"><div class="cc-hd">London Register {esc(c.london["edition"])}</div>'
         + row(f'Recorded storage, {s["year_start"]}–{s["year_end"]}', mt(s["cumulative_all_storage_mt"]))
-        + row("Projects in the register", str(s["project_count"]))
+        + row("Entries in the register", str(s["project_count"]))
         + '</div><div class="cc-sec"><div class="cc-hd">Government programmes tracked</div>'
         + row("Separate limits for CCS, up to", money(c.funding["dedicated_limit_aud"]))
         + row("Limits covering other technologies too", money(c.funding["whole_programme_limit_aud"]))
@@ -958,16 +1059,16 @@ def section_policy(c) -> str:
     out = ['<h2 id="policy">7 · Policy commitments, regulation and upcoming deadlines</h2>',
            '<p class="sectionlead">Governments and companies announce CCS commitments with varying degrees of legal and commercial certainty. This section distinguishes '
            'binding regulatory requirements from government objectives, corporate development plans and commercial deadlines.</p>',
-           '<dl class="defs">' + "".join(f"<dt>{esc(a)}</dt><dd>{esc(b)}</dd>" for a, b in ed.POLICY_CLASS.values()) + "</dl>"]
+           '<dl class="key three">' + "".join(f"<div><dt>{esc(a)}</dt><dd>{esc(b)}</dd></div>" for a, b in ed.POLICY_CLASS.values()) + "</dl>"]
 
     def rows(items: list[dict]) -> list[list[str]]:
         return [[f'<b>{esc(m["date_label"])}</b><br><span class="source-note">{esc(m["date_type"])}</span>',
                  f'{esc(m["jurisdiction"])}<br><span class="source-note">{esc(m["authority"])}</span>', esc(m["instrument"]),
                  esc(m["requirement"]) + (f'<br><span class="source-note">{esc(m["note"])}</span>' if m["note"] else ""),
                  f'{esc(ed.POLICY_CLASS[m["classification"]][0])}<br><span class="source-note">Status: {esc(ed.milestone_status(m, c.build_date))}</span>',
-                 source_link(m["source_name"], "", m["source_date"], m["source_url"])] for m in items]
+                 source_link(m["source_name"], url=m["source_url"]) + f'<br><span class="source-note">{"Published " + esc(ed.source_date(m["source_date"])) if m["source_date"] else "Publication date not recorded"}</span>'] for m in items]
 
-    head = ["Relevant date", "Jurisdiction and responsible body", "Instrument or project", "Requirement or intended milestone", "Type and status", "Source"]
+    head = ["Effective or target date", "Jurisdiction and responsible body", "Instrument or project", "Requirement or intended milestone", "Type and status", "Source and its date"]
     ordered = sorted(c.milestones, key=lambda m: m["relevant_date"])
     ahead = [m for m in ordered if m["relevant_date"] >= c.build_date]
     past = [m for m in reversed(ordered) if m["relevant_date"] < c.build_date]
@@ -1014,15 +1115,16 @@ def section_technology(c) -> str:
            'performance. The stage and main uncertainty are stated for each reviewed entry.</p>',
            '<h3 class="q">Research developments during this reporting period</h3>']
     if now:
-        out.append('<div class="cards">' + "".join(technology_card(b) for b in now) + "</div>")
+        out.append('<div class="cards two">' + "".join(technology_card(b) for b in now) + "</div>")
     if lines:
         out.append(("<p>Also recorded in this period, from the sources named and not reviewed in detail:</p>" if now else
                     "<p>Recorded in this period, from the sources named and not reviewed in detail:</p>") + also_recorded(lines))
     if not now and not lines:
         out.append("<p>No technology developments were identified in the sources monitored during this period.</p>")
+    out.append(ev.research(c))
     if watched:
         out.append('<h3 class="q">Selected technologies under continuing observation</h3><p>These entries were recorded before this reporting period. The date beside each source shows how old the evidence is.</p>'
-                   '<div class="cards">' + "".join(technology_card(b) for b in watched) + "</div>")
+                   '<div class="cards two">' + "".join(technology_card(b) for b in watched) + "</div>")
     return "".join(out)
 
 
@@ -1069,7 +1171,7 @@ def section_media(c) -> str:
            'The tone applies to the item as a whole and may not concern every subject.</p>',
            '<p>A critical assessment of one project does not establish opposition to CCS. This edition does not include representative public opinion research, and documented community responses are not yet recorded separately.</p>',
            '<h3 class="q">Project progress and media tone are separate</h3>'
-           '<p><b>Project progress</b> describes what happened to a development. <b>Media tone</b> describes how the source presents it. A factual report of a cancelled project has a neutral tone, '
+           '<dl class="key"><div><dt>Project progress</dt><dd>What happened to a development.</dd></div><div><dt>Media tone</dt><dd>How the source presents it.</dd></div></dl><p>A factual report of a cancelled project has a neutral tone, '
            'and an editorial can criticise a project that has just been approved. Neither is inferred from the other.</p>']
     listed = [[title_link(r, c), esc(r.get("source") or "Not stated"), long_date(r["briefing_date"]), tone[r["id"]]] for r in chosen[:12]]
     out.append(table(["Original title", "Published by", "Recorded by CO2CRC", "Media tone"], listed, caption="Most recent selected records"))
@@ -1123,15 +1225,15 @@ def section_archive(c) -> str:
         kind = link.get("source_type") or "daily_news"
         for key, values in (("region", [geo, *countries]), ("lifecycle", [stage]), ("sector", [sector]), ("component", parts), ("source", [kind])):
             seen[key].update(values)
-        source = f'{esc(r.get("source") or "Source not named")}<br><span class="source-note">{esc(ed.source_kind(r, kind))}</span>'
+        source = f'{esc(r.get("source") or "Source not named")}<span class="meta"><br><span class="source-note">{esc(ed.source_kind(r, kind))}</span></span>'
         where = ""
         if report:
             where = ", ".join(x for x in (report["title"], f'p. {link["report_page"]}' if link.get("report_page") else "page not recorded") if x)
-            source += f'<br><span class="source-note">{esc(where)}. {esc(report["access"])}</span>'
+            source += f'<span class="meta"><br><span class="source-note">{esc(where)}. {esc(report["access"])}</span></span>'
         if url:
             source += f'<br><a href="{esc(url)}" target="_blank" rel="noopener">{"Read the article it cites" if report else "Read original source"}</a>'
         if report:
-            source += f'<br><a href="{esc(report["index_url"])}" target="_blank" rel="noopener">Publisher’s publications index</a>'
+            source += f'<span class="meta"><br><a href="{esc(report["index_url"])}" target="_blank" rel="noopener">Publisher’s publications index</a></span>'
         elif not url:
             source += '<br><span class="source-note">No link available</span>'
         name, register = project_label(r, link, project)
@@ -1160,7 +1262,7 @@ def section_archive(c) -> str:
                  "status": r.get("commitment_status") if r.get("commitment_status") not in (None, "na") else "",
                  "capacity": "" if r.get("capacity_mtpa") is None else str(r["capacity_mtpa"]), "correction": "|".join(fixed)}
         rows.append("<tr class=\"evidence-row\"" + "".join(f' data-{k}="{esc(v)}"' for k, v in attrs.items() if v) + f"><td>{when}</td>"
-                    f'<td><span class="source-title">{esc(r.get("headline"))}</span>' + (f'<div class="source-note">{". ".join(notes)}</div>' if notes else "")
+                    f'<td><span class="source-title">{esc(r.get("headline"))}</span>' + (f'<div class="source-note meta">{". ".join(notes)}</div>' if notes else "")
                     + f"</td><td>{related}</td><td>{esc(ed.REGION.get(geo, geo))}"
                     + (f'<br><span class="source-note">{esc(", ".join(countries))}</span>' if len(countries) > 1 else "") + f"</td><td>{source}</td></tr>")
 
@@ -1175,17 +1277,22 @@ def section_archive(c) -> str:
     return (
         '<h2 id="evidence">10 · Source library and developments archive</h2>'
         f'<p class="sectionlead">Search the {records_phrase(c)}. Several records may describe the same event or project. Titles are those of the original publishers.</p>'
-        '<div class="filters" id="evidence-filters">'
-        '<label>Search titles, projects and sources<input type="search" name="q" autocomplete="off"></label>'
-        + select("time", "Time period", [("7 days", "Latest 7 days"), ("30 days", "Latest 30 days")], "Entire archive")
+        '<noscript><p class="covernote">Filters and downloads need scripts. Every record is listed below.</p></noscript>'
+        '<div id="evidence-controls" hidden><div class="filters" id="evidence-filters">'
+        '<label class="search">Search titles, projects and sources<input type="search" name="q" autocomplete="off"></label>'
+        + select("time", "Time period", [("7 days", "Latest 7 days"), ("30 days", "Latest 30 days"), ("90 days", "Latest 90 days")], "Entire archive")
         + select("region", "Country or region", options("region", ed.REGION)) + select("lifecycle", "Development stage", stages)
         + select("sector", "Sector or topic", options("sector", ed.SECTOR)) + select("component", "Part of the CCS chain", options("component", ed.VALUE_CHAIN))
         + select("source", "Source type", options("source", ed.SOURCE_TYPE))
-        + '<button type="button" class="export" id="evidence-export">Download these results (CSV)</button>'
-        f'<span class="archive-status" aria-live="polite">Showing <b id="visible-count">{n:,}</b> of {n:,} source records.</span></div>'
-        '<div class="archive-wrap" tabindex="0" role="region" aria-label="Source records"><table class="rtbl" id="evidence-table"><thead><tr><th scope="col">Recorded by CO2CRC, or period of the report</th><th scope="col">Original title</th>'
+        + f'</div><div class="results" id="evidence-results"><span class="archive-status" aria-live="polite">Showing <b id="visible-count">{n:,}</b> of {n:,} source records.</span>'
+        '<button type="button" class="btn" id="evidence-clear">Clear filters</button><button type="button" class="export" id="evidence-export">Download these results (CSV)</button>'
+        '<p class="active-filters" id="active-filters" aria-live="polite">No filters are active.</p></div></div>'
+        '<div class="tablewrap" id="evidence-list" tabindex="0" role="region" aria-label="Source records"><table class="rtbl" id="evidence-table"><thead><tr><th scope="col">Recorded by CO2CRC, or period of the report</th><th scope="col">Original title</th>'
         '<th scope="col">Related project or initiative</th><th scope="col">Country or region</th><th scope="col">Source</th></tr></thead><tbody>'
-        + "".join(rows) + '</tbody></table><p class="empty" id="evidence-empty" hidden>No source record matches these filters.</p></div>'
+        + "".join(rows) + '</tbody></table></div><div class="empty" id="evidence-empty" hidden><p>No source record matches these filters. Try fewer words or a longer period.</p>'
+        '<button type="button" class="btn" id="evidence-clear-empty">Clear filters</button></div>'
+        '<div class="pager" id="evidence-pager" hidden><button type="button" class="btn" id="page-previous">Previous</button><button type="button" class="btn" id="page-next">Next</button>'
+        '<p id="page-now" aria-live="polite"></p><label>Records per page <select id="page-size"><option>25</option><option>50</option></select></label></div>'
         '<p class="source-note">“Outside the selected register” means CO2CRC has checked that the project is not in its register of selected projects. “No register link” means no match has been established. '
         '“General item” means the record concerns an industry, policy or region. None of these labels says anything about whether the report is accurate. '
         'A country filter also finds records that cover several countries. CO2CRC records the source of each item. This does not mean that every claim has been independently verified.</p>')
@@ -1201,7 +1308,7 @@ def section_methodology(c) -> str:
         named = f' id="{anchor}"' if anchor else ""
         return f"<details{named}><summary>{title}</summary>{text}</details>"
 
-    definitions = '<dl class="defs">' + "".join(f'<dt id="def-{k}">{esc(t)}</dt><dd>{esc(d)}</dd>' for k, t, d in ed.GLOSSARY) + "</dl>"
+    definitions = '<dl class="defs">' + "".join(f'<dt id="def-{k}">{esc(t)}</dt><dd>{esc(d)}</dd>' for k, t, d in ed.GLOSSARY) + '</dl><p><a href="#freshness">Return to About this edition</a></p>'
     revisions = table(["Edition", "Figure", "Earlier editions", "Now", "Reason"],
                       [[f'<span id="rev-{esc(r["revision_id"])}">{long_date(r["edition_date"])}</span>', esc(r["subject"]), esc(r["previous"]), esc(r["revised"]),
                         esc(r["reason"]) + (f' <a href="{esc(r["source_url"])}" target="_blank" rel="noopener">Source</a>' if r["source_url"] else "")]
@@ -1213,11 +1320,11 @@ def section_methodology(c) -> str:
         + panel("Definitions and abbreviations", definitions, "definitions")
         + panel("International data sources and reporting periods",
                 f'<p><b>{GCCSI_NAME}, {esc(g["dataset"])}.</b> Commercial facilities and capture capacity as of {month_year(g["data_asof"])}. The report lists every operating and under-construction facility. '
-                'Figures it does not publish by country come from an earlier edition and are labelled with that year. '
+                'It has no map of national CCS strategies. The latest one, in the 2025 report, is used on the map and labelled with that year. '
                 f'{source_link("Read the source", url=g["source_url"])}.</p>'
                 f'<p><b>{IEA_NAME}, {esc(c.iea["dataset"])}.</b> {c.iea["summary"]["named_project_rows"]:,} entries, updated {long_date(c.iea["update_date"])}. {iea_through(c)}. '
                 f'Licensed under {esc(c.iea["licence"])}. {source_link("Read the source", url=c.iea["product_url"])}.</p>'
-                f'<p><b>{LONDON_NAME}, {esc(c.london["edition"])} edition.</b> Annual storage for {s["project_count"]} projects, {s["year_start"]}–{s["year_end"]}, compiled by Imperial College London. '
+                f'<p><b>{LONDON_NAME}, {esc(c.london["edition"])} edition.</b> Annual storage in {s["project_count"]} entries, {s["year_start"]}–{s["year_end"]}, compiled by Imperial College London. {incomplete_note(c)}'
                 f'Licensed under {esc(c.london["licence"])}. {source_link("doi.org/" + c.london["doi"], url="https://doi.org/" + c.london["doi"])}.</p>'
                 '<p>CO2CRC did not compile these datasets. They are not audited financial data.</p>', "data-sources")
         + panel("How projects and facilities are counted",
@@ -1229,13 +1336,18 @@ def section_methodology(c) -> str:
                 '<p>Capture, transport, injection and utilisation capacity are recorded separately and are never added together. Design capacity describes what a facility is built to do. It is not a record of what it did.</p>'
                 '<p>Government capacity targets describe intended future outcomes. They are presented separately from the capacity of identified projects. Estimates of underground storage resources describe potential and '
                 'are not proven injection capacity.</p>'
-                f'<p>Storage totals come from the London Register. {s["latest_annual_projects_with_value"]} of its {s["project_count"]} projects have a figure for {s["year_end"]}. A missing annual figure is treated as unknown and not as zero.</p>')
+                f'<p>Storage totals come from the London Register. {s["latest_annual_projects_with_value"]} of its {s["project_count"]} entries have a figure for {s["annual_year"]}. A missing annual figure is treated as unknown and not as zero.</p>')
         + panel("How government funding and investment are classified",
                 f'<p>CO2CRC tracks {funding["programmes_tracked"]} government programmes, of which {funding["ccs_specific_programmes"]} are specific to CCS. Programme limits, awards, payments, private investment, project costs, supplier contracts, cancelled projects and withdrawn funding are recorded separately. '
                 'Where payment information is unavailable, expenditure is recorded as unknown.</p>'
                 '<p>A limit is added only when a government has published it, its CCS share is published, and it is not already part of another programme. Estimates, proposals and tax credits without a limit are listed and not added. '
                 'A supplier contract is part of the cost of its parent project and is not added to it. A funding limit is not the same as money awarded, and an award is not the same as money paid. '
                 'The <a href="#funding-programmes">programme table</a> gives the reason for each decision.</p>')
+        + panel("How ratios and comparisons are made",
+                '<p><b>Share of design rate.</b> Annual quantity divided by the design rate. It is calculated only when both cover the same measure, unit and full year, and it is never capped at 100%.</p>'
+                '<p><b>Scale of capture capacity.</b> Annual design capture capacity divided by annual fossil and industrial CO₂ emissions. It illustrates size and does not show emissions captured or avoided.</p>'
+                '<p><b>Carbon prices.</b> Prices are listed for each instrument and are never averaged for a country. A carbon price is not the income of a CCS project.</p>'
+                '<p><b>Research scores.</b> An R² value describes how closely one set of results follows another. It is not a percentage accuracy.</p>', "calculations")
         + panel("How developments are assigned geographically",
                 '<p>In the regional table, each source record is assigned once: to the physical site of a project, or to the responsible country for national policy and licensing. European Union-wide measures, items covering several countries, '
                 'worldwide items and locations under review have their own rows.</p>'
@@ -1248,123 +1360,57 @@ def section_methodology(c) -> str:
                 f'<p>{esc(coverage_note(c.coverage))}</p>')
         + panel("Limitations and uncertainty",
                 '<p>The datasets use different definitions and reporting dates. Some figures are reported by operators or companies and have not been independently verified. Future dates are plans and may change. '
-                'Amounts in other currencies are converted at fixed rates. Figures are rounded once, for display, with halves rounded up. Downloads keep the recorded precision. The number of source records reflects what was published and monitored and does not measure industry activity.</p>')
-        + panel("Revisions and corrections", "<p>These entries explain changes to figures or statements in earlier editions. The archive links to them where a record has been superseded.</p>" + revisions, "revisions")
+                'Amounts in other currencies are all converted at the exchange rates of one day, and the rates are updated each week. Totals can therefore change between editions when no funding has changed. Figures are rounded once, for display, with halves rounded up. Downloads keep the recorded precision. The number of source records reflects what was published and monitored and does not measure industry activity.</p>')
+        + panel("Revisions and corrections", f"<p>These {len(c.revisions)} entries explain changes to figures or statements in earlier editions. The archive links to them where a record has been superseded.</p>"
+                '<label class="find">Search corrections by figure, date or reason<input type="search" id="revision-search" autocomplete="off"></label>'
+                '<p class="source-note" id="revision-count" role="status"></p>' + revisions, "revisions")
         + panel("How to cite this publication",
                 f'<p>Cite the edition you used:</p><p class="citation">{esc(whole)}</p>'
                 f'<div class="citebar"><button type="button" class="cite" data-cite="{esc(whole)}">Copy citation</button></div>'
-                '<p>Main figures have two buttons. “Cite this dashboard” names this publication and the figure. “Cite the underlying evidence” lists every source used, for example:</p>'
+                '<p>Main figures have a “Cite” control with two choices. “Cite this dashboard” names this publication and the figure. “Cite the underlying evidence” lists every source used, for example:</p>'
                 f'<p class="citation">{esc(ed.evidence_citation([src_gccsi(c)]))}</p>'
                 '<p>Dated editions are archived by CO2CRC. Please credit the original publisher for statistics that come from another organisation.</p>', "how-to-cite")
         + "</section>")
 
 
-PAGE_SCRIPT = """<script>
-(function(){
-  // A link to a definition or a note opens the panel that contains it.
-  function reveal(){
-    var id = decodeURIComponent((location.hash || '').slice(1));
-    var el = id && document.getElementById(id), box = el && el.closest('details');
-    if(box && !box.open){ box.open = true; el.scrollIntoView(); }
-  }
-  window.addEventListener('hashchange', reveal); reveal();
-  document.addEventListener('click', function(e){
-    var link = e.target.closest('a[href^="#"]');
-    if(link && link.getAttribute('href') === location.hash) reveal();
-    var b = e.target.closest('.cite'); if(!b) return;
-    // The text is always shown and selected, so it can be copied by hand
-    // when the browser gives an offline file no clipboard access.
-    var bar = b.parentNode, box = bar.querySelector('.citebox');
-    if(!box){
-      box = document.createElement('textarea');
-      box.className = 'citebox'; box.readOnly = true;
-      box.setAttribute('aria-label', 'Citation text');
-      bar.appendChild(box);
-      var note = document.createElement('span');
-      note.className = 'citemsg'; note.setAttribute('role', 'status');
-      box.insertAdjacentElement('afterend', note);
-    }
-    box.value = b.getAttribute('data-cite');
-    box.rows = Math.min(12, 2 + box.value.split('\\n').length * 2);
-    var msg = box.nextElementSibling;
-    box.focus(); box.select();
-    function manual(){
-      var ok = false;
-      try { ok = document.execCommand('copy'); } catch(err) {}
-      msg.textContent = ok ? 'Citation copied.' : 'Select the text above and copy it.';
-    }
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(box.value).then(function(){ msg.textContent = 'Citation copied.'; }, manual);
-    } else manual();
-  });
-})();
-(function(){
-  var filters=document.getElementById('evidence-filters'); if(!filters) return;
-  var rows=[].slice.call(document.querySelectorAll('.evidence-row'));
-  var count=document.getElementById('visible-count'), empty=document.getElementById('evidence-empty');
-  var latest=rows.reduce(function(m,r){var d=r.dataset.date||'';return d>m?d:m;},'');
-  function daysBetween(a,b){return Math.round((new Date(a+'T00:00:00Z')-new Date(b+'T00:00:00Z'))/86400000);}
-  function apply(){
-    var values={}; [].slice.call(filters.querySelectorAll('select,input')).forEach(function(s){values[s.name]=s.value;});
-    var words=(values.q||'').toLowerCase().split(/\\s+/).filter(Boolean), shown=0;
-    rows.forEach(function(r){
-      var ok=true;
-      if(values.time==='7 days') ok=daysBetween(latest,r.dataset.date)<=6;
-      if(values.time==='30 days') ok=daysBetween(latest,r.dataset.date)<=29;
-      if(values.region&&values.region!=='all'&&r.dataset.region!==values.region&&(r.dataset.countries||'').split('|').indexOf(values.region)<0) ok=false;
-      ['lifecycle','sector','source'].forEach(function(k){if(values[k]&&values[k]!=='all'&&r.dataset[k]!==values[k]) ok=false;});
-      if(values.component&&values.component!=='all'&&!(r.dataset.component||'').split('|').includes(values.component)) ok=false;
-      if(ok&&words.length){ var text=r.textContent.toLowerCase(); ok=words.every(function(w){return text.indexOf(w)>=0;}); }
-      r.hidden=!ok; if(ok) shown++;
-    });
-    if(count) count.textContent=shown.toLocaleString('en-AU');
-    if(empty) empty.hidden=shown>0;
-  }
-  filters.addEventListener('change',apply); filters.addEventListener('input',apply); apply();
+def print_brief(c) -> str:
+    """One or two A4 pages with the main findings. It is shown only when “Print brief” is used."""
+    sources: list[tuple[str, str]] = []
 
-  var LABELS=__LABELS__;
-  // Text that a spreadsheet could run as a formula is stored as plain text.
-  function cell(v){
-    v=String(v==null?'':v).replace(/\\s+/g,' ').trim();
-    if(/^[=+\\-@]/.test(v)) v="'"+v;
-    return '"'+v.replace(/"/g,'""')+'"';
-  }
-  function label(kind,v){ return (LABELS[kind]&&LABELS[kind][v])||v; }
-  function save(lines,name){
-    var url=URL.createObjectURL(new Blob(['\\ufeff'+lines.join('\\r\\n')],{type:'text/csv;charset=utf-8'}));
-    var a=document.createElement('a'); a.href=url; a.download=name;
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(function(){URL.revokeObjectURL(url);},1000);
-  }
-  function line(values){ return values.map(cell).join(','); }
-  document.getElementById('evidence-export').addEventListener('click',function(){
-    var lines=[line(['Recorded by CO2CRC','Period covered by the periodic report','Original publication date','Original title','Country or region','All countries covered','Related project or initiative','Register link','Development stage','Project progress','Part of the CCS chain',
-      'Publisher','Source type','Source link','Periodic report and page','Reported amount (original currency)','Currency','Funding status','Reported capacity (million tonnes per year)','Correction reference','Attribution'])];
-    rows.filter(function(r){return !r.hidden;}).forEach(function(r){
-      var d=r.dataset;
-      lines.push(line([d.recorded,d.period,d.published,r.querySelector('.source-title').textContent,label('region',d.region),(d.countries||'').split('|').join('; '),d.project,d.register,label('lifecycle',d.lifecycle),d.progress,
-        d.component.split('|').map(function(v){return label('component',v);}).join('; '),d.publisher,d.kind,d.url,d.report,d.amount,d.currency,d.status,d.capacity,d.correction,'CO2CRC source library, __EDITION__ edition']));
-    });
-    save(lines,'co2crc-ccs-developments-__DATE__.csv');
-  });
-  var funding=document.getElementById('funding-export');
-  if(funding) funding.addEventListener('click',function(){
-    var data=JSON.parse(document.getElementById('funding-data').textContent);
-    save(data.map(line),'co2crc-ccs-funding-__DATE__.csv');
-  });
-})();
-</script>"""
+    def mark(found: list[tuple[str, str]]) -> str:
+        for s in found:
+            if s not in sources:
+                sources.append(s)
+        return "<sup>" + ", ".join(str(sources.index(s) + 1) for s in found) + "</sup>"
+
+    pair, point = annual_change(c), weekly_lead(c)
+    out = ['<section class="printbrief" aria-hidden="true"><div class="masthead">', design.logo(ed.PUBLISHER), f"<p>{long_date(c.build_date)}</p></div><h1>{ed.PUBLICATION}</h1>"]
+    if point:
+        out.append(f'<h2>{esc(point["heading"])}</h2><p>{esc(point["text"])}</p>')
+    elif pair:
+        out.append(f'<h2>{esc(lead_headline(*pair))}</h2><p>{esc(change_sentence(c, *pair))} {LEAD_NOTE}{mark(lead_sources(c))}</p>{design.change_bars(pair)}')
+    out.append(table(["Key figure", "Value", "Scope"], [[esc(k["label"]), f'<b>{esc(k["value"])}</b>', k["text"] + (mark(k["sources"]) if len(k["sources"]) == 1 else " Section 5 of the dashboard lists every programme and source.")] for k in key_figures(c)]))
+    points = [p for p in assessment_points(c) if p["heading"] != ANNUAL_POINT and p is not point][:3]
+    if points:
+        out.append("<h2>CO2CRC assessment</h2>" + "".join(f'<p><b>{esc(p["heading"])}.</b> {esc(p["text"])}</p>' for p in points))
+    cards = selected_developments(c)[0][:3]
+    if cards:
+        out.append("<h2>Selected developments</h2>" + "".join(
+            f'<h3>{esc(i["headline"])}</h3><p>{esc(i["summary"])}{mark([(", ".join(x for x in (i["source_name"], ed.source_date(i["source_date"]) if i["source_date"] else "") if x), i["source_url"])])}</p>' for i in cards))
+    out.append(f'<h2>Read these figures with care</h2><p>Design capacity is not actual capture. Annual rates and cumulative totals cannot be compared directly. Programme limits are not payments. {esc(ed.coverage_line(c.coverage))}</p>')
+    out.append("<h2>Sources</h2><ol>" + "".join(f'<li>{esc(name)}{". " + esc(url) if url else ""}</li>' for name, url in sources) + "</ol>")
+    return "".join(out) + f"<p>{esc(ed.citation(c.build_date))}</p></section>"
 
 
 def upgrade_body(legacy: str, fresh: list[dict], build_date: str, built: dict | None = None) -> str:
     c = load_context(fresh, build_date, built)
     labels = json.dumps({"region": ed.REGION, "lifecycle": ed.STAGE, "component": ed.VALUE_CHAIN}, ensure_ascii=False)
     return "".join([
-        legacy[:legacy.index('<div class="wrap">')], CSS, '<div class="wrap">',
-        header(c), indicators(c), assessment(c), section_about(c), section_changes(c), section_deployment(c), section_australia(c),
-        section_funding(c), _extract_map(legacy, worldwide_card(c)), regional_table(c), section_policy(c),
+        legacy[:legacy.index('<div class="wrap">')], CSS, '<div class="wrap"><a class="skip" href="#main">Skip to the main content</a>',
+        header(c), '<div id="main" tabindex="-1"></div>', lead_story(c), indicators(c), assessment(c), section_about(c), section_changes(c), section_deployment(c), section_australia(c),
+        section_funding(c), _extract_map(legacy, worldwide_card(c)), ev.nearby(c), regional_table(c), section_policy(c),
         section_technology(c), section_media(c), section_archive(c), section_methodology(c),
         f'<p class="footer-note">Published by {ed.PUBLISHER}, {ed.PLACE}, {long_date(build_date)}. This page works offline. Source editions and reporting dates are shown beside each dataset. '
-        'It supports analysis and discussion and is not audited financial reporting or investment advice.</p></div>',
+        'It supports analysis and discussion and is not audited financial reporting or investment advice.</p>', print_brief(c), '</div>',
         _scripts(legacy), PAGE_SCRIPT.replace("__LABELS__", labels).replace("__DATE__", esc(build_date)).replace("__EDITION__", long_date(build_date)),
     ])

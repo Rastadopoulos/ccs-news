@@ -1,0 +1,9 @@
+mapping_version,edgar_sector,gccsi_industry,treatment,reason,reviewed
+2026-1,Power Industry,Coal power generation and heat,match,Both cover CO₂ from burning fuel for power and heat. Biogenic CO₂ is outside the inventory,2026-12-30
+2026-1,Industrial Combustion,Cement,no match,"The inventory divides cement between process emissions and fuel burned in industry, so one sector does not cover a cement plant",2026-12-30
+2026-1,Processes,Cement,no match,Includes other processes and leaves out the fuel burned in cement kilns,2026-12-30
+2026-1,Fuel Exploitation,Natural gas processing / LNG,no match,"Includes refineries, coal mines and other fuel supply",2026-12-30
+2026-1,Fuel Exploitation,Oil extraction / refining,no match,Includes gas processing and coal mines,2026-12-30
+2026-1,,Biomass / ethanol,excluded,Biogenic CO₂ is not in a fossil CO₂ inventory,2026-12-30
+2026-1,,Direct air capture,excluded,CO₂ from the air does not come from a sector,2026-12-30
+2026-1,,CO2 transport / storage,excluded,Transport and storage sites do not capture CO₂ from a sector,2026-12-30

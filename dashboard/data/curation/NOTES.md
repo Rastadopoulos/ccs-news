@@ -26,21 +26,16 @@ down nothing.
 - `dashboard/data/entities/capacities.csv` is the only additive local project-capacity table. Article
   values remain evidence. Capture, transport, storage injection, utilisation, removal purchase,
   policy target and cumulative resource bases are incompatible unless explicitly compared.
-- The current London Register workbook is available and has been ingested. The 2025 edition contains
-  46 projects and sums to 384.597621 Mt all-storage through 2024. The statement that raw Imperial data
-  is unavailable is obsolete. `storage-baseline.json` now serves only the map's "Historical project locations"
-  layer (pins and two map measures), labelled as an earlier, incomplete dataset; national and
-  world totals on the map come from the register.
-- **Only 22 of the 46 London Register projects have a figure for 2024.** They sum to 33.218509 Mt. The
-  other 24 cells are blank in the workbook. Until 2026-12-29 the importer turned a missing latest year into 0.0;
-  it now leaves the cell blank, and `metadata.json` records both counts.
+- The London Register 2026 edition (15 October 2026) is in use: 70 entries, 421.712714 Mt for 1996–2025. The last year is
+  incomplete, so annual performance is shown for 2024: 43.583409 Mt from 49 entries. The other 21 are blank in the workbook and stay blank.
+- `storage-baseline.json` no longer feeds the page. It is kept as the record of the July 2026 reconciliation.
 - The authenticated IEA 2026 workbook is the primary companion baseline: 1,110 named project/component
   rows with announcements through February 2026. Exact curated aliases may map automatically; substring
   and same-country candidates stay in `baselines/iea/crosswalk-review.csv`. Never infer identities from
   country/stage/capacity alone. The 422-row explorer JSON is retained only as a fallback source.
 - GSR 2026 provides the global totals and complete operating and construction lists, which feed the map.
-  Projects in development and carbon prices are from GSR 2024 and national strategy status from GSR 2025,
-  each labelled with its year (see "GCCSI update" below).
+  National strategy status is from GSR 2025, the newest report that maps it, and is labelled with its year.
+  Projects in development come from the IEA database and carbon prices from `carbon-prices.csv`.
 - Physical project geography controls additive regional totals. Organisation headquarters is not a
   substitute. EU-wide records occupy an explicit bloc bucket.
 - A blank payment or drawdown means unpublished, not zero. No total of awards is made.
@@ -88,10 +83,10 @@ The published A$127.7bn (11 programmes) and "at least A$12.4bn" of awards were w
   CCS is unknown. The origin of the earlier US$12.5bn could not be found.
 - **UK**: the £20bn moved to housing in December 2026 was planned future spending and is separate from the £21.7bn. See `funding-notes.csv`.
 - **Norway**: payments for 2022–2025 come from two documents with different accounting bases; 2021 and 2026 are missing.
-- **Sweden**: the national limit is SEK 36bn. There is no fixed rate for the krona, so the €3bn that the Commission published is used.
+- **Sweden**: the national limit is SEK 36bn. The €3bn that the Commission published is used, which is slightly lower at current rates.
 - **Germany**: it is not confirmed whether each award needs its own European Commission approval.
 - **Coverage follows available sources, not a survey.** A country absent here may still have public CCS funding.
-- **Exchange rates are fixed** at 2026-06-30. They order amounts against each other and are not budgeting figures.
+- **One day's exchange rates apply to every amount** (see "Exchange rates" below). They order amounts against each other and are not budgeting figures.
 
 ## funding-decisions.csv
 
@@ -187,7 +182,7 @@ while the record itself stays, because the news did happen.
 ## project-locations.csv
 
 Map coordinates for the CO₂ storage projects in `storage-baseline.json`. The `project` column must
-match a project name in that file **exactly** — a mismatch means the pin is silently never drawn.
+match a project name in that file **exactly**. The map now uses `register-sites.csv`; this file still supplies the place names in section 4.
 
 **Coordinates are indicative, not surveyed.** They locate the storage site (or, where noted, the
 capture plant) to roughly the nearest field or town. The map renders about 40 km per pixel at the
@@ -203,8 +198,8 @@ price. **Generated** — rerun `scripts/gen_gccsi_countries.py` against the repo
 editing by hand.
 
 The map no longer uses this file's operating, construction or `capacity_mtpa` columns: those come from the
-latest report in `baselines/gccsi/`. It still supplies projects in development, strategy status and carbon
-price. `edition`, `policy_edition` and `carbon_price_edition` say which report each came from, and the
+latest report in `baselines/gccsi/`. Since 30 December 2026 it supplies only the strategy status. Its counts of projects in
+development and its carbon prices are from 2024 and are not shown. `edition`, `policy_edition` and `carbon_price_edition` say which report each came from, and the
 dashboard prints them wherever they are older than the latest report.
 
 Counts and capacity in this file are parsed from the Global Status of CCS 2024 Section 5.0 Facilities List
@@ -442,7 +437,50 @@ Now holds every disclosure as a dated row. The newest reporting period published
 
 ### source-updates.csv
 
-Newer editions of a dataset that are known and not yet used. **The London Register 2026 edition needs downloading, importing and review.**
+Newer editions of a dataset that are known and not yet used. Normally empty. The weekly monitor finds new editions of the
+London Register by itself (`monitoring/latest.json`), and the page says so until the edition is imported. Use this file for a source the monitor cannot read.
+
+### London Register 2026 edition
+
+Imported on 2026-12-30 from https://doi.org/10.5281/zenodo.23400216. The importer stops unless the entries add up to the publisher's totals. Points to know:
+
+- **One entry is not a project.** "ExxonMobil Aggregate Projects" (88.4 Mt) is a company total for several sites. `record_type` marks it. The page therefore says "entries".
+- **2025 is incomplete**: 36.2 Mt from 29 entries. The publisher says it should not be read as a full-year total.
+- **The publisher revised history.** Shute Creek fell from 101.4 to 3.0 Mt and is now geological storage, with the company total listed separately. Aquistore fell from 3.2 to 0.65 Mt because
+  earlier values were cumulative, Jilin from 18.7 to 3.5 Mt, and North Burbank from 10.3 to 6.9 Mt. Santos (Brazil) rose from 67.9 to 87.5 Mt.
+- **Oil recovery volumes are not measured alike.** Of 347.2 Mt, 126.3 Mt is net, 112.5 Mt is injected without deducting recycled CO₂, 7.5 Mt is received and 100.9 Mt has no stated basis.
+- **Categories.** The register has two types. CO2CRC keeps Qatar LNG as associated storage. Shute Creek and several smaller gas-plant sites also inject CO₂ from gas processing.
+  They follow the register's "geological storage" type here, with medium confidence. Someone should confirm that choice.
+
+### register-sites.csv
+
+Positions for the map dots, matched to register names. 28 of the 70 entries have one: 27 reuse a position already in `project-locations.csv`, and the Otway position is new. Leave an entry out when its position is not known.
+
+### carbon-prices.csv
+
+Carbon prices and per-tonne credits, each from a dated official or specialist source. Its columns are explained under “one row per instrument” below. They replace the GSR 2024 values. Review them each quarter.
+
+- **Canada**: the government page could not be opened, so the row rests on a report by the International Carbon Action Partnership.
+- **Netherlands**: the 2024 value was the contract price of one project (Porthos) and not a national price.
+- **China**: the 2024 value was for voluntary credits. The row now gives the national trading price.
+
+### National strategy status (checked 2026-12-30)
+
+GSR 2025 is still the newest report that maps it. A search found no confirmed change. In September 2026 the Institute still described Poland's strategy as in development.
+Reports about Germany conflict: key points of a carbon management strategy were adopted in May 2024, and no later adopted strategy was confirmed.
+
+### Exchange rates
+
+Updated on 2026-12-30 to official rates of 29 December 2026, by decision of the curator. `scripts/update_fx_rates.py` takes them from the Reserve Bank of
+Australia. The Nordic currencies and the real come from the European Central Bank, and the dirham and riyal from their fixed US dollar rates. The krona now has a rate.
+
+The earlier set was labelled 30 June 2026 but was approximate, and some of its rates did not match that day's market. The Reserve Bank's rates
+for 30 June give A$1.46 per US dollar (1.53 was used), A$1.02 per Canadian dollar (1.12) and A$0.0154 per rupee (0.0179).
+
+A refresh changes every converted amount, including amounts from old announcements, although nothing about the funding has changed. From January 2027 a workflow
+(`exchange-rates.yml`) adds a set each Friday, by decision of the curator. Each edition uses the newest set dated on or before it, so rebuilding an older edition gives its original amounts.
+The page states the rate date and, when the rates changed since the previous edition, what the CCS-only total would have been at the earlier rates.
+Weekly rate changes are therefore not listed in `revisions.csv`. The build prints a reminder when the rates are more than 10 days old.
 
 ### display-aliases.csv
 
@@ -453,3 +491,49 @@ Spelling shown for a source name, with the reason. The source files keep the ori
 - Two quarterly entries on US coal projects (`2026-Q2#95`, `2026-Q2#09`) describe the same redirected money as `2026-06-05#02` and are counted there.
 - `2026-05-25#03` (a European heat auction) does not cover CCS and is excluded.
 - `2026-11-02#08` and `2026-11-16#08` look like the same story. Both are kept until someone checks them.
+
+## Files added with the data sources (2026-12-30)
+
+They hold reviewed choices that the datasets in `dashboard/data/sources/accepted/` cannot make. `reviewed` is the date a person last checked the row, and an older edition leaves out later rows.
+
+### performance-projects.csv and performance-gaps.csv
+
+The 16 projects compared in section 3, and seven where no annual figure was verified. `order` 1 to 9 are drawn. `injection_basis` says what the stated rate means:
+only `design` can be divided into an annual figure. Quest and the Alberta Carbon Trunk Line have a blank 2025 in the Alberta source, so the register supplies that year.
+
+- The London Register lists Gorgon's financial years, in CO₂e, under calendar years. The page uses Chevron's own periods.
+- Register and Alberta figures for the Trunk Line differ for 2023 (1.59 and 1.477 Mt) and 2024 (1.41 and 1.452 Mt). No explanation was found.
+- EPA gives small negative amounts for Petra Nova in 2021 and 2022, where the register has zero.
+
+### facility-performance.csv, Boundary Dam rows
+
+Captured CO₂ from SaskPower. `annual_capture`, `quarterly_capture` and `cumulative_capture` are new measures. A year is never the sum of rounded quarters.
+
+### carbon-prices.csv, one row per instrument
+
+It now has 10 rows. `applies_in` lists the countries, separated by `|`. A scheme shared by several countries appears in each. Malta and Liechtenstein have no outline on the map and are not shown there.
+`storage_treatment` comes only from local law. “Not reviewed” means that nobody has checked it. No ACCU spot price was found as a number, and Alberta's price was not added.
+
+### us-award-scope.csv
+
+The 28 awards read as CCS, by programme, out of 371 found by keyword. An award that is not in the current database is left out of the page and never shown as zero.
+Two large direct air capture hubs were not in the database. The US rows in `funding-notes.csv` show the parts inside the US$12.1 billion limit. They are never added to it.
+
+### storage-readiness.csv and storage-projects.csv
+
+European figures from one Commission report, and announced, permitted and measured amounts for Norway. The groups of projects differ, so no difference between them is calculated.
+`parent_id` and `aliases` keep a phase or a new name from becoming a second project.
+
+### research-evidence.csv and technical-reports.csv
+
+Findings in CO2CRC's words, with the evidence type, the limit and what was read (`basis`). `event_ids` links a paper to its news record. `status` records a correction or retraction when last checked.
+The IEAGHG rows rest on public overviews. The full reports are for members.
+
+### sector-mapping.csv
+
+Which emissions sector matches which type of capture facility. Only `match` rows can be divided. The one match cannot be used yet, because the EDGAR data could not be downloaded.
+
+### Changes to earlier files
+
+- `policy-milestones.csv`: the US reporting deadline of 10 March 2027 was added.
+- No previously published figure changed, so `revisions.csv` has no new entry.

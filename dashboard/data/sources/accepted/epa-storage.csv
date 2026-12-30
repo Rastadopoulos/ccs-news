@@ -1,0 +1,910 @@
+facility_id,facility,state,lat,lon,subpart,measure,year,tonnes,value_status
+1001157,"RED TRAIL ENERGY, LLC",ND,46.878642,-102.296038,RR,sequestered,2022,81963.8,reported
+1001157,"RED TRAIL ENERGY, LLC",ND,46.878642,-102.296038,RR,sequestered,2023,164834.5,reported
+1002150,Shute Creek Facility,WY,41.887,-110.09446,RR,sequestered,2018,427087.4,reported
+1002150,Shute Creek Facility,WY,41.887,-110.09446,RR,sequestered,2019,376409.1,reported
+1002150,Shute Creek Facility,WY,41.887,-110.09446,RR,sequestered,2020,418418.3,reported
+1002150,Shute Creek Facility,WY,41.887,-110.09446,RR,sequestered,2021,424816.6,reported
+1002150,Shute Creek Facility,WY,41.887,-110.09446,RR,sequestered,2022,395332.2,reported
+1002150,Shute Creek Facility,WY,41.887,-110.09446,RR,sequestered,2023,435080.9,reported
+1002515,ARTESIA GAS PLANT,NM,32.7564,-104.2111,UU,received for injection,2011,,confidential
+1002515,ARTESIA GAS PLANT,NM,32.7564,-104.2111,UU,received for injection,2012,,confidential
+1002515,ARTESIA GAS PLANT,NM,32.7564,-104.2111,UU,received for injection,2013,,confidential
+1002515,ARTESIA GAS PLANT,NM,32.7564,-104.2111,UU,received for injection,2014,,confidential
+1002515,ARTESIA GAS PLANT,NM,32.7564,-104.2111,UU,received for injection,2015,,confidential
+1002515,ARTESIA GAS PLANT,NM,32.7564,-104.2111,UU,received for injection,2016,,confidential
+1002515,ARTESIA GAS PLANT,NM,32.7564,-104.2111,UU,received for injection,2017,,confidential
+1002515,ARTESIA GAS PLANT,NM,32.7564,-104.2111,UU,received for injection,2018,,confidential
+1002515,ARTESIA GAS PLANT,NM,32.7564,-104.2111,UU,received for injection,2019,,confidential
+1002515,ARTESIA GAS PLANT,NM,32.7564,-104.2111,UU,received for injection,2020,,confidential
+1002515,ARTESIA GAS PLANT,NM,32.7564,-104.2111,UU,received for injection,2021,,confidential
+1002515,ARTESIA GAS PLANT,NM,32.7564,-104.2111,UU,received for injection,2022,,confidential
+1002515,ARTESIA GAS PLANT,NM,32.7564,-104.2111,UU,received for injection,2023,,confidential
+1003698,Salt Creek CO2 Supplier,WY,43.4024,-104.2875,UU,received for injection,2011,,confidential
+1003698,Salt Creek CO2 Supplier,WY,43.4024,-104.2875,UU,received for injection,2012,,confidential
+1003698,Salt Creek CO2 Supplier,WY,43.4024,-104.2875,UU,received for injection,2013,,confidential
+1003698,Salt Creek CO2 Supplier,WY,43.4024,-104.2875,UU,received for injection,2014,,confidential
+1003698,Salt Creek CO2 Supplier,WY,43.4024,-104.2875,UU,received for injection,2015,,confidential
+1003698,Salt Creek CO2 Supplier,WY,43.4024,-104.2875,UU,received for injection,2016,,confidential
+1003698,Salt Creek CO2 Supplier,WY,43.4024,-104.2875,UU,received for injection,2017,,confidential
+1003698,Salt Creek CO2 Supplier,WY,43.4024,-104.2875,UU,received for injection,2018,,confidential
+1003698,Salt Creek CO2 Supplier,WY,43.4024,-104.2875,UU,received for injection,2019,,confidential
+1003698,Salt Creek CO2 Supplier,WY,43.4024,-104.2875,UU,received for injection,2020,,confidential
+1003698,Salt Creek CO2 Supplier,WY,43.4024,-104.2875,UU,received for injection,2021,,confidential
+1003698,Salt Creek CO2 Supplier,WY,43.4024,-104.2875,UU,received for injection,2022,,confidential
+1003698,Salt Creek CO2 Supplier,WY,43.4024,-104.2875,UU,received for injection,2023,,confidential
+1003719,Lignite Gas Plant,ND,48.8743194,-102.5457778,UU,received for injection,2011,,confidential
+1003719,Lignite Gas Plant,ND,48.8743194,-102.5457778,UU,received for injection,2012,,confidential
+1003719,Lignite Gas Plant,ND,48.8743194,-102.5457778,UU,received for injection,2013,,confidential
+1003719,Lignite Gas Plant,ND,48.8743194,-102.5457778,UU,received for injection,2014,,confidential
+1003719,Lignite Gas Plant,ND,48.8743194,-102.5457778,UU,received for injection,2015,,confidential
+1003719,Lignite Gas Plant,ND,48.8743194,-102.5457778,UU,received for injection,2016,,confidential
+1003719,Lignite Gas Plant,ND,48.8743194,-102.5457778,UU,received for injection,2017,,confidential
+1003719,Lignite Gas Plant,ND,48.8743194,-102.5457778,UU,received for injection,2018,,confidential
+1003719,Lignite Gas Plant,ND,48.8743194,-102.5457778,UU,received for injection,2019,,confidential
+1003719,Lignite Gas Plant,ND,48.8743194,-102.5457778,UU,received for injection,2020,,confidential
+1003719,Lignite Gas Plant,ND,48.8743194,-102.5457778,UU,received for injection,2021,,confidential
+1003719,Lignite Gas Plant,ND,48.8743194,-102.5457778,UU,received for injection,2022,,confidential
+1003719,Lignite Gas Plant,ND,48.8743194,-102.5457778,UU,received for injection,2023,,confidential
+1003767,Sand Hills Gas Plant,TX,31.409312,-102.415134,UU,received for injection,2011,,confidential
+1003767,Sand Hills Gas Plant,TX,31.409312,-102.415134,UU,received for injection,2012,,confidential
+1003767,Sand Hills Gas Plant,TX,31.409312,-102.415134,UU,received for injection,2013,,confidential
+1003767,Sand Hills Gas Plant,TX,31.409312,-102.415134,UU,received for injection,2014,,confidential
+1003767,Sand Hills Gas Plant,TX,31.409312,-102.415134,UU,received for injection,2015,,confidential
+1003767,Sand Hills Gas Plant,TX,31.409312,-102.415134,UU,received for injection,2016,,confidential
+1003767,Sand Hills Gas Plant,TX,31.409312,-102.415134,UU,received for injection,2017,,confidential
+1003767,Sand Hills Gas Plant,TX,31.409312,-102.415134,UU,received for injection,2018,,confidential
+1003767,Sand Hills Gas Plant,TX,31.409312,-102.415134,UU,received for injection,2019,,confidential
+1003767,Sand Hills Gas Plant,TX,31.409312,-102.415134,UU,received for injection,2020,,confidential
+1003767,Sand Hills Gas Plant,TX,31.409312,-102.415134,UU,received for injection,2021,,confidential
+1003767,Sand Hills Gas Plant,TX,31.409312,-102.415134,UU,received for injection,2022,,confidential
+1003767,Sand Hills Gas Plant,TX,31.409312,-102.415134,UU,received for injection,2023,,confidential
+1004617,Monell CO2 Supplier,WY,41.5744,-108.5414,UU,received for injection,2011,,confidential
+1004617,Monell CO2 Supplier,WY,41.5744,-108.5414,UU,received for injection,2012,,confidential
+1004617,Monell CO2 Supplier,WY,41.5744,-108.5414,UU,received for injection,2013,,confidential
+1004617,Monell CO2 Supplier,WY,41.5744,-108.5414,UU,received for injection,2014,,confidential
+1004617,Monell CO2 Supplier,WY,41.5744,-108.5414,UU,received for injection,2015,,confidential
+1004617,Monell CO2 Supplier,WY,41.5744,-108.5414,UU,received for injection,2016,,confidential
+1004617,Monell CO2 Supplier,WY,41.5744,-108.5414,UU,received for injection,2017,,confidential
+1004617,Monell CO2 Supplier,WY,41.5744,-108.5414,UU,received for injection,2018,,confidential
+1004617,Monell CO2 Supplier,WY,41.5744,-108.5414,UU,received for injection,2019,,confidential
+1004617,Monell CO2 Supplier,WY,41.5744,-108.5414,UU,received for injection,2020,,confidential
+1004617,Monell CO2 Supplier,WY,41.5744,-108.5414,UU,received for injection,2021,,confidential
+1004617,Monell CO2 Supplier,WY,41.5744,-108.5414,UU,received for injection,2022,,confidential
+1004617,Monell CO2 Supplier,WY,41.5744,-108.5414,UU,received for injection,2023,,confidential
+1004893,Monument Gas Plant,NM,32.624135,-103.292931,UU,received for injection,2015,,confidential
+1004893,Monument Gas Plant,NM,32.624135,-103.292931,UU,received for injection,2016,,confidential
+1004893,Monument Gas Plant,NM,32.624135,-103.292931,UU,received for injection,2017,,confidential
+1004893,Monument Gas Plant,NM,32.624135,-103.292931,UU,received for injection,2018,,confidential
+1004893,Monument Gas Plant,NM,32.624135,-103.292931,UU,received for injection,2019,,confidential
+1004893,Monument Gas Plant,NM,32.624135,-103.292931,UU,received for injection,2020,,confidential
+1004893,Monument Gas Plant,NM,32.624135,-103.292931,UU,received for injection,2021,,confidential
+1004893,Monument Gas Plant,NM,32.624135,-103.292931,UU,received for injection,2022,,confidential
+1004893,Monument Gas Plant,NM,32.624135,-103.292931,UU,received for injection,2023,,confidential
+1004924,Elk Basin Gas Plant,WY,44.866702,-108.814934,UU,received for injection,2011,,confidential
+1004924,Elk Basin Gas Plant,WY,44.866702,-108.814934,UU,received for injection,2012,,confidential
+1004924,Elk Basin Gas Plant,WY,44.866702,-108.814934,UU,received for injection,2013,,confidential
+1004924,Elk Basin Gas Plant,WY,44.866702,-108.814934,UU,received for injection,2014,,confidential
+1004924,Elk Basin Gas Plant,WY,44.866702,-108.814934,UU,received for injection,2015,,confidential
+1004924,Elk Basin Gas Plant,WY,44.866702,-108.814934,UU,received for injection,2016,,confidential
+1004924,Elk Basin Gas Plant,WY,44.866702,-108.814934,UU,received for injection,2017,,confidential
+1004924,Elk Basin Gas Plant,WY,44.866702,-108.814934,UU,received for injection,2018,,confidential
+1004924,Elk Basin Gas Plant,WY,44.866702,-108.814934,UU,received for injection,2019,,confidential
+1004924,Elk Basin Gas Plant,WY,44.866702,-108.814934,UU,received for injection,2020,,confidential
+1004924,Elk Basin Gas Plant,WY,44.866702,-108.814934,UU,received for injection,2021,,confidential
+1004924,Elk Basin Gas Plant,WY,44.866702,-108.814934,UU,received for injection,2022,,confidential
+1004924,Elk Basin Gas Plant,WY,44.866702,-108.814934,UU,received for injection,2023,,confidential
+1005641,LINAM RANCH GAS PLANT,NM,32.6953,-103.2853,UU,received for injection,2011,,confidential
+1005641,LINAM RANCH GAS PLANT,NM,32.6953,-103.2853,UU,received for injection,2012,,confidential
+1005641,LINAM RANCH GAS PLANT,NM,32.6953,-103.2853,UU,received for injection,2013,,confidential
+1005641,LINAM RANCH GAS PLANT,NM,32.6953,-103.2853,UU,received for injection,2014,,confidential
+1005641,LINAM RANCH GAS PLANT,NM,32.6953,-103.2853,UU,received for injection,2015,,confidential
+1005641,LINAM RANCH GAS PLANT,NM,32.6953,-103.2853,UU,received for injection,2016,,confidential
+1005641,LINAM RANCH GAS PLANT,NM,32.6953,-103.2853,UU,received for injection,2017,,confidential
+1005641,LINAM RANCH GAS PLANT,NM,32.6953,-103.2853,UU,received for injection,2018,,confidential
+1005641,LINAM RANCH GAS PLANT,NM,32.6953,-103.2853,UU,received for injection,2019,,confidential
+1005641,LINAM RANCH GAS PLANT,NM,32.6953,-103.2853,UU,received for injection,2020,,confidential
+1005641,LINAM RANCH GAS PLANT,NM,32.6953,-103.2853,UU,received for injection,2021,,confidential
+1005641,LINAM RANCH GAS PLANT,NM,32.6953,-103.2853,UU,received for injection,2022,,confidential
+1005641,LINAM RANCH GAS PLANT,NM,32.6953,-103.2853,UU,received for injection,2023,,confidential
+1005661,Archer Daniels Midland Co.,IL,39.8675,-88.885,RR,sequestered,2017,506649.8,reported
+1005661,Archer Daniels Midland Co.,IL,39.8675,-88.885,RR,sequestered,2018,525001.5,reported
+1005661,Archer Daniels Midland Co.,IL,39.8675,-88.885,RR,sequestered,2019,519779.7,reported
+1005661,Archer Daniels Midland Co.,IL,39.8675,-88.885,RR,sequestered,2020,521581.4,reported
+1005661,Archer Daniels Midland Co.,IL,39.8675,-88.885,RR,sequestered,2021,443927.7,reported
+1005661,Archer Daniels Midland Co.,IL,39.8675,-88.885,RR,sequestered,2022,428580.4,reported
+1005661,Archer Daniels Midland Co.,IL,39.8675,-88.885,RR,sequestered,2023,543978.5,reported
+1005691,Waha Gas Plant,TX,31.2684,-103.0862,UU,received for injection,2011,,confidential
+1005691,Waha Gas Plant,TX,31.2684,-103.0862,UU,received for injection,2012,,confidential
+1005691,Waha Gas Plant,TX,31.2684,-103.0862,UU,received for injection,2013,,confidential
+1005691,Waha Gas Plant,TX,31.2684,-103.0862,UU,received for injection,2014,,confidential
+1005691,Waha Gas Plant,TX,31.2684,-103.0862,UU,received for injection,2015,,confidential
+1005691,Waha Gas Plant,TX,31.2684,-103.0862,UU,received for injection,2016,,confidential
+1005691,Waha Gas Plant,TX,31.2684,-103.0862,UU,received for injection,2017,,confidential
+1005691,Waha Gas Plant,TX,31.2684,-103.0862,UU,received for injection,2018,,confidential
+1005691,Waha Gas Plant,TX,31.2684,-103.0862,UU,received for injection,2019,,confidential
+1005691,Waha Gas Plant,TX,31.2684,-103.0862,UU,received for injection,2020,,confidential
+1005691,Waha Gas Plant,TX,31.2684,-103.0862,UU,received for injection,2021,,confidential
+1005691,Waha Gas Plant,TX,31.2684,-103.0862,UU,received for injection,2022,,confidential
+1005691,Waha Gas Plant,TX,31.2684,-103.0862,UU,received for injection,2023,,confidential
+1005897,Jal #3 Gas Plant,NM,32.174281,-103.174134,UU,received for injection,2011,,confidential
+1005897,Jal #3 Gas Plant,NM,32.174281,-103.174134,UU,received for injection,2012,,confidential
+1005897,Jal #3 Gas Plant,NM,32.174281,-103.174134,UU,received for injection,2013,,confidential
+1005897,Jal #3 Gas Plant,NM,32.174281,-103.174134,UU,received for injection,2014,,confidential
+1005897,Jal #3 Gas Plant,NM,32.174281,-103.174134,UU,received for injection,2015,,confidential
+1005897,Jal #3 Gas Plant,NM,32.174281,-103.174134,UU,received for injection,2016,,confidential
+1005897,Jal #3 Gas Plant,NM,32.174281,-103.174134,UU,received for injection,2017,,confidential
+1005897,Jal #3 Gas Plant,NM,32.174281,-103.174134,UU,received for injection,2018,,confidential
+1005897,Jal #3 Gas Plant,NM,32.174281,-103.174134,UU,received for injection,2019,,confidential
+1005897,Jal #3 Gas Plant,NM,32.174281,-103.174134,UU,received for injection,2020,,confidential
+1005897,Jal #3 Gas Plant,NM,32.174281,-103.174134,UU,received for injection,2021,,confidential
+1005897,Jal #3 Gas Plant,NM,32.174281,-103.174134,UU,received for injection,2022,,confidential
+1005897,Jal #3 Gas Plant,NM,32.174281,-103.174134,UU,received for injection,2023,,confidential
+1006225,Tilden Gas Plant,TX,28.409989,-98.530139,UU,received for injection,2011,,confidential
+1006225,Tilden Gas Plant,TX,28.409989,-98.530139,UU,received for injection,2012,,confidential
+1006225,Tilden Gas Plant,TX,28.409989,-98.530139,UU,received for injection,2013,,confidential
+1006225,Tilden Gas Plant,TX,28.409989,-98.530139,UU,received for injection,2014,,confidential
+1006225,Tilden Gas Plant,TX,28.409989,-98.530139,UU,received for injection,2015,,confidential
+1006225,Tilden Gas Plant,TX,28.409989,-98.530139,UU,received for injection,2016,,confidential
+1006225,Tilden Gas Plant,TX,28.409989,-98.530139,UU,received for injection,2017,,confidential
+1006225,Tilden Gas Plant,TX,28.409989,-98.530139,UU,received for injection,2018,,confidential
+1006225,Tilden Gas Plant,TX,28.409989,-98.530139,UU,received for injection,2019,,confidential
+1006225,Tilden Gas Plant,TX,28.409989,-98.530139,UU,received for injection,2020,,confidential
+1006225,Tilden Gas Plant,TX,28.409989,-98.530139,UU,received for injection,2021,,confidential
+1006225,Tilden Gas Plant,TX,28.409989,-98.530139,UU,received for injection,2022,,confidential
+1006225,Tilden Gas Plant,TX,28.409989,-98.530139,UU,received for injection,2023,,confidential
+1007367,BPE GPRP Grasslands Gas Plant,ND,47.59043,-104.0005,UU,received for injection,2011,,confidential
+1007367,BPE GPRP Grasslands Gas Plant,ND,47.59043,-104.0005,UU,received for injection,2012,,confidential
+1007367,BPE GPRP Grasslands Gas Plant,ND,47.59043,-104.0005,UU,received for injection,2013,,confidential
+1007367,BPE GPRP Grasslands Gas Plant,ND,47.59043,-104.0005,UU,received for injection,2014,,confidential
+1007367,BPE GPRP Grasslands Gas Plant,ND,47.59043,-104.0005,UU,received for injection,2015,,confidential
+1007367,BPE GPRP Grasslands Gas Plant,ND,47.59043,-104.0005,UU,received for injection,2016,,confidential
+1007367,BPE GPRP Grasslands Gas Plant,ND,47.59043,-104.0005,UU,received for injection,2017,,confidential
+1007367,BPE GPRP Grasslands Gas Plant,ND,47.59043,-104.0005,UU,received for injection,2018,,confidential
+1007367,BPE GPRP Grasslands Gas Plant,ND,47.59043,-104.0005,UU,received for injection,2019,,confidential
+1007367,BPE GPRP Grasslands Gas Plant,ND,47.59043,-104.0005,UU,received for injection,2020,,confidential
+1007367,BPE GPRP Grasslands Gas Plant,ND,47.59043,-104.0005,UU,received for injection,2021,,confidential
+1007367,BPE GPRP Grasslands Gas Plant,ND,47.59043,-104.0005,UU,received for injection,2022,,confidential
+1007367,BPE GPRP Grasslands Gas Plant,ND,47.59043,-104.0005,UU,received for injection,2023,,confidential
+1007441,Eunice Gas Plant,NM,32.42615,-103.148564,UU,received for injection,2011,,confidential
+1007441,Eunice Gas Plant,NM,32.42615,-103.148564,UU,received for injection,2012,,confidential
+1007441,Eunice Gas Plant,NM,32.42615,-103.148564,UU,received for injection,2013,,confidential
+1007441,Eunice Gas Plant,NM,32.42615,-103.148564,UU,received for injection,2014,,confidential
+1007441,Eunice Gas Plant,NM,32.42615,-103.148564,UU,received for injection,2015,,confidential
+1007441,Eunice Gas Plant,NM,32.42615,-103.148564,UU,received for injection,2016,,confidential
+1007441,Eunice Gas Plant,NM,32.42615,-103.148564,UU,received for injection,2017,,confidential
+1007441,Eunice Gas Plant,NM,32.42615,-103.148564,UU,received for injection,2018,,confidential
+1007441,Eunice Gas Plant,NM,32.42615,-103.148564,UU,received for injection,2019,,confidential
+1007441,Eunice Gas Plant,NM,32.42615,-103.148564,UU,received for injection,2020,,confidential
+1007441,Eunice Gas Plant,NM,32.42615,-103.148564,UU,received for injection,2021,,confidential
+1007441,Eunice Gas Plant,NM,32.42615,-103.148564,UU,received for injection,2022,,confidential
+1007441,Eunice Gas Plant,NM,32.42615,-103.148564,UU,received for injection,2023,,confidential
+1008412,Dilley Treating Facility,TX,28.461253,-99.10135,UU,received for injection,2016,,confidential
+1008412,Dilley Treating Facility,TX,28.461253,-99.10135,UU,received for injection,2017,,confidential
+1008412,Dilley Treating Facility,TX,28.461253,-99.10135,UU,received for injection,2018,,confidential
+1008412,Dilley Treating Facility,TX,28.461253,-99.10135,UU,received for injection,2019,,confidential
+1008412,Dilley Treating Facility,TX,28.461253,-99.10135,UU,received for injection,2020,,confidential
+1008412,Dilley Treating Facility,TX,28.461253,-99.10135,UU,received for injection,2021,,confidential
+1008412,Dilley Treating Facility,TX,28.461253,-99.10135,UU,received for injection,2022,,confidential
+1008412,Dilley Treating Facility,TX,28.461253,-99.10135,UU,received for injection,2023,,confidential
+1008432,Maljamar Gas Plant,NM,32.813889,-103.771944,UU,received for injection,2014,,confidential
+1008432,Maljamar Gas Plant,NM,32.813889,-103.771944,UU,received for injection,2015,,confidential
+1008432,Maljamar Gas Plant,NM,32.813889,-103.771944,UU,received for injection,2016,,confidential
+1008432,Maljamar Gas Plant,NM,32.813889,-103.771944,UU,received for injection,2017,,confidential
+1008432,Maljamar Gas Plant,NM,32.813889,-103.771944,UU,received for injection,2018,,confidential
+1008432,Maljamar Gas Plant,NM,32.813889,-103.771944,UU,received for injection,2019,,confidential
+1008432,Maljamar Gas Plant,NM,32.813889,-103.771944,UU,received for injection,2020,,confidential
+1008432,Maljamar Gas Plant,NM,32.813889,-103.771944,UU,received for injection,2021,,confidential
+1008432,Maljamar Gas Plant,NM,32.813889,-103.771944,UU,received for injection,2022,,confidential
+1008432,Maljamar Gas Plant,NM,32.813889,-103.771944,UU,received for injection,2023,,confidential
+1009630,Brookhaven EOR Facility,MS,31.59027,-90.504853,UU,received for injection,2011,,confidential
+1009630,Brookhaven EOR Facility,MS,31.59027,-90.504853,UU,received for injection,2012,,confidential
+1009630,Brookhaven EOR Facility,MS,31.59027,-90.504853,UU,received for injection,2013,,confidential
+1009630,Brookhaven EOR Facility,MS,31.59027,-90.504853,UU,received for injection,2014,,confidential
+1009630,Brookhaven EOR Facility,MS,31.59027,-90.504853,UU,received for injection,2015,,confidential
+1009630,Brookhaven EOR Facility,MS,31.59027,-90.504853,UU,received for injection,2016,,confidential
+1009630,Brookhaven EOR Facility,MS,31.59027,-90.504853,UU,received for injection,2017,,confidential
+1009630,Brookhaven EOR Facility,MS,31.59027,-90.504853,UU,received for injection,2018,,confidential
+1009630,Brookhaven EOR Facility,MS,31.59027,-90.504853,UU,received for injection,2019,,confidential
+1009630,Brookhaven EOR Facility,MS,31.59027,-90.504853,UU,received for injection,2020,,confidential
+1009630,Brookhaven EOR Facility,MS,31.59027,-90.504853,UU,received for injection,2021,,confidential
+1009630,Brookhaven EOR Facility,MS,31.59027,-90.504853,UU,received for injection,2022,,confidential
+1009630,Brookhaven EOR Facility,MS,31.59027,-90.504853,UU,received for injection,2023,,confidential
+1009631,Cranfield EOR Facility,MS,31.486641,-91.09694,UU,received for injection,2011,,confidential
+1009631,Cranfield EOR Facility,MS,31.486641,-91.09694,UU,received for injection,2012,,confidential
+1009631,Cranfield EOR Facility,MS,31.486641,-91.09694,UU,received for injection,2013,,confidential
+1009631,Cranfield EOR Facility,MS,31.486641,-91.09694,UU,received for injection,2014,,confidential
+1009631,Cranfield EOR Facility,MS,31.486641,-91.09694,UU,received for injection,2015,,confidential
+1009631,Cranfield EOR Facility,MS,31.486641,-91.09694,UU,received for injection,2016,,confidential
+1009631,Cranfield EOR Facility,MS,31.486641,-91.09694,UU,received for injection,2017,,confidential
+1009631,Cranfield EOR Facility,MS,31.486641,-91.09694,UU,received for injection,2018,,confidential
+1009631,Cranfield EOR Facility,MS,31.486641,-91.09694,UU,received for injection,2019,,confidential
+1009631,Cranfield EOR Facility,MS,31.486641,-91.09694,UU,received for injection,2020,,confidential
+1009631,Cranfield EOR Facility,MS,31.486641,-91.09694,UU,received for injection,2021,,confidential
+1009631,Cranfield EOR Facility,MS,31.486641,-91.09694,UU,received for injection,2022,,confidential
+1009631,Cranfield EOR Facility,MS,31.486641,-91.09694,UU,received for injection,2023,,confidential
+1009632,Delhi EOR Facility,LA,32.444618,-91.591926,UU,received for injection,2011,,confidential
+1009632,Delhi EOR Facility,LA,32.444618,-91.591926,UU,received for injection,2012,,confidential
+1009632,Delhi EOR Facility,LA,32.444618,-91.591926,UU,received for injection,2013,,confidential
+1009632,Delhi EOR Facility,LA,32.444618,-91.591926,UU,received for injection,2014,,confidential
+1009632,Delhi EOR Facility,LA,32.444618,-91.591926,UU,received for injection,2015,,confidential
+1009632,Delhi EOR Facility,LA,32.444618,-91.591926,UU,received for injection,2016,,confidential
+1009632,Delhi EOR Facility,LA,32.444618,-91.591926,UU,received for injection,2017,,confidential
+1009632,Delhi EOR Facility,LA,32.444618,-91.591926,UU,received for injection,2018,,confidential
+1009632,Delhi EOR Facility,LA,32.444618,-91.591926,UU,received for injection,2019,,confidential
+1009632,Delhi EOR Facility,LA,32.444618,-91.591926,UU,received for injection,2020,,confidential
+1009632,Delhi EOR Facility,LA,32.444618,-91.591926,UU,received for injection,2021,,confidential
+1009632,Delhi EOR Facility,LA,32.444618,-91.591926,UU,received for injection,2022,,confidential
+1009632,Delhi EOR Facility,LA,32.444618,-91.591926,UU,received for injection,2023,,confidential
+1009633,Eucutta EOR Facility,MS,31.78154,-88.82722,UU,received for injection,2011,,confidential
+1009633,Eucutta EOR Facility,MS,31.78154,-88.82722,UU,received for injection,2012,,confidential
+1009633,Eucutta EOR Facility,MS,31.78154,-88.82722,UU,received for injection,2013,,confidential
+1009633,Eucutta EOR Facility,MS,31.78154,-88.82722,UU,received for injection,2014,,confidential
+1009633,Eucutta EOR Facility,MS,31.78154,-88.82722,UU,received for injection,2015,,confidential
+1009633,Eucutta EOR Facility,MS,31.78154,-88.82722,UU,received for injection,2016,,confidential
+1009633,Eucutta EOR Facility,MS,31.78154,-88.82722,UU,received for injection,2018,,confidential
+1009633,Eucutta EOR Facility,MS,31.78154,-88.82722,UU,received for injection,2019,,confidential
+1009633,Eucutta EOR Facility,MS,31.78154,-88.82722,UU,received for injection,2020,,confidential
+1009633,Eucutta EOR Facility,MS,31.78154,-88.82722,UU,received for injection,2021,,confidential
+1009633,Eucutta EOR Facility,MS,31.78154,-88.82722,UU,received for injection,2022,,confidential
+1009633,Eucutta EOR Facility,MS,31.78154,-88.82722,UU,received for injection,2023,,confidential
+1009634,Hastings EOR Facility,TX,29.49997,-95.24695,UU,received for injection,2011,,confidential
+1009634,Hastings EOR Facility,TX,29.49997,-95.24695,UU,received for injection,2012,,confidential
+1009634,Hastings EOR Facility,TX,29.49997,-95.24695,UU,received for injection,2013,,confidential
+1009634,Hastings EOR Facility,TX,29.49997,-95.24695,UU,received for injection,2014,,confidential
+1009634,Hastings EOR Facility,TX,29.49997,-95.24695,UU,received for injection,2015,,confidential
+1009634,Hastings EOR Facility,TX,29.49997,-95.24695,UU,received for injection,2016,,confidential
+1009634,Hastings EOR Facility,TX,29.49997,-95.24695,UU,received for injection,2017,,confidential
+1009634,Hastings EOR Facility,TX,29.49997,-95.24695,UU,received for injection,2018,,confidential
+1009634,Hastings EOR Facility,TX,29.49997,-95.24695,UU,received for injection,2019,,confidential
+1009634,Hastings EOR Facility,TX,29.49997,-95.24695,UU,received for injection,2020,,confidential
+1009634,Hastings EOR Facility,TX,29.49997,-95.24695,UU,received for injection,2021,,confidential
+1009634,Hastings EOR Facility,TX,29.49997,-95.24695,UU,received for injection,2022,,confidential
+1009634,Hastings EOR Facility,TX,29.49997,-95.24695,UU,received for injection,2023,,confidential
+1009635,Heidelberg EOR Facility,MS,31.875715,-89.018627,UU,received for injection,2011,,confidential
+1009635,Heidelberg EOR Facility,MS,31.875715,-89.018627,UU,received for injection,2012,,confidential
+1009635,Heidelberg EOR Facility,MS,31.875715,-89.018627,UU,received for injection,2013,,confidential
+1009635,Heidelberg EOR Facility,MS,31.875715,-89.018627,UU,received for injection,2014,,confidential
+1009635,Heidelberg EOR Facility,MS,31.875715,-89.018627,UU,received for injection,2015,,confidential
+1009635,Heidelberg EOR Facility,MS,31.875715,-89.018627,UU,received for injection,2016,,confidential
+1009635,Heidelberg EOR Facility,MS,31.875715,-89.018627,UU,received for injection,2017,,confidential
+1009635,Heidelberg EOR Facility,MS,31.875715,-89.018627,UU,received for injection,2018,,confidential
+1009635,Heidelberg EOR Facility,MS,31.875715,-89.018627,UU,received for injection,2019,,confidential
+1009635,Heidelberg EOR Facility,MS,31.875715,-89.018627,UU,received for injection,2020,,confidential
+1009635,Heidelberg EOR Facility,MS,31.875715,-89.018627,UU,received for injection,2021,,confidential
+1009635,Heidelberg EOR Facility,MS,31.875715,-89.018627,UU,received for injection,2022,,confidential
+1009635,Heidelberg EOR Facility,MS,31.875715,-89.018627,UU,received for injection,2023,,confidential
+1009636,Little Creek EOR Facility,MS,31.345888,-90.358312,UU,received for injection,2011,,confidential
+1009636,Little Creek EOR Facility,MS,31.345888,-90.358312,UU,received for injection,2012,,confidential
+1009636,Little Creek EOR Facility,MS,31.345888,-90.358312,UU,received for injection,2013,,confidential
+1009636,Little Creek EOR Facility,MS,31.345888,-90.358312,UU,received for injection,2014,,confidential
+1009636,Little Creek EOR Facility,MS,31.345888,-90.358312,UU,received for injection,2015,,confidential
+1009636,Little Creek EOR Facility,MS,31.345888,-90.358312,UU,received for injection,2016,,confidential
+1009636,Little Creek EOR Facility,MS,31.345888,-90.358312,UU,received for injection,2019,,confidential
+1009636,Little Creek EOR Facility,MS,31.345888,-90.358312,UU,received for injection,2021,,confidential
+1009636,Little Creek EOR Facility,MS,31.345888,-90.358312,UU,received for injection,2022,,confidential
+1009636,Little Creek EOR Facility,MS,31.345888,-90.358312,UU,received for injection,2023,,confidential
+1009637,Lockhart Crossing EOR Facility,LA,30.519792,-90.885878,UU,received for injection,2011,,confidential
+1009637,Lockhart Crossing EOR Facility,LA,30.519792,-90.885878,UU,received for injection,2012,,confidential
+1009637,Lockhart Crossing EOR Facility,LA,30.519792,-90.885878,UU,received for injection,2013,,confidential
+1009637,Lockhart Crossing EOR Facility,LA,30.519792,-90.885878,UU,received for injection,2014,,confidential
+1009637,Lockhart Crossing EOR Facility,LA,30.519792,-90.885878,UU,received for injection,2015,,confidential
+1009637,Lockhart Crossing EOR Facility,LA,30.519792,-90.885878,UU,received for injection,2016,,confidential
+1009637,Lockhart Crossing EOR Facility,LA,30.519792,-90.885878,UU,received for injection,2017,,confidential
+1009637,Lockhart Crossing EOR Facility,LA,30.519792,-90.885878,UU,received for injection,2018,,confidential
+1009637,Lockhart Crossing EOR Facility,LA,30.519792,-90.885878,UU,received for injection,2019,,confidential
+1009637,Lockhart Crossing EOR Facility,LA,30.519792,-90.885878,UU,received for injection,2020,,confidential
+1009637,Lockhart Crossing EOR Facility,LA,30.519792,-90.885878,UU,received for injection,2021,,confidential
+1009637,Lockhart Crossing EOR Facility,LA,30.519792,-90.885878,UU,received for injection,2022,,confidential
+1009637,Lockhart Crossing EOR Facility,LA,30.519792,-90.885878,UU,received for injection,2023,,confidential
+1009638,Mallalieu EOR Facility,MS,31.492798,-90.42003,UU,received for injection,2011,,confidential
+1009638,Mallalieu EOR Facility,MS,31.492798,-90.42003,UU,received for injection,2012,,confidential
+1009638,Mallalieu EOR Facility,MS,31.492798,-90.42003,UU,received for injection,2013,,confidential
+1009638,Mallalieu EOR Facility,MS,31.492798,-90.42003,UU,received for injection,2014,,confidential
+1009638,Mallalieu EOR Facility,MS,31.492798,-90.42003,UU,received for injection,2015,,confidential
+1009638,Mallalieu EOR Facility,MS,31.492798,-90.42003,UU,received for injection,2016,,confidential
+1009638,Mallalieu EOR Facility,MS,31.492798,-90.42003,UU,received for injection,2019,,confidential
+1009638,Mallalieu EOR Facility,MS,31.492798,-90.42003,UU,received for injection,2020,,confidential
+1009638,Mallalieu EOR Facility,MS,31.492798,-90.42003,UU,received for injection,2021,,confidential
+1009638,Mallalieu EOR Facility,MS,31.492798,-90.42003,UU,received for injection,2022,,confidential
+1009638,Mallalieu EOR Facility,MS,31.492798,-90.42003,UU,received for injection,2023,,confidential
+1009641,Oyster Bayou EOR Facility,TX,29.692778,-94.504722,UU,received for injection,2011,,confidential
+1009641,Oyster Bayou EOR Facility,TX,29.692778,-94.504722,UU,received for injection,2012,,confidential
+1009641,Oyster Bayou EOR Facility,TX,29.692778,-94.504722,UU,received for injection,2013,,confidential
+1009641,Oyster Bayou EOR Facility,TX,29.692778,-94.504722,UU,received for injection,2014,,confidential
+1009641,Oyster Bayou EOR Facility,TX,29.692778,-94.504722,UU,received for injection,2015,,confidential
+1009641,Oyster Bayou EOR Facility,TX,29.692778,-94.504722,UU,received for injection,2016,,confidential
+1009641,Oyster Bayou EOR Facility,TX,29.692778,-94.504722,UU,received for injection,2017,,confidential
+1009641,Oyster Bayou EOR Facility,TX,29.692778,-94.504722,UU,received for injection,2018,,confidential
+1009641,Oyster Bayou EOR Facility,TX,29.692778,-94.504722,UU,received for injection,2019,,confidential
+1009641,Oyster Bayou EOR Facility,TX,29.692778,-94.504722,UU,received for injection,2020,,confidential
+1009641,Oyster Bayou EOR Facility,TX,29.692778,-94.504722,UU,received for injection,2021,,confidential
+1009641,Oyster Bayou EOR Facility,TX,29.692778,-94.504722,UU,received for injection,2022,,confidential
+1009641,Oyster Bayou EOR Facility,TX,29.692778,-94.504722,UU,received for injection,2023,,confidential
+1009642,Soso EOR Facility,MS,31.809704,-89.311519,UU,received for injection,2011,,confidential
+1009642,Soso EOR Facility,MS,31.809704,-89.311519,UU,received for injection,2012,,confidential
+1009642,Soso EOR Facility,MS,31.809704,-89.311519,UU,received for injection,2013,,confidential
+1009642,Soso EOR Facility,MS,31.809704,-89.311519,UU,received for injection,2014,,confidential
+1009642,Soso EOR Facility,MS,31.809704,-89.311519,UU,received for injection,2015,,confidential
+1009642,Soso EOR Facility,MS,31.809704,-89.311519,UU,received for injection,2016,,confidential
+1009642,Soso EOR Facility,MS,31.809704,-89.311519,UU,received for injection,2017,,confidential
+1009642,Soso EOR Facility,MS,31.809704,-89.311519,UU,received for injection,2018,,confidential
+1009642,Soso EOR Facility,MS,31.809704,-89.311519,UU,received for injection,2019,,confidential
+1009642,Soso EOR Facility,MS,31.809704,-89.311519,UU,received for injection,2020,,confidential
+1009642,Soso EOR Facility,MS,31.809704,-89.311519,UU,received for injection,2021,,confidential
+1009642,Soso EOR Facility,MS,31.809704,-89.311519,UU,received for injection,2022,,confidential
+1009642,Soso EOR Facility,MS,31.809704,-89.311519,UU,received for injection,2023,,confidential
+1009643,Tinsley EOR Facility,MS,32.688901,-90.616484,UU,received for injection,2011,,confidential
+1009643,Tinsley EOR Facility,MS,32.688901,-90.616484,UU,received for injection,2012,,confidential
+1009643,Tinsley EOR Facility,MS,32.688901,-90.616484,UU,received for injection,2013,,confidential
+1009643,Tinsley EOR Facility,MS,32.688901,-90.616484,UU,received for injection,2014,,confidential
+1009643,Tinsley EOR Facility,MS,32.688901,-90.616484,UU,received for injection,2015,,confidential
+1009643,Tinsley EOR Facility,MS,32.688901,-90.616484,UU,received for injection,2016,,confidential
+1009643,Tinsley EOR Facility,MS,32.688901,-90.616484,UU,received for injection,2017,,confidential
+1009643,Tinsley EOR Facility,MS,32.688901,-90.616484,UU,received for injection,2018,,confidential
+1009643,Tinsley EOR Facility,MS,32.688901,-90.616484,UU,received for injection,2019,,confidential
+1009643,Tinsley EOR Facility,MS,32.688901,-90.616484,UU,received for injection,2020,,confidential
+1009643,Tinsley EOR Facility,MS,32.688901,-90.616484,UU,received for injection,2021,,confidential
+1009643,Tinsley EOR Facility,MS,32.688901,-90.616484,UU,received for injection,2022,,confidential
+1009643,Tinsley EOR Facility,MS,32.688901,-90.616484,UU,received for injection,2023,,confidential
+1009646,Snyder RMT,TX,32.912768,-100.935494,UU,received for injection,2011,,confidential
+1009646,Snyder RMT,TX,32.912768,-100.935494,UU,received for injection,2012,,confidential
+1009646,Snyder RMT,TX,32.912768,-100.935494,UU,received for injection,2013,,confidential
+1009646,Snyder RMT,TX,32.912768,-100.935494,UU,received for injection,2014,,confidential
+1009646,Snyder RMT,TX,32.912768,-100.935494,UU,received for injection,2015,,confidential
+1009646,Snyder RMT,TX,32.912768,-100.935494,UU,received for injection,2016,,confidential
+1009646,Snyder RMT,TX,32.912768,-100.935494,UU,received for injection,2017,,confidential
+1009646,Snyder RMT,TX,32.912768,-100.935494,UU,received for injection,2018,,confidential
+1009646,Snyder RMT,TX,32.912768,-100.935494,UU,received for injection,2019,,confidential
+1009646,Snyder RMT,TX,32.912768,-100.935494,UU,received for injection,2020,,confidential
+1009646,Snyder RMT,TX,32.912768,-100.935494,UU,received for injection,2021,,confidential
+1009646,Snyder RMT,TX,32.912768,-100.935494,UU,received for injection,2022,,confidential
+1009646,Snyder RMT,TX,32.912768,-100.935494,UU,received for injection,2023,,confidential
+1009704,Odessa RMT,TX,31.969907,-102.644587,UU,received for injection,2011,,confidential
+1009704,Odessa RMT,TX,31.969907,-102.644587,UU,received for injection,2012,,confidential
+1009704,Odessa RMT,TX,31.969907,-102.644587,UU,received for injection,2013,,confidential
+1009704,Odessa RMT,TX,31.969907,-102.644587,UU,received for injection,2014,,confidential
+1009704,Odessa RMT,TX,31.969907,-102.644587,UU,received for injection,2015,,confidential
+1009704,Odessa RMT,TX,31.969907,-102.644587,UU,received for injection,2016,,confidential
+1009704,Odessa RMT,TX,31.969907,-102.644587,UU,received for injection,2017,,confidential
+1009704,Odessa RMT,TX,31.969907,-102.644587,UU,received for injection,2018,,confidential
+1009704,Odessa RMT,TX,31.969907,-102.644587,UU,received for injection,2019,,confidential
+1009704,Odessa RMT,TX,31.969907,-102.644587,UU,received for injection,2020,,confidential
+1009704,Odessa RMT,TX,31.969907,-102.644587,UU,received for injection,2021,,confidential
+1009704,Odessa RMT,TX,31.969907,-102.644587,UU,received for injection,2022,,confidential
+1009704,Odessa RMT,TX,31.969907,-102.644587,UU,received for injection,2023,,confidential
+1009739,XTO Cornell Mahoney Field CO2 Injection,TX,33.036433,-102.826353,UU,received for injection,2011,,confidential
+1009739,XTO Cornell Mahoney Field CO2 Injection,TX,33.036433,-102.826353,UU,received for injection,2012,,confidential
+1009739,XTO Cornell Mahoney Field CO2 Injection,TX,33.036433,-102.826353,UU,received for injection,2013,,confidential
+1009739,XTO Cornell Mahoney Field CO2 Injection,TX,33.036433,-102.826353,UU,received for injection,2014,,confidential
+1009739,XTO Cornell Mahoney Field CO2 Injection,TX,33.036433,-102.826353,UU,received for injection,2015,,confidential
+1009739,XTO Cornell Mahoney Field CO2 Injection,TX,33.036433,-102.826353,UU,received for injection,2016,,confidential
+1009739,XTO Cornell Mahoney Field CO2 Injection,TX,33.036433,-102.826353,UU,received for injection,2017,,confidential
+1009739,XTO Cornell Mahoney Field CO2 Injection,TX,33.036433,-102.826353,UU,received for injection,2018,,confidential
+1009739,XTO Cornell Mahoney Field CO2 Injection,TX,33.036433,-102.826353,UU,received for injection,2019,,confidential
+1009739,XTO Cornell Mahoney Field CO2 Injection,TX,33.036433,-102.826353,UU,received for injection,2020,,confidential
+1009739,XTO Cornell Mahoney Field CO2 Injection,TX,33.036433,-102.826353,UU,received for injection,2021,,confidential
+1009739,XTO Cornell Mahoney Field CO2 Injection,TX,33.036433,-102.826353,UU,received for injection,2022,,confidential
+1009739,XTO Cornell Mahoney Field CO2 Injection,TX,33.036433,-102.826353,UU,received for injection,2023,,confidential
+1009740,XTO Means Field CO2 Injection,TX,32.43775,-102.53519,UU,received for injection,2011,,confidential
+1009740,XTO Means Field CO2 Injection,TX,32.43775,-102.53519,UU,received for injection,2012,,confidential
+1009740,XTO Means Field CO2 Injection,TX,32.43775,-102.53519,UU,received for injection,2013,,confidential
+1009740,XTO Means Field CO2 Injection,TX,32.43775,-102.53519,UU,received for injection,2014,,confidential
+1009740,XTO Means Field CO2 Injection,TX,32.43775,-102.53519,UU,received for injection,2015,,confidential
+1009740,XTO Means Field CO2 Injection,TX,32.43775,-102.53519,UU,received for injection,2016,,confidential
+1009740,XTO Means Field CO2 Injection,TX,32.43775,-102.53519,UU,received for injection,2017,,confidential
+1009740,XTO Means Field CO2 Injection,TX,32.43775,-102.53519,UU,received for injection,2018,,confidential
+1009740,XTO Means Field CO2 Injection,TX,32.43775,-102.53519,UU,received for injection,2019,,confidential
+1009740,XTO Means Field CO2 Injection,TX,32.43775,-102.53519,UU,received for injection,2020,,confidential
+1009740,XTO Means Field CO2 Injection,TX,32.43775,-102.53519,UU,received for injection,2021,,confidential
+1009740,XTO Means Field CO2 Injection,TX,32.43775,-102.53519,UU,received for injection,2022,,confidential
+1009740,XTO Means Field CO2 Injection,TX,32.43775,-102.53519,UU,received for injection,2023,,confidential
+1009751,XTO Cordona Lake Field CO2 Injection,TX,31.31685,-102.54896,UU,received for injection,2011,,confidential
+1009751,XTO Cordona Lake Field CO2 Injection,TX,31.31685,-102.54896,UU,received for injection,2012,,confidential
+1009751,XTO Cordona Lake Field CO2 Injection,TX,31.31685,-102.54896,UU,received for injection,2013,,confidential
+1009751,XTO Cordona Lake Field CO2 Injection,TX,31.31685,-102.54896,UU,received for injection,2014,,confidential
+1009751,XTO Cordona Lake Field CO2 Injection,TX,31.31685,-102.54896,UU,received for injection,2015,,confidential
+1009751,XTO Cordona Lake Field CO2 Injection,TX,31.31685,-102.54896,UU,received for injection,2016,,confidential
+1009751,XTO Cordona Lake Field CO2 Injection,TX,31.31685,-102.54896,UU,received for injection,2017,,confidential
+1009751,XTO Cordona Lake Field CO2 Injection,TX,31.31685,-102.54896,UU,received for injection,2018,,confidential
+1009751,XTO Cordona Lake Field CO2 Injection,TX,31.31685,-102.54896,UU,received for injection,2019,,confidential
+1009751,XTO Cordona Lake Field CO2 Injection,TX,31.31685,-102.54896,UU,received for injection,2021,,confidential
+1009751,XTO Cordona Lake Field CO2 Injection,TX,31.31685,-102.54896,UU,received for injection,2022,,confidential
+1009751,XTO Cordona Lake Field CO2 Injection,TX,31.31685,-102.54896,UU,received for injection,2023,,confidential
+1009752,XTO GSAU Field CO2 Injection,TX,31.931,-102.61742,UU,received for injection,2011,,confidential
+1009752,XTO GSAU Field CO2 Injection,TX,31.931,-102.61742,UU,received for injection,2012,,confidential
+1009752,XTO GSAU Field CO2 Injection,TX,31.931,-102.61742,UU,received for injection,2013,,confidential
+1009752,XTO GSAU Field CO2 Injection,TX,31.931,-102.61742,UU,received for injection,2014,,confidential
+1009752,XTO GSAU Field CO2 Injection,TX,31.931,-102.61742,UU,received for injection,2015,,confidential
+1009752,XTO GSAU Field CO2 Injection,TX,31.931,-102.61742,UU,received for injection,2016,,confidential
+1009752,XTO GSAU Field CO2 Injection,TX,31.931,-102.61742,UU,received for injection,2017,,confidential
+1009752,XTO GSAU Field CO2 Injection,TX,31.931,-102.61742,UU,received for injection,2018,,confidential
+1009752,XTO GSAU Field CO2 Injection,TX,31.931,-102.61742,UU,received for injection,2019,,confidential
+1009752,XTO GSAU Field CO2 Injection,TX,31.931,-102.61742,UU,received for injection,2020,,confidential
+1009752,XTO GSAU Field CO2 Injection,TX,31.931,-102.61742,UU,received for injection,2021,,confidential
+1009752,XTO GSAU Field CO2 Injection,TX,31.931,-102.61742,UU,received for injection,2022,,confidential
+1009752,XTO GSAU Field CO2 Injection,TX,31.931,-102.61742,UU,received for injection,2023,,confidential
+1009799,Levelland / Anton CO2 FLDS,TX,33.866995,-101.866362,UU,received for injection,2011,,confidential
+1009799,Levelland / Anton CO2 FLDS,TX,33.866995,-101.866362,UU,received for injection,2012,,confidential
+1009799,Levelland / Anton CO2 FLDS,TX,33.866995,-101.866362,UU,received for injection,2013,,confidential
+1009799,Levelland / Anton CO2 FLDS,TX,33.866995,-101.866362,UU,received for injection,2014,,confidential
+1009799,Levelland / Anton CO2 FLDS,TX,33.866995,-101.866362,UU,received for injection,2015,,confidential
+1009799,Levelland / Anton CO2 FLDS,TX,33.866995,-101.866362,UU,received for injection,2016,,confidential
+1009799,Levelland / Anton CO2 FLDS,TX,33.866995,-101.866362,UU,received for injection,2017,,confidential
+1009799,Levelland / Anton CO2 FLDS,TX,33.866995,-101.866362,UU,received for injection,2018,,confidential
+1009799,Levelland / Anton CO2 FLDS,TX,33.866995,-101.866362,UU,received for injection,2019,,confidential
+1009799,Levelland / Anton CO2 FLDS,TX,33.866995,-101.866362,UU,received for injection,2020,,confidential
+1009799,Levelland / Anton CO2 FLDS,TX,33.866995,-101.866362,UU,received for injection,2021,,confidential
+1009799,Levelland / Anton CO2 FLDS,TX,33.866995,-101.866362,UU,received for injection,2022,,confidential
+1009799,Levelland / Anton CO2 FLDS,TX,33.866995,-101.866362,UU,received for injection,2023,,confidential
+1009858,Slaughter / Welch / Cedar Lake,TX,32.85711,-102.25526,UU,received for injection,2011,,confidential
+1009858,Slaughter / Welch / Cedar Lake,TX,32.85711,-102.25526,UU,received for injection,2012,,confidential
+1009858,Slaughter / Welch / Cedar Lake,TX,32.85711,-102.25526,UU,received for injection,2013,,confidential
+1009858,Slaughter / Welch / Cedar Lake,TX,32.85711,-102.25526,UU,received for injection,2014,,confidential
+1009858,Slaughter / Welch / Cedar Lake,TX,32.85711,-102.25526,UU,received for injection,2015,,confidential
+1009858,Slaughter / Welch / Cedar Lake,TX,32.85711,-102.25526,UU,received for injection,2016,,confidential
+1009858,Slaughter / Welch / Cedar Lake,TX,32.85711,-102.25526,UU,received for injection,2017,,confidential
+1009858,Slaughter / Welch / Cedar Lake,TX,32.85711,-102.25526,UU,received for injection,2018,,confidential
+1009858,Slaughter / Welch / Cedar Lake,TX,32.85711,-102.25526,UU,received for injection,2019,,confidential
+1009858,Slaughter / Welch / Cedar Lake,TX,32.85711,-102.25526,UU,received for injection,2020,,confidential
+1009858,Slaughter / Welch / Cedar Lake,TX,32.85711,-102.25526,UU,received for injection,2021,,confidential
+1009858,Slaughter / Welch / Cedar Lake,TX,32.85711,-102.25526,UU,received for injection,2022,,confidential
+1009858,Slaughter / Welch / Cedar Lake,TX,32.85711,-102.25526,UU,received for injection,2023,,confidential
+1009861,Seminole San Andres Unit,TX,32.754733,-102.693432,RR,sequestered,2023,3932897.3999999999,reported
+1009875,Wellman,TX,33.034887,-102.353829,UU,received for injection,2011,,confidential
+1009875,Wellman,TX,33.034887,-102.353829,UU,received for injection,2012,,confidential
+1009875,Wellman,TX,33.034887,-102.353829,UU,received for injection,2013,,confidential
+1009875,Wellman,TX,33.034887,-102.353829,UU,received for injection,2014,,confidential
+1009875,Wellman,TX,33.034887,-102.353829,UU,received for injection,2015,,confidential
+1009875,Wellman,TX,33.034887,-102.353829,UU,received for injection,2016,,confidential
+1009875,Wellman,TX,33.034887,-102.353829,UU,received for injection,2017,,confidential
+1009875,Wellman,TX,33.034887,-102.353829,UU,received for injection,2018,,confidential
+1009875,Wellman,TX,33.034887,-102.353829,UU,received for injection,2019,,confidential
+1009875,Wellman,TX,33.034887,-102.353829,UU,received for injection,2020,,confidential
+1009875,Wellman,TX,33.034887,-102.353829,UU,received for injection,2021,,confidential
+1009875,Wellman,TX,33.034887,-102.353829,UU,received for injection,2022,,confidential
+1009875,Wellman,TX,33.034887,-102.353829,UU,received for injection,2023,,confidential
+1009926,Yates Field Injection,TX,30.91455,-101.90977,UU,received for injection,2011,,confidential
+1009926,Yates Field Injection,TX,30.91455,-101.90977,UU,received for injection,2012,,confidential
+1009926,Yates Field Injection,TX,30.91455,-101.90977,UU,received for injection,2013,,confidential
+1009926,Yates Field Injection,TX,30.91455,-101.90977,UU,received for injection,2014,,confidential
+1009926,Yates Field Injection,TX,30.91455,-101.90977,UU,received for injection,2015,,confidential
+1009926,Yates Field Injection,TX,30.91455,-101.90977,UU,received for injection,2016,,confidential
+1009926,Yates Field Injection,TX,30.91455,-101.90977,UU,received for injection,2017,,confidential
+1009926,Yates Field Injection,TX,30.91455,-101.90977,UU,received for injection,2018,,confidential
+1009926,Yates Field Injection,TX,30.91455,-101.90977,UU,received for injection,2019,,confidential
+1009926,Yates Field Injection,TX,30.91455,-101.90977,UU,received for injection,2020,,confidential
+1009926,Yates Field Injection,TX,30.91455,-101.90977,UU,received for injection,2021,,confidential
+1009926,Yates Field Injection,TX,30.91455,-101.90977,UU,received for injection,2022,,confidential
+1009926,Yates Field Injection,TX,30.91455,-101.90977,UU,received for injection,2023,,confidential
+1009929,Katz Field Injection,TX,33.427683,-99.834815,UU,received for injection,2011,,confidential
+1009929,Katz Field Injection,TX,33.427683,-99.834815,UU,received for injection,2012,,confidential
+1009929,Katz Field Injection,TX,33.427683,-99.834815,UU,received for injection,2013,,confidential
+1009929,Katz Field Injection,TX,33.427683,-99.834815,UU,received for injection,2014,,confidential
+1009929,Katz Field Injection,TX,33.427683,-99.834815,UU,received for injection,2015,,confidential
+1009929,Katz Field Injection,TX,33.427683,-99.834815,UU,received for injection,2016,,confidential
+1009929,Katz Field Injection,TX,33.427683,-99.834815,UU,received for injection,2017,,confidential
+1009929,Katz Field Injection,TX,33.427683,-99.834815,UU,received for injection,2018,,confidential
+1009929,Katz Field Injection,TX,33.427683,-99.834815,UU,received for injection,2019,,confidential
+1009929,Katz Field Injection,TX,33.427683,-99.834815,UU,received for injection,2022,,confidential
+1009929,Katz Field Injection,TX,33.427683,-99.834815,UU,received for injection,2023,,confidential
+1009946,Booker Field Area,TX,36.458,-100.5462,UU,received for injection,2011,,confidential
+1009946,Booker Field Area,TX,36.458,-100.5462,UU,received for injection,2012,,confidential
+1009946,Booker Field Area,TX,36.458,-100.5462,UU,received for injection,2013,,confidential
+1009946,Booker Field Area,TX,36.458,-100.5462,UU,received for injection,2014,,confidential
+1009946,Booker Field Area,TX,36.458,-100.5462,UU,received for injection,2015,,confidential
+1009946,Booker Field Area,TX,36.458,-100.5462,UU,received for injection,2016,,confidential
+1009946,Booker Field Area,TX,36.458,-100.5462,UU,received for injection,2017,,confidential
+1009946,Booker Field Area,TX,36.458,-100.5462,UU,received for injection,2018,,confidential
+1009946,Booker Field Area,TX,36.458,-100.5462,UU,received for injection,2019,,confidential
+1009946,Booker Field Area,TX,36.458,-100.5462,UU,received for injection,2020,,confidential
+1009946,Booker Field Area,TX,36.458,-100.5462,UU,received for injection,2021,,confidential
+1009946,Booker Field Area,TX,36.458,-100.5462,UU,received for injection,2022,,confidential
+1009946,Booker Field Area,TX,36.458,-100.5462,UU,received for injection,2023,,confidential
+1009956,"Elk Operating Services, LLC 585 Paradox Basin",CO,39.742905,-104.98738,UU,received for injection,2011,,confidential
+1009956,"Elk Operating Services, LLC 585 Paradox Basin",CO,39.742905,-104.98738,UU,received for injection,2012,,confidential
+1009956,"Elk Operating Services, LLC 585 Paradox Basin",CO,39.742905,-104.98738,UU,received for injection,2013,,confidential
+1009956,"Elk Operating Services, LLC 585 Paradox Basin",CO,39.742905,-104.98738,UU,received for injection,2014,,confidential
+1009956,"Elk Operating Services, LLC 585 Paradox Basin",CO,39.742905,-104.98738,UU,received for injection,2015,,confidential
+1009956,"Elk Operating Services, LLC 585 Paradox Basin",CO,39.742905,-104.98738,UU,received for injection,2016,,confidential
+1009956,"Elk Operating Services, LLC 585 Paradox Basin",CO,39.742905,-104.98738,UU,received for injection,2017,,confidential
+1009956,"Elk Operating Services, LLC 585 Paradox Basin",CO,39.742905,-104.98738,UU,received for injection,2018,,confidential
+1009956,"Elk Operating Services, LLC 585 Paradox Basin",CO,39.742905,-104.98738,UU,received for injection,2019,,confidential
+1009956,"Elk Operating Services, LLC 585 Paradox Basin",CO,39.742905,-104.98738,UU,received for injection,2020,,confidential
+1009956,"Elk Operating Services, LLC 585 Paradox Basin",CO,39.742905,-104.98738,UU,received for injection,2021,,confidential
+1009956,"Elk Operating Services, LLC 585 Paradox Basin",CO,39.742905,-104.98738,UU,received for injection,2022,,confidential
+1009956,"Elk Operating Services, LLC 585 Paradox Basin",CO,39.742905,-104.98738,UU,received for injection,2023,,confidential
+1009997,Camrick Unit,OK,36.521,-100.8975,RR,sequestered,2023,33759.9,reported
+1009999,Farnsworth Unit CO2 Flood,TX,36.2653,-101.026,RR,sequestered,2022,92201.1,reported
+1009999,Farnsworth Unit CO2 Flood,TX,36.2653,-101.026,RR,sequestered,2023,70045.5,reported
+1010032,Lancaster Ranch Treater,TX,28.726014,-99.037991,UU,received for injection,2013,,confidential
+1010032,Lancaster Ranch Treater,TX,28.726014,-99.037991,UU,received for injection,2014,,confidential
+1010032,Lancaster Ranch Treater,TX,28.726014,-99.037991,UU,received for injection,2015,,confidential
+1010032,Lancaster Ranch Treater,TX,28.726014,-99.037991,UU,received for injection,2016,,confidential
+1010032,Lancaster Ranch Treater,TX,28.726014,-99.037991,UU,received for injection,2017,,confidential
+1010032,Lancaster Ranch Treater,TX,28.726014,-99.037991,UU,received for injection,2018,,confidential
+1010032,Lancaster Ranch Treater,TX,28.726014,-99.037991,UU,received for injection,2019,,confidential
+1010032,Lancaster Ranch Treater,TX,28.726014,-99.037991,UU,received for injection,2020,,confidential
+1010032,Lancaster Ranch Treater,TX,28.726014,-99.037991,UU,received for injection,2021,,confidential
+1010032,Lancaster Ranch Treater,TX,28.726014,-99.037991,UU,received for injection,2022,,confidential
+1010032,Lancaster Ranch Treater,TX,28.726014,-99.037991,UU,received for injection,2023,,confidential
+1010072,SACROC Field Injection,TX,32.912768,-100.935494,UU,received for injection,2011,,confidential
+1010072,SACROC Field Injection,TX,32.912768,-100.935494,UU,received for injection,2012,,confidential
+1010072,SACROC Field Injection,TX,32.912768,-100.935494,UU,received for injection,2013,,confidential
+1010072,SACROC Field Injection,TX,32.912768,-100.935494,UU,received for injection,2014,,confidential
+1010072,SACROC Field Injection,TX,32.912768,-100.935494,UU,received for injection,2015,,confidential
+1010072,SACROC Field Injection,TX,32.912768,-100.935494,UU,received for injection,2016,,confidential
+1010072,SACROC Field Injection,TX,32.912768,-100.935494,UU,received for injection,2017,,confidential
+1010072,SACROC Field Injection,TX,32.912768,-100.935494,UU,received for injection,2018,,confidential
+1010072,SACROC Field Injection,TX,32.912768,-100.935494,UU,received for injection,2019,,confidential
+1010072,SACROC Field Injection,TX,32.912768,-100.935494,UU,received for injection,2020,,confidential
+1010072,SACROC Field Injection,TX,32.912768,-100.935494,UU,received for injection,2021,,confidential
+1010072,SACROC Field Injection,TX,32.912768,-100.935494,UU,received for injection,2022,,confidential
+1010072,SACROC Field Injection,TX,32.912768,-100.935494,UU,received for injection,2023,,confidential
+1010089,Wickett CO2 Injection,TX,31.5269,-102.9709,UU,received for injection,2011,,confidential
+1010089,Wickett CO2 Injection,TX,31.5269,-102.9709,UU,received for injection,2012,,confidential
+1010089,Wickett CO2 Injection,TX,31.5269,-102.9709,UU,received for injection,2013,,confidential
+1010089,Wickett CO2 Injection,TX,31.5269,-102.9709,UU,received for injection,2014,,confidential
+1010089,Wickett CO2 Injection,TX,31.5269,-102.9709,UU,received for injection,2015,,confidential
+1010089,Wickett CO2 Injection,TX,31.5269,-102.9709,UU,received for injection,2016,,confidential
+1010089,Wickett CO2 Injection,TX,31.5269,-102.9709,UU,received for injection,2017,,confidential
+1010089,Wickett CO2 Injection,TX,31.5269,-102.9709,UU,received for injection,2018,,confidential
+1010089,Wickett CO2 Injection,TX,31.5269,-102.9709,UU,received for injection,2019,,confidential
+1010089,Wickett CO2 Injection,TX,31.5269,-102.9709,UU,received for injection,2020,,confidential
+1010089,Wickett CO2 Injection,TX,31.5269,-102.9709,UU,received for injection,2021,,confidential
+1010089,Wickett CO2 Injection,TX,31.5269,-102.9709,UU,received for injection,2022,,confidential
+1010089,Wickett CO2 Injection,TX,31.5269,-102.9709,UU,received for injection,2023,,confidential
+1010117,Core Energy Otsego County EOR Operations,MI,45.033842,-84.511469,RR,sequestered,2018,309858,reported
+1010117,Core Energy Otsego County EOR Operations,MI,45.033842,-84.511469,RR,sequestered,2019,382859,reported
+1010117,Core Energy Otsego County EOR Operations,MI,45.033842,-84.511469,RR,sequestered,2020,213515.2,reported
+1010117,Core Energy Otsego County EOR Operations,MI,45.033842,-84.511469,RR,sequestered,2021,232994.5,reported
+1010117,Core Energy Otsego County EOR Operations,MI,45.033842,-84.511469,RR,sequestered,2022,311307.6,reported
+1010117,Core Energy Otsego County EOR Operations,MI,45.033842,-84.511469,RR,sequestered,2023,260586.4,reported
+1010151,WERTZ UNIT EOR PROJECT,WY,42.0955,-107.0417,UU,received for injection,2011,,confidential
+1010151,WERTZ UNIT EOR PROJECT,WY,42.0955,-107.0417,UU,received for injection,2012,,confidential
+1010151,WERTZ UNIT EOR PROJECT,WY,42.0955,-107.0417,UU,received for injection,2013,,confidential
+1010151,WERTZ UNIT EOR PROJECT,WY,42.0955,-107.0417,UU,received for injection,2014,,confidential
+1010151,WERTZ UNIT EOR PROJECT,WY,42.0955,-107.0417,UU,received for injection,2015,,confidential
+1010151,WERTZ UNIT EOR PROJECT,WY,42.0955,-107.0417,UU,received for injection,2016,,confidential
+1010151,WERTZ UNIT EOR PROJECT,WY,42.0955,-107.0417,UU,received for injection,2017,,confidential
+1010151,WERTZ UNIT EOR PROJECT,WY,42.0955,-107.0417,UU,received for injection,2018,,confidential
+1010151,WERTZ UNIT EOR PROJECT,WY,42.0955,-107.0417,UU,received for injection,2019,,confidential
+1010151,WERTZ UNIT EOR PROJECT,WY,42.0955,-107.0417,UU,received for injection,2020,,confidential
+1010151,WERTZ UNIT EOR PROJECT,WY,42.0955,-107.0417,UU,received for injection,2021,,confidential
+1010151,WERTZ UNIT EOR PROJECT,WY,42.0955,-107.0417,UU,received for injection,2022,,confidential
+1010151,WERTZ UNIT EOR PROJECT,WY,42.0955,-107.0417,UU,received for injection,2023,,confidential
+1010178,NE PURDY UNIT EOR PROJECT,OK,36.9067,-101.6166,UU,received for injection,2011,,confidential
+1010178,NE PURDY UNIT EOR PROJECT,OK,36.9067,-101.6166,UU,received for injection,2012,,confidential
+1010178,NE PURDY UNIT EOR PROJECT,OK,36.9067,-101.6166,UU,received for injection,2013,,confidential
+1010178,NE PURDY UNIT EOR PROJECT,OK,36.9067,-101.6166,UU,received for injection,2014,,confidential
+1010178,NE PURDY UNIT EOR PROJECT,OK,36.9067,-101.6166,UU,received for injection,2015,,confidential
+1010178,NE PURDY UNIT EOR PROJECT,OK,36.9067,-101.6166,UU,received for injection,2016,,confidential
+1010178,NE PURDY UNIT EOR PROJECT,OK,36.9067,-101.6166,UU,received for injection,2017,,confidential
+1010178,NE PURDY UNIT EOR PROJECT,OK,36.9067,-101.6166,UU,received for injection,2018,,confidential
+1010178,NE PURDY UNIT EOR PROJECT,OK,36.9067,-101.6166,UU,received for injection,2019,,confidential
+1010178,NE PURDY UNIT EOR PROJECT,OK,36.9067,-101.6166,UU,received for injection,2020,,confidential
+1010178,NE PURDY UNIT EOR PROJECT,OK,36.9067,-101.6166,UU,received for injection,2021,,confidential
+1010178,NE PURDY UNIT EOR PROJECT,OK,36.9067,-101.6166,UU,received for injection,2022,,confidential
+1010178,NE PURDY UNIT EOR PROJECT,OK,36.9067,-101.6166,UU,received for injection,2023,,confidential
+1010206,SE BRADLEY UNIT EOR PROJECT,OK,36.9067,-101.6166,UU,received for injection,2011,,confidential
+1010206,SE BRADLEY UNIT EOR PROJECT,OK,36.9067,-101.6166,UU,received for injection,2012,,confidential
+1010206,SE BRADLEY UNIT EOR PROJECT,OK,36.9067,-101.6166,UU,received for injection,2013,,confidential
+1010206,SE BRADLEY UNIT EOR PROJECT,OK,36.9067,-101.6166,UU,received for injection,2014,,confidential
+1010206,SE BRADLEY UNIT EOR PROJECT,OK,36.9067,-101.6166,UU,received for injection,2015,,confidential
+1010206,SE BRADLEY UNIT EOR PROJECT,OK,36.9067,-101.6166,UU,received for injection,2016,,confidential
+1010206,SE BRADLEY UNIT EOR PROJECT,OK,36.9067,-101.6166,UU,received for injection,2017,,confidential
+1010206,SE BRADLEY UNIT EOR PROJECT,OK,36.9067,-101.6166,UU,received for injection,2018,,confidential
+1010206,SE BRADLEY UNIT EOR PROJECT,OK,36.9067,-101.6166,UU,received for injection,2019,,confidential
+1010206,SE BRADLEY UNIT EOR PROJECT,OK,36.9067,-101.6166,UU,received for injection,2020,,confidential
+1010206,SE BRADLEY UNIT EOR PROJECT,OK,36.9067,-101.6166,UU,received for injection,2021,,confidential
+1010206,SE BRADLEY UNIT EOR PROJECT,OK,36.9067,-101.6166,UU,received for injection,2022,,confidential
+1010206,SE BRADLEY UNIT EOR PROJECT,OK,36.9067,-101.6166,UU,received for injection,2023,,confidential
+1010304,LOST SOLDIER UNIT EOR PROJECT,WY,42.0955,-107.0417,UU,received for injection,2011,,confidential
+1010304,LOST SOLDIER UNIT EOR PROJECT,WY,42.0955,-107.0417,UU,received for injection,2012,,confidential
+1010304,LOST SOLDIER UNIT EOR PROJECT,WY,42.0955,-107.0417,UU,received for injection,2013,,confidential
+1010304,LOST SOLDIER UNIT EOR PROJECT,WY,42.0955,-107.0417,UU,received for injection,2014,,confidential
+1010304,LOST SOLDIER UNIT EOR PROJECT,WY,42.0955,-107.0417,UU,received for injection,2015,,confidential
+1010304,LOST SOLDIER UNIT EOR PROJECT,WY,42.0955,-107.0417,UU,received for injection,2016,,confidential
+1010304,LOST SOLDIER UNIT EOR PROJECT,WY,42.0955,-107.0417,UU,received for injection,2017,,confidential
+1010304,LOST SOLDIER UNIT EOR PROJECT,WY,42.0955,-107.0417,UU,received for injection,2018,,confidential
+1010304,LOST SOLDIER UNIT EOR PROJECT,WY,42.0955,-107.0417,UU,received for injection,2019,,confidential
+1010304,LOST SOLDIER UNIT EOR PROJECT,WY,42.0955,-107.0417,UU,received for injection,2020,,confidential
+1010304,LOST SOLDIER UNIT EOR PROJECT,WY,42.0955,-107.0417,UU,received for injection,2021,,confidential
+1010304,LOST SOLDIER UNIT EOR PROJECT,WY,42.0955,-107.0417,UU,received for injection,2022,,confidential
+1010304,LOST SOLDIER UNIT EOR PROJECT,WY,42.0955,-107.0417,UU,received for injection,2023,,confidential
+1010318,"Mission Creek OpCo, LLC - Arkla Basin",AR,33.310999,-93.490239,UU,received for injection,2011,,confidential
+1010318,"Mission Creek OpCo, LLC - Arkla Basin",AR,33.310999,-93.490239,UU,received for injection,2012,,confidential
+1010318,"Mission Creek OpCo, LLC - Arkla Basin",AR,33.310999,-93.490239,UU,received for injection,2013,,confidential
+1010318,"Mission Creek OpCo, LLC - Arkla Basin",AR,33.310999,-93.490239,UU,received for injection,2014,,confidential
+1010318,"Mission Creek OpCo, LLC - Arkla Basin",AR,33.310999,-93.490239,UU,received for injection,2015,,confidential
+1010318,"Mission Creek OpCo, LLC - Arkla Basin",AR,33.310999,-93.490239,UU,received for injection,2016,,confidential
+1010318,"Mission Creek OpCo, LLC - Arkla Basin",AR,33.310999,-93.490239,UU,received for injection,2017,,confidential
+1010318,"Mission Creek OpCo, LLC - Arkla Basin",AR,33.310999,-93.490239,UU,received for injection,2018,,confidential
+1010318,"Mission Creek OpCo, LLC - Arkla Basin",AR,33.310999,-93.490239,UU,received for injection,2019,,confidential
+1010318,"Mission Creek OpCo, LLC - Arkla Basin",AR,33.310999,-93.490239,UU,received for injection,2020,,confidential
+1010318,"Mission Creek OpCo, LLC - Arkla Basin",AR,33.310999,-93.490239,UU,received for injection,2021,,confidential
+1010318,"Mission Creek OpCo, LLC - Arkla Basin",AR,33.310999,-93.490239,UU,received for injection,2022,,confidential
+1010318,"Mission Creek OpCo, LLC - Arkla Basin",AR,33.310999,-93.490239,UU,received for injection,2023,,confidential
+1010324,State Kalkaska 1-24F EOR,MI,44.291878,-85.225829,UU,received for injection,2011,,confidential
+1010324,State Kalkaska 1-24F EOR,MI,44.291878,-85.225829,UU,received for injection,2012,,confidential
+1010324,State Kalkaska 1-24F EOR,MI,44.291878,-85.225829,UU,received for injection,2013,,confidential
+1010324,State Kalkaska 1-24F EOR,MI,44.291878,-85.225829,UU,received for injection,2014,,confidential
+1010324,State Kalkaska 1-24F EOR,MI,44.291878,-85.225829,UU,received for injection,2015,,confidential
+1010324,State Kalkaska 1-24F EOR,MI,44.291878,-85.225829,UU,received for injection,2016,,confidential
+1010324,State Kalkaska 1-24F EOR,MI,44.291878,-85.225829,UU,received for injection,2017,,confidential
+1010324,State Kalkaska 1-24F EOR,MI,44.291878,-85.225829,UU,received for injection,2018,,confidential
+1010324,State Kalkaska 1-24F EOR,MI,44.291878,-85.225829,UU,received for injection,2019,,confidential
+1010324,State Kalkaska 1-24F EOR,MI,44.291878,-85.225829,UU,received for injection,2020,,confidential
+1010324,State Kalkaska 1-24F EOR,MI,44.291878,-85.225829,UU,received for injection,2021,,confidential
+1010324,State Kalkaska 1-24F EOR,MI,44.291878,-85.225829,UU,received for injection,2022,,confidential
+1010324,State Kalkaska 1-24F EOR,MI,44.291878,-85.225829,UU,received for injection,2023,,confidential
+1010420,Rangely CO2 Flood,CO,40.0975111,-108.87681111,UU,received for injection,2012,,confidential
+1010420,Rangely CO2 Flood,CO,40.0975111,-108.87681111,UU,received for injection,2013,,confidential
+1010420,Rangely CO2 Flood,CO,40.0975111,-108.87681111,UU,received for injection,2014,,confidential
+1010420,Rangely CO2 Flood,CO,40.0975111,-108.87681111,UU,received for injection,2015,,confidential
+1010420,Rangely CO2 Flood,CO,40.0975111,-108.87681111,UU,received for injection,2016,,confidential
+1010420,Rangely CO2 Flood,CO,40.0975111,-108.87681111,UU,received for injection,2017,,confidential
+1010420,Rangely CO2 Flood,CO,40.0975111,-108.87681111,UU,received for injection,2018,,confidential
+1010420,Rangely CO2 Flood,CO,40.0975111,-108.87681111,UU,received for injection,2019,,confidential
+1010420,Rangely CO2 Flood,CO,40.0975111,-108.87681111,UU,received for injection,2020,,confidential
+1010420,Rangely CO2 Flood,CO,40.0975111,-108.87681111,UU,received for injection,2021,,confidential
+1010420,Rangely CO2 Flood,CO,40.0975111,-108.87681111,UU,received for injection,2022,,confidential
+1010420,Rangely CO2 Flood,CO,40.0975111,-108.87681111,UU,received for injection,2023,,confidential
+1010440,PCA Gillespie 5-23A,MI,44.291878,-86.209517,UU,received for injection,2011,,confidential
+1010440,PCA Gillespie 5-23A,MI,44.291878,-86.209517,UU,received for injection,2012,,confidential
+1010440,PCA Gillespie 5-23A,MI,44.291878,-86.209517,UU,received for injection,2013,,confidential
+1010440,PCA Gillespie 5-23A,MI,44.291878,-86.209517,UU,received for injection,2014,,confidential
+1010440,PCA Gillespie 5-23A,MI,44.291878,-86.209517,UU,received for injection,2015,,confidential
+1010440,PCA Gillespie 5-23A,MI,44.291878,-86.209517,UU,received for injection,2016,,confidential
+1010440,PCA Gillespie 5-23A,MI,44.291878,-86.209517,UU,received for injection,2017,,confidential
+1010440,PCA Gillespie 5-23A,MI,44.291878,-86.209517,UU,received for injection,2018,,confidential
+1010440,PCA Gillespie 5-23A,MI,44.291878,-86.209517,UU,received for injection,2019,,confidential
+1010440,PCA Gillespie 5-23A,MI,44.291878,-86.209517,UU,received for injection,2020,,confidential
+1010440,PCA Gillespie 5-23A,MI,44.291878,-86.209517,UU,received for injection,2021,,confidential
+1010440,PCA Gillespie 5-23A,MI,44.291878,-86.209517,UU,received for injection,2022,,confidential
+1010440,PCA Gillespie 5-23A,MI,44.291878,-86.209517,UU,received for injection,2023,,confidential
+1010507,Slaughter CO2 Injection Field Permian Basin 430,TX,29.7446,-95.4612,UU,received for injection,2011,,confidential
+1010507,Slaughter CO2 Injection Field Permian Basin 430,TX,29.7446,-95.4612,UU,received for injection,2012,,confidential
+1010507,Slaughter CO2 Injection Field Permian Basin 430,TX,29.7446,-95.4612,UU,received for injection,2013,,confidential
+1010507,Slaughter CO2 Injection Field Permian Basin 430,TX,29.7446,-95.4612,UU,received for injection,2014,,confidential
+1010507,Slaughter CO2 Injection Field Permian Basin 430,TX,29.7446,-95.4612,UU,received for injection,2015,,confidential
+1010507,Slaughter CO2 Injection Field Permian Basin 430,TX,29.7446,-95.4612,UU,received for injection,2016,,confidential
+1010507,Slaughter CO2 Injection Field Permian Basin 430,TX,29.7446,-95.4612,UU,received for injection,2017,,confidential
+1010507,Slaughter CO2 Injection Field Permian Basin 430,TX,29.7446,-95.4612,UU,received for injection,2018,,confidential
+1010507,Slaughter CO2 Injection Field Permian Basin 430,TX,29.7446,-95.4612,UU,received for injection,2019,,confidential
+1010507,Slaughter CO2 Injection Field Permian Basin 430,TX,29.7446,-95.4612,UU,received for injection,2020,,confidential
+1010507,Slaughter CO2 Injection Field Permian Basin 430,TX,29.7446,-95.4612,UU,received for injection,2021,,confidential
+1010507,Slaughter CO2 Injection Field Permian Basin 430,TX,29.7446,-95.4612,UU,received for injection,2022,,confidential
+1010507,Slaughter CO2 Injection Field Permian Basin 430,TX,29.7446,-95.4612,UU,received for injection,2023,,confidential
+1010508,Adair San Andres CO2 Injection Unit - Permian Basin 430,TX,29.7446,-95.4612,UU,received for injection,2011,,confidential
+1010508,Adair San Andres CO2 Injection Unit - Permian Basin 430,TX,29.7446,-95.4612,UU,received for injection,2012,,confidential
+1010508,Adair San Andres CO2 Injection Unit - Permian Basin 430,TX,29.7446,-95.4612,UU,received for injection,2013,,confidential
+1010508,Adair San Andres CO2 Injection Unit - Permian Basin 430,TX,29.7446,-95.4612,UU,received for injection,2014,,confidential
+1010508,Adair San Andres CO2 Injection Unit - Permian Basin 430,TX,29.7446,-95.4612,UU,received for injection,2015,,confidential
+1010508,Adair San Andres CO2 Injection Unit - Permian Basin 430,TX,29.7446,-95.4612,UU,received for injection,2016,,confidential
+1010508,Adair San Andres CO2 Injection Unit - Permian Basin 430,TX,29.7446,-95.4612,UU,received for injection,2017,,confidential
+1010508,Adair San Andres CO2 Injection Unit - Permian Basin 430,TX,29.7446,-95.4612,UU,received for injection,2018,,confidential
+1010508,Adair San Andres CO2 Injection Unit - Permian Basin 430,TX,29.7446,-95.4612,UU,received for injection,2019,,confidential
+1010508,Adair San Andres CO2 Injection Unit - Permian Basin 430,TX,29.7446,-95.4612,UU,received for injection,2020,,confidential
+1010508,Adair San Andres CO2 Injection Unit - Permian Basin 430,TX,29.7446,-95.4612,UU,received for injection,2021,,confidential
+1010508,Adair San Andres CO2 Injection Unit - Permian Basin 430,TX,29.7446,-95.4612,UU,received for injection,2022,,confidential
+1010508,Adair San Andres CO2 Injection Unit - Permian Basin 430,TX,29.7446,-95.4612,UU,received for injection,2023,,confidential
+1010657,HAMILTON DOME GAS INJECTION,WY,43.7797,-108.5719,UU,received for injection,2011,,confidential
+1010657,HAMILTON DOME GAS INJECTION,WY,43.7797,-108.5719,UU,received for injection,2012,,confidential
+1010657,HAMILTON DOME GAS INJECTION,WY,43.7797,-108.5719,UU,received for injection,2013,,confidential
+1010657,HAMILTON DOME GAS INJECTION,WY,43.7797,-108.5719,UU,received for injection,2014,,confidential
+1010657,HAMILTON DOME GAS INJECTION,WY,43.7797,-108.5719,UU,received for injection,2015,,confidential
+1010657,HAMILTON DOME GAS INJECTION,WY,43.7797,-108.5719,UU,received for injection,2016,,confidential
+1010657,HAMILTON DOME GAS INJECTION,WY,43.7797,-108.5719,UU,received for injection,2017,,confidential
+1010657,HAMILTON DOME GAS INJECTION,WY,43.7797,-108.5719,UU,received for injection,2018,,confidential
+1010657,HAMILTON DOME GAS INJECTION,WY,43.7797,-108.5719,UU,received for injection,2019,,confidential
+1010657,HAMILTON DOME GAS INJECTION,WY,43.7797,-108.5719,UU,received for injection,2020,,confidential
+1010657,HAMILTON DOME GAS INJECTION,WY,43.7797,-108.5719,UU,received for injection,2021,,confidential
+1010657,HAMILTON DOME GAS INJECTION,WY,43.7797,-108.5719,UU,received for injection,2022,,confidential
+1010657,HAMILTON DOME GAS INJECTION,WY,43.7797,-108.5719,UU,received for injection,2023,,confidential
+1010975,North Burbank Unit,OK,36.82491,-96.73257,RR,sequestered,2020,660309.6,reported
+1010975,North Burbank Unit,OK,36.82491,-96.73257,RR,sequestered,2021,714124.4,reported
+1010975,North Burbank Unit,OK,36.82491,-96.73257,RR,sequestered,2022,652430.2,reported
+1010975,North Burbank Unit,OK,36.82491,-96.73257,RR,sequestered,2023,631376.8,reported
+1011064,Red Hills Gas Processing Plant,NM,32.210433,-103.521409,RR,sequestered,2021,987,reported
+1011064,Red Hills Gas Processing Plant,NM,32.210433,-103.521409,RR,sequestered,2022,23775,reported
+1011064,Red Hills Gas Processing Plant,NM,32.210433,-103.521409,RR,sequestered,2023,22360,reported
+1011121,Bell Creek EOR Facility,MT,45.354589,-105.67196,UU,received for injection,2013,,confidential
+1011121,Bell Creek EOR Facility,MT,45.354589,-105.67196,UU,received for injection,2014,,confidential
+1011121,Bell Creek EOR Facility,MT,45.354589,-105.67196,UU,received for injection,2015,,confidential
+1011121,Bell Creek EOR Facility,MT,45.354589,-105.67196,UU,received for injection,2016,,confidential
+1011121,Bell Creek EOR Facility,MT,45.354589,-105.67196,UU,received for injection,2017,,confidential
+1011121,Bell Creek EOR Facility,MT,45.354589,-105.67196,UU,received for injection,2018,,confidential
+1011121,Bell Creek EOR Facility,MT,45.354589,-105.67196,UU,received for injection,2019,,confidential
+1011121,Bell Creek EOR Facility,MT,45.354589,-105.67196,UU,received for injection,2020,,confidential
+1011121,Bell Creek EOR Facility,MT,45.354589,-105.67196,UU,received for injection,2021,,confidential
+1011121,Bell Creek EOR Facility,MT,45.354589,-105.67196,UU,received for injection,2022,,confidential
+1011121,Bell Creek EOR Facility,MT,45.354589,-105.67196,UU,received for injection,2023,,confidential
+1011122,Grieve EOR Facility,WY,42.742331,-107.003784,UU,received for injection,2013,,confidential
+1011122,Grieve EOR Facility,WY,42.742331,-107.003784,UU,received for injection,2014,,confidential
+1011122,Grieve EOR Facility,WY,42.742331,-107.003784,UU,received for injection,2015,,confidential
+1011122,Grieve EOR Facility,WY,42.742331,-107.003784,UU,received for injection,2016,,confidential
+1011122,Grieve EOR Facility,WY,42.742331,-107.003784,UU,received for injection,2017,,confidential
+1011122,Grieve EOR Facility,WY,42.742331,-107.003784,UU,received for injection,2018,,confidential
+1011122,Grieve EOR Facility,WY,42.742331,-107.003784,UU,received for injection,2019,,confidential
+1011122,Grieve EOR Facility,WY,42.742331,-107.003784,UU,received for injection,2020,,confidential
+1011122,Grieve EOR Facility,WY,42.742331,-107.003784,UU,received for injection,2021,,confidential
+1011122,Grieve EOR Facility,WY,42.742331,-107.003784,UU,received for injection,2022,,confidential
+1011122,Grieve EOR Facility,WY,42.742331,-107.003784,UU,received for injection,2023,,confidential
+1011158,Roberts CO2 Injection Field Permian Basin 430,TX,29.7446,-95.4612,UU,received for injection,2013,,confidential
+1011158,Roberts CO2 Injection Field Permian Basin 430,TX,29.7446,-95.4612,UU,received for injection,2014,,confidential
+1011158,Roberts CO2 Injection Field Permian Basin 430,TX,29.7446,-95.4612,UU,received for injection,2015,,confidential
+1011158,Roberts CO2 Injection Field Permian Basin 430,TX,29.7446,-95.4612,UU,received for injection,2016,,confidential
+1011158,Roberts CO2 Injection Field Permian Basin 430,TX,29.7446,-95.4612,UU,received for injection,2017,,confidential
+1011158,Roberts CO2 Injection Field Permian Basin 430,TX,29.7446,-95.4612,UU,received for injection,2018,,confidential
+1011158,Roberts CO2 Injection Field Permian Basin 430,TX,29.7446,-95.4612,UU,received for injection,2019,,confidential
+1011158,Roberts CO2 Injection Field Permian Basin 430,TX,29.7446,-95.4612,UU,received for injection,2020,,confidential
+1011158,Roberts CO2 Injection Field Permian Basin 430,TX,29.7446,-95.4612,UU,received for injection,2021,,confidential
+1011158,Roberts CO2 Injection Field Permian Basin 430,TX,29.7446,-95.4612,UU,received for injection,2022,,confidential
+1011158,Roberts CO2 Injection Field Permian Basin 430,TX,29.7446,-95.4612,UU,received for injection,2023,,confidential
+1011356,ZIA II GAS PLANT,NM,32.643022,-103.8088667,UU,received for injection,2015,,confidential
+1011356,ZIA II GAS PLANT,NM,32.643022,-103.8088667,UU,received for injection,2016,,confidential
+1011356,ZIA II GAS PLANT,NM,32.643022,-103.8088667,UU,received for injection,2017,,confidential
+1011356,ZIA II GAS PLANT,NM,32.643022,-103.8088667,UU,received for injection,2018,,confidential
+1011356,ZIA II GAS PLANT,NM,32.643022,-103.8088667,UU,received for injection,2019,,confidential
+1011356,ZIA II GAS PLANT,NM,32.643022,-103.8088667,UU,received for injection,2020,,confidential
+1011356,ZIA II GAS PLANT,NM,32.643022,-103.8088667,UU,received for injection,2021,,confidential
+1011356,ZIA II GAS PLANT,NM,32.643022,-103.8088667,UU,received for injection,2022,,confidential
+1011356,ZIA II GAS PLANT,NM,32.643022,-103.8088667,UU,received for injection,2023,,confidential
+1011385,Madison CO2 Facility,WY,42.848253,-108.318744,UU,received for injection,2011,,confidential
+1011385,Madison CO2 Facility,WY,42.848253,-108.318744,UU,received for injection,2012,,confidential
+1011385,Madison CO2 Facility,WY,42.848253,-108.318744,UU,received for injection,2013,,confidential
+1011385,Madison CO2 Facility,WY,42.848253,-108.318744,UU,received for injection,2014,,confidential
+1011385,Madison CO2 Facility,WY,42.848253,-108.318744,UU,received for injection,2015,,confidential
+1011385,Madison CO2 Facility,WY,42.848253,-108.318744,UU,received for injection,2016,,confidential
+1011385,Madison CO2 Facility,WY,42.848253,-108.318744,UU,received for injection,2017,,confidential
+1011385,Madison CO2 Facility,WY,42.848253,-108.318744,UU,received for injection,2018,,confidential
+1011385,Madison CO2 Facility,WY,42.848253,-108.318744,UU,received for injection,2019,,confidential
+1011385,Madison CO2 Facility,WY,42.848253,-108.318744,UU,received for injection,2020,,confidential
+1011385,Madison CO2 Facility,WY,42.848253,-108.318744,UU,received for injection,2021,,confidential
+1011385,Madison CO2 Facility,WY,42.848253,-108.318744,UU,received for injection,2022,,confidential
+1011385,Madison CO2 Facility,WY,42.848253,-108.318744,UU,received for injection,2023,,confidential
+1011485,Big Sand Draw CO2 Facility,WY,42.75407,-108.17038,UU,received for injection,2014,,confidential
+1011485,Big Sand Draw CO2 Facility,WY,42.75407,-108.17038,UU,received for injection,2015,,confidential
+1011485,Big Sand Draw CO2 Facility,WY,42.75407,-108.17038,UU,received for injection,2016,,confidential
+1011485,Big Sand Draw CO2 Facility,WY,42.75407,-108.17038,UU,received for injection,2017,,confidential
+1011485,Big Sand Draw CO2 Facility,WY,42.75407,-108.17038,UU,received for injection,2018,,confidential
+1011485,Big Sand Draw CO2 Facility,WY,42.75407,-108.17038,UU,received for injection,2019,,confidential
+1011485,Big Sand Draw CO2 Facility,WY,42.75407,-108.17038,UU,received for injection,2020,,confidential
+1011485,Big Sand Draw CO2 Facility,WY,42.75407,-108.17038,UU,received for injection,2021,,confidential
+1011485,Big Sand Draw CO2 Facility,WY,42.75407,-108.17038,UU,received for injection,2022,,confidential
+1011485,Big Sand Draw CO2 Facility,WY,42.75407,-108.17038,UU,received for injection,2023,,confidential
+1011767,Wasson San Andres Field,TX,33.00338,-102.81901,RR,sequestered,2016,3090607.7000000002,reported
+1011767,Wasson San Andres Field,TX,33.00338,-102.81901,RR,sequestered,2017,3380108.2000000002,reported
+1011767,Wasson San Andres Field,TX,33.00338,-102.81901,RR,sequestered,2018,3489481.2000000002,reported
+1011767,Wasson San Andres Field,TX,33.00338,-102.81901,RR,sequestered,2019,3391747.2999999998,reported
+1011767,Wasson San Andres Field,TX,33.00338,-102.81901,RR,sequestered,2020,2849671.8999999999,reported
+1011767,Wasson San Andres Field,TX,33.00338,-102.81901,RR,sequestered,2021,2613774.5,reported
+1011767,Wasson San Andres Field,TX,33.00338,-102.81901,RR,sequestered,2022,2996985.2000000002,reported
+1011767,Wasson San Andres Field,TX,33.00338,-102.81901,RR,sequestered,2023,3669743,reported
+1011843,Tall Cotton Central Production Facility,TX,32.783643,-102.889578,UU,received for injection,2015,,confidential
+1011843,Tall Cotton Central Production Facility,TX,32.783643,-102.889578,UU,received for injection,2016,,confidential
+1011843,Tall Cotton Central Production Facility,TX,32.783643,-102.889578,UU,received for injection,2017,,confidential
+1011843,Tall Cotton Central Production Facility,TX,32.783643,-102.889578,UU,received for injection,2018,,confidential
+1011843,Tall Cotton Central Production Facility,TX,32.783643,-102.889578,UU,received for injection,2019,,confidential
+1011843,Tall Cotton Central Production Facility,TX,32.783643,-102.889578,UU,received for injection,2020,,confidential
+1011843,Tall Cotton Central Production Facility,TX,32.783643,-102.889578,UU,received for injection,2021,,confidential
+1011843,Tall Cotton Central Production Facility,TX,32.783643,-102.889578,UU,received for injection,2022,,confidential
+1011843,Tall Cotton Central Production Facility,TX,32.783643,-102.889578,UU,received for injection,2023,,confidential
+1011908,Howard Glascock Sour Gas Injection Facility,TX,32.1425,-101.2683,UU,received for injection,2015,,confidential
+1011908,Howard Glascock Sour Gas Injection Facility,TX,32.1425,-101.2683,UU,received for injection,2016,,confidential
+1011908,Howard Glascock Sour Gas Injection Facility,TX,32.1425,-101.2683,UU,received for injection,2017,,confidential
+1011908,Howard Glascock Sour Gas Injection Facility,TX,32.1425,-101.2683,UU,received for injection,2018,,confidential
+1011908,Howard Glascock Sour Gas Injection Facility,TX,32.1425,-101.2683,UU,received for injection,2019,,confidential
+1011908,Howard Glascock Sour Gas Injection Facility,TX,32.1425,-101.2683,UU,received for injection,2020,,confidential
+1011908,Howard Glascock Sour Gas Injection Facility,TX,32.1425,-101.2683,UU,received for injection,2021,,confidential
+1011908,Howard Glascock Sour Gas Injection Facility,TX,32.1425,-101.2683,UU,received for injection,2022,,confidential
+1011908,Howard Glascock Sour Gas Injection Facility,TX,32.1425,-101.2683,UU,received for injection,2023,,confidential
+1011931,James Lake Gas Plant,TX,31.9636,-102.6018,UU,received for injection,2022,,confidential
+1011931,James Lake Gas Plant,TX,31.9636,-102.6018,UU,received for injection,2023,,confidential
+1012091,Seminole East Field (SEF),TX,32.7337999,-102.591659,RR,sequestered,2023,32576.7,reported
+1012092,Emma San Andres Field,TX,32.121352,-102.63604,UU,received for injection,2016,,confidential
+1012092,Emma San Andres Field,TX,32.121352,-102.63604,UU,received for injection,2017,,confidential
+1012092,Emma San Andres Field,TX,32.121352,-102.63604,UU,received for injection,2018,,confidential
+1012092,Emma San Andres Field,TX,32.121352,-102.63604,UU,received for injection,2019,,confidential
+1012092,Emma San Andres Field,TX,32.121352,-102.63604,UU,received for injection,2020,,confidential
+1012092,Emma San Andres Field,TX,32.121352,-102.63604,UU,received for injection,2021,,confidential
+1012092,Emma San Andres Field,TX,32.121352,-102.63604,UU,received for injection,2022,,confidential
+1012092,Emma San Andres Field,TX,32.121352,-102.63604,UU,received for injection,2023,,confidential
+1012121,Hobbs Field,NM,32.68204,-103.14912,RR,sequestered,2017,2071626.8999999999,reported
+1012121,Hobbs Field,NM,32.68204,-103.14912,RR,sequestered,2018,2910161.5,reported
+1012121,Hobbs Field,NM,32.68204,-103.14912,RR,sequestered,2019,3661626.3999999999,reported
+1012121,Hobbs Field,NM,32.68204,-103.14912,RR,sequestered,2020,2138919.2000000002,reported
+1012121,Hobbs Field,NM,32.68204,-103.14912,RR,sequestered,2021,1706149,reported
+1012121,Hobbs Field,NM,32.68204,-103.14912,RR,sequestered,2022,2189392.8999999999,reported
+1012121,Hobbs Field,NM,32.68204,-103.14912,RR,sequestered,2023,5198001.5,reported
+1012519,Delaware Basin Gas Plant,TX,31.2407567,-103.065333,UU,received for injection,2016,,confidential
+1012519,Delaware Basin Gas Plant,TX,31.2407567,-103.065333,UU,received for injection,2017,,confidential
+1012519,Delaware Basin Gas Plant,TX,31.2407567,-103.065333,UU,received for injection,2018,,confidential
+1012519,Delaware Basin Gas Plant,TX,31.2407567,-103.065333,UU,received for injection,2019,,confidential
+1012519,Delaware Basin Gas Plant,TX,31.2407567,-103.065333,UU,received for injection,2020,,confidential
+1012519,Delaware Basin Gas Plant,TX,31.2407567,-103.065333,UU,received for injection,2021,,confidential
+1012519,Delaware Basin Gas Plant,TX,31.2407567,-103.065333,UU,received for injection,2022,,confidential
+1012519,Delaware Basin Gas Plant,TX,31.2407567,-103.065333,UU,received for injection,2023,,confidential
+1012571,West Ranch Field,TX,28.8084084,-96.6157192,UU,received for injection,2016,,confidential
+1012571,West Ranch Field,TX,28.8084084,-96.6157192,UU,received for injection,2017,,confidential
+1012571,West Ranch Field,TX,28.8084084,-96.6157192,UU,received for injection,2018,,confidential
+1012571,West Ranch Field,TX,28.8084084,-96.6157192,UU,received for injection,2019,,confidential
+1012571,West Ranch Field,TX,28.8084084,-96.6157192,UU,received for injection,2020,,confidential
+1012571,West Ranch Field,TX,28.8084084,-96.6157192,UU,received for injection,2021,,confidential
+1012571,West Ranch Field,TX,28.8084084,-96.6157192,UU,received for injection,2023,,confidential
+1012642,SPRING CREEK SOUTH FIELD,WY,44.2267,-109.075,UU,received for injection,2016,,confidential
+1012642,SPRING CREEK SOUTH FIELD,WY,44.2267,-109.075,UU,received for injection,2017,,confidential
+1012642,SPRING CREEK SOUTH FIELD,WY,44.2267,-109.075,UU,received for injection,2018,,confidential
+1012642,SPRING CREEK SOUTH FIELD,WY,44.2267,-109.075,UU,received for injection,2019,,confidential
+1012642,SPRING CREEK SOUTH FIELD,WY,44.2267,-109.075,UU,received for injection,2020,,confidential
+1012642,SPRING CREEK SOUTH FIELD,WY,44.2267,-109.075,UU,received for injection,2021,,confidential
+1012642,SPRING CREEK SOUTH FIELD,WY,44.2267,-109.075,UU,received for injection,2022,,confidential
+1012642,SPRING CREEK SOUTH FIELD,WY,44.2267,-109.075,UU,received for injection,2023,,confidential
+1012643,GARLAND UNIT,WY,44.7953,-108.5459,UU,received for injection,2016,,confidential
+1012643,GARLAND UNIT,WY,44.7953,-108.5459,UU,received for injection,2017,,confidential
+1012643,GARLAND UNIT,WY,44.7953,-108.5459,UU,received for injection,2018,,confidential
+1012643,GARLAND UNIT,WY,44.7953,-108.5459,UU,received for injection,2019,,confidential
+1012643,GARLAND UNIT,WY,44.7953,-108.5459,UU,received for injection,2020,,confidential
+1012643,GARLAND UNIT,WY,44.7953,-108.5459,UU,received for injection,2021,,confidential
+1012643,GARLAND UNIT,WY,44.7953,-108.5459,UU,received for injection,2022,,confidential
+1012643,GARLAND UNIT,WY,44.7953,-108.5459,UU,received for injection,2023,,confidential
+1012677,PITCHFORK FIELD,WY,44.1362,-109.0618,UU,received for injection,2016,,confidential
+1012677,PITCHFORK FIELD,WY,44.1362,-109.0618,UU,received for injection,2017,,confidential
+1012677,PITCHFORK FIELD,WY,44.1362,-109.0618,UU,received for injection,2018,,confidential
+1012677,PITCHFORK FIELD,WY,44.1362,-109.0618,UU,received for injection,2019,,confidential
+1012677,PITCHFORK FIELD,WY,44.1362,-109.0618,UU,received for injection,2020,,confidential
+1012677,PITCHFORK FIELD,WY,44.1362,-109.0618,UU,received for injection,2021,,confidential
+1012677,PITCHFORK FIELD,WY,44.1362,-109.0618,UU,received for injection,2022,,confidential
+1012677,PITCHFORK FIELD,WY,44.1362,-109.0618,UU,received for injection,2023,,confidential
+1012688,GRASS CREEK FIELD,WY,43.9588,-108.6635,UU,received for injection,2016,,confidential
+1012688,GRASS CREEK FIELD,WY,43.9588,-108.6635,UU,received for injection,2017,,confidential
+1012688,GRASS CREEK FIELD,WY,43.9588,-108.6635,UU,received for injection,2018,,confidential
+1012688,GRASS CREEK FIELD,WY,43.9588,-108.6635,UU,received for injection,2019,,confidential
+1012688,GRASS CREEK FIELD,WY,43.9588,-108.6635,UU,received for injection,2020,,confidential
+1012688,GRASS CREEK FIELD,WY,43.9588,-108.6635,UU,received for injection,2021,,confidential
+1012688,GRASS CREEK FIELD,WY,43.9588,-108.6635,UU,received for injection,2022,,confidential
+1012688,GRASS CREEK FIELD,WY,43.9588,-108.6635,UU,received for injection,2023,,confidential
+1012703,OREGON BASIN UNIT,WY,44.3572,-108.9115,UU,received for injection,2016,,confidential
+1012703,OREGON BASIN UNIT,WY,44.3572,-108.9115,UU,received for injection,2017,,confidential
+1012703,OREGON BASIN UNIT,WY,44.3572,-108.9115,UU,received for injection,2018,,confidential
+1012703,OREGON BASIN UNIT,WY,44.3572,-108.9115,UU,received for injection,2019,,confidential
+1012703,OREGON BASIN UNIT,WY,44.3572,-108.9115,UU,received for injection,2020,,confidential
+1012703,OREGON BASIN UNIT,WY,44.3572,-108.9115,UU,received for injection,2021,,confidential
+1012703,OREGON BASIN UNIT,WY,44.3572,-108.9115,UU,received for injection,2022,,confidential
+1012703,OREGON BASIN UNIT,WY,44.3572,-108.9115,UU,received for injection,2023,,confidential
+1013183,Wildcat Gas Plant,TX,31.804744,-103.239075,UU,received for injection,2019,,confidential
+1013183,Wildcat Gas Plant,TX,31.804744,-103.239075,UU,received for injection,2020,,confidential
+1013183,Wildcat Gas Plant,TX,31.804744,-103.239075,UU,received for injection,2021,,confidential
+1013183,Wildcat Gas Plant,TX,31.804744,-103.239075,UU,received for injection,2022,,confidential
+1013183,Wildcat Gas Plant,TX,31.804744,-103.239075,UU,received for injection,2023,,confidential
+1013609,Campo Viejo Gas Processing Plant,TX,33.149918,-102.991166,RR,sequestered,2022,76658.3,reported
+1013609,Campo Viejo Gas Processing Plant,TX,33.149918,-102.991166,RR,sequestered,2023,95305,reported
+1013701,30-30 Gas Plant,TX,33.05188,-102.88792,RR,sequestered,2022,12354.6,reported
+1013701,30-30 Gas Plant,TX,33.05188,-102.88792,RR,sequestered,2023,9797.9,reported
+1013793,West Seminole San Andres Unit,TX,32.72136,-102.65248,RR,sequestered,2021,815505.2,reported
+1013793,West Seminole San Andres Unit,TX,32.72136,-102.65248,RR,sequestered,2022,768681.7,reported
+1013793,West Seminole San Andres Unit,TX,32.72136,-102.65248,RR,sequestered,2023,736405.3,reported
+1013810,Petra Nova West Ranch,TX,28.8020724138,-96.626458945,RR,sequestered,2021,-5153.4,reported
+1013810,Petra Nova West Ranch,TX,28.8020724138,-96.626458945,RR,sequestered,2022,-16814.5,reported
+1013810,Petra Nova West Ranch,TX,28.8020724138,-96.626458945,RR,sequestered,2023,359839.7,reported
+1013859,Denver City Fields,TX,32.9233,-102.9019,UU,received for injection,2020,,confidential
+1013859,Denver City Fields,TX,32.9233,-102.9019,UU,received for injection,2021,,confidential
+1013859,Denver City Fields,TX,32.9233,-102.9019,UU,received for injection,2022,,confidential
+1013859,Denver City Fields,TX,32.9233,-102.9019,UU,received for injection,2023,,confidential
+1014467,Dark Horse Treating Plant,NM,32.137146926,-103.2874673666,UU,received for injection,2021,,confidential
+1014467,Dark Horse Treating Plant,NM,32.137146926,-103.2874673666,UU,received for injection,2022,,confidential
+1014467,Dark Horse Treating Plant,NM,32.137146926,-103.2874673666,UU,received for injection,2023,,confidential
+1014505,"Blue Flint Sequester Company, LLC",ND,47.45845,-101.15156,RR,sequestered,2023,29956,reported
+1014507,SPG CO2 Bowie Facility,TX,33.532369,-97.676583,RR,sequestered,2023,63844,reported
+1014507,SPG CO2 Bowie Facility,TX,33.532369,-97.676583,UU,received for injection,2023,63844,reported
+1014524,Barnett RDC Well No. 1,TX,33.182612,-97.820137,RR,sequestered,2023,8213.1,reported
+1014560,RCS 305 Michigan Basin - CO2,MI,44.7813192116,-85.6393618634,UU,received for injection,2022,,confidential
+1014560,RCS 305 Michigan Basin - CO2,MI,44.7813192116,-85.6393618634,UU,received for injection,2023,,confidential
+1014609,CHSU Miller EOR Facility,ND,46.2125,-103.9412,UU,received for injection,2022,,confidential
+1014609,CHSU Miller EOR Facility,ND,46.2125,-103.9412,UU,received for injection,2023,,confidential
+1014619,ELOB Section 36 EOR Facility,MT,46.3186,-104.154997,UU,received for injection,2022,,confidential
+1014619,ELOB Section 36 EOR Facility,MT,46.3186,-104.154997,UU,received for injection,2023,,confidential
+1014815,Dagger Draw Gas Plant,NM,32.71629,-104.44602,UU,received for injection,2023,,confidential
+1014826,Midway Gas Plant,TX,31.499865,-102.641279,UU,received for injection,2023,,confidential
+1014860,Pennel Pilot EOR,MT,46.3558,-104.2424,UU,received for injection,2023,,confidential

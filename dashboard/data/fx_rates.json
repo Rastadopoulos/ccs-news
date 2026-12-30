@@ -1,20 +1,36 @@
 {
-  "_comment": "Fixed reference FX rates to A$ as of 2026-06-30. FIXED (not live) so trendlines reflect real commitment shifts, not FX noise. Approximate reference values — review/correct with Finance. The dashboard states this assumption. amount_aud = amount * rate.",
-  "as_of": "2026-06-30",
-  "rates": {
-    "AUD": 1.000,
-    "USD": 1.530,
-    "EUR": 1.660,
-    "GBP": 1.950,
-    "CAD": 1.120,
-    "NOK": 0.148,
-    "JPY": 0.01040,
-    "CNY": 0.2120,
-    "SGD": 1.140,
-    "BRL": 0.2800,
-    "INR": 0.01790,
-    "AED": 0.4170,
-    "SAR": 0.4080,
-    "DKK": 0.2230
-  }
+  "_comment": "Australian dollars per unit of each currency, oldest set first. Written by scripts/update_fx_rates.py; do not edit by hand. An edition applies the newest set dated on or before it to every amount.",
+  "sources": {
+    "Reserve Bank of Australia": {
+      "url": "https://www.rba.gov.au/statistics/tables/csv/f11.1-data.csv",
+      "currencies": [
+        "USD",
+        "EUR",
+        "GBP",
+        "CAD",
+        "JPY",
+        "CNY",
+        "SGD",
+        "INR"
+      ]
+    },
+    "European Central Bank": {
+      "url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
+      "currencies": [
+        "NOK",
+        "SEK",
+        "DKK",
+        "BRL"
+      ]
+    },
+    "Official US dollar pegs": {
+      "currencies": [
+        "AED",
+        "SAR"
+      ]
+    }
+  },
+  "history": [
+    {"as_of": "2026-12-29", "ecb_date": "2026-12-29", "rates": {"AUD": 1.0, "USD": 1.5361, "EUR": 1.63827, "GBP": 1.96348, "CAD": 1.06952, "JPY": 0.00944555, "CNY": 0.23016, "SGD": 1.18092, "INR": 0.0163881, "NOK": 0.153944, "SEK": 0.1458, "DKK": 0.219174, "BRL": 0.27054, "AED": 0.41827, "SAR": 0.409626}}
+  ]
 }

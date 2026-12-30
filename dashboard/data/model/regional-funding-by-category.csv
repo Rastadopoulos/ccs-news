@@ -1,21 +1,21 @@
 region,category,records,reported_value_aud
-Americas,cancelled_project_capex,1,6885000000
-Americas,ccs_public_funding_event,1,8400000
-Americas,mixed_public_funding,2,6152480000
-Americas,private_investment,6,315027000
-Americas,project_capex,2,21081000000
-Americas,withdrawn_or_redirected_public_funding,1,283050000
+Americas,cancelled_project_capex,1,6912450000
+Americas,ccs_public_funding_event,1,8116200
+Americas,mixed_public_funding,2,6175416080
+Americas,private_investment,6,316282990
+Americas,project_capex,2,20258450000
+Americas,withdrawn_or_redirected_public_funding,1,284178500
 Asia-Pacific,ccs_public_funding_event,3,23200000
 Asia-Pacific,mixed_public_funding,1,225000000
-Asia-Pacific,private_investment,3,50880000
-Asia-Pacific,project_capex,8,11559379800
-Asia-Pacific,proposed_public_funding,1,3580000000
-EU bloc,mixed_public_funding,1,996000000
-EU bloc,private_investment,1,199200000
-Europe,ccs_public_funding_event,11,13751586611
-Europe,mixed_public_funding,3,553182000
-Europe,private_investment,3,1006540000
-Europe,project_capex,1,390000000
-Europe,withdrawn_or_redirected_public_funding,1,390000000
-Middle East & Africa,private_investment,2,126531000
-Several countries,ccs_public_funding_event,2,371725600
+Asia-Pacific,private_investment,3,51063000
+Asia-Pacific,project_capex,8,11667985164
+Asia-Pacific,proposed_public_funding,1,3277620000
+EU bloc,mixed_public_funding,1,982962000
+EU bloc,private_investment,1,196592400
+Europe,ccs_public_funding_event,11,13559831612
+Europe,mixed_public_funding,3,546307306
+Europe,private_investment,3,1012867130
+Europe,project_capex,1,392696000
+Europe,withdrawn_or_redirected_public_funding,1,392696000
+Middle East & Africa,private_investment,2,127035470
+Several countries,ccs_public_funding_event,2,366810148

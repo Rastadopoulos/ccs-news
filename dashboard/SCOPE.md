@@ -14,6 +14,8 @@ The primary unit is a stable canonical entity: project chain, capture facility, 
 
 The published titles are in `scripts/reliability_dashboard.py`; wording rules are in `EDITORIAL_STYLE_GUIDE.md`.
 
+The page opens with the lead story and the key figures. The sections follow.
+
 1. About this edition: sources, reporting dates and monitoring coverage.
 2. Key developments since the last edition.
 3. Global CCS deployment and storage performance: official figures first, then the smaller CO2CRC register, labelled as partial.
@@ -43,17 +45,19 @@ The published titles are in `scripts/reliability_dashboard.py`; wording rules ar
 ## Current authoritative baseline position
 
 - IEA CCUS Projects Database 2026: authenticated official workbook, 1,110 named projects; exact matches and rule-assisted review candidates are reported separately.
-- GCCSI GSR 2026: current global totals, complete operating and in-construction lists, and the country map. GSR 2025 supplies national strategy status; GSR 2024 supplies in-development counts and carbon prices. Both are labelled on the page.
-- London Register 2025: 46 projects, annual series through 2024, 384.6 Mt cumulative all-storage.
+- GCCSI GSR 2026: current global totals, complete operating and in-construction lists, and the country map. GSR 2025 supplies national strategy status, labelled on the page. Planned projects by country come from the IEA database, and carbon prices from dated official sources.
+- London Register 2026: 70 entries, 421.7 Mt for 1996–2025. 2025 is incomplete, so annual figures are for 2024.
 
 ## Known gaps
 
 - The IEA workbook contains more entities and components than the 30-entity local canonical seed. Twenty-nine curated names/components match exactly; 1,081 unresolved or candidate rows remain reviewable rather than being guessed into the local register.
 - The canonical seed covers the material entities evidenced in the local corpus, not every global CCS project. Capacity-bearing unmatched events are queued for review.
 - Actual annual project performance is sparse. Moomba (about 1.3 Mt CO2e, from a joint venture partner) and Gorgon (1,456,124 t CO2e) both have figures for 2025-26, but they differ in precision and reporting basis and are not added.
-- GCCSI 2026 does not list projects in development by country, so those counts are still from 2024 and marked as such.
+- No report after GSR 2025 maps national CCS strategies, so that layer is a year older than the rest.
+- Only 28 of the 70 London Register entries have a recorded position on the map.
 - Payments are generally unpublished. No total of awards is given, because published decisions are at different stages.
-- The London Register 2026 edition (15 October 2026) has not been imported. The page says so.
 - The project register has no published selection criteria.
 - Collection remains impaired after the 31 July facts file because scheduled fact files for 1–3 August are missing. The 3 August build does not infer a quiet period from alert-only coverage.
-- Industrial-emissions-relative benchmarking is omitted until a defensible like-for-like denominator is curated.
+- Capacity is compared only with total emissions. No share for one industry is given, because the EDGAR data by sector could not be downloaded.
+- US facility data end in 2023, and reports for 2025 are due in March 2027.
+- Seven projects of interest have no verified annual figure (`performance-gaps.csv`).

@@ -10,6 +10,11 @@
 
 Set `BUILD_DATE` once for all steps. The weekly workflow does this.
 
+## Exchange rates
+
+`exchange-rates.yml` runs each Friday evening, Melbourne time. It adds a dated set of rates after checking them and running the tests. If it fails, the Saturday
+edition uses the last set and shows its date. To retry by hand, run `scripts/update_fx_rates.py`, then the tests.
+
 ## Quarterly evidence review
 
 Do this in the first month of each quarter, and when `monitoring/latest.md` reports a change at one of these sources. The build prints a line for
@@ -20,7 +25,41 @@ each project whose `next_review` has passed.
 2. Add new figures to `curation/facility-performance.csv` as new rows. Keep the old rows. Record the period, unit, volume basis, page and source date.
 3. Update the status, evidence date, next milestone, outstanding approvals and `next_review` in `curation/australia-projects.csv`.
 4. If nothing newer is found, keep the last dated figure and move `next_review`. Not finding a document does not show that none exists.
-5. Check `curation/source-updates.csv` for newer editions of the international datasets, and the open items in `curation/NOTES.md`.
+5. Review `curation/carbon-prices.csv`. Check `monitoring/latest.md` and `curation/source-updates.csv` for newer editions of the international datasets, and the open items in `curation/NOTES.md`.
+
+## Additional datasets
+
+`scripts/refresh_sources.py` downloads, checks and accepts them. It needs a network connection and, for the EU Innovation Fund, `pdftotext`. No workflow runs it yet: run it by hand, then rebuild.
+
+| When | Datasets |
+|---|---|
+| Weekly | `eu-innovation-fund`, `norway-injection`, `norway-licences`, `research-queue`, `ieaghg-reports` |
+| Monthly | `cer-credits`, `us-awards` |
+| Quarterly | `alberta-injection`, and the operator reports in the `reviewed` list |
+| When published, usually yearly | `epa-storage`, `epa-nearby`, `cer-safeguard`, `emissions`, `carbon-budget`, `ccs-patents`, `edgar-sectors`, `gem-plants` |
+
+1. Run with `--dry-run` first. It shows new rows and revised figures and changes nothing.
+2. Run again for the sources you want. Review the difference in `dashboard/data/sources/accepted/`.
+3. Review the curated tables that depend on it, rebuild and run the tests.
+
+| Result | Meaning | What to do |
+|---|---|---|
+| `updated` | New or revised values were accepted | Check whether a published figure changed. If so, add it to `revisions.csv` |
+| `no change`, `metadata only` | Nothing new was learned | Nothing. This is never news |
+| `delayed release` | The provider announced a delay | Keep the date shown on the page |
+| `access failure` | The source could not be reached | Try later |
+| `access restricted` | A form, licence or browser is needed | Follow `import_steps`. Never work around it |
+| `invalid schema`, `rejected` | The release failed a check | Look at the file before changing a parser or a limit |
+
+In every case except `updated`, the accepted copy stays as it was. A file you downloaded yourself goes in with `--source ID --file PATH`.
+
+- **EDGAR**: the download site is blocked by its provider until 3 January 2027. Download the workbook in a browser after that.
+- **Global Energy Monitor**: fill in the request form, then import the export.
+- **OpenAlex**: works without a key at a low rate. A free key can be given in `OPENALEX_API_KEY` and is never stored.
+- **World Bank**: the pricing dashboard refuses automated access. Read it in a browser and record prices in `carbon-prices.csv`.
+- **Clean Air Task Force**: all rights reserved. Use it only to find projects, and record the regulator or operator.
+
+`research-queue.csv` is a reading list. A paper reaches the page only through a reviewed row in `research-evidence.csv`.
 
 ## Baseline refreshes
 
@@ -30,11 +69,11 @@ Download the latest official workbook from the IEA product page using a free aut
 
 ### GCCSI
 
-Download the official Global Status PDF and run `scripts/ingest_gccsi_2026.py "<pdf>"`. The importer accepts only the named lists of 113 operating and 59 in-construction facilities in GSR 2026, and stops if they do not match the published totals. Do not promote it to an all-stage country table: projects in development are not named. Refresh `curation/gccsi-countries.csv` only when a later report publishes a verifiable all-stage replacement.
+Download the official Global Status PDF and run `scripts/ingest_gccsi_2026.py "<pdf>"`. The importer accepts only the named lists of 113 operating and 59 in-construction facilities in GSR 2026, and stops if they do not match the published totals. Do not promote it to an all-stage country table: projects in development are not named. `curation/gccsi-countries.csv` now supplies only national strategy status. Refresh it when a later report maps strategies.
 
 ### London Register
 
-Download the workbook from Zenodo record 18016847 and run `scripts/ingest_london_register.py`. Verify checksum, 46-project count, final year 2024 and class totals. Keep dedicated, associated and EOR separate. Some annual values are derived averages; retain the source note.
+Run `scripts/ingest_london_register.py --latest`. It finds the newest edition, checks the download and stops if the entries do not add up to the publisher's totals. Compare the result with `previous_edition` in `metadata.json`, review names in `curation/display-aliases.csv` and `curation/register-sites.csv`, add changed figures to `curation/revisions.csv`, and rebuild. A weekly workflow and the source monitor both look for a newer edition, and the page discloses one that is not yet imported.
 
 ## Human review queues
 

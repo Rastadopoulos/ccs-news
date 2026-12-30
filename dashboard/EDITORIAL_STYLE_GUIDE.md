@@ -122,22 +122,81 @@ written in advance in `dashboard/data/curation/` with a source, a review date an
    a shareholder or a head office is not enough. Leave uncertain cases as `unresolved`.
 6. Tag new media records in `media-review.csv`. Untagged records are counted as "Subject not established".
 
-Each quarter, review `australia-projects.csv` and `facility-performance.csv` (see `docs/reliability-operations.md`).
+**Always use the latest available data, without exception** (standing instruction, 30 December 2026).
+
+- Import a new edition of any source as soon as it is known. Read editions, dates and figures from the source's metadata, never type them into page text.
+- When the latest report leaves something out, look for a newer source that publishes it before keeping an older edition.
+- If nothing newer exists, keep the older figure, show its year beside it, and record in `NOTES.md` when you last checked.
+- When a source's last year is incomplete, say so, and use the latest complete year for annual comparisons.
+- Record every changed figure in `revisions.csv`.
+- Exchange rates are refreshed each Friday by a workflow. Never type them in. The page explains their effect on the funding total, so they need no entry in `revisions.csv`.
+
+Each quarter, review `australia-projects.csv`, `facility-performance.csv` and `carbon-prices.csv` (see `docs/reliability-operations.md`).
 
 ## 9. Map
 
 - Name the measure, period and source in every legend. "Darker shading indicates…" states what increases.
 - Give zero, unpublished, no programme or not covered, and not applicable different patterns and different words. The legend is written for the selected measure.
 - Say why country amounts add up to less than the worldwide figure.
-- The data inside the page is public too. Only fields named in `PUBLIC_COUNTRY`, `PUBLIC_SITE` and `PUBLIC_PROGRAMME` may be written to it.
-- The older 23-site layer is always labelled "Historical project locations — incomplete coverage".
-- Do not repeat a figure from the older set of selected storage sites as a national or world total.
+- The data inside the page is public too. Only fields named in `PUBLIC_COUNTRY` and `PUBLIC_PROGRAMME` may be written to it.
+- Storage figures and dots come only from the current London Register. Say how many entries have a dot.
 - Colour is never the only signal. Values are also available in the country card and the selector.
+
+- List every carbon price that applies in a country. Never average or add them. Say that a price is not the income of a CCS project.
 
 ## 10. Layout and access
 
 Keep the 11 sections, their anchors and the visual identity. Every table has column headings, and controls work from a keyboard.
-The page must work offline from one file, with no outside scripts, fonts or images, and on a 375-pixel screen.
+The page must work offline from one file, with no outside scripts, fonts or images, and on a 320-pixel screen.
+All styles, colours and the page script are in `scripts/dashboard_design.py`. Change them there and nowhere else.
+
+### Colour and type
+
+| Name | Value | Use |
+|---|---|---|
+| Blue | `#00629B` | Links, key numbers, first series, rules above sections |
+| Burgundy | `#A81D38` | The one accent: the lead label and the keyboard focus |
+| Teal | `#0095A5` | Second series |
+| Coral | `#F3776C` | Occasional third category, always with a visible label |
+| Slate | `#44546A` | Secondary text |
+| Grey, pale grey | `#97989A`, `#F2F2F2` | Rules and quiet backgrounds |
+| Ink | `#172632` | Text |
+
+- Body text is 17px and supporting text is never below 14px. Lines of text stay under 75 characters.
+- Use rules and space to group content. Do not use shadows, gradients, icons, gauges or cards inside cards. Stripes and dots are reserved for partial and missing data.
+- The logo is `dashboard/assets/co2crc-logo.svg`, unmodified.
+
+### The opening
+
+- The lead story is the first finding. It normally compares two successive GCCSI reports, and its heading and percentages are worked out from the unrounded figures. It is left out when the earlier figure is zero or missing.
+- To lead with a development of the week, give an assessment point `order` 0. It leads only while its event is in the reporting period, and it has no chart.
+- A finding in the lead is not repeated in the assessment or in section 2.
+- Section 2 opens with at most three reviewed developments. The others are one click away.
+
+### Charts
+
+- The title says what the chart shows. The line below gives unit, period and scale. Values are written beside the marks.
+- Bars start at zero and share one scale. Never use two axes, and never fill a gap with an estimate.
+- A period without a figure keeps its place and is labelled. A partial year is striped and is never scaled up.
+- Draw a design rate beside actual figures only when measure, unit and period match.
+- Every chart has a table with the same values.
+
+### Citations and method notes
+
+- Each figure has one “Cite” control with both citations inside. Its accessible name says what is cited.
+- Put secondary explanation under “How this is measured”. A qualification that changes the meaning stays visible.
+
+### Print brief
+
+“Print brief” prints two A4 pages at most: the lead, the key figures, the assessment, three developments, cautions and numbered sources. It uses the same functions as the page, so the values cannot differ. Printing from the browser menu still gives the full report.
+
+### Evidence from the data sources
+
+- A share of design rate needs the same measure, unit and full year on both sides. Otherwise give the reason. Never cap it at 100%.
+- Capacity compared with emissions illustrates scale. Never write that emissions were captured, avoided or eliminated.
+- A sector comparison needs a `match` row in `sector-mapping.csv`. Show the comparisons that were rejected.
+- Name the evidence type of each paper. An R² value is agreement with another set of results, not accuracy.
+- Never subtract expected permits from applications, or an obligation from an outlay, to create a shortfall.
 
 ## 11. Before publishing
 
