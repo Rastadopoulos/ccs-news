@@ -12,7 +12,7 @@ from __future__ import annotations
 import csv
 import html
 import re
-from datetime import date
+from datetime import date, timedelta
 from decimal import ROUND_HALF_UP, Decimal
 from html.parser import HTMLParser
 from pathlib import Path
@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CURATION = ROOT / "dashboard" / "data" / "curation"
 
 PUBLICATION = "Global Carbon Capture and Storage Monitor"
+SHORT_NAME = "Global CCS Monitor"  # on narrow screens only; citations and print use the full title
 SUBTITLE = "Projects, investment, policy and storage performance worldwide"
 PUBLISHER = "CO2CRC"
 PLACE = "Melbourne, Australia"
@@ -434,10 +435,8 @@ def period_sentence(period: dict) -> str:
     start, end = long_date(period["start"]), long_date(period["end"])
     if period["first_edition"]:
         return f"No earlier board edition is archived. This edition covers developments recorded from {start} to {end}."
-    if period["extended"]:
-        return (f"This edition covers developments recorded since the previous archived board edition of {start}, "
-                f"an extended reporting period of {period['days']} days to {end}.")
-    return f"This edition covers developments recorded since the previous archived board edition of {start}, up to {end}."
+    days = period["days"]
+    return f"This edition covers {days} {plural(days, 'day')} of developments since the previous archived board briefing, from after {start} to {end}."
 
 
 def in_period(record: dict, period: dict) -> bool:
@@ -674,6 +673,12 @@ def reversals(records: list[dict], crosswalk: dict[str, dict], stage_changes: di
     return found
 
 
+def news_week(build_date: str) -> dict:
+    """Seven days that end on the edition date, both ends included. Independent of the board comparison and the monitoring check."""
+    end = date.fromisoformat(build_date)
+    return {"start": (end - timedelta(days=6)).isoformat(), "end": build_date}
+
+
 def recorded_in_period(brief: dict, records: list[dict], period: dict) -> bool:
     """True when a record behind a dated brief falls in this edition's period."""
     ids = _ids(brief["event_ids"])
@@ -747,12 +752,12 @@ def source_link(name: str, kind: str = "", when: str = "", url: str = "") -> str
 def citation(build_date: str, item: str = "") -> str:
     """How to cite this publication, or one indicator in it."""
     text = f"{PUBLISHER} ({build_date[:4]}). {PUBLICATION}. {long_date(build_date)} edition."
-    return f"{text} {item}." if item else f"{text} {PLACE}."
+    return f"{text} {item.rstrip('.')}." if item else f"{text} {PLACE}."
 
 
 def evidence_citation(sources: list[tuple[str, str]], note: str = "") -> str:
     """Every source behind a figure, one to a line, then how a derived figure was calculated."""
-    return "\n".join([f"{text}.{' ' + url if url else ''}" for text, url in sources] + ([note] if note else []))
+    return "\n".join([f"{text.rstrip('.')}.{' ' + url if url else ''}" for text, url in sources] + ([f"Calculation or scope: {note}"] if note else []))
 
 
 # ------------------------------------------------- checks on the finished page

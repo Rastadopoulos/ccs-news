@@ -9,6 +9,7 @@ import json
 import re
 import shutil
 import subprocess
+from datetime import date
 from pathlib import Path
 
 import pytest
@@ -310,7 +311,8 @@ def test_comparison_period(when, start, extended, first):
     assert (p["start"], p["extended"], p["first_edition"]) == (start, extended, first)
     said = ed.period_sentence(p)
     assert ed.long_date(start) in said and ed.long_date(when) in said
-    assert ("extended reporting period" in said) == extended
+    assert ("since the previous archived board briefing" in said) == (not first)
+    assert first or f"covers {(date.fromisoformat(when) - date.fromisoformat(start)).days} days of developments" in said
 
 
 def test_records_are_placed_by_the_date_they_were_recorded():
@@ -364,7 +366,7 @@ def test_automatic_cards_skip_repeats_and_ambiguous_dates():
 @pytest.mark.parametrize("when", ["2026-07-28", "2027-06-05"])
 def test_other_build_dates_do_not_show_current_briefs(build, when):
     out = build(when)
-    assert f"Updated <time datetime=\"{when}\">{ed.long_date(when)}</time>" in out
+    assert f"Weekly intelligence from CO2CRC · <time datetime=\"{when}\">{ed.long_date(when)}</time>" in out
     for brief in rows("curation/edition-briefs.csv"):
         assert ed.esc(brief["headline"]) not in out
     assert ed.prohibited_terms(ed.reader_text(out)) == []
@@ -467,8 +469,9 @@ def test_a_passed_date_is_not_a_completed_milestone():
 def test_archive_separates_recording_and_publication_dates(page):
     archive = section(page, "evidence")
     assert "Recorded by CO2CRC" in archive and "Published " in archive
-    n = archive.count('class="evidence-row"')
-    assert f'<b id="visible-count">{n:,}</b> of {n:,} source records' in archive
+    n, documents = archive.count('class="evidence-row"'), len(set(re.findall(r'data-doc="([^"]+)"', archive)))
+    assert n == int(re.search(r'data-library="archive"[^>]*>Developments archive <span>([\d,]+) records', archive).group(1).replace(",", ""))
+    assert f'<b id="visible-count">{documents:,}</b> documents' in archive
     for name in ("time", "region", "lifecycle", "sector", "component", "source"):
         assert f'<select name="{name}">' in archive
 
@@ -509,7 +512,8 @@ def test_citation_is_readable_without_the_clipboard(page):
     assert ed.citation("2026-12-29") == ("CO2CRC (2026). Global Carbon Capture and Storage Monitor. "
                                          "29 December 2026 edition. Melbourne, Australia.")
     assert f'<p class="citation">{ed.esc(ed.citation("2026-12-29"))}</p>' in page
-    assert "Select the text above and copy it." in page
+    assert "This browser did not allow copying. The citation is selected below. Press Ctrl+C, or Command+C on a Mac." in page and "Citation copied" in page
+    assert "View citation" in page and "readOnly = true" in page
 
 
 def test_export_neutralises_spreadsheet_formulas(page):

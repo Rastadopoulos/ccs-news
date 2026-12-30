@@ -133,7 +133,15 @@ written in advance in `dashboard/data/curation/` with a source, a review date an
 
 Each quarter, review `australia-projects.csv`, `facility-performance.csv` and `carbon-prices.csv` (see `docs/reliability-operations.md`).
 
-## 9. Map
+### Periods and dates
+
+- **This week** is the seven days ending on the edition date. **Key developments** cover the time since the previous archived board briefing. Name the dates. Do not write "this reporting period".
+- An event belongs to the week by its own date. A report recorded this week about an earlier event is mentioned as a late report.
+- Four dates are kept apart: the event, the publication, the day CO2CRC recorded it and the period the data describe. Write "Announced 14 December · Recorded by CO2CRC 17 December". Write "Reported" when only the article's date is known. Never work out an event date from the day it was recorded.
+- "Quiet week" needs complete monitoring. When a source failed, say that monitoring was incomplete.
+- Write one to three reviewed items for the week in `weekly-developments.csv`. Fewer than three is acceptable.
+
+## 9. Map and country explorer
 
 - Name the measure, period and source in every legend. "Darker shading indicates…" states what increases.
 - Give zero, unpublished, no programme or not covered, and not applicable different patterns and different words. The legend is written for the selected measure.
@@ -142,6 +150,10 @@ Each quarter, review `australia-projects.csv`, `facility-performance.csv` and `c
 - Storage figures and dots come only from the current London Register. Say how many entries have a dot.
 - Colour is never the only signal. Values are also available in the country card and the selector.
 
+- The map, the ranking and the country profile share one indicator and one country. They read the same data.
+- Rank only quantities. Equal values share a rank, and countries without a value are listed apart. Categories are grouped.
+- A cross-border project appears in the profile of every country named by the source, marked as shared. It is never divided or added to a total.
+- Where nothing comparable exists, write "No comparable figure available." and the reason. Never show zero.
 - List every carbon price that applies in a country. Never average or add them. Say that a price is not the income of a CCS project.
 
 ## 10. Layout and access
@@ -172,6 +184,9 @@ All styles, colours and the page script are in `scripts/dashboard_design.py`. Ch
 - To lead with a development of the week, give an assessment point `order` 0. It leads only while its event is in the reporting period, and it has no chart.
 - A finding in the lead is not repeated in the assessment or in section 2.
 - Section 2 opens with at most three reviewed developments. The others are one click away.
+- Each section opens with a question and a short answer. Detail follows in labelled disclosures, such as "All 16 projects: design rates, quantities, limits and sources". Never label one "More".
+- A caution, a correction or a missing source that changes the meaning of a headline stays outside the disclosure.
+- The full title is used in the page title, citations, print and exports. "Global CCS Monitor" is only the short form in the phone header.
 
 ### Charts
 
@@ -179,11 +194,16 @@ All styles, colours and the page script are in `scripts/dashboard_design.py`. Ch
 - Bars start at zero and share one scale. Never use two axes, and never fill a gap with an estimate.
 - A period without a figure keeps its place and is labelled. A partial year is striped and is never scaled up.
 - Draw a design rate beside actual figures only when measure, unit and period match.
-- Every chart has a table with the same values.
+- Every chart has a table with the same values, a download and a citation, all from the same rows.
+- Join points over time only when the series has one definition. Reports that use other stages are described in words.
+- State the denominator beside every share, and calculate it from unrounded figures.
+- Operating capacity as a share of the pipeline is not a completion rate. Recorded storage is not proof of permanent storage.
 
 ### Citations and method notes
 
 - Each figure has one “Cite” control with both citations inside. Its accessible name says what is cited.
+- The library shows documents. The developments archive shows recorded events. Give each its own count.
+- A blank title or date is stated as not recorded, on the page and in every export.
 - Put secondary explanation under “How this is measured”. A qualification that changes the meaning stays visible.
 
 ### Print brief

@@ -3,7 +3,7 @@
   "edition": "2026",
   "data_asof": "2026-07",
   "retrieval_date": "2026-12-29",
-  "source_url": "https://www.globalccsinstitute.com/resources/global-status-report/",
+  "source_url": "https://www.globalccsinstitute.com/wp-content/uploads/2026/10/Global-Status-of-CCS-2026-report-Global-CCS-Institute.pdf",
   "source_sha256": "e7aba1b8db2fd3f5cecf19946f5555cdb5f52f471dafb1c2c7918ed4707c7c97",
   "structured_scope": "The report's complete lists of 113 operating and 59 in-construction facilities.",
   "country_scope_limitation": "GSR 2026 names operating and in-construction facilities only; projects in development are counted but not listed. The country map takes operating, construction and capacity from this edition; in-development counts stay GSR 2024 and are labelled so. Vintages are never added together.",
@@ -25,7 +25,8 @@
     "construction_capacity_mtpa": 44,
     "development_facilities": 610,
     "pipeline_facilities": 734,
-    "pipeline_capacity_mtpa": 513
+    "pipeline_capacity_mtpa": 513,
+    "source_url": "https://www.globalccsinstitute.com/wp-content/uploads/2025/10/GSR-2025-Executive-Summary-21-October.pdf"
   },
   "edition_note": "The report says new projects are smaller on average and many are transport or storage sites with no capture capacity. Yara Sluiskil, Greensand, Nucor and Baden moved to operating after the cut-off and are not in the operating count.",
   "amendments_after_cutoff": {

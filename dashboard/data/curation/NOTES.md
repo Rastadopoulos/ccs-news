@@ -537,3 +537,37 @@ Which emissions sector matches which type of capture facility. Only `match` rows
 
 - `policy-milestones.csv`: the US reporting deadline of 10 March 2027 was added.
 - No previously published figure changed, so `revisions.csv` has no new entry.
+
+## Files added with the refinement (2026-12-30)
+
+### evidence-documents.csv
+
+The title, publisher, edition, date and address of each document behind a figure, a table or a statement on the page. The build matches a row to a link by `match_urls` or `doi`.
+It never joins two documents because their titles are similar or because they share an agency's web page. Two editions of one report are two rows.
+
+- `title_source` says where the title was read. A blank `title` means that it could not be read on the review date. The page then says that the title is not recorded and never fills it in.
+- `published` can be a year, a month or a day, exactly as the publisher gives it. Blank means that no date was found.
+- Page and table numbers belong to the statement and not to the document. They stay in the file that holds the figure.
+- After a build, `dashboard/data/model/evidence-report.json` lists links without a row, missing titles and missing dates.
+
+### gccsi-history.csv
+
+Published totals from the Global CCS Institute, by report. The 2024 stage values are those restated in the 2025 report, and the 2023 facility count was first published as 361.
+Only 2024 to 2026 use the same four stages. The 2020 report counted 26 operating facilities under an older definition, so it is not joined to them.
+The 2019, 2021, 2022 and 2023 reports and the full 2024 report could not be read. No value was estimated for them.
+
+### weekly-developments.csv
+
+Up to three reviewed developments whose own date falls in the seven days ending on `edition_date`. A row is used only in that edition. `event_date`, `source_date` and the day CO2CRC recorded the event are different dates.
+The edition of 30 December 2026 has two, because no third development dated 24–30 December was verified. An edition without rows uses its records that meet the selection rule, and says that they had no separate review.
+
+### edition-briefs.csv, `event_label`
+
+What happened on the event's own date, for example “Announced 14 December”. “Reported” is used where only the date of the article is known.
+
+### Changes to earlier files
+
+- `technology-briefs.csv`: the CSIRO heading now leads with the partnership. The amount and the facts are unchanged.
+- `performance-projects.csv`: the Gorgon limits link opens viewer page 89, which is printed page 83. It opened viewer page 83 before.
+- The Global CCS Institute reports now link to the reports themselves and not to the publications page. No figure changed.
+- No previously published figure changed, so `revisions.csv` has no new entry.

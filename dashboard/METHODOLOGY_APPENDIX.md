@@ -64,6 +64,30 @@ added. `build_dashboard.py` refuses to write a snapshot for such a date.
 - The status-weighted funding scenario and the lower bound for awards. Both added unlike amounts.
 - Collection diagnostics, match counts and feed-level failures. They remain in `data/coverage/`, `data/entities/` and `audit/`.
 
+## Charts: when a series qualifies
+
+| Chart | Included | Excluded, with the reason |
+|---|---|---|
+| Deployment history | GCCSI reports 2024, 2025 and 2026, which use the same four stages | 2020 uses an older definition. 2019, 2021, 2022, 2023 and the full 2024 report could not be read |
+| Pipeline by stage | Operating, construction, advanced and early capacity from one report. The four must add up to the published total | Suspended and completed projects |
+| Capacity and emissions | GCCSI stages against the unrounded Global Carbon Project total for 2025 | Capacity by industry. Construction and development are never added to operating |
+| Recorded storage by year | London Register entries with a figure for that year, with the number of entries | A year without entries stays blank. 2025 is marked as incomplete |
+| Storage by type | London Register, 1996–2025, with the register's own types | No type is assumed where the register gives none |
+
+- 68 ÷ 522 is 13.0%. It is the operating share of listed capture capacity in July 2026, not the share of projects that are completed.
+- Growth of 47% in facilities and 6% in capacity is (113 − 77) ÷ 77 and (68 − 64) ÷ 64, both from published rounded totals.
+
+## The week, the comparison and the monitoring check
+
+- The week runs from six days before the edition to the edition date, both included. The comparison starts on the day after the previous archived board briefing. The monitoring check covers 14 days. The three are worked out separately.
+- A record joins the week only by its publication or event date. Articles on one event are joined through the event crosswalk and by similar titles in the same country.
+- Weekdays without a briefing because of a public holiday are reported as holidays, not as failures.
+
+## Country profiles
+
+- Each value comes from the data already loaded for the map, so a profile cannot differ from it. Planned projects come from the IEA database.
+- The IEA lists shared projects as one entry, such as “Japan-Malaysia”. The project is shown for each country and counted once worldwide.
+
 ## Additional datasets
 
 - The build reads only accepted copies dated on or before the edition, so an older edition is built without later data.

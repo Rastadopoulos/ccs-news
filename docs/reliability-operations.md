@@ -5,8 +5,10 @@
 1. Run `scripts/coverage_report.py` for the build date. If status is impaired, show that status and start the backfill workflow; do not label the day quiet.
 2. Run `scripts/build_entity_register.py`. Review `dashboard/data/entities/crosswalk-review.csv`; add aliases only when project identity is supported.
 3. Run `scripts/build_baseline_comparison.py` and `scripts/build_reliability_model.py`.
-4. Run `scripts/build_dashboard.py`, pytest and Bats. Check regional/global reconciliation in `dashboard/data/model/summary.json`.
-5. Inspect desktop and narrow layouts, console output and internal anchors before publishing a snapshot.
+4. If someone is available to review, add up to three rows for the edition to `dashboard/data/curation/weekly-developments.csv`. Without them the page selects records by rule and says so.
+5. Run `scripts/build_dashboard.py`, pytest and Bats. Check regional/global reconciliation in `dashboard/data/model/summary.json`.
+6. Read `dashboard/data/model/evidence-report.json`. Add a row to `curation/evidence-documents.csv` for each address under `unresolved_links` or `cited_without_reviewed_entry`. Leave a title or date blank when the source does not give one.
+7. Inspect desktop and narrow layouts, console output and internal anchors before publishing a snapshot.
 
 Set `BUILD_DATE` once for all steps. The weekly workflow does this.
 
