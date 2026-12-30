@@ -120,6 +120,29 @@ def load_funding_decisions():
     return read_rows("funding-decisions.csv")
 
 
+def load_source_corrections(day=None):
+    """Reviewed corrections to the link or date of a record, keyed by its id, as known on `day`."""
+    return {r["event_id"]: r for r in read_rows("record-source-corrections.csv") if not day or r["reviewed"] <= day}
+
+
+def corrected_source(record, fix):
+    """The record with a reviewed correction to its link or date. The stored record keeps what was written at the time.
+
+    `replace` gives the address of an article that supports the event, where the recorded address opens another one.
+    `older` marks an article published long before it was recorded. It stays in the archive and is never listed as recent.
+    """
+    if not fix:
+        return record
+    if (record.get("url") or "") != fix["recorded_url"]:
+        raise ValueError(f"{fix['event_id']}: the record's address has changed since its correction was reviewed")
+    out = {**record, "pub_date": fix["published"], "_fixed": fix}
+    if fix["action"] == "replace":
+        out["url"] = fix["url"]
+    else:
+        out["_older"] = True
+    return out
+
+
 def load_funding_enrichment():
     """Keyed by the fact-record id it classifies."""
     out = {}

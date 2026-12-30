@@ -143,7 +143,7 @@ def test_gorgon_leads_to_the_figure_and_the_printed_page(page):
     profile = page[page.index('id="site-au-gorgon-ccs"'):page.index('id="site-au-moomba-ccs"')]
     assert "1.46 Mt CO₂e" in profile and "#page=89" in profile
     moomba = page[page.index('id="site-au-moomba-ccs"'):page.index("Complete source table for 2 facilities")]
-    assert "#page=14" in moomba and "Approximately 1.30 Mt CO₂e" in moomba and "Beach Energy, Annual Report 2026, p. 23" in moomba
+    assert "#page=14" in moomba and "Approximately 1.3 Mt CO₂e" in moomba and "1.30 Mt" not in page and "Beach Energy, Annual Report 2026, p. 23" in moomba
 
 
 def test_search_folds_subscripts_accents_case_and_punctuation():
@@ -243,7 +243,10 @@ def test_the_history_joins_only_like_with_like(c, page):
         assert sum(float(r["capacity_mtpa"]) for r in now.values()) == float(total["capacity_mtpa"]), period
     assert not charts.stages(c, "2020") and "2020" not in figure(page, "history")
     said = ed.reader_text(figure(page, "history"))
-    assert "too few to establish that deployment is accelerating" in said and "Reports before 2024" in said
+    assert "The 2023 report counted 41 operating facilities with 49 Mt/year" in said and "so 2023 is not joined to this series" in said
+    # The reading of three points compares growth as well as totals, and says nothing about acceleration that they cannot show.
+    whole = ed.reader_text(page)
+    assert "deployment is accelerating" not in whole.replace("establish that deployment is accelerating", "").replace("that deployment is accelerating or slowing", "")
 
 
 def test_a_year_without_a_value_is_not_zero_and_a_partial_year_is_marked(c, page):
@@ -255,7 +258,9 @@ def test_a_year_without_a_value_is_not_zero_and_a_partial_year_is_marked(c, page
     assert (last["year"], last["count"], str(ed.rounded(last["total"], 1)), last["provisional"]) == ("2024", 49, "43.6", False)
     assert (partial["year"], partial["count"], str(ed.rounded(partial["total"], 1)), partial["provisional"]) == ("2025", 29, "36.2", True)
     part = figure(page, "history-storage")
-    assert "The register includes 2024 figures for 49 of its 70 entries. Reporting for 2025 is still incomplete" in ed.reader_text(part)
+    said = ed.reader_text(part)
+    assert "36.2 million tonnes from 29 entries for 2025, compared with 43.6 million tonnes from 49 entries for 2024. Reporting for 2025 remains incomplete" in said
+    assert "cannot yet be interpreted as a change in actual storage activity" in said and "Neither percentage measures the change in actual global storage" in said
     assert part.count('class="f-part"') >= 2 and '["2025"' in part and '"Incomplete"' in part
     assert all(b in part for b in ('data-years="5"', 'data-years="10"', 'data-years="0"')) and "data-years" not in figure(page, "history")
 
@@ -297,8 +302,7 @@ def test_recorded_storage_is_split_without_claiming_permanence(page):
 
 def test_finance_separates_limits_awards_payments_and_company_costs(page):
     text = ed.reader_text(section(page, "funding"))
-    assert "A$29.4 billion Published funding limits across three CCS-specific government programmes." in text
-    assert "Three of the nine programmes monitored disclose separately identifiable limits. The limits span multiple years. Payments are shown separately where available." in text
+    assert "A$29.4 billion Published CCS-specific programme limits Three of the nine government programmes monitored disclose separately identifiable funding limits. These are multi-year ceilings. Actual payments are reported separately where available." in text
     panels = page[page.index('<div class="panels">'):page.index("How the four measures differ")]
     assert [ed.reader_text(h).strip() for h in re.findall(r"<h3>(.*?)</h3>", panels)] == ["Programme limits", "Awarded or contracted", "Paid", "Commercial project costs"]
     assert "unknown, not zero" in panels

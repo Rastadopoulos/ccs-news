@@ -36,7 +36,7 @@
     "eu_bloc_included": true
   },
   "funding_event_unweighted_by_stage_aud": {
-    "allocated": 21437328271,
+    "allocated": 21442941508,
     "announced": 21103770952,
     "committed": 16367390137,
     "spent": 279746140
@@ -124,7 +124,7 @@
       "region": "Europe",
       "category": "ccs_public_funding_event",
       "records": 11,
-      "reported_value_aud": 13559831612
+      "reported_value_aud": 13565444849
     },
     {
       "region": "Europe",
@@ -775,13 +775,13 @@
   "reconciliation": {
     "global_events": 652,
     "regional_events_sum": 652,
-    "global_additive_reported_value_aud": 66777560000,
-    "regional_additive_reported_value_aud": 66777560000,
+    "global_additive_reported_value_aud": 66783173237,
+    "regional_additive_reported_value_aud": 66783173237,
     "multi_country_rule": "one reviewed location, or a group for several countries, worldwide items or locations under review; display tags are non-additive"
   },
   "coverage": {
     "as_of": "2026-12-30",
-    "generated_at": "2026-12-30T18:27:29.720833+11:00",
+    "generated_at": "2026-12-30T22:39:51.218300+11:00",
     "status": "collection impaired",
     "latest_fact_date": "2026-12-30",
     "calendar_days_since_latest_facts": 0,
@@ -6184,6 +6184,84 @@
       "cumulative_all_storage_mt": 384.597621,
       "latest_annual_all_storage_mt": 33.218509,
       "latest_annual_projects_with_value": 22
+    }
+  },
+  "storage_comparison": {
+    "earlier_year": "2024",
+    "later_year": "2025",
+    "later_year_incomplete": true,
+    "register_doi": "10.5281/zenodo.23400216",
+    "all": {
+      "earlier_count": 49,
+      "earlier_mt": 43.58340888,
+      "later_count": 29,
+      "later_mt": 36.165611530999996,
+      "difference_mt": -7.417797349000004,
+      "change": -0.1701977321100268
+    },
+    "both": {
+      "earlier_count": 23,
+      "earlier_mt": 24.96130748,
+      "later_count": 23,
+      "later_mt": 35.716320531,
+      "difference_mt": 10.755013051000002,
+      "change": 0.43086737582225415
+    },
+    "both_projects": {
+      "earlier_count": 22,
+      "earlier_mt": 21.38866688,
+      "later_count": 22,
+      "later_mt": 28.716320531,
+      "difference_mt": 7.327653651000002,
+      "change": 0.34259515528066437
+    },
+    "strict": {
+      "earlier_count": 3,
+      "earlier_mt": 1.38691948,
+      "later_count": 3,
+      "later_mt": 1.2575552,
+      "difference_mt": -0.1293642799999999,
+      "change": -0.09327454251345571
+    },
+    "only_earlier": 26,
+    "only_later": 6,
+    "strict_share_earlier": 0.0318221891228991,
+    "strict_share_later": 0.034772125971713884,
+    "by_class": {
+      "dedicated": {
+        "earlier_count": 3,
+        "earlier_mt": 1.38691948,
+        "later_count": 3,
+        "later_mt": 1.2575552,
+        "difference_mt": -0.1293642799999999,
+        "change": -0.09327454251345571
+      }
+    },
+    "largest": {
+      "name": "Quest",
+      "share": 0.7045416376155893,
+      "without": {
+        "earlier_count": 2,
+        "earlier_mt": 0.34691948,
+        "later_count": 2,
+        "later_mt": 0.3715552,
+        "difference_mt": 0.024635719999999972,
+        "change": 0.07101278948071746
+      }
+    },
+    "sensitivity": {
+      "name": "Petrobras Santos Basin Pre-Salt Oil Field",
+      "decision": "Unknown: period or scope",
+      "with": {
+        "earlier_count": 4,
+        "earlier_mt": 15.56691948,
+        "later_count": 4,
+        "later_mt": 20.867555199999998,
+        "difference_mt": 5.300635719999999,
+        "change": 0.34050640056371634
+      },
+      "earlier_mt": 14.18,
+      "later_mt": 19.61
     }
   },
   "iea": {

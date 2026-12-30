@@ -83,7 +83,7 @@ The published A$127.7bn (11 programmes) and "at least A$12.4bn" of awards were w
   CCS is unknown. The origin of the earlier US$12.5bn could not be found.
 - **UK**: the £20bn moved to housing in December 2026 was planned future spending and is separate from the £21.7bn. See `funding-notes.csv`.
 - **Norway**: payments for 2022–2025 come from two documents with different accounting bases; 2021 and 2026 are missing.
-- **Sweden**: the national limit is SEK 36bn. The €3bn that the Commission published is used, which is slightly lower at current rates.
+- **Sweden**: the national limit is SEK 36bn. The €3bn that the Commission published is used, which is slightly lower at current rates. Since 30 December 2026 the source is the Commission’s own release (IP/24/3583, 2 July 2024). It replaced a link to a Swedish Energy Agency page that does not state the €3bn. Official Journal C/2025/353 (SA.107009) gives the budget as SEK 36bn. Using it would raise the published total from A$29.4bn to A$29.8bn at the rates of 29 December 2026. CO2CRC decided on 30 December 2026 to keep €3bn.
 - **Germany**: it is not confirmed whether each award needs its own European Commission approval.
 - **Coverage follows available sources, not a survey.** A country absent here may still have public CCS funding.
 - **One day's exchange rates apply to every amount** (see "Exchange rates" below). They order amounts against each other and are not budgeting figures.
@@ -554,7 +554,7 @@ It never joins two documents because their titles are similar or because they sh
 
 Published totals from the Global CCS Institute, by report. The 2024 stage values are those restated in the 2025 report, and the 2023 facility count was first published as 361.
 Only 2024 to 2026 use the same four stages. The 2020 report counted 26 operating facilities under an older definition, so it is not joined to them.
-The 2019, 2021, 2022 and 2023 reports and the full 2024 report could not be read. No value was estimated for them.
+The 2019 to 2024 reports were read later the same day. See the files added for publication readiness.
 
 ### weekly-developments.csv
 
@@ -571,3 +571,41 @@ What happened on the event's own date, for example “Announced 14 December”. 
 - `performance-projects.csv`: the Gorgon limits link opens viewer page 89, which is printed page 83. It opened viewer page 83 before.
 - The Global CCS Institute reports now link to the reports themselves and not to the publications page. No figure changed.
 - No previously published figure changed, so `revisions.csv` has no new entry.
+
+## Files added for publication readiness (2026-12-30)
+
+### evidence-originals.csv
+
+Who published each article, notice or report behind a monitoring record, where the record named someone else. 199 records came from quarterly reports and a China update, which list links to other publishers' pages. The page used to name the Global CCS Institute as the publisher of all of them.
+
+- `level` says how the row was established. `original`: the page was read and compared with the statement. `metadata`: the publisher, title or date was read from the page, but the statement was not compared. `secondary`: the page could not be read, so the periodic report is the source that is cited and the address is only the place it points to.
+- `title_from` and `published_from` say where each detail was read. A title is never taken from an address, a summary or a search result. A headline written by CO2CRC is never used as a title.
+- `title_translation` is a CO2CRC translation. It is always labelled and never replaces the original title.
+- `also_reported_by` keeps the other outlets that a daily record named. The link belongs to the first one only.
+- `next_action` says what would close the gap.
+
+`scripts/evidence_sources.py` joins four things and keeps them apart: the original document, the report through which it was found, the CO2CRC record and the statement on the page. A reviewed row comes first, then details read from the page, then the monitoring record. A date that differs from the record by more than one day is listed as a conflict in `dashboard/data/model/evidence-exceptions.csv` and never applied by itself.
+That file is for maintenance. It lists every missing or conflicting detail with its reason and next action, and is not published on the page.
+
+`dashboard/data/evidence/page-metadata.csv` holds what `scripts/refresh_evidence_metadata.py` read from public pages. Run the script by hand. It never runs in a build, shows the difference first (`--dry-run`) and can continue after an interruption. Access dates are the days on which a page was read, never the build date.
+
+### record-source-corrections.csv
+
+A correction to the link or date of a monitoring record. The stored record is not changed. `replace` gives the address of an article that supports the event. `older` marks an article published long before it was recorded: it stays in the archive with its true date, and is left out of lists of recent events and of the media analysis.
+A search on 30 December 2026 compared the recorded dates with the publishers' pages. Four records are listed. The other differences are in `evidence-exceptions.csv`, unresolved.
+
+### storage-comparability.csv
+
+For every entry of the London Register, whether its figures for 2024 and 2025 can be compared, and why. A project is used only when both years are complete and share a unit, an accounting basis and a stage of the operation. `scripts/storage_comparison.py` calculates the result and the build writes `dashboard/data/model/storage-comparison.csv`. The number of projects is always counted from the rows.
+The London Register 2026 marks 2025 as incomplete. A difference between its totals for 2024 and 2025 shows how many entries have reported. It does not show a change in storage.
+
+### Changes to earlier files
+
+- `weekly-developments.csv`: `decision` is `include` or `exclude`. Reviewed rows come first and other eligible events fill the places left, up to three. An excluded event stays in the archive and in section 2.
+- `assessment-points.csv`: `placement` is `overview` or `australia`. The row `au-two-constraints` answers “What explains the difference?” in section 4 from the operators' own reports. It does not explain the whole difference between the two projects.
+- `technology-briefs.csv`: the Shearwater survey is described as in the Bonaparte Basin. It was described as over the Bonaparte CCS site. The article and the company release do not name the client. The monitoring record of 30 July 2026 names INPEX, and is kept as recorded. The address had lost its last part and was corrected.
+- 2026-11-13#04: the article on Norway was no longer at its address on 30 December 2026. No other copy was found, so the statement rests on the monitoring record.
+- `funding-enrichment.csv`: `corrected_amount` and `corrected_currency` replace the amount in a record when the original source gives another one. Used once: the Swiss award for Otelfingen (2026-Q2#91) is up to CHF 41.7 million. The quarterly report gave the same number in euros. The Swiss franc was added to the exchange rates, from the European Central Bank's table of 29 December 2026.
+- `gccsi-history.csv`: `basis` separates totals as first published from totals restated later. The 2019 to 2024 reports were read, so earlier published totals are now included.
+- `evidence-documents.csv`: `title_translation` and `revised` were added. Rows with an id that starts with `data-` name a dataset.
+- 2026-Q3#50 gives €1.999 billion for four Dutch projects. The Dutch government letter that was read does not contain that total, so the figure rests on the quarterly report.

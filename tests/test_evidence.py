@@ -199,7 +199,7 @@ def test_the_lead_uses_unrounded_values_and_needs_a_base(c, page):
     assert sites["change"] == 36 / 77 and amount["change"] == 4 / 64 and design.signed(sites["change"]) == "+47%" and design.signed(amount["change"]) == "+6%"
     for old in ((0, 64), (77, None), (None, None)):
         assert rd.annual_change(edition_with(c, (113, 68), old)) is None
-    lead = page[page.index('<section class="picture"'):page.index('class="rkpis"')]
+    lead = page[page.index('<section class="picture"'):page.index('class="fundline"')]
     assert "July 2025 to July 2026" in lead and "77 → 113" in lead and "64 → 68 Mt/year" in lead and "<table" in lead
     assert "transport or store CO₂" in lead and 'href="#deployment"' in lead and page.count(opening.headline(sites, amount)) == 2  # the page and its printed brief
     assert "Two horizontal bars that both start at zero" in lead and "Growth in operating facilities and capture capacity" in lead
@@ -247,8 +247,8 @@ def test_colours_come_from_one_place(page):
 
 def test_the_printed_brief_repeats_the_page(page):
     brief = page[page.index('<section class="printbrief"'):]
-    values = [re.sub("<[^>]+>", "", v) for v in re.findall(r'<span class="rkv">(.+?)</span>', page)]
-    assert len(values) == 5 and all(f"<b>{v}</b>" in brief for v in values)
+    values = re.findall(r"<li><b>[^<]+?: ([\d,.]+[^<]*)\.</b>", page[page.index('class="about"'):page.index('id="week"')]) + re.findall(r'class="bigfact"><b>(.+?)</b>', page)[:1]
+    assert len(values) == 5 and all(f"<b>{v}</b>" in brief for v in values), values
     marks = {int(n) for group in re.findall(r"<sup>([\d, ]+)</sup>", brief) for n in group.split(", ")}
     listed = len(re.findall("<li>", brief[brief.index("<h2>Sources</h2>"):]))
     assert marks == set(range(1, listed + 1)) and "Design capacity is not actual capture" in brief

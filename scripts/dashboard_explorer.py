@@ -201,7 +201,7 @@ def _news(c, d: dict, own: dict) -> str:
             event = brief.get("event_label") or ""
             lines.append(f'<b>{esc(brief["headline"])}</b>. {esc(event + ". " if event else "")}{when}. {source_link(brief["source_name"], url=brief["source_url"])}')
         else:
-            lines.append(f'{esc(ed.reader_line(r, c.titles).rstrip("."))}. {when}. {source_link(r.get("source") or "Source", url=r["url"])}')
+            lines.append(f'{esc(ed.reader_line(r, c.titles).rstrip("."))}. {when}. {source_link(c.library.publisher(r) or "Source", url=r["url"])}')
     total = d["news"].get("developments") or 0
     note = f'<p class="source-note">{total} source {plural(total, "record names", "records name")} this country in {esc(c.news_period)}. Several records can describe one event.</p>' if total else ""
     since = long_date(c.period["start"])

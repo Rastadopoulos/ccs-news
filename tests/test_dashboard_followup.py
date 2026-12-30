@@ -189,7 +189,7 @@ def test_every_funding_total_can_be_rebuilt_from_the_evidence_on_the_page(page, 
     dedicated_aud = sum(round(float(r["ccs_amount_original_currency"]) * float(r["exchange_rate_to_aud"])) for r in counted)
     whole_aud = sum(round(float(r["original_amount"]) * float(r["exchange_rate_to_aud"])) for r in whole)
     text, funding = ed.reader_text(page), ed.reader_text(section(page, "funding"))
-    assert f"These limits total {ed.money(dedicated_aud)}" in text
+    assert text.count(f"{ed.money(dedicated_aud)} Published CCS-specific programme limits") >= 2 and f"Together these limits total {ed.money(dedicated_aud)}" in ed.reader_text(rd.programme_statement(rd.load_context(built["fresh"], EDITION, built)))
     assert f"{_funding.LIMIT_GROUP['dedicated'][0]}: {ed.money(dedicated_aud)} in total" in funding
     assert f"{_funding.LIMIT_GROUP['whole-programme'][0]}: {ed.money(whole_aud)} in total" in funding
     assert all(r["reason"] for r in limits), "a programme left out of a total has no reason"
@@ -201,7 +201,7 @@ def test_every_funding_total_can_be_rebuilt_from_the_evidence_on_the_page(page, 
     assert "European Union-wide funding" in ed.reader_text(section(page, "map"))
     # The model file and the citation rest on the same rows.
     assert built["summary"]["funding"]["dedicated_limit_aud"] == dedicated_aud
-    card = page[page.index('class="rkpis"'):page.index('id="freshness"')]
+    card = page[page.index('class="strip"'):page.index('id="freshness"')]
     assert all(ed.esc(r["source_link"]) in card for r in counted)
 
 
@@ -655,15 +655,15 @@ def test_a_new_international_edition(simulate):
         london["summary"].update(year_end=2026, annual_year=2026, incomplete_year=None)
     out = simulate("2027-10-16", change=newer, editions=("2027-10-09",))
     text = common(out, "2027-10-16")
-    assert "130 Operating CCS facilities worldwide" in text and "July 2027" in text
+    assert "Operating CCS facilities worldwide: 130." in text and "July 2027" in text
     assert "Global Status of CCS 2027" in out and "10.5281/zenodo.99999999" in out
     assert "The number of operating CCS facilities grew by 15%, while capture capacity increased by 18%." in text and "July 2026 to July 2027" in text
     assert "113 → 130" in text and "68 → 80 Mt/year" in text and "77 → 113" not in text
-    assert text.index("113 → 130") < text.index("130 Operating CCS facilities worldwide")
+    assert text.index("Operating facilities 130 July 2027") < text.index("113 → 130") < text.index("1 · About this edition", text.index("113 → 130"))
     # Totals for single projects keep the years their own rows cover, so they are not part of this check.
     shown = section(out, "deployment")
     # The annual chart draws the rows themselves, which end in 2025 in this simulation.
-    shown = shown[:shown.index('id="history-storage"')] + shown[shown.index("Capture capacity at every stage since 2010"):]
+    shown = shown[:shown.index('id="history-storage"')] + shown[shown.index('id="deployment-pipeline"'):]
     shown = ed.reader_text(shown[:shown.index('id="performance"')] + shown[shown.index('id="storage-readiness"'):])
     assert "1996–2026" in text and "1996–2025" not in shown and "are incomplete" not in shown and "so far" not in shown
     assert "zenodo.23400216" not in "".join(re.findall(r'data-cite="([^"]*)"', out))
@@ -802,7 +802,7 @@ def test_new_rates_never_change_an_earlier_edition(tmp_path, monkeypatch, simula
     after = ed.reader_text(simulate("2027-01-09", editions=("2027-01-02",)))
     assert "official exchange rates of 29 December 2026" in before and "The previous edition used the rates" not in before
     assert "official exchange rates of 8 January 2027" in after and "The previous edition used the rates of 29 December 2026" in after
-    total = re.search(r"These limits total (A\$[\d.]+ billion)", before).group(1)
+    total = re.search(r"(A\$[\d.]+ billion) Published CCS-specific programme limits", before).group(1)
     assert f"would total {total}, compared with" in after
 
 

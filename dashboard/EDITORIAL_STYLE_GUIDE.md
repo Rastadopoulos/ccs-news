@@ -90,13 +90,15 @@ a signed award or a payment.
 - Call a link "Read original source" only when it opens the item. A list of reports is the "Publisher's publications index".
 - Never use the end of a quarter, or the day CO2CRC recorded something, as a publication date. Write "Publication date not recorded".
 - Each figure has two citations: this publication, and every source behind the figure.
+- Name the body that published a document. A report that mentions an article is not its publisher. Where the article could not be read, cite the report and mark the article's address as not read.
+- Name a client, partner or site only when the source names it. A project in the same basin is not enough.
 - Read edition names and dates from the metadata. Label every figure taken from an older edition.
 - Do not combine datasets with different definitions. Show them side by side and explain the difference.
 
 ## 6. Fact and interpretation
 
 - Facts, company claims and CO2CRC analysis are labelled separately. Analysis appears as "CO2CRC analysis".
-- State only the consequence the evidence supports. Leave "Why it matters" blank rather than fill it with a general remark.
+- State only the consequence the evidence supports. Leave "Why it matters" blank rather than fill it with a general remark. The build adds no comment of its own to an unreviewed record.
 - A plan is not a decision, a final investment decision is not construction, and a passed date is not a completed milestone.
 - Two countries do not show a worldwide trend, and one criticised project does not show opposition to CCS.
 - Report model scores as the source defines them. An R² of 0.94 is not 94% accuracy.
@@ -114,8 +116,8 @@ written in advance in `dashboard/data/curation/` with a source, a review date an
 
 1. Write or renew rows in `edition-briefs.csv`, `technology-briefs.csv`, `assessment-points.csv` and `policy-milestones.csv` as events occur.
    Add public wording for short lists in `reader-headlines.csv`. An original title is never used outside the source library.
-2. Without a valid row, a card shows the recorded summary, with a fixed explanation of that type of event.
-3. Read the `! editorial review` lines the build prints. They list expired text, passed dates and unusual reporting periods.
+2. Without a valid row, a card shows the recorded summary and says that it had no separate review. It gives no opinion.
+3. Read the `! editorial review` and `! publication check` lines the build prints. A `PUBLICATION ERROR` stops the build until the claim is corrected. They list expired text, passed dates and unusual reporting periods.
 4. Record corrections to earlier editions in `revisions.csv`, and data caveats in `NOTES.md`. Give `event_ids` when an archived title
    is now misleading, so that the archive links to the correction.
 5. Review a new record's place in `record-geography.csv`: the project site, or the responsible country for policy. A headline,
@@ -140,6 +142,7 @@ Each quarter, review `australia-projects.csv`, `facility-performance.csv` and `c
 - Four dates are kept apart: the event, the publication, the day CO2CRC recorded it and the period the data describe. Write "Announced 14 December · Recorded by CO2CRC 17 December". Write "Reported" when only the article's date is known. Never work out an event date from the day it was recorded.
 - "Quiet week" needs complete monitoring. When a source failed, say that monitoring was incomplete.
 - Write one to three reviewed items for the week in `weekly-developments.csv`. Fewer than three is acceptable.
+- Reviewed items come first. Other eligible events of the week fill the places that are left, up to three. To leave one out, add a row with `decision` set to `exclude` and a reason.
 
 ## 9. Map and country explorer
 
@@ -180,6 +183,8 @@ All styles, colours and the page script are in `scripts/dashboard_design.py`. Ch
 
 ### The opening
 
+- The order is fixed: four linked figures, the week, the bigger picture, the assessment, the edition's coverage.
+- Every place that shows a headline figure takes it from `measures()` in `scripts/reliability_dashboard.py`. Never write one of these values or labels anywhere else.
 - The lead story is the first finding. It normally compares two successive GCCSI reports, and its heading and percentages are worked out from the unrounded figures. It is left out when the earlier figure is zero or missing.
 - To lead with a development of the week, give an assessment point `order` 0. It leads only while its event is in the reporting period, and it has no chart.
 - A finding in the lead is not repeated in the assessment or in section 2.
@@ -206,9 +211,22 @@ All styles, colours and the page script are in `scripts/dashboard_design.py`. Ch
 - A blank title or date is stated as not recorded, on the page and in every export.
 - Put secondary explanation under “How this is measured”. A qualification that changes the meaning stays visible.
 
-### Print brief
+- Describe a fall as a fall. Take the wording from `moved()` and `multiple()`, which never give “increased by −4%”.
+- Two totals from different sets of projects show a change in reporting. Compare only projects with the same measure, unit and full years, and say how small that group is.
 
-“Print brief” prints two A4 pages at most: the lead, the key figures, the assessment, three developments, cautions and numbered sources. It uses the same functions as the page, so the values cannot differ. Printing from the browser menu still gives the full report.
+### Print
+
+| Form | How to print it | Contents |
+|---|---|---|
+| Executive brief | “Print brief” | Two A4 pages at most: the week, the change since last year, key figures, developments since the board edition, assessment, cautions and numbered sources |
+| Analytical report | “Other formats”, or the browser's own print command | Main text, charts and main tables, with a country table in place of the map, and numbered references |
+| Technical appendix | “Other formats” | Every table and the whole source library, whatever search is on the screen |
+
+All three use the same functions as the page, so the values cannot differ. The page returns to its earlier state after printing.
+
+### Length of the source library
+
+The library shows 25 documents a page, or 10 at 48rem and narrower. The length follows the width of the screen until the reader chooses one. The first record stays in view when it changes.
 
 ### Evidence from the data sources
 

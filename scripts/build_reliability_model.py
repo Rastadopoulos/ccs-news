@@ -20,6 +20,7 @@ import _curation  # noqa: E402
 import _funding  # noqa: E402
 import build_dashboard as legacy  # noqa: E402
 import coverage_report  # noqa: E402
+import storage_comparison  # noqa: E402
 from _countries import CONTINENT_GROUPS  # noqa: E402
 
 DATA = ROOT / "dashboard" / "data"
@@ -272,6 +273,9 @@ def compute(day: str) -> dict:
     def metadata(*parts: str) -> dict:
         return json.loads(DATA.joinpath("baselines", *parts).read_text(encoding="utf-8"))
 
+    london, register = metadata("london-register", "metadata.json"), DATA / "baselines" / "london-register"
+    compared = storage_comparison.compare(read_csv(register / "annual-storage.csv"), read_csv(register / "projects.csv"), london["summary"], london["doi"], storage_comparison.reviewed(london["doi"], day))
+
     summary = {
         "as_of": day, "source_counts": dict(source_counts), "legacy_load_stats": stats,
         "funding": reconciled["summary"],
@@ -289,12 +293,14 @@ def compute(day: str) -> dict:
             "regional_additive_reported_value_aud": global_value,
             "multi_country_rule": "one reviewed location, or a group for several countries, worldwide items or locations under review; display tags are non-additive",
         },
-        "coverage": coverage_for(day), "london": metadata("london-register", "metadata.json"), "iea": metadata("iea", "metadata.json"),
+        "coverage": coverage_for(day), "london": london,
+        "storage_comparison": {k: v for k, v in compared.items() if k != "rows"},
+        "iea": metadata("iea", "metadata.json"),
         "gccsi": metadata("gccsi", "metadata.json"), "baseline_comparison": metadata("comparison", "metadata.json"), "fx_asof": fx_asof,
     }
     return {"summary": summary, "commitments": commitments, "programmes": reconciled["rows"], "decisions": decisions,
             "reconciliation": evidence, "regional": regional_rows, "regional_money": category_rows,
-            "fresh": fresh, "radar": radar, "crosswalk": crosswalk}
+            "fresh": fresh, "radar": radar, "crosswalk": crosswalk, "storage_comparison": compared}
 
 
 def main() -> int:
@@ -313,6 +319,7 @@ def main() -> int:
          "added_aud", "reason", "period_years", "status", "source", "source_page"])
     write_csv(OUT / "regional-funding-by-category.csv", built["regional_money"], ["region", "category", "records", "reported_value_aud"])
     write_csv(OUT / "regional-reconciliation.csv", built["regional"], ["region", "events", "reported_value_aud", "additive_commitments"])
+    storage_comparison.write(built["storage_comparison"], OUT / "storage-comparison.csv")
     (OUT / "summary.json").write_text(json.dumps(built["summary"], indent=2) + "\n", encoding="utf-8")
     f = built["summary"]["funding"]
     print(f'Model for {built["summary"]["as_of"]}: {built["summary"]["reconciliation"]["global_events"]} records; regions reconcile; '
