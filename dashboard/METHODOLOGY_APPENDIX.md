@@ -89,9 +89,36 @@ added. `build_dashboard.py` refuses to write a snapshot for such a date.
 
 - The London Register lists 49 entries with a figure for 2024 and 29 for 2025, which is still being reported. The totals, 43.6 and 36.2 Mt, are not compared.
 - 23 entries have both years. One is a company total. The rest are compared only when both years are complete and share a unit, an accounting basis and a stage of the operation.
-- Three projects qualify: Quest, Blue Flint and Red Trail. Together they recorded 1.39 Mt in 2024 and 1.26 Mt in 2025 (−9.3%). Quest is 70% of the 2025 amount, and without it the other two rose by 7.1%.
-- They hold 3.2% of the amount reported for 2024. The result says nothing about storage worldwide.
+- Three projects have comparable figures over time, but not the same measure. Shell reports the CO₂ **injected** at Quest. The state reports the CO₂ **stored** at Blue Flint and Red Trail. They are never added.
+- Quest: 1,036 kt in 2024 and 886 kt in 2025, a fall of 150 kt (14.5%). The operator marks the second figure as unverified.
+- Blue Flint and Red Trail: a rise of 7.1% together. Without Blue Flint the other fell by 0.9 kt (0.5%), so the page says which project decides the direction.
+- 1.39 against 1.26 Mt (−9.3%) mixed the two measures. It is kept only as a test that must fail.
+- Of the 26 entries with a figure for 2024 only, 17 are in the United States. Three of them (listed in the comparison table) had 10.9 Mt in 2024, more than the 7.4 Mt between the two totals. Missing reports alone could therefore explain the gap. This does not show that storage rose.
+- Quest comes from Shell's report (1,036 kt). The register rounds the same year to 1.04 Mt. The report is used.
 - The decision and reason for every entry are in `data/curation/storage-comparability.csv` and `data/model/storage-comparison.csv`.
+
+## Findings
+
+`scripts/dashboard_findings.py` works out the nine findings used in titles, captions, the opening, the print forms and the downloads. `data/model/findings.json` records for each the population, measure, period, calculation, limit, permitted use and date. A finding that the data no longer support is replaced by a neutral title.
+
+## Payments on US awards
+
+- The 28 awards in `us-award-scope.csv` are matched by award number. All have a match, and 27 have both a commitment and a payment figure.
+- The share is the sum of payments divided by the sum of commitments of the 27: US$128,498,948.08 ÷ US$1,491,288,176 = 8.6%. It is not the mean of the shares.
+- Of the 27, 23 have a payment above zero and four a recorded zero. Decatur has no payment figure and is outside both sums.
+- Leaving out any one award moves the share to between 6.4% and 13.0%. The two largest awards hold 67% of the commitments.
+- The rest is not called unspent, overdue or available. Payments follow the work, and reporting can lag.
+
+## Media records
+
+- The unit is one article, opinion piece or community item from May to December 2026. Routine news is left out. An article with several versions counts once.
+- There are 62: 52 critical, five neutral and five supportive. An AI assistant gave each item its tone from CO2CRC's description. No second reader has checked the result.
+- Tone describes how an item treats its subject. Direction describes a change in the status of a project or policy.
+- The selection cannot show public support for or opposition to CCS.
+
+## Publication dates
+
+The publisher's own date is used, in the publisher's time zone. The monitoring date is used only when the page gives none, gives a month, or gives a later date than the day on which the article was recorded. The reason for each change is kept with the record.
 
 ## Rounding
 

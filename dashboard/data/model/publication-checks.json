@@ -1,7 +1,7 @@
 {
   "errors": [],
   "warnings": [
-    "1 cited document(s) were not found when last read: rec-2026-11-13-04. Look for a new address or an archived copy",
-    "127 cited document(s) have no publication date, and the page says so. The reasons are in model/evidence-exceptions.csv"
+    "1 claim(s) about a place have no country: Argus. Add the country to the curated row",
+    "128 cited document(s) have no publication date, and the page says so. The reasons are in model/evidence-exceptions.csv"
   ]
 }

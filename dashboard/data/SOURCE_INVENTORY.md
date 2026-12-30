@@ -23,6 +23,9 @@
 | Details read from public pages | read 30 Dec 2026 | `evidence/page-metadata.csv` | `model/evidence-documents.csv` | Run `refresh_evidence_metadata.py` by hand. It keeps to robots.txt and stores titles, dates and publishers, not content. |
 | Storage in 2024 and 2025 | reviewed 30 Dec 2026 | `curation/storage-comparability.csv` | `model/storage-comparison.csv` | Review again with each edition of the London Register. |
 | Developments of the week | edition of 30 Dec 2026 | `curation/weekly-developments.csv` | dashboard only | Human review each week. Used only in the edition it names. |
+| Statements with a rule, and their wording | prepared 31 Dec 2026, CO2CRC review outstanding | `curation/claim-reviews.csv`, `record-statements.csv` | `model/publication-checks.json`, or `publication-refused.json` | Review when better evidence is found, and each quarter. |
+| Watchlist, media themes and reasons for missing data | prepared 31 Dec 2026, CO2CRC review outstanding | `curation/watch-projects.csv`, `media-concerns.csv`, `missing-data-reasons.csv` | dashboard only | Watchlist each quarter, the others when records change. |
+| US federal awards | balances read 30 Dec 2026, 28 of 28 awards matched | `sources/accepted/us-awards.csv`, `curation/us-award-scope.csv` | `model/findings.json` | `refresh_sources.py --source us-awards`, monthly. Terms are in `config/authoritative-sources.yml`. |
 | Authoritative monitor | registry v1 | `config/authoritative-sources.yml` | `data/monitoring/` in GitHub Actions | Weekly fingerprints; human review when structured extraction is unsafe. |
 
 Checksums, retrieval dates, methodology and limitations live in each baseline's `metadata.json`.

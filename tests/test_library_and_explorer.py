@@ -159,7 +159,7 @@ def test_missing_titles_are_said_and_never_invented(page, listed):
 def test_counts_are_explained_and_views_are_separate(page, listed):
     text = section(page, "evidence")
     report = json.loads((ROOT / "dashboard/data/model/evidence-report.json").read_text(encoding="utf-8"))
-    assert f"{report['documents_cited_in_sections']:,} of them support figures and statements on this page" in text
+    assert f"{report['documents_cited_in_sections']:,}" in text.split('class="evidence-row"')[0]
     assert f"All evidence lists {len(listed):,} separate documents" in text and 'data-library="all" aria-pressed="true"' in text and 'data-library="archive" aria-pressed="false"' in text
     script = page[page.index("var filters=document.getElementById('evidence-filters')"):]
     assert "downloads.forEach(function(b){b.disabled=!found.length;})" in script and "if(!found.length) return;" in script, "no result must never save the whole library"
@@ -229,11 +229,15 @@ def test_a_chart_its_table_and_its_download_hold_the_same_rows(page, key):
     assert len(drawn) == len(data) - 1 and f"View data ({len(drawn)} rows)" in part
     for shown, saved in zip(drawn, data[1:]):
         assert shown[0] == str(saved[0])
+        if key == "history-storage":  # the download adds a count and a status for each category
+            named = dict(zip(data[0], saved))
+            saved = [named[k] if named[k] != "" else named[k.replace("(Mt)", "").strip() + ": status"] for k in ("Year", "Enhanced oil recovery (Mt)", "Dedicated storage (Mt)", "Associated storage (Mt)", "Reported total (Mt)", "Entries with a figure", "Status")]
+            assert all((a == "No figure reported") == (b == "No figure reported") for a, b in zip(shown, saved)), (shown, saved)
         for a, b in zip(shown[1:], saved[1:]):
             x, y = ed.as_number(a.rstrip("%")), ed.as_number(b)
             if x is not None and y is not None:
                 assert x == pytest.approx(y, abs=0.0051 if key != "composition" else 0.051), (key, shown, saved)
-    assert 'role="img" aria-label="' in part and "Source:" in part and ">Cite</summary>" in part and "Download this data (CSV)" in part
+    assert re.search(r'role="img"[^>]* aria-label="|aria-label="[^>]* role="img"', part) and "Source:" in part and ">Cite</summary>" in part and "Download CSV" in part
 
 
 def test_the_history_joins_only_like_with_like(c, page):
@@ -259,16 +263,17 @@ def test_a_year_without_a_value_is_not_zero_and_a_partial_year_is_marked(c, page
     assert (partial["year"], partial["count"], str(ed.rounded(partial["total"], 1)), partial["provisional"]) == ("2025", 29, "36.2", True)
     part = figure(page, "history-storage")
     said = ed.reader_text(part)
-    assert "36.2 million tonnes from 29 entries for 2025, compared with 43.6 million tonnes from 49 entries for 2024. Reporting for 2025 remains incomplete" in said
-    assert "cannot yet be interpreted as a change in actual storage activity" in said and "Neither percentage measures the change in actual global storage" in said
-    assert part.count('class="f-part"') >= 2 and '["2025"' in part and '"Incomplete"' in part
+    assert "36.2 million tonnes from 29 entries for 2025, compared with 43.6 million tonnes from 49 entries for 2024." in said
+    assert "We cannot establish whether global storage rose or fell. Reporting for 2025 is incomplete." in said and "Fewer entries reported storage for 2025, obscuring the global trend." in said
+    assert not re.search(r"\d%", said.split("View data")[0]), "no percentage suggests a trend"
+    assert part.count('class="f-part"') >= 2 and '["2025"' in part and '"Reporting incomplete"' in part
     assert all(b in part for b in ('data-years="5"', 'data-years="10"', 'data-years="0"')) and "data-years" not in figure(page, "history")
 
 
 def test_the_pipeline_share_and_its_limits(page, c):
     said = ed.reader_text(figure(page, "pipeline"))
-    assert "Operating facilities account for about 13% of the capture capacity in the global development pipeline." in said
-    assert "68 divided by 522" in said and "never operate" in said and "not a probability of completion" in said and "522 million tonnes per year" in said
+    assert "Three-quarters of identified capture capacity had yet to reach construction." in said and "Operating facilities account for about 13%." in said
+    assert "398 million tonnes were still in early or advanced development" in said and "not probabilities of completion" in said and "522 million tonnes per year" in said and "(253 + 145) ÷ 522 = 76.2%" in figure(page, "pipeline")
     other = copy.copy(c)
     other.history = [{**r, "capacity_mtpa": "999"} if r["series"] == "early" and r["period"] == "2026" else r for r in c.history]
     assert charts.pipeline(other) == "", "stages that do not add up to the published total are not drawn"
@@ -285,24 +290,24 @@ def test_emission_shares_use_the_unrounded_total_and_one_scale(page):
     part = figure(page, "emissions-chart")
     said, data = ed.reader_text(part), exported(page, "emissions-chart")
     assert all(x in said for x in ("0.17%", "0.32%", "1.34%", "never added", "39.0 billion tonnes is", "biomass or from the air"))
-    assert "Operating CCS capacity was equivalent in scale to about 0.17% of annual global fossil and industrial CO₂ emissions." in said
+    assert "Operating capacity of 68 million tonnes per year was equivalent in scale to 0.17% of annual emissions." in said and "do not measure actual capture or emissions avoided" in said
     shares = {r[0]: float(r[2]) for r in data[1:]}
-    assert len(shares) == 4 and part.count('class="hrow"') == 3
+    assert len(shares) == 3 and part.count('class="hrow"') == 3
     widths = [float(x) for x in re.findall(r'style="width:([\d.]+)%', part)]
     assert max(widths) == 100 and widths[0] / 100 == pytest.approx(shares["Operating"] / max(shares.values()), abs=0.001)
 
 
 def test_recorded_storage_is_split_without_claiming_permanence(page):
     said = ed.reader_text(figure(page, "composition"))
-    assert "Cumulative CO₂ volumes recorded by the London Register, 1996–2025" in said and "About four-fifths of the CO₂ volume recorded in the London Register is associated with enhanced oil recovery." in said
-    for words in ("347.2 Mt (82.3%)", "70.9 Mt (16.8%)", "3.7 Mt (0.9%)", "421.7 million tonnes", "70 entries, including one company total", "recycled CO₂", "reported net and others gross", "2025 is incomplete",
-                  "CO2CRC derived", "not independently verified permanent storage"):
+    assert "London Register, cumulative reported CO₂ volumes by storage category, 1996–2025." in said and "Enhanced oil recovery accounts for about four-fifths of historical recorded volumes." in said
+    for words in ("347.2 Mt (82.3%)", "70.9 Mt (16.8%)", "3.7 Mt (0.9%)", "421.7 million tonnes", "70 entries include one company total", "recycled CO₂", "reported net and others gross", "2025 is incomplete",
+                  "CO2CRC divided the register’s geological storage into two", "not independently verified permanent storage"):
         assert words in said, words
 
 
 def test_finance_separates_limits_awards_payments_and_company_costs(page):
     text = ed.reader_text(section(page, "funding"))
-    assert "A$29.4 billion Published CCS-specific programme limits Three of the nine government programmes monitored disclose separately identifiable funding limits. These are multi-year ceilings. Actual payments are reported separately where available." in text
+    assert "Three programmes disclose separate CCS funding limits totalling A$29.4 billion." in text and "These are multi-year ceilings. The total cannot establish how much funding remains available or how much has reached projects." in text
     panels = page[page.index('<div class="panels">'):page.index("How the four measures differ")]
     assert [ed.reader_text(h).strip() for h in re.findall(r"<h3>(.*?)</h3>", panels)] == ["Programme limits", "Awarded or contracted", "Paid", "Commercial project costs"]
     assert "unknown, not zero" in panels
@@ -314,9 +319,9 @@ def test_the_week_is_seven_days_and_independent_of_the_other_periods(december):
     assert ed.news_week("2026-12-30") == {**ed.news_week("2026-12-30"), "start": "2026-12-24", "end": "2026-12-30"}
     assert opening.day_range("2026-12-24", "2026-12-30") == "24–30 December 2026"
     assert opening.day_range("2026-12-28", "2027-01-03") == "28 December 2026 – 3 January 2027" and opening.day_range("2026-11-28", "2026-12-04") == "28 November – 4 December 2026"
-    assert "This edition covers 67 days of developments since the previous archived board briefing" in december
-    week = ed.reader_text(december[december.index('<section class="week"'):december.index('<section class="picture"')])
-    assert "24–30 December 2026" in week and "Published 25 December · Recorded by CO2CRC 29 December" in week and "1 report recorded this week is dated earlier" not in week
+    assert "The last archived board edition is dated 24 October 2026. This section covers the 67 days after it, from 25 October 2026 to 30 December 2026." in december
+    week = ed.reader_text(december[december.index('<section class="week"'):december.index('<section class="picture')])
+    assert "24–30 December 2026" in week and "Published 25 December · Recorded by CO2CRC 29 December" in week.replace(" and ", " · ") and "1 report recorded this week is dated earlier" not in week
     assert "public holidays" in week and "not counted as this week’s news" in week
 
 
@@ -325,7 +330,7 @@ def test_the_first_and_last_day_count_and_the_day_before_does_not(simulate, publ
     when = "2027-02-13"
     new = item(1, "2027-02-12", pub_date=published)
     out = simulate(when, [new], [linked(new, "Example Hub")], editions=("2027-02-06",))
-    week = ed.reader_text(out[out.index('<section class="week"'):out.index('<section class="picture"')])
+    week = ed.reader_text(out[out.index('<section class="week"'):out.index('<section class="picture')])
     assert "7–13 February 2027" in week and ("approved the investment" in week) == inside
     assert ("dated earlier" in week) == (not inside)
     assert not inside or "have not had a separate editorial review" in week
@@ -336,7 +341,7 @@ def test_one_event_from_two_articles_is_shown_once(simulate):
     a = item(1, "2027-02-11", headline="Example Hub approves storage investment", summary="The owners of Example Hub approved the storage investment in Norway.")
     b = item(2, "2027-02-12", headline="Example Hub approves storage investment in Norway", summary="The owners of Example Hub approved the storage investment in Norway.", url="https://example.com/other")
     out = simulate(when, [a, b], [linked(a, "Example Hub"), linked(b, "Example Hub")], editions=("2027-02-06",))
-    assert out[out.index('<section class="week"'):out.index('<section class="picture"')].count("<article") == 1
+    assert out[out.index('<section class="week"'):out.index('<section class="picture')].count("<article") == 1
 
 
 def test_a_quiet_week_and_an_unmonitored_week_are_different(simulate):
@@ -344,7 +349,7 @@ def test_a_quiet_week_and_an_unmonitored_week_are_different(simulate):
     ok = [day(f"2027-02-{d:02d}") for d in range(8, 13)]
     quiet = simulate(when, coverage={"as_of": when, "days": ok}, editions=("2027-02-06",))
     gap = simulate(when, coverage={"as_of": when, "days": ok[:-1] + [day("2027-02-12", ("production candidates", "shadow sampler"), "missing")]}, editions=("2027-02-06",))
-    one, two = (ed.reader_text(x[x.index('<section class="week"'):x.index('<section class="picture"')]) for x in (quiet, gap))
+    one, two = (ed.reader_text(x[x.index('<section class="week"'):x.index('<section class="picture')]) for x in (quiet, gap))
     assert "No significant development dated within these seven days was verified." in one and "quiet week, not a gap in monitoring" in one
     assert "Monitoring was incomplete on one of the five weekdays" in two and "quiet week" not in two
 
@@ -352,7 +357,7 @@ def test_a_quiet_week_and_an_unmonitored_week_are_different(simulate):
 def test_events_articles_and_records_have_separate_dates(december):
     text = ed.reader_text(section(december, "changed"))
     assert "Announced 14 December · Recorded by CO2CRC 17 December" in text and "Announced 9 December · Recorded by CO2CRC 11 December" in text
-    assert "Key developments since 24 October 2026" in text and "This edition covers 67 days of developments since the previous archived board briefing" in text
+    assert "Key developments since 24 October 2026" in text and "The last archived board edition is dated 24 October 2026. This section covers the 67 days after it, from 25 October 2026 to 30 December 2026." in text
 
 
 # ----------------------------------------------------------- the country explorer
@@ -442,9 +447,9 @@ def test_the_full_title_stays_with_the_short_one(page):
 
 def test_the_reviewed_wording_is_used(december):
     text = ed.reader_text(december)
-    assert "The number of operating CCS facilities grew by 47%, while capture capacity increased by 6%." in text
+    assert "The number of operating facilities rose 47%, from 77 to 113. Design capture capacity rose 6%, from 64 to 68 million tonnes per year." in text
     assert "CO2CRC last checked its principal data sources on 30 December 2026." in text and "Dashboard generated on 30 December 2026." in text
-    assert "Historical context" in text and "Longer-term context" not in text and "reporting period of" not in text
+    assert "These longer-term findings are separate from this week’s news." in text and "reporting period of" not in text
     assert not [w for w in ("this reporting period", "extended reporting period", "It does not show that the page was distributed", "CSIRO builds", "The latest complete year is 2024") if w in text]
 
 

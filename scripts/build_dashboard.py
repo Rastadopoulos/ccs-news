@@ -268,6 +268,16 @@ def load_records(fx, day=None):
     dup_dropped = 0
     fixes = _curation.load_source_corrections(day)
     deduped = [_curation.corrected_source(r, fixes.get(r.get("id"))) for r in deduped]
+    pages = _curation.load_page_dates()
+    for rec in deduped:
+        page = pages.get((rec.get("url") or "").split("#")[0].rstrip("/"))
+        if page and rec.get("pub_date") and not rec.get("_fixed"):
+            day_used, origin, why = _curation.reconciled_date(rec["pub_date"], rec.get("briefing_date"), page["published"])
+            if why:
+                rec["_date_note"] = {"recorded": rec["pub_date"], "page": page["published"], "used": day_used, "from": origin, "why": why}
+                rec["pub_date"] = day_used
+    statements = _curation.load_record_statements()
+    deduped = [_curation.corrected_statement(r, statements.get(r.get("id"))) for r in deduped]
     for rec in deduped:
         e = enrich.get(rec.get("id"))
         if not e:
@@ -1029,7 +1039,7 @@ def build_country_map_data(country_cnt, country_val, country_recs, london_rows,
             "countries": len(members),
             "developments": sum(d["news"].get("developments", 0) for d in members),
             "storage_projects": sum(d["register"].get("projects", 0) for d in members),
-            "measured_mt": round(sum(d["register"].get("cumulative_mt") or 0 for d in members), 2),
+            "measured_mt": known_sum(d["register"].get("cumulative_mt") for d in members),
             "operating": sum(d["gccsi"].get("operating") or 0 for d in members),
         }
     return merged, eu_aggregate, region_totals
@@ -1038,6 +1048,12 @@ def build_country_map_data(country_cnt, country_val, country_recs, london_rows,
 # ---------------------------------------------------------------------------
 # Aggregations + view rendering
 # ---------------------------------------------------------------------------
+
+def known_sum(values, places=2):
+    """The total of the figures that exist, or None when there is none. A missing figure never becomes a zero."""
+    known = [v for v in values if v is not None]
+    return round(sum(known), places) if known else None
+
 
 def iso_week(d):
     y, w, _ = datetime.strptime(d, "%Y-%m-%d").isocalendar()
@@ -1370,7 +1386,7 @@ def render(fresh, radar, stats, fx, fx_asof, build_dt, ref=None, sref=None,
     A('<div class="viewbar" id="ccs-views" role="tablist" aria-label="Country explorer" hidden>'
       + "".join(f'<button type="button" class="viewbtn" role="tab" id="ccs-tab-{k}" data-view="{k}" aria-controls="ccs-view-{k}" aria-selected="{"true" if k == "map" else "false"}">{v}</button>'
                 for k, v in (("map", "Map"), ("ranking", "Ranking"), ("profile", "Country profile"))) + '</div>')
-    A('<p id="ccs-active" class="ccsactive" aria-live="polite"></p>')
+    A('<p id="ccs-active" class="ccsactive" ></p><p id="ccs-answer" class="ccsanswer" aria-live="polite"></p>')
     A('<div id="ccs-view-map" role="tabpanel" aria-labelledby="ccs-tab-map"><div class="maplayout">')
     svg, payload = country_contour_map(map_data)
     # The legend and the source stay directly under the map, beside the country summary.
@@ -2050,68 +2066,68 @@ def render(fresh, radar, stats, fx, fx_asof, build_dt, ref=None, sref=None,
   // `missing` says why a country has no value: a recorded zero, nothing published,
   // outside the dataset, or a measure that does not apply. It is never drawn as zero by default.
   var MODES = {
-    operating: {kind:'quant', when:ED.facilities + ' report, ' + ASOF, path:'gccsi.operating', unit:'count', one:'facility', many:'facilities',
+    operating: {ask:'Where has commercial CCS infrastructure entered operation?', read:'The number counts facilities, whatever their size. It does not show how much CO₂ they capture.', kind:'quant', when:ED.facilities + ' report, ' + ASOF, path:'gccsi.operating', unit:'count', one:'facility', many:'facilities',
       title:'Operating CCS facilities', shade:'a larger number of operating facilities',
       missing:function(){ return 'zero'; },
       text:{zero:['None recorded', 'The report lists every facility it counts as operating, and none is in this country.']},
       source:'Global CCS Institute, Global Status of CCS ' + ED.facilities + '. Facilities include capture, transport and storage sites.'},
-    capacity: {kind:'quant', when:ED.facilities + ' report, ' + ASOF, path:'gccsi.capacity_mtpa', unit:'mtpa',
+    capacity: {ask:'Where is the largest installed capacity to capture CO₂?', read:'This is what plants were built to capture. Actual capture may be lower.', kind:'quant', when:ED.facilities + ' report, ' + ASOF, path:'gccsi.capacity_mtpa', unit:'mtpa',
       title:'Annual operating capture capacity', shade:'higher annual capture capacity',
       missing:function(d){ return get(d,'gccsi.operating') > 0 ? 'unpublished' : 'zero'; },
       text:{zero:['None recorded', 'The report lists no operating facility in this country.'],
             unpublished:['No capture capacity published', 'Facilities operate here, but the report gives no capture capacity for them. Some only transport or store CO₂.']},
       source:'Global CCS Institute, Global Status of CCS ' + ED.facilities + '. Design capacity of operating facilities. Actual annual capture may be lower.'},
-    policy: {kind:'category', when:ED.policy + ' report', partial:'The review covers European countries only.', path:'gccsi.policy_status', map:POL,
+    policy: {ask:'Which countries have a national CCS policy in place?', read:'The status describes policy and not project delivery.', kind:'category', when:ED.policy + ' report', partial:'The review covers European countries only.', path:'gccsi.policy_status', map:POL,
       title:'National CCS policy status', 
       missing:function(d){ return d && d.region === 'Europe' ? 'unpublished' : 'outside'; },
       text:{unpublished:['No status published', 'The review gives no status for this European country.'],
             outside:['Outside the review', 'The review covers European countries only.']},
       source:'Global CCS Institute, Global Status of CCS ' + ED.policy + '.' + (ED.policy === ED.facilities ? '' : ' This is the latest edition containing that review.')},
-    register: {kind:'quant', when:LONDON.start + '–' + LONDON.end + ', ' + LONDON.edition + ' edition', partial:'The register does not cover every storage project.', path:'register.cumulative_mt', unit:'mt',
+    register: {ask:'Where are measured injection or storage volumes publicly available?', read:'Most recorded volumes come from enhanced oil recovery. The register does not cover every project.', kind:'quant', when:LONDON.start + '–' + LONDON.end + ', ' + LONDON.edition + ' edition', partial:'The register does not cover every storage project.', path:'register.cumulative_mt', unit:'mt',
       title:'Recorded CO₂ storage by country', shade:'more recorded storage since ' + LONDON.start,
       missing:function(){ return 'outside'; },
       text:{outside:['No project in the register', 'The register contains no storage project in this country. This does not establish that no CO₂ has been stored.']},
       source:'London Register of Subsurface CO₂ Storage, ' + LONDON.edition + ' edition. Cumulative storage from ' + LONDON.start + ' to ' + LONDON.end + ' across ' + N_REGISTER + ' entries, including storage associated with enhanced oil recovery.' + (LONDON.partial ? ' Figures for ' + LONDON.partial + ' are incomplete.' : '')},
-    storageclass: {kind:'main', when:LONDON.start + '–' + LONDON.end + ', ' + LONDON.edition + ' edition', partial:'The register does not cover every storage project.', fields:['storage.dedicated','storage.associated','storage.eor'],
+    storageclass: {ask:'Which type of storage project is most common in each country?', read:'The colour counts register entries and not tonnes.', kind:'main', when:LONDON.start + '–' + LONDON.end + ', ' + LONDON.edition + ' edition', partial:'The register does not cover every storage project.', fields:['storage.dedicated','storage.associated','storage.eor'],
       keys:['dedicated','associated','eor'], map:CLS,
       title:'Main storage type by number of register entries',
       missing:function(){ return 'outside'; },
       text:{outside:['No project in the register', 'The register contains no storage project in this country. This does not establish that no CO₂ has been stored.']},
       source:'London Register of Subsurface CO₂ Storage, ' + LONDON.edition + ' edition. The colour shows the type with the most entries and not the most CO₂. CO2CRC derived the dedicated and associated categories.'},
-    limits: {kind:'quant', when:'Lifetime limits, exchange rates of ' + RATES, partial:'Only countries with a programme that CO2CRC tracks can have a value.', path:'funding.dedicated_aud', unit:'aud',
+    limits: {ask:'Where have governments published identifiable CCS commitments or limits?', read:'Limits run for the life of a programme. They are not annual budgets or payments.', kind:'quant', when:'Lifetime limits, exchange rates of ' + RATES, partial:'Only countries with a programme that CO2CRC tracks can have a value.', path:'funding.dedicated_aud', unit:'aud',
       title:'Separate published limits for CCS', shade:'larger published limits',
       missing:function(d){ return programmes(d).length ? 'unpublished' : 'outside'; },
       text:{unpublished:['No separate limit for CCS', 'A programme is tracked, but no limit for CCS alone can be added. Select the country to see why.'],
             outside:['No programme tracked', 'CO2CRC does not track a funding programme in this country. This does not mean that none exists.']},
       source:'Published government sources compiled by CO2CRC. The amounts are the most that can be paid over the life of each programme, and match the first row of the funding table.'},
-    eligible: {kind:'quant', when:'Lifetime limits, exchange rates of ' + RATES, partial:'Only countries with a programme that CO2CRC tracks can have a value.', path:'funding.whole_aud', unit:'aud',
+    eligible: {ask:'Where is CCS support part of a wider programme?', read:'The CCS share is not published, so these are not CCS amounts.', kind:'quant', when:'Lifetime limits, exchange rates of ' + RATES, partial:'Only countries with a programme that CO2CRC tracks can have a value.', path:'funding.whole_aud', unit:'aud',
       title:'Limits that also cover other technologies', shade:'larger published limits',
       missing:function(d){ return programmes(d).length ? 'inapplicable' : 'outside'; },
       text:{inapplicable:['Not applicable', 'Programmes are tracked here, but none has a published limit shared with other technologies.'],
             outside:['No programme tracked', 'CO2CRC does not track a funding programme in this country. This does not mean that none exists.']},
       source:'Published government sources and Global CCS Institute reports, compiled by CO2CRC. The CCS share is not published, so these are not CCS amounts. European Union-wide programmes are not mapped.'},
-    decisions: {kind:'category', when:'Latest decision found for each country', partial:'Only countries with a programme that CO2CRC tracks can have a value.', path:'funding.stage', map:STAGES,
+    decisions: {ask:'How far have public funding decisions progressed?', read:'A selection or award is not a payment.', kind:'category', when:'Latest decision found for each country', partial:'Only countries with a programme that CO2CRC tracks can have a value.', path:'funding.stage', map:STAGES,
       title:'Most advanced funding decision found',
       missing:function(d){ return programmes(d).length ? 'unpublished' : 'inapplicable'; },
       text:{unpublished:['No decision found', 'A programme is tracked, but no selection, award or contract was found.'],
             inapplicable:['Not applicable', 'CO2CRC does not track a funding programme in this country.']},
       source:'Published government sources compiled by CO2CRC. The colour shows a stage and not an amount. Amounts at different stages are listed for each country and are not added.'},
-    developments: {kind:'quant', when:PERIOD, partial:'Values reflect what CO2CRC monitors and records. They are not a measure of all activity in a country.', path:'news.developments', unit:'count', one:'source record', many:'source records',
+    developments: {ask:'Where has CO2CRC identified significant recent activity?', read:'The count reflects what CO2CRC monitors. Few records do not show that little is happening.', kind:'quant', when:PERIOD, partial:'Values reflect what CO2CRC monitors and records. They are not a measure of all activity in a country.', path:'news.developments', unit:'count', one:'source record', many:'source records',
       title:'Source records', shade:'more source records',
       missing:function(){ return 'zero'; },
       text:{zero:['None recorded', 'No relevant development was identified in the sources monitored. This does not establish that there was no activity.']},
       source:'CO2CRC monitoring, ' + PERIOD + '. Several records can describe one event or project. A record covering several countries appears under each of them.'},
-    publicnew: {kind:'quant', when:PERIOD, partial:'Values reflect what CO2CRC monitors and records. They are not a measure of all activity in a country.', path:'news.public_aud', unit:'aud',
+    publicnew: {ask:'Where have governments announced support for CCS?', read:'Announcements can overlap with programme limits and are not payments.', kind:'quant', when:PERIOD, partial:'Values reflect what CO2CRC monitors and records. They are not a measure of all activity in a country.', path:'news.public_aud', unit:'aud',
       title:'Government announcements for CCS', shade:'larger announced amounts',
       missing:function(){ return 'unpublished'; },
       text:{unpublished:['No amount recorded', 'No amount was recorded for this country in the period.']},
       source:'CO2CRC monitoring, ' + PERIOD + '. Amounts for CCS only, from announcements in a single country. They can be ceilings and may also form part of a programme limit.'},
-    privatenew: {kind:'quant', when:PERIOD, partial:'Values reflect what CO2CRC monitors and records. They are not a measure of all activity in a country.', path:'news.private_aud', unit:'aud',
+    privatenew: {ask:'Where has private investment been reported?', read:'Only reported amounts are included. Many companies publish none.', kind:'quant', when:PERIOD, partial:'Values reflect what CO2CRC monitors and records. They are not a measure of all activity in a country.', path:'news.private_aud', unit:'aud',
       title:'Private investment and loans', shade:'larger reported amounts',
       missing:function(){ return 'unpublished'; },
       text:{unpublished:['No amount recorded', 'No amount was recorded for this country in the period.']},
       source:'CO2CRC monitoring, ' + PERIOD + '. Company investment, venture funding and lending reported for CCS in a single country.'},
-    projectcosts: {kind:'quant', when:PERIOD, partial:'Values reflect what CO2CRC monitors and records. They are not a measure of all activity in a country.', path:'news.capex_aud', unit:'aud',
+    projectcosts: {ask:'Where have large project costs been reported?', read:'Costs cover whole projects, and some include plant that is not CCS.', kind:'quant', when:PERIOD, partial:'Values reflect what CO2CRC monitors and records. They are not a measure of all activity in a country.', path:'news.capex_aud', unit:'aud',
       title:'Estimated project costs', shade:'larger reported costs',
       missing:function(){ return 'unpublished'; },
       text:{unpublished:['No amount recorded', 'No amount was recorded for this country in the period.']},
@@ -2212,7 +2228,28 @@ def render(fresh, radar, stats, fx, fx_asof, build_dt, ref=None, sref=None,
     if(measure) measure.value = modeKey;
     var now = document.getElementById('ccs-active');
     if(now) now.innerHTML = '<b>' + esc(mode.title) + '</b> · ' + esc(mode.when);
-    list(mode); rank(mode);
+    list(mode); rank(mode); answer();
+  }
+
+  // The question an indicator answers, and what the data in view say. Every word follows from the values on the map.
+  function answer(){
+    var host = document.getElementById('ccs-answer'), mode = MODES[active]; if(!host || !mode) return;
+    var rows = Object.keys(DATA).map(function(name){ var r = reading(mode, DATA[name]); r.name = name; return r; });
+    var have = rows.filter(function(r){ return !r.state; }), said = '', one = pinnedCountry && DATA[pinnedCountry] ? reading(mode, DATA[pinnedCountry]) : null;
+    if(one){
+      said = pinnedCountry + ': ' + one.text + '.' + (one.state ? ' ' + mode.text[one.state][1] : '');
+      if(mode.kind === 'quant' && known(one.value)){
+        var place = 1 + have.filter(function(r){ return r.value > one.value; }).length, tied = have.filter(function(r){ return r.value === one.value; }).length > 1;
+        said += ' It ranks ' + (tied ? 'equal ' : '') + place + ' of ' + have.length + ' countries with a value.';
+      }
+    } else if(!have.length){ said = 'No country has a value for this indicator.'; }
+    else if(mode.kind === 'quant'){
+      have.sort(function(a, b){ return b.value - a.value || a.name.localeCompare(b.name); });
+      said = have.length + (have.length === 1 ? ' country has' : ' countries have') + ' a value. ' + (have.length === 1 ? have[0].name + ' has ' + have[0].text + '.' : 'The highest ' + 'are ' + have.slice(0, 3).map(function(r){ return r.name + ' (' + r.text + ')'; }).join(', ').replace(/, ([^,]*)$/, ' and $1') + '.');
+    } else {
+      said = Object.keys(mode.map).map(function(k){ var n = have.filter(function(r){ return r.text === mode.map[k].label; }).length; return n ? mode.map[k].label + ': ' + n : ''; }).filter(Boolean).join('. ') + '.';
+    }
+    host.innerHTML = '<b>' + esc(mode.ask) + '</b> ' + esc(said) + ' <span class="source-note">' + esc(mode.read) + (mode.partial ? ' ' + esc(mode.partial) : '') + '</span>';
   }
 
   // The same readings, in order. Only quantities are ranked. Equal values share a rank, and a missing value has none.
@@ -2592,8 +2629,9 @@ def main():
                 '<div class="wrap">', '</head><body><div class="wrap">', 1)
 
     os.makedirs(os.path.dirname(OUT_HTML), exist_ok=True)
-    with open(OUT_HTML, "w", encoding="utf-8") as f:
+    with open(OUT_HTML + ".new", "w", encoding="utf-8") as f:
         f.write(page)
+    os.replace(OUT_HTML + ".new", OUT_HTML)  # a build that stops half-way leaves the last page whole
     print(f"Wrote {OUT_HTML}")
     print(f"  {stats['fresh']} fresh items · {stats['radar']} radar · "
           f"{stats['dropped_dupes']} dupes merged")

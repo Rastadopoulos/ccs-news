@@ -61,7 +61,7 @@ def week_items(c) -> list[dict]:
     for r in sorted(c.fresh, key=lambda r: (ed._score(r, changes), r.get("co2crc_relevance") == "high", r.get("pub_date") or "", r.get("id") or ""), reverse=True):
         if len(out) >= 3:
             break
-        day = r.get("pub_date") or ""
+        day = event_day(c, r)
         if not week["start"] <= day <= week["end"] or not in_window(r, week) or not ed._score(r, changes) or r.get("_report") or r["id"] in decided:
             continue
         text = ed.reader_summary(r, 2)
@@ -79,13 +79,18 @@ def week_items(c) -> list[dict]:
     return out
 
 
+def event_day(c, record: dict) -> str:
+    """The day of the event where a reviewer established it, and otherwise the day of the report."""
+    return getattr(c, "event_dates", {}).get(record.get("id")) or record.get("pub_date") or ""
+
+
 def in_window(record: dict, week: dict) -> bool:
     return week["start"] <= (record.get("briefing_date") or "") <= week["end"]
 
 
 def late_reports(c) -> list[dict]:
     """Recorded in the seven days, but dated earlier by the publisher. Counted here and never called this week's news."""
-    return [r for r in c.fresh if in_window(r, c.week) and not r.get("_report") and "0" < (r.get("pub_date") or "") < c.week["start"]]
+    return [r for r in c.fresh if in_window(r, c.week) and not r.get("_report") and "0" < event_day(c, r) < c.week["start"]]
 
 
 def monitoring(c, found: int) -> str:
@@ -128,28 +133,24 @@ def this_week(c) -> str:
     return "".join(out)
 
 
-# ------------------------------------------------------- the bigger picture
+# --------------------------------------------- what the evidence tells us
 
-def bigger_picture(c) -> str:
-    from reliability_dashboard import GCCSI_NAME, LEAD_NOTE, annual_change, lead_sources, weekly_lead
-    point, pair = weekly_lead(c), annual_change(c)
-    if point:
-        return ('<section class="picture" aria-labelledby="picture"><h2 id="picture">The bigger picture</h2>'
-                f'<h3>{esc(point["heading"])}.</h3><p>{esc(point["text"])}</p><p><a href="#{point["section"]}">Read more in {esc(point["label"].lower())}</a></p></section>')
-    if not pair:
+def evidence(c) -> str:
+    """CO2CRC's assessment: a few dated findings that this edition's data support, beside the chart of the year's growth.
+
+    A point that an editor gave order 0 leads the list while its event is in the reporting period.
+    """
+    import dashboard_charts as charts
+    from reliability_dashboard import annual_change, assessment_points, lead_sources
+    points, pair = assessment_points(c), annual_change(c)
+    chart = charts.growth(c, pair, lead_sources(c)) if pair else ""
+    if not points and not chart:
         return ""
-    old, now = c.gccsi["previous_edition"], c.gccsi
-    was, asof, old_edition = month_year(old["data_asof"]), month_year(now["data_asof"]), old["edition"]
-    rows = [[esc(i["name"]), f'{i["old"]:g}{i["unit"]}', f'{i["new"]:g}{i["unit"]}', esc(design.signed(i["change"]))] for i in pair]
-    return (
-        f'<section class="picture" aria-labelledby="picture"><h2 id="picture">The bigger picture</h2><p class="when source-note">{was} to {asof}</p><div class="lead"><div>'
-        f'<h3>{esc(headline(*pair))}</h3><p>{LEAD_NOTE}</p><p><a href="#deployment">Explore deployment in section 3</a></p></div>'
-        f'<div><figure class="chart"><figcaption><b>Growth in operating facilities and capture capacity</b><span>Percentage change, {was} to {asof}</span></figcaption>'
-        f'<div role="img" aria-label="Two horizontal bars that both start at zero. {esc("; ".join(i["name"] + ": " + i["values"] + ", " + design.signed(i["change"]) for i in pair))}.">{design.change_bars(pair)}</div></figure>'
-        f'<p class="source-note">Source: {source_link(f"{GCCSI_NAME}, {old_edition} report summary", url=old.get("source_url") or "")} and {source_link(now["edition"] + " report", url=now["source_url"])}</p>'
-        '<details><summary>View data</summary>' + table(["Measure", was, asof, "Change"], rows, numeric=(1, 2, 3), caption="Operating facilities and capture capacity") + "</details>"
-        + cite(c, "Change in operating facilities and capture capacity", lead_sources(c), calculation(pair), "Cite change in operating facilities and capture capacity")
-        + "</div></div></section>")
+    since = f'Since {long_date(c.period["start"])}. '
+    items = "".join(f'<li><b>{esc(p["heading"].rstrip("."))}.</b> {esc(p["text"])} <span class="source-note">{since if p["recent"] else ""}<a href="#{p["section"]}">{esc(p["label"])}</a></span></li>' for p in points)
+    return ('<section class="picture assess" aria-labelledby="assessment"><h2 id="assessment">What the evidence tells us</h2>'
+            '<p class="when source-note">CO2CRC assessment. These longer-term findings are separate from this week’s news.</p>'
+            f'<div class="lead" id="picture"><ol>{items}</ol>{f"<div>{chart}</div>" if chart else ""}</div></section>')
 
 
 def headline(sites: dict, amount: dict) -> str:

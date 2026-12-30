@@ -51,7 +51,8 @@ def attach(c: SimpleNamespace, curated, sourced, performance: list[dict]) -> Non
     c.readiness, c.stores = sourced("storage-readiness"), reviewed("storage-projects")
     c.papers = [r for r in reviewed("research-evidence") if r["published"] <= c.build_date]
     c.reviews = [r for r in reviewed("technical-reports") if r["published"] <= c.build_date]
-    c.sectors = reviewed("sector-mapping")
+    c.concerns = curated("media-concerns")
+    c.sectors, c.missing, c.watch = reviewed("sector-mapping"), curated("missing-data-reasons"), [r for r in curated("watch-projects") if r["evidence_date"] <= c.build_date]
 
 
 def next_due(c, key: str) -> str:
@@ -81,9 +82,9 @@ def details(title: str, body: str, anchor: str = "", keep: bool = False) -> str:
 MEASURE = {"injected": "Injected", "captured": "Captured", "stored": "Recorded as stored", "sequestered": "Sequestered, as defined by the EPA"}
 
 
-def observation(label: str, value: object, unit: str, measure: str, source: tuple, full: bool = True, qualifier: str = "", shown: str = "") -> dict:
+def observation(label: str, value: object, unit: str, measure: str, source: tuple, full: bool = True, qualifier: str = "", shown: str = "", quality: str = "") -> dict:
     """One project and period. `value` is in Mt, or None when the source has no figure."""
-    return {"label": label, "mt": as_number(value), "unit": unit, "measure": measure, "source": source, "full": full, "qualifier": qualifier, "shown": shown or label}
+    return {"label": label, "mt": as_number(value), "unit": unit, "measure": measure, "source": source, "full": full, "qualifier": qualifier, "shown": shown or label, "quality": quality}
 
 
 def register_rows(c, name: str) -> dict[str, float]:
@@ -98,7 +99,7 @@ def direct(c, p: dict) -> list[dict]:
         year = r["period_label"].split(" financial")[0]
         name = r["source_name"] + (f', {r["locator"]}' if r["locator"] else "")
         out.append(observation(year, float(r["value"]) / scale, r["unit"].split()[-1], "captured" if r["measure"] == "annual_capture" else "injected",
-                               (name, r["source_url"]), r["full_period"] == "yes", r["qualifier"], r["period_label"]))
+                               (name, r["source_url"]), r["full_period"] == "yes", r["qualifier"], r["period_label"], r.get("quality", "")))
     alberta = c.data["alberta-injection"]
     names = {"ca-quest": "Quest", "ca-actl": "Alberta Carbon Trunk Line"}
     out += [observation(r["year"], r["injected_mt"], "CO2", "injected", alberta.source) for r in alberta.rows if r["project"] == names.get(p["project_id"])]
@@ -181,7 +182,7 @@ def latest_of(rows: list[dict]) -> dict | None:
 def quantity(o: dict) -> str:
     # An approximate figure keeps the precision that its source gives.
     text = f'{o["mt"]:g} Mt' if o["qualifier"] else mt(o["mt"], 2 if abs(o["mt"]) < 10 else 1)
-    return f'{o["qualifier"].capitalize() + " " if o["qualifier"] else ""}{text} {"CO₂e" if o["unit"] == "CO2e" else "CO₂"}'
+    return f'{o["qualifier"].capitalize() + " " if o["qualifier"] else ""}{text} {"CO₂e" if o["unit"] == "CO2e" else "CO₂"}' + (f' ({o["quality"]})' if o.get("quality") else "")
 
 
 def reconciliation(c) -> list[dict]:
@@ -246,16 +247,88 @@ def cumulative_of(c, p: dict) -> tuple[str, str, tuple] | None:
     return f"{mt(sum(values.values()))} CO₂ recorded as stored", f"{min(values)}–{max(values)}", ("London Register", c.london["source_url"])
 
 
+def featured(c) -> list[tuple[dict, list[dict]]]:
+    """The projects an editor selected for a chart, in the editor's order, with their annual figures.
+
+    A selection needs a reason, a purpose and at least one published figure. A project that loses its figures leaves the
+    charts and stays in the table. The order of the rows in the file has no effect.
+    """
+    out = []
+    for p in sorted((p for p in c.projects_measured if p["featured"] == "yes"), key=lambda p: (int(p["display_order"] or 999), p["project_id"])):
+        rows = series(c, p)
+        if not p["selection_reason"] or not p["purpose"]:
+            raise ValueError(f'{p["project_id"]}: a featured project needs a purpose and a reason in performance-projects.csv')
+        if any(o["mt"] is not None for o in rows):
+            out.append((p, rows))
+    return out
+
+
+def amount_of(o: dict, places: int = 2) -> str:
+    """A quantity in a sentence, with no more digits than it needs."""
+    unit = "CO₂e" if o["unit"] == "CO2e" else "CO₂"
+    if o["qualifier"]:
+        return f'{o["qualifier"].replace("approximately", "about")} {o["mt"]:g} million tonnes {unit}'
+    if o["mt"] == 0:
+        return "zero"
+    return f'{rounded(o["mt"], places)} million tonnes {unit}' if o["mt"] >= 1 else f'about {float(rounded(o["mt"] * 1e6, -4) if o["mt"] >= 0.1 else rounded(o["mt"] * 1e6, 0)):,.0f} tonnes of {unit}'
+
+
+VERB = {"captured": "captured", "injected": "injected", "sequestered": "stored, by the regulator’s definition,", "stored": "recorded"}
+
+
+def observed(c, p: dict, rows: list[dict]) -> str:
+    """One plain observation about a project. Each kind is chosen by an editor and is computed from the figures shown."""
+    known = [o for o in rows if o["mt"] is not None]
+    last = known[-1]
+    before = known[-2] if len(known) > 1 else None
+    whole = [o for o in known if o["full"]]
+    kind, period = p["observation_key"], lambda o: o["shown"].replace(" financial year", "").split(" (")[0]  # noqa: E731
+    short = lambda o: f'{rounded(o["mt"], 2)}'  # noqa: E731
+    text = ""
+    if kind == "latest-first" and len(whole) > 2 and whole[-1]["unit"] == whole[0]["unit"]:
+        a, b, z = whole[0], whole[-2], whole[-1]
+        way = "rose to" if z["mt"] > b["mt"] else "fell to" if z["mt"] < b["mt"] else "was unchanged at"
+        side = "below" if z["mt"] < a["mt"] else "above" if z["mt"] > a["mt"] else "the same as"
+        text = f'Injection {way} {amount_of(z)} in {period(z)}, {side} the {short(a)} million tonnes of {period(a)}.'
+    elif kind == "start-up" and before and not before["full"]:
+        text = f'{p["name"].removesuffix(" CCS")} injected {amount_of(last)} in {period(last)}. The preceding year included start-up in September 2024.'
+    elif kind == "last-two" and before and before["measure"] == last["measure"]:
+        text = f'The operator reports {before["mt"]:.3f} million tonnes injected in {period(before)} and {last["mt"]:.3f} million in {period(last)}.' + (f' The later figure is {last["quality"]}.' if last["quality"] else "")
+    elif kind == "share":
+        z = whole[-1] if whole else last
+        design = designs(c, p).get(z["measure"])
+        ratio, _ = utilisation(z, design)
+        text = f'The unit captured {amount_of(z)} in {period(z)}' + (f', equivalent to {rounded(100 * ratio, 0)}% of its design capture rate.' if ratio is not None else ".")
+    elif kind == "source-change" and len(known) > 5:
+        ref = next((o for o in known if o["label"] == "2020"), known[0])
+        if last["mt"] < 0.5 * ref["mt"]:
+            text = f'The register records substantially lower volumes than in {ref["label"]}. A change in the evidence source limits interpretation of the latest figure.'
+    elif kind == "zero" and (none := [o for o in known if o["mt"] == 0]):
+        text = f'The series includes a reported zero in {none[-1]["label"]} and {amount_of(last)} for {period(last)}.'
+    elif kind == "part-year" and not last["full"]:
+        first, _, end = last["shown"].partition(" to ")
+        spell = f"from {first.removesuffix(' ' + last['label'])} to {end}" if end else f'in {last["shown"]}'
+        text = f'{amount_of(last)[:1].upper() + amount_of(last)[1:]} were injected {spell}. The figures cover part of the year.'
+    if not text:
+        text = f'The latest {"annual" if last["full"] else "part-year"} figure is {amount_of(last)} for {period(last)}.'
+        if rows[-1]["mt"] is None or int(last["label"][:4]) < c.london["summary"]["year_end"]:
+            text += f' No comparable {c.london["summary"]["year_end"]} figure appears in this edition.'
+    return text
+
+
 def performance(c) -> str:
     """Observed performance of well-documented projects, with every gap left visible."""
     if not c.projects_measured:
         return ""
-    panels, summary, full, yearly, evidence = [], [], [], [], []
-    for p in c.projects_measured:
+    chosen = featured(c)
+    ids = {p["project_id"] for p, _ in chosen}
+    summary, full, yearly, evidence, ratios = [], [], [], [], {}
+    for p in sorted(c.projects_measured, key=lambda p: (p["project_id"] not in ids, int(p["display_order"] or 999), p["name"])):
         rows, rates = series(c, p), designs(c, p)
         last = latest_of(rows)
         measure = "captured" if last and last["measure"] == "captured" else "injected"
         ratio, reason = utilisation(last, rates.get(measure))
+        ratios[p["project_id"]] = (ratio, reason)
         share = f'{percent(last["mt"], rates[measure]["mt"])} of the design capture rate' if ratio is not None else f"Not calculated: {reason}"
         if ratio is not None and ratio > 1:
             share += ". This is above 100% and needs review"
@@ -274,53 +347,101 @@ def performance(c) -> str:
         name = f'<b>{esc(p["name"])}</b><br>{NOTE.format(esc(p["country"]) + ". " + esc(p["component"]))}'
         full.append([name, capture, injection, annual, f'{total[0]}<br>{NOTE.format(esc(total[1]))}' if total else "Data unavailable", esc(share), limit + (f'<br>{NOTE.format(esc(p["note"]))}' if p["note"] else ""),
                      "; ".join(dict.fromkeys(sources))])
-        if int(p["order"]) <= 9:
+        if p["project_id"] in ids:
             summary.append([name, annual, esc(share)])
-            panels.append((p, rows))
-        yearly += [[esc(p["name"]), esc(o["shown"]), "No figure published" if o["mt"] is None else (f'{float(o["mt"]) * 1e6:,.0f} t' if not o["qualifier"] else quantity(o)),
+        yearly += [[esc(p["name"]), esc(o["shown"]), "No figure published" if o["mt"] is None else (f'{float(o["mt"]) * 1e6:,.0f} t' if not o["qualifier"] else quantity(o)) + (f'<br>{NOTE.format(esc(o["quality"][:1].upper() + o["quality"][1:]))}' if o["quality"] else ""),
                     "CO₂e" if o["unit"] == "CO2e" else "CO₂", MEASURE[o["measure"]], "Full" if o["full"] else "Partial", link(o["source"])] for o in rows]
         evidence += [[p["name"], p["country"], p["component"], o["shown"], "" if o["mt"] is None else _sources.plain(o["mt"]), o["qualifier"], o["unit"], MEASURE[o["measure"]],
-                      "Full" if o["full"] else "Partial", o["source"][0], o["source"][1]] for o in rows]
-    top = max(o["mt"] for _, rows in panels for o in rows if o["mt"] is not None)
-    charts = "".join(small_series(p, rows, top) for p, rows in panels)
-    missing = " “n/a” means that no figure was published. It does not mean zero." if any(o["mt"] is None for _, rows in panels for o in rows[-8:]) else ""
+                      "Full" if o["full"] else "Partial", o["quality"] or ("No figure published" if o["mt"] is None else "Reported zero" if o["mt"] == 0 else "Reported"), o["source"][0], o["source"][1]] for o in rows]
+    n, able = len(chosen), [p for p, _ in chosen if ratios[p["project_id"]][0] is not None]
+    top = max(o["mt"] for _, rows in chosen for o in rows if o["mt"] is not None)
+    cards = "".join(project_chart(c, p, rows, top, *ratios[p["project_id"]]) for p, rows in chosen)
     gaps = [[f'<b>{esc(g["name"])}</b><br>{NOTE.format(esc(g["country"]))}', esc(g["missing"]), esc(g["next_step"])] for g in c.gaps]
+    word = ed.count_word(n)
+    comparison = (f'<b>Only one of these {word} projects currently supports a direct comparison with its design rate.</b> {esc(able[0]["name"])} reports annual {"capture" if "captured" in designs(c, able[0]) else "injection"} on a basis that matches its published design rate.' if len(able) == 1
+                  else f"<b>None of these {word} projects currently supports a direct comparison with its design rate.</b>" if not able
+                  else f'<b>{ed.count_word(len(able)).capitalize()} of these {word} projects support a direct comparison with a design rate.</b> They are {esc(ed.join_list([p["name"] for p in able]))}.')
+    kinds = {k: ed.join_list([p["name"].removesuffix(" CCS") for p, rows in chosen if (latest_of(rows) or {}).get("measure") == k][:1]) for k in ("captured", "injected")}
+    differ = f' {esc(kinds["captured"])} reports capture, while {esc(kinds["injected"])} reports injection.' if all(kinds.values()) else ""
     return (
         '<h3 class="q" id="performance">How much CO₂ have individual projects actually handled?</h3>'
-        f'<p>Published annual figures exist for only some projects. The {ed.count_word(len(panels))} below were chosen because an operator, a regulator or the London Register reports them. '
-        'They are not a sample of the industry and must not be added to make a world total.</p>'
-        f'<details id="performance-chart"><summary>Annual quantities for {ed.count_word(len(panels))} projects (charts)</summary><figure class="chart"><figcaption><b>Annual quantities vary widely between projects and years</b>'
-        f'<span>Million tonnes of CO₂ a year, on one scale from 0 to {rounded(top, 1)}. Striped columns are partial years.{missing}</span></figcaption>'
-        f'<div class="multiples">{charts}</div></figure></details>'
+        f'<p><b>{word.capitalize()} projects illustrate different challenges in operating CCS infrastructure.</b> The case studies cover several capture technologies, storage settings and infrastructure models. Read each chart as the operating history of one project.{differ} '
+        'Differences in the measurements prevent a simple ranking of performance.</p>'
+        f'<p>{comparison} For the others, the quantity, unit, operating period or design basis differs or is unavailable.</p>'
+        + which_projects(c, n)
+        + f'<details id="performance-chart" class="keep"><summary>Annual quantities for {word} projects (charts)</summary><p class="source-note">Million tonnes of CO₂ a year, on one scale from 0 to {rounded(top, 1)} for every project. Striped columns are partial years. '
+        f'“–” means that no figure was reported, and “0” is a reported zero.</p><div class="multiples">{cards}</div></details>'
         + cite(c, "Operating performance of selected projects", performance_sources(c), "Figures are shown as published. CO2CRC calculated a share of design rate only where measure, unit and period match.",
                "Cite operating performance of selected projects")
-        + details("Latest annual figure for each project", table(["Project", "Latest full year, or latest figure", "Share of design rate"], summary, caption="Latest annual figure"), "performance-latest", keep=True)
+        + details("Latest annual figure for each project", table(["Project", "Latest full year, or latest figure", "Share of design rate"], summary, caption="Latest annual figure"), "performance-latest")
         + details(f"All {len(full)} projects: design rates, quantities, limits and sources", table(
             ["Project", "Design capture rate", "Injection rate", "Latest annual quantity", "Cumulative quantity", "Share of design rate", "Limits and notes", "Sources"], full, wide=True,
             caption="Selected projects only. This is not a worldwide total"), "performance-table")
         + details("Every annual figure, by project", table(["Project", "Period", "Quantity", "Unit", "Measure", "Period covered", "Source"], yearly, numeric=(2,), caption="Annual figures in tonnes, as published")
                   + '<p class="source-note">Captured, injected, stored and sequestered are different measures. Under the US rules, sequestered means CO₂ injected less any that is produced or leaks. '
                   + us_dates(c) + "</p>"
-                  + export("performance", "Download the annual figures (CSV)", ["Project", "Country", "Component", "Period", "Quantity (million tonnes)", "Qualifier", "Unit", "Measure", "Period covered", "Source", "Source link"], evidence),
+                  + export("performance", "Download the annual figures (CSV)", ["Project", "Country", "Component", "Period", "Quantity (million tonnes)", "Qualifier", "Unit", "Measure", "Period covered", "Status", "Source", "Source link"], evidence),
                   "performance-years")
         + details("Where two sources report the same year", reconciliation_table(c), "performance-reconciliation")
         + details("Projects without a verified annual figure", table(["Project", "What is missing", "Next step"], gaps, caption="Gaps in the evidence"), "performance-gaps")
         + '<p class="source-note">Gorgon and Moomba are also shown in <a href="#australia">section 4</a>.</p>')
 
 
+def which_projects(c, shown: int) -> str:
+    """The groups of projects on this page, and why each one exists. They overlap and are never added."""
+    r, s = c.compared, c.london["summary"]
+    capacity = len({x["project_id"] for x in c.capacities if as_number(x["nameplate_mtpa"]) is not None and x["capacity_basis"] in ("capture_capacity", "storage_injection_capacity")})
+    listed = [p for p in c.projects_measured if p["featured"] != "yes"]
+    why = [[f'<b>{esc(p["name"])}</b>', esc(p["not_featured_reason"])] for p in listed]
+    chosen = [[f'<b>{esc(p["name"])}</b>', esc(p["purpose"]), esc(p["selection_reason"]), esc(p["evidence_status"])] for p in sorted((p for p in c.projects_measured if p["featured"] == "yes"), key=lambda p: int(p["display_order"]))]
+    return ('<details id="which-projects"><summary>Which projects are included?</summary>'
+            f'<p>The London Register holds {s["project_count"]} entries since {s["year_start"]}. Of these, {r["both"]["earlier_count"]} have figures for both {r["earlier_year"]} and {r["later_year"]}, and {r["compared"]} passed the checks for comparing a project with itself. These three numbers form one sequence.</p>'
+            f'<p>The other groups serve different purposes. CO2CRC keeps performance profiles of {len(c.projects_measured)} projects and shows {shown} as charts. Its watchlist follows {len(c.projects)} projects and initiatives, of which {capacity} have a stated capture or injection capacity. '
+            'Some projects appear in several groups, so the numbers are not added.</p>'
+            "<p>CO2CRC selected the featured projects for Australian relevance, operating history, technical significance, infrastructure model or commercial scale. Each needs published figures and a distinct lesson. They are not a representative sample of the industry. This edition is the first to record these reasons.</p>"
+            + table(["Featured project", "Purpose", "Why it was selected", "Evidence"], chosen, caption="Featured projects", stack=True)
+            + table(["Other profile", "Why it is in the table and not in a chart"], why, caption="Profiles that are not shown as charts", stack=True) + "</details>")
+
+
+def marks_of(rows: list[dict]) -> list[dict]:
+    return [{"label": o["label"].replace("20", "", 1) if "–" in o["label"] else f'’{o["label"][2:]}', "value": o["mt"], "muted": not o["full"],
+             "text": "–" if o["mt"] is None else "0" if o["mt"] == 0 else str(rounded(o["mt"], 3 if o["mt"] < 0.01 else 2 if o["mt"] < 0.995 else 1)) + ("*" if o["quality"] else ""),
+             "title": f'{o["shown"]}: {"no figure reported" if o["mt"] is None else "reported zero" if o["mt"] == 0 else quantity(o)}' + ("" if o["full"] else ", partial year")} for o in rows[-8:]]
+
+
 def columns_of(rows: list[dict], top: float, name: str) -> str:
-    recent = rows[-8:]
-    marks = [{"label": o["label"].replace("20", "", 1) if "–" in o["label"] else f'’{o["label"][2:]}', "value": o["mt"], "muted": not o["full"],
-              "text": "n/a" if o["mt"] is None else "0" if o["mt"] == 0 else str(rounded(o["mt"], 3 if o["mt"] < 0.01 else 2 if o["mt"] < 0.995 else 1)),
-              "title": f'{o["shown"]}: {"no figure published" if o["mt"] is None else quantity(o)}'} for o in recent]
-    return columns(marks, top, name)
+    return columns(marks_of(rows), top, name)
 
 
-def small_series(p: dict, rows: list[dict], top: float) -> str:
+def project_chart(c, p: dict, rows: list[dict], top: float, ratio: float | None, reason: str) -> str:
+    """One project on its own: what it is, why it is here, its record, one observation, its source and what limits it."""
+    from dashboard_figure import Plot, picture
     recent = rows[-8:]
-    kinds = ed.join_list(list(dict.fromkeys(MEASURE[o["measure"]].split(",")[0].lower() for o in recent)))
+    key = "performance-" + p["project_id"]
+    kinds = ed.join_list(list(dict.fromkeys(MEASURE[o["measure"]].split(",")[0].lower() for o in recent if o["mt"] is not None)))
     unit = "CO₂e" if any(o["unit"] == "CO2e" for o in recent) else "CO₂"
-    return f'<div class="multiple"><h4>{esc(p["name"])}</h4><p>{esc(kinds.capitalize())}, {unit}</p>{columns_of(rows, top, p["name"])}</div>'
+    years = "financial years" if any("–" in o["label"] for o in recent) else "calendar years"
+    text, marks = observed(c, p, rows), marks_of(rows)
+    span = f'{recent[0]["label"]} to {recent[-1]["label"]}'
+    subtitle = f"{kinds.capitalize()}, million tonnes of {unit}, {years} {span}."
+    notes = []
+    if any(o["quality"] for o in recent):
+        notes.append(f'* {ed.join_list([o["label"] for o in recent if o["quality"]])}: {next(o["quality"] for o in recent if o["quality"])}.')
+    if any(not o["full"] for o in recent):
+        notes.append(f'Partial year: {ed.join_list([o["shown"] for o in recent if not o["full"]])}.')
+    if blank := [o["label"] for o in recent if o["mt"] is None]:
+        notes.append(f"No figure was reported for {ed.join_list(blank)}.")
+    notes.append(f'Compared with its design rate: {percent(ratio, 1, 0)}.' if ratio is not None else f"No comparison with a design rate, because {reason}.")
+    used = list(dict.fromkeys(o["source"] for o in recent if o["mt"] is not None))
+    source = "; ".join(link(s) for s in used)
+    plot = Plot("", [{"k": "columns", "name": "", "short": False, "top": top, "cols": [{"y": o["label"], "text": m["text"], "mark": True, "gap": o["mt"] is None, "parts": [["f-part" if m["muted"] else "f-blue", o["mt"]]] if o["mt"] else []} for o, m in zip(recent, marks)]}])
+    name = p["name"]
+    head = ["Period", f"Million tonnes of {unit}", "Measure", "Period covered", "Status", "Source"]
+    raw = [[o["shown"], "" if o["mt"] is None else _sources.plain(o["mt"]), MEASURE[o["measure"]], "Full" if o["full"] else "Partial", o["quality"] or ("No figure reported" if o["mt"] is None else "Reported zero" if o["mt"] == 0 else "Reported"), o["source"][0]] for o in recent]
+    return (f'<figure class="multiple" id="{key}"><figcaption><h4>{esc(name)}</h4><span class="sub">{esc(subtitle)}</span></figcaption><p class="follow"><b>Why we follow this project.</b> {esc(p["selection_reason"])}.</p>'
+            f'{columns(marks, top, name)}<p class="read">{esc(text)}</p><p class="source-note">{esc(" ".join(notes))} Source: {source}.</p><div class="tools">'
+            + export(key, "Download CSV", head, raw) + picture(c, key, f"{name}: {text}", f"{name}, {p['country']}. {subtitle} Drawn on the scale used for all the projects, 0 to {top:.1f}.", plot, f'Why CO2CRC follows this project: {p["selection_reason"]}.', " ".join(notes), source + ".")
+            + cite(c, f"Annual quantities at {name}, {span}", used, "Figures are shown as published. " + " ".join(notes), f"Cite annual quantities at {name}") + "</div></figure>")
 
 
 # ----------------------------------------------------------- scale of emissions
@@ -351,9 +472,6 @@ def emissions_scale(c) -> str:
     from dashboard_charts import emissions
     return (
         '<h3 class="q" id="emissions-scale">How large is CCS compared with global emissions?</h3>' + emissions(c, rows, base, source)
-        + f'<p>Global fossil and industrial emissions reached {rounded(total / 1000, 0)} billion tonnes of CO₂ in {base["year"]}. Operating facilities had a combined design capture capacity of {tonnes(rows[0]["mt"], True)} in {asof}. '
-        'Actual capture and avoided emissions depend on operating performance, energy use and storage outcomes.</p>'
-        '<p class="source-note">Emissions cover fossil fuels, industry and cement production, and exclude land-use change.</p>'
         + carbon_cycle(c, base) + country_context(c))
 
 
@@ -432,6 +550,18 @@ def country_context(c) -> str:
 
 # ------------------------------------------------------------ storage readiness
 
+def readiness_lead(c) -> str:
+    """The question answered first. A target and a volume of applications describe different projects and are never subtracted."""
+    aim = next((r for r in c.readiness if "objective" in r["measure"].lower() and r["amount"]), None)
+    asked = next((r for r in c.readiness if "applied for support" in r["measure"].lower() and r["amount"]), None)
+    text = "<p><b>The published figures do not settle this question.</b> "
+    if aim and asked:
+        text += (f'The European Union has a legal objective of {esc((aim["qualifier"] + " ") if aim["qualifier"] else "")}{esc(aim["amount"])} {esc(aim["unit"])} of injection capacity by {esc(aim["target_year"])}. '
+                 f'Projects that applied for Innovation Fund support would need {esc((asked["qualifier"] + " ") if asked["qualifier"] else "")}{esc(asked["amount"])} {esc(asked["unit"])}. '
+                 "The second figure includes projects that were not selected. The two measure different things, so the difference is neither a surplus nor a shortfall. ")
+    return text + "Announced, permitted, operating and measured amounts are listed separately below.</p>"
+
+
 def readiness(c) -> str:
     if not c.readiness:
         return ""
@@ -450,8 +580,7 @@ def readiness(c) -> str:
                  "A quantity stored in one year, not a capacity", source_link("London Register", url=c.london["source_url"])]]
     sources = list(dict.fromkeys((r["source_name"] + ", " + ed.source_date(r["source_date"]), r["source_url"]) for r in c.readiness if r["source_url"]))
     return (
-        '<h3 class="q" id="storage-readiness">Is geological storage infrastructure keeping pace with capture development?</h3>'
-        '<p>For the European Union, the published figures describe different things. Targets, applications and expected permits show intent. They do not show how much CO₂ can be stored now.</p>'
+        '<h3 class="q" id="storage-readiness">Is geological storage infrastructure keeping pace with capture development?</h3>' + readiness_lead(c)
         + details(f"European Union: from policy to delivery ({len(rows)} rows)", table(["Measure", "Amount", "By", "What it means", "Source"], rows, numeric=(1,), caption="European Union: from policy to delivery", stack=True))
         + cite(c, "European Union storage readiness", sources + ([("London Register of Subsurface CO₂ Storage", c.london["source_url"])] if stored else []), "The rows cover different groups of projects and are not subtracted from each other.",
                "Cite European Union storage readiness")
@@ -521,39 +650,72 @@ def safeguard(c) -> str:
         text += (f'<p>The {esc(r["project"])} has also been issued {n(r["credits_issued"])} Australian carbon credit units ({esc(r["issued_in"].split(":")[0])}). '
                  f'It was registered on {long_date(r["registered"])}. Source: {link(credits.source)}. A credit is issued under a method with its own deductions, so the number of credits is not the amount of CO₂ injected.</p>')
     return ('<h3 class="q" id="safeguard">Emissions of the facilities that host Gorgon and Moomba</h3>'
-            '<p>The Safeguard Mechanism sets a limit, called a baseline, on the emissions of large facilities. The figures cover the whole gas facility and not only its CCS project.</p>'
+            '<p>The Safeguard Mechanism sets a limit, called a baseline, on the emissions of large facilities. The figures cover the whole gas facility and not only its CCS project. Three quantities are therefore separate: what the host facility emits, the credits it surrenders or receives, and the CO₂ its CCS project injects.</p>'
             + details("Safeguard position of both facilities", table(["Facility", "Compliance year", "Covered emissions", "Baseline", "ACCUs surrendered", "SMCs issued", "Net emissions"], rows, numeric=(2, 3, 4, 5, 6), caption="Tonnes of CO₂e, except credits. One credit represents one tonne of CO₂e", stack=True))
             + cite(c, "Safeguard position of the facilities that host Gorgon and Moomba", [data.source, credits.source], "", "Cite Safeguard facility data")
             + '<p class="source-note">ACCUs are Australian carbon credit units. SMCs are Safeguard Mechanism credits, issued when emissions are below the baseline. Neither measures CO₂ stored. '
             f"{esc(next_due(c, 'cer-safeguard'))}</p>" + (details("Credits issued to CCS projects", text) if text else ""))
 
 
+def award_rows(c) -> tuple[list[dict], list[dict]]:
+    """(reviewed awards joined to the federal record by award number, reviewed awards that the record does not hold)."""
+    held = {}
+    for r in c.data["us-awards"].rows:
+        if r["award_id"] in held:
+            raise ValueError(f'us-awards: two balances for award {r["award_id"]}')
+        held[r["award_id"]] = r
+    if len({s["award_id"] for s in c.awards}) != len(c.awards):
+        raise ValueError("us-award-scope.csv lists an award twice")
+    rows = [{**s, "record": held[s["award_id"]], "obligated": as_number(held[s["award_id"]]["obligated_usd"]), "paid": as_number(held[s["award_id"]]["outlaid_usd"])} for s in c.awards if s["award_id"] in held]
+    return (rows, [s for s in c.awards if s["award_id"] not in held]) if held else ([], [])
+
+
+def paid_text(value: float | None) -> str:
+    return "Payment amount unavailable" if value is None else "US$0 recorded as paid" if value == 0 else ed.amount_text(value, "USD")
+
+
 def us_awards(c) -> str:
-    data = c.data["us-awards"]
-    awards = {r["award_id"]: r for r in data.rows}
-    rows, sheet, unknown, groups = [], [], 0, defaultdict(list)
-    for s in c.awards:
-        if s["award_id"] in awards:
-            groups[s["group"]].append((s, awards[s["award_id"]]))
+    import dashboard_findings as find
+    from dashboard_figure import bars, figure
+    data, (awards, unmatched), f = c.data["us-awards"], award_rows(c), c.findings.get("payments")
+    if not awards or not f:
+        return ""
+    n, rows, sheet, groups = f["inputs"], [], [], defaultdict(list)
+    for a in awards:
+        groups[a["group"]].append(a)
     for group, items in groups.items():
         rows.append([esc(group)])
-        for s, a in sorted(items, key=lambda x: -(as_number(x[1]["obligated_usd"]) or 0)):
-            paid = as_number(a["outlaid_usd"])
-            unknown += paid is None
-            rows.append([f'<b>{esc(s["project"])}</b><br>{NOTE.format(source_link("Award " + s["award_id"], url=a["url"]))}', ed.amount_text(a["obligated_usd"], "USD") or "Not reported",
-                         "Not reported" if paid is None else ed.amount_text(paid, "USD"), "Unknown" if paid is None else percent(paid, a["obligated_usd"])])
-            sheet.append([group, s["project"], s["award_id"], ed.display_name(a["recipient"]), a["obligated_usd"], a["outlaid_usd"], a["start"], a["end"], a["url"], s["note"]])
-    if not rows:
-        return ""
-    big = max((x for g in groups.values() for x in g if as_number(x[1]["outlaid_usd"]) is not None), key=lambda x: as_number(x[1]["obligated_usd"]))
+        for a in sorted(items, key=lambda a: -(a["obligated"] or 0)):
+            counted = a["paid"] is not None and (a["obligated"] or 0) > 0
+            rows.append([f'<b>{esc(a["project"])}</b><br>{NOTE.format(source_link("Award " + a["award_id"], url=a["record"]["url"]))}', ed.amount_text(a["obligated"], "USD") or "Not reported",
+                         paid_text(a["paid"]), percent(a["paid"], a["obligated"]) if counted else "Not calculated"])
+            sheet.append([group, a["project"], a["award_id"], ed.display_name(a["record"]["recipient"]), a["record"]["obligated_usd"], a["record"]["outlaid_usd"], "No payment amount in the record" if a["paid"] is None else "Reported zero" if a["paid"] == 0 else "Reported",
+                          "yes" if counted else "no", a["record"]["start"], a["record"]["end"], a["record"]["url"], a["note"]])
+    for u in unmatched:
+        rows.append([f'<b>{esc(u["project"])}</b><br>{NOTE.format("Award " + esc(u["award_id"]))}', "Not found in the record", "Not found in the record", "Not calculated"])
+        sheet.append([u["group"], u["project"], u["award_id"], "", "", "", "Award not found in the federal record", "no", "", "", "", u["note"]])
+    read = long_date(data.entry["last_successful_check"])
+    source = link(data.source) + f", award balances read on {read}. Calculation by CO2CRC."
+    drawn = ""
+    if n["both"] and 0 <= n["paid_usd"] <= n["obligated_usd"]:
+        drawn = figure(
+            c, "us-payments", f["headline"], f["subtitle"], bars([("Committed", f'{n["both"]} awards', n["obligated_usd"], find.usd(n["obligated_usd"]), "f-pale"), ("Recorded as paid", "The same awards", n["paid_usd"], find.usd(n["paid_usd"]), "f-blue")], n["obligated_usd"]),
+            f["text"], f["limit"], source, ["Measure", "Amount (US$)", "Share of commitments"], [["Obligations", f'{n["obligated_usd"]:,.0f}', "100%"], ["Outlays", f'{n["paid_usd"]:,.0f}', percent(n["paid_usd"], n["obligated_usd"])]],
+            [(f'{data.source[0]}, award balances read on {read}', data.source[1])], f["calculation"] + f' Awards: {", ".join(a["award_id"] for a in awards if a["paid"] is not None and a["obligated"])}.', numeric=(1, 2), named=f'US federal awards for carbon management: payments and commitments, {n["both"]} selected awards',
+            described=f'Two horizontal bars from zero. Committed: {find.usd(n["obligated_usd"])}. Recorded as paid: {find.usd(n["paid_usd"])}, or {percent(n["paid_usd"], n["obligated_usd"])}.', raw=[["Obligations", repr(n["obligated_usd"]), "100"], ["Outlays", repr(n["paid_usd"]), repr(100 * n["paid_usd"] / n["obligated_usd"])]])
+    unknown = [a["project"] for a in awards if a["paid"] is None]
+    big = sorted((a for a in awards if a["paid"] is not None and a["obligated"]), key=lambda a: -a["obligated"])[:3]
+    weight = sum(a["obligated"] for a in big)
     return ('<h3 class="q" id="us-awards">How much of the US funding has been paid out?</h3>'
-            f'<p>An obligation is money the US Government has legally committed. An outlay is money it has paid. For example, the {esc(big[0]["project"])} award has {ed.amount_text(big[1]["obligated_usd"], "USD")} obligated and '
-            f'{ed.amount_text(big[1]["outlaid_usd"], "USD") if as_number(big[1]["outlaid_usd"]) else "no outlays"} reported.</p>'
-            + details(f"{sum(len(g) for g in groups.values())} reviewed US awards: obligated and paid", table(["Project", "Obligated", "Paid out", "Share paid"], rows, numeric=(1, 2, 3), caption="Reviewed federal awards, in US dollars")
-                      + f'<p class="source-note">Source: {link(data.source)}, read on {long_date(data.entry["last_successful_check"])}. Outlays can lag by some months. '
-                      f'{ed.count_word(unknown).capitalize()} {ed.plural(unknown, "award has", "awards have")} no outlay reported, which is unknown and not zero. Amounts are balances to date, and later changes replace earlier ones. '
+            '<p>An obligation is money the US Government has legally committed. An outlay is money it has recorded as paid.</p>' + drawn
+            + details(f'{n["matched"]} selected US awards: committed and paid', table(["Project", "Committed", "Recorded as paid", "Share paid"], rows, numeric=(1, 2, 3), caption="Selected federal awards, in US dollars")
+                      + f'<p>CO2CRC selected {n["curated"]} federal awards for carbon management. The federal record holds {n["matched"]} of them, and {n["both"]} have both amounts. Of these, {n["positive"]} show a payment and {n["zero"]} show US$0.'
+                      + (f' {esc(ed.join_list(unknown))}: the payment amount is unavailable, so this award is left out of both sides of the percentage.' if unknown else "")
+                      + (f' Not found in the record: {esc(ed.join_list([u["project"] for u in unmatched]))}.' if unmatched else "") + "</p>"
+                      f'<p>The {ed.count_word(len(big))} largest awards, {esc(ed.join_list([a["project"] for a in big]))}, hold {percent(weight, n["obligated_usd"], 0)} of the commitments. The percentage therefore depends mainly on them.</p>'
+                      f'<p class="source-note">Source: {link(data.source)}, read on {read}. The search service lists some awards with US$0 paid while the page of the same award gives no payment amount, so a zero there may mean that nothing has been reported yet. Amounts are balances to date, and later changes replace earlier ones. '
                       "The list leaves out awards to subcontractors, which are part of these amounts. The two largest air capture hubs were not found in the database and appear only as announced ceilings.</p>"
-                      + export("us-awards", "Download these awards (CSV)", ["Group", "Project", "Award number", "Recipient", "Obligated (US$)", "Paid out (US$)", "Start", "End", "Source link", "Note"], sheet), "us-awards-list")
+                      + export("us-awards", "Download these awards (CSV)", ["Group", "Project", "Award number", "Recipient", "Obligated (US$)", "Paid out (US$)", "Payment status", "In the percentage", "Start", "End", "Source link", "Note"], sheet), "us-awards-list")
             + cite(c, "US federal awards for carbon management", [data.source], "Obligations and outlays are separate and are not added to programme limits.", "Cite US award payments"))
 
 
@@ -581,6 +743,7 @@ def eu_projects(c) -> str:
     return ('<h3 class="q" id="eu-projects">Which CCS projects does the EU Innovation Fund support?</h3>'
             f'<p>The Fund lists {len(live)} current projects that capture, move, store or use CO₂. {ed.count_word(len(ended)).capitalize()} others have been terminated or withdrawn and are not counted. '
             'A grant is the most that can be paid if a project meets its conditions. The published lists do not show payments.</p>'
+            '<p>CO2CRC selected projects whose sheet describes capturing, moving, storing or using CO₂. Projects that only avoid emissions in another way are left out. The totals cover grants with a published amount and exclude national funding.</p>'
             + table(["Purpose", "Agreement signed", "Invited to sign", "Maximum grants"], summary, numeric=(1, 2, 3), caption="Current Innovation Fund projects, by purpose", stack=True)
             + cite(c, "EU Innovation Fund projects for CCS", [data.source], "CO2CRC read the purpose of each project from its sheet.", "Cite EU Innovation Fund projects")
             + '<p class="source-note">The grants come out of the Fund and are not added to its total or to any programme limit. Some projects include work that is not CCS, and their whole grant is shown. '
@@ -597,12 +760,15 @@ def nearby(c) -> str:
         return ""
     year = data.rows[0]["year"]
     around = [r for r in data.rows if float(r["kilometres"]) > 0]
-    bands = [[f"Within {b} km", str(len(g)), mt(sum(float(r["co2_tonnes"]) for r in g) / 1e6)] for b in (50, 100, 200)
-             if (g := [r for r in around if float(r["kilometres"]) <= b])]
+    within = {b: [r for r in around if float(r["kilometres"]) <= b] for b in (50, 100, 200)}
+    bands = [[f"Within {b} km", str(len(g)), mt(sum(float(r["co2_tonnes"]) for r in g) / 1e6)] for b, g in within.items() if g]
+    far, near = within[200], within[50]
+    total = sum(float(r["co2_tonnes"]) for r in far) / 1e6
     listed = [[f'<b>{esc(ed.display_name(r["facility"]))}</b><br>{NOTE.format(esc(r["state"]))}', f'{rounded(float(r["kilometres"]), 0)} km', mt(float(r["co2_tonnes"]) / 1e6, 2)] for r in around[:12]]
     return ('<h3 class="q" id="nearby">Industrial facilities near identified CO₂ infrastructure</h3>'
-            f'<p>This is a trial for one storage site, at Decatur in Illinois. It counts other facilities that reported direct CO₂ emissions of at least 100,000 tonnes in {year}. '
-            'Being close does not mean that a facility could use the site. Distance says nothing about pipeline routes, spare capacity, cost, demand or permits.</p>'
+            f'<p><b>Decatur is close to a substantial concentration of industrial CO₂ sources.</b> Within 200 km, {len(far)} qualifying facilities reported {rounded(total, 1)} million tonnes of direct CO₂ emissions in {year}. The geographical concentration suggests a potential role for shared infrastructure. '
+            'Assessing feasible capture would require analysis of technology, cost, transport and commercial participation.</p>'
+            f'<p>Within 50 km, the number falls to {ed.count_word(len(near))}. Each facility reported at least 100,000 tonnes in the year. This is a trial for one storage site, at Decatur in Illinois. Distances are straight lines. They cannot establish demand, pipeline routes, spare capacity or how much CO₂ could be captured.</p>'
             + details(f"Facilities within 200 km ({len(bands)} distances)", table(["Straight-line distance", "Facilities", f"Reported CO₂ emissions, {year}"], bands, numeric=(1, 2), caption="Each row includes the facilities in the row above"))
             + cite(c, "Industrial facilities near the Decatur storage site", [data.source], "CO2CRC calculated straight-line distances from the coordinates that facilities report.", "Cite facilities near the Decatur storage site")
             + details("The nearest facilities", table(["Facility", "Distance", f"CO₂ emissions, {year}"], listed, numeric=(1, 2), caption="The 12 nearest facilities")
@@ -665,6 +831,8 @@ def freshness(c) -> str:
         entry = d.entry
         seen = entry.get("latest_observation") or ""
         when = ed.source_date(seen) if seen[:2] == "20" and len(seen) in (4, 7, 10) and "–" not in seen else seen
+        if key == "us-awards" and entry.get("accepted"):  # its latest date is the start of an award and not a period
+            when = f'Balances on {long_date(entry["accepted"])}'
         rows.append([link(d.source), esc(when) or "None", long_date(entry["last_successful_check"]) if entry.get("last_successful_check") else "Never",
                      esc(OUTCOME.get(d.status, d.status))])
     return details(f"{len(rows)} other datasets: latest figures and last successful check", table(["Dataset", "Latest period or date", "Last successful check", "Result"], rows, caption="Datasets that CO2CRC reads directly") +

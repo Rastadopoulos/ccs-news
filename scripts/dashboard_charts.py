@@ -1,69 +1,28 @@
 #!/usr/bin/env python3
 """The charts, drawn by one renderer in semantic HTML.
 
-Each chart has a takeaway, units, a time window, a source, its main limitation, a description for screen readers, the
-data in a table, a citation and a download. The chart, table and download are filled from the same rows. Bars start
-at zero, there is one scale in each chart, and a missing value is never drawn as zero.
+Each chart opens with a finding from dashboard_findings.py and follows the layout in dashboard_figure.py. The chart,
+table, download and saved image are filled from the same rows. Bars start at zero, there is one scale in each chart, and
+a missing value is never drawn, listed or saved as zero.
 """
 
 from __future__ import annotations
 
 from collections import defaultdict
 from datetime import date
+from math import fsum
 
 import dashboard_editorial as ed
+import _funding as funding
+import dashboard_figure as figures
+import dashboard_findings as find
+import storage_comparison as compared
 from dashboard_design import cite, export, table
-from dashboard_editorial import as_number, count_word, esc, long_date, month_year, mt, percent, rounded, source_link, tonnes
+from dashboard_editorial import as_number, count_word, esc, long_date, month_year, mt, percent, plural, rounded, source_link, tonnes
+from dashboard_figure import Plot, bars, change, figure, keys, stack, windows, years_plot  # noqa: F401
 
 GCCSI = "Global CCS Institute"
 FILL = {"dedicated": "f-blue", "associated": "f-coral", "eor": "f-teal"}
-
-
-def figure(c, key: str, title: str, units: str, plot: str, source: str, limit: str, head: list[str], rows: list[list], sources: list, calculation: str = "", described: str = "",
-           numeric: tuple = (), cite_as: str = "", foot: list | None = None, raw: list[list] | None = None, more: str = "") -> str:
-    """`rows` are plain text for the table. `raw` holds the same rows at full precision for the download."""
-    data = table(head, [[esc(x) for x in r] for r in rows], [esc(x) for x in foot] if foot else None, caption=esc(title), numeric=numeric)
-    return (f'<figure class="fig" id="{esc(key)}"><figcaption><b>{esc(title)}</b><span>{units}</span></figcaption>'
-            f'<div class="plot" role="img" aria-label="{esc(described or title)}">{plot}</div>{more}'
-            f'<p class="source-note">Source: {source}. {limit}</p><div class="tools"><details><summary>View data ({len(rows)} rows)</summary>{data}'
-            + export(key, "Download this data (CSV)", head, raw or rows) + "</details>" + cite(c, title, sources, calculation, f"Cite {cite_as or title[:1].lower() + title[1:]}") + "</div></figure>")
-
-
-def keys(items: list[tuple[str, str]]) -> str:
-    return '<ul class="keys">' + "".join(f'<li><i class="{fill}"></i>{esc(text)}</li>' for fill, text in items) + "</ul>"
-
-
-def bars(items: list[tuple[str, str, float, str, str]], top: float) -> str:
-    """(label, note, value, text beside the bar, fill). Every bar starts at zero on one scale."""
-    return "".join(f'<div class="hrow"><div><b>{esc(label)}</b>{f"<small>{esc(note)}</small>" if note else ""}</div>'
-                   f'<div class="track"><i class="{fill}" style="width:{100 * value / top:.2f}%"></i><span>{esc(text)}</span></div></div>' for label, note, value, text, fill in items)
-
-
-def years_plot(columns: list[dict], top: float, label_years: set, short: bool = False) -> str:
-    """Columns by year from zero. `parts` are (fill, value) from top to bottom. A year without a value keeps its place."""
-    out, ticks = [], []
-    for i, col in enumerate(columns):
-        total = sum(v for _, v in col["parts"])
-        shown = col["year"] in label_years
-        # Two labels side by side do not fit on a phone, so the second one waits until the period is narrowed.
-        close = " close" if shown and i and columns[i - 1]["year"] in label_years and len(columns) > 12 else ""
-        text = f'<b{"" if shown else " hidden"}>{esc(col["text"])}</b>' if shown else ""
-        # Values for the other years appear once the reader narrows the period.
-        if not shown:
-            text = f'<b style="display:none">{esc(col["text"])}</b>'
-        segments = "".join(f'<i class="{fill}" style="height:{88 * v / top:.2f}%"></i>' for fill, v in col["parts"] if v)
-        out.append(f'<div class="y{close}" title="{esc(col["title"])}">{text if total or not col["missing"] else ""}{segments}</div>')
-        ticks.append(f'<span class="t{close}"><em{"" if shown else chr(32) + "style=" + chr(34) + "display:none" + chr(34)}>{esc(col["year"])}</em></span>')
-    return f'<div class="years{" short" if short else ""}">{"".join(out)}</div>' + ("" if short else f'<div class="ticks">{"".join(ticks)}</div>')
-
-
-def windows(n: int, first: str) -> str:
-    """Period controls, offered only where the series is long enough for them."""
-    choices = [(5, "5 years"), (10, "10 years")] if n > 10 else [(5, "5 years")] if n > 5 else []
-    if not choices:
-        return ""
-    return ('<div class="range" role="group" aria-label="Period shown" hidden>' + "".join(f'<button type="button" data-years="{y}" aria-pressed="false">{t}</button>' for y, t in choices)
-            + f'<button type="button" data-years="0" aria-pressed="true">Since {esc(first)}</button></div>')
 
 
 # ------------------------------------------------------------------- history
@@ -127,6 +86,39 @@ def intervals(c) -> list[dict]:
     return out
 
 
+def prepare(c, pair: list[dict] | None) -> None:
+    """Works out the findings that lead the page, before any section is written."""
+    if pair:
+        find.growth(c, pair)
+    now, total = stages(c, c.gccsi["edition"]), float(c.gccsi["global"]["pipeline_capacity_mtpa"])
+    if complete_stages(c, now, total):
+        find.unbuilt(c, now, total)
+    rows = storage_series(c)
+    if any(r["total"] is not None for r in rows):
+        find.storage_trend(c, rows)
+    find.payments(c)
+
+
+def complete_stages(c, now: dict, total: float) -> bool:
+    """The stages are used only when they come from the report in use and add up to its own total."""
+    return len(now) == 4 and abs(sum(float(r["capacity_mtpa"]) for r in now.values()) - total) <= 0.5 and float(now["operating"]["capacity_mtpa"]) == float(c.gccsi["global"]["operating_capacity_mtpa"])
+
+
+def growth(c, pair: list[dict], sources: list) -> str:
+    """The latest annual change in facilities and capacity, on one percentage scale."""
+    import dashboard_design as design
+    from dashboard_opening import calculation
+    f = find.growth(c, pair)
+    was, now = month_year(c.gccsi["previous_edition"]["data_asof"]), month_year(c.gccsi["data_asof"])
+    items = [{**i, "text": design.signed(i["change"])} for i in pair]
+    return figure(
+        c, "growth", f["headline"], f["subtitle"], change(items, design.change_bars(pair)), f["text"], f["limit"],
+        source_link(f'{GCCSI}, {c.gccsi["previous_edition"]["edition"]} report summary', url=c.gccsi["previous_edition"].get("source_url") or "") + " and " + source_link(c.gccsi["edition"] + " report", url=c.gccsi["source_url"]) + ". Calculation by CO2CRC.",
+        ["Measure", was, now, "Change"], [[i["name"], f'{i["old"]:g}{i["unit"]}', f'{i["new"]:g}{i["unit"]}', i["text"]] for i in items], sources, calculation(pair), numeric=(1, 2, 3),
+        named=f"Change in operating facilities and capture capacity, {was} to {now}", raw=[[i["name"], i["old"], i["new"], repr(100 * i["change"])] for i in items], raw_head=["Measure", was, now, "Change (%)"],
+        described="Two horizontal bars that both start at zero. " + "; ".join(f'{i["name"]}: {i["values"]}, {i["text"]}' for i in items) + ".")
+
+
 def deployment_trend(c) -> str:
     """What the counts show, and what they are too few to show. Every word follows from the recorded values."""
     steps = intervals(c)
@@ -134,27 +126,9 @@ def deployment_trend(c) -> str:
         return ""
     first, last = steps[0], steps[-1]
     sites, amount = (first["facilities"][0], last["facilities"][1]), (first["capacity"][0], last["capacity"][1])
-    out = [f'<p>Between {first["from"]} and {last["to"]}, the reported number of operating CCS facilities {ed.multiple(sites[1], sites[0])}. Over the same period, annual design capture capacity {ed.moved(amount[1], amount[0])}'
-           + (f", from {amount[0]:g} to {amount[1]:g} million tonnes" if amount[0] != amount[1] else "") + ".</p>"]
     n = len(steps) + 1
-    grew, add = last["facilities"][1] - last["facilities"][0], last["capacity"][1] - last["capacity"][0]
-    if n > 2:
-        before, prior = steps[-2]["facilities"][1] - steps[-2]["facilities"][0], steps[-2]["capacity"][1] - steps[-2]["capacity"][0]
-        way = ("continued to increase" if before > 0 else "increased") if grew > 0 else ("continued to decrease" if before < 0 else "decreased") if grew < 0 else "did not change"
-        rate = f'{"annual " if last["annual"] and steps[-2]["annual"] else ""}addition to capture capacity'
-        unit = "million tonnes per year"
-        if add > 0 and prior > 0 and last["annual"] and steps[-2]["annual"]:
-            then = f"the {rate} was {add:g} {unit} in both intervals" if add == prior else f'the {rate} {"slowed" if add < prior else "rose"} from {prior:g} to {add:g} {unit}'
-        elif add > 0:
-            then = f"annual design capture capacity increased by {add:g} million tonnes"
-        elif add < 0:
-            then = f'annual design capture capacity decreased by {-add:g} million tonnes, from {last["capacity"][0]:g} to {last["capacity"][1]:g} million tonnes'
-        else:
-            then = f'annual design capture capacity did not change from {last["capacity"][1]:g} million tonnes'
-        out.append(f'<p>The reported number of operating facilities {way} between {last["from"]} and {last["to"]}, while {then}. '
-                   f'{count_word(n).capitalize()} annual observations are insufficient to determine whether this represents a sustained trend.</p>')
-    else:
-        out.append(f"<p>{count_word(n).capitalize()} observations are insufficient to determine whether this represents a sustained trend.</p>")
+    out = [f'<p>Between {first["from"]} and {last["to"]}, the reported number of operating CCS facilities {ed.multiple(sites[1], sites[0])}. Over the same period, annual design capture capacity {ed.moved(amount[1], amount[0])}'
+           + (f", from {amount[0]:g} to {amount[1]:g} million tonnes" if amount[0] != amount[1] else "") + f'. {count_word(n).capitalize()} {"annual " if all(s["annual"] for s in steps) and n > 2 else ""}observations are insufficient to determine whether this represents a sustained trend.</p>']
     head = ["Indicator", *(s["label"] for s in steps)]
     facts = [["Net change in reported operating facilities", *(ed.signed_number(s["facilities"][1] - s["facilities"][0]) for s in steps)],
              ["Growth in reported facility count", *(ed.growth_at(s["facilities"][1], s["facilities"][0], 0) for s in steps)],
@@ -169,11 +143,11 @@ def deployment_trend(c) -> str:
             + ("".join(f'The {s["label"]} interval is not a year, from {counted(s["start"])} to {counted(s["end"])}. ' for s in odd))
             + "Percentages are calculated from the published whole numbers and rounded once, with halves rounded up.")
     years = {s["from"] for s in steps} | {steps[-1]["to"]}
-    out.append(table(head, [[esc(x) for x in r] for r in facts], caption="Change between the reported counts", numeric=tuple(range(1, len(head))))
+    out.append("<details><summary>Change between the reported counts</summary>" + table(head, [[esc(x) for x in r] for r in facts], caption="Change between the reported counts", numeric=tuple(range(1, len(head))))
                + f'<p class="source-note">{note}</p><div class="tools">' + export("deployment-change", "Download this table (CSV)", head, full)
                + cite(c, f'Change in operating facilities and capture capacity, {first["from"]}–{last["to"]}', history_sources(c, years),
                       " ".join(f'{s["label"]}: ({s["facilities"][1]:g} − {s["facilities"][0]:g}) ÷ {s["facilities"][0]:g} facilities, ({s["capacity"][1]:g} − {s["capacity"][0]:g}) ÷ {s["capacity"][0]:g} Mt/year.' for s in steps),
-                      "Cite change between the reported counts") + "</div>")
+                      "Cite change between the reported counts") + "</div></details>")
     return "".join(out)
 
 
@@ -185,11 +159,12 @@ def deployment_history(c) -> str:
     by = {p: stages(c, p) for p in periods}
     panels = (("Operating facilities", "operating", "facilities", "Number of facilities", "f-blue"), ("Operating capture capacity", "operating", "capacity_mtpa", "Million tonnes of CO₂ a year", "f-blue"),
               ("Capture capacity under construction", "construction", "capacity_mtpa", "Million tonnes of CO₂ a year", "f-mid"))
-    plot, rows = [], []
+    plot, rows, blocks = [], [], []
     for title, series, field, unit, fill in panels:
         values = [float(by[p][series][field]) for p in periods]
-        plot.append(f"<div><h4>{esc(title)}</h4><p class=\"source-note\">{esc(unit)}</p>" + years_plot(
-            [{"year": p, "text": f"{v:g}", "title": f"{counted(by[p][series]['observation_date'])}: {v:g}", "parts": [(fill, v)], "missing": False} for p, v in zip(periods, values)], max(values), set(periods)) + "</div>")
+        drawn = years_plot([{"year": p, "text": f"{v:g}", "title": f"{counted(by[p][series]['observation_date'])}: {v:g}", "parts": [(fill, v)], "missing": False} for p, v in zip(periods, values)], max(values), set(periods))
+        plot.append(f"<div><h4>{esc(title)}</h4><p class=\"source-note\">{esc(unit)}</p>{drawn.html}</div>")
+        blocks.append({**drawn.blocks[0], "name": title, "unit": unit})
         rows.append([title, unit, *(f"{v:g}" for v in values)])
     used = [by[p][s] for p in periods for s in ("operating", "construction")]
     earlier = [p for p in on_basis(c, "operating") if p < periods[0]]
@@ -198,12 +173,13 @@ def deployment_history(c) -> str:
         p = max(earlier)
         was, total = stages(c, p, ORIGINAL)["operating"], on_basis(c, "all-stages")[p]
         gap = (f' The {p} report counted {was["facilities"]} operating facilities with {was["capacity_mtpa"]} Mt/year. The institute later revised its {p} total to {total["capacity_mtpa"]} Mt/year without a new split by stage, so {p} is not joined to this series.')
+    f = find.additions(c, intervals(c), by, periods)
     return figure(
-        c, "history", f"Operating facilities and capture capacity in {ed.join_list(periods)}", f'Counted on {ed.join_list([counted(by[p]["operating"]["observation_date"]) for p in periods])}. Each panel has its own unit and starts at zero.',
-        f'<div class="trio">{"".join(plot)}</div>', report_links(used),
-        restated_note(c, periods) + gap, ["Measure", "Unit", *periods], rows, history_sources(c, set(periods)), restated_note(c, periods), numeric=tuple(range(2, 2 + len(periods))),
+        c, "history", f["headline"], f["subtitle"] + " Each panel has its own unit and starts at zero.", Plot(f'<div class="trio">{"".join(plot)}</div>', [{"k": "row", "blocks": blocks}]), f["text"], f["limit"], report_links(used) + ".",
+        ["Measure", "Unit", *periods], rows, history_sources(c, set(periods)), f["calculation"] + " " + restated_note(c, periods), numeric=tuple(range(2, 2 + len(periods))),
         described="; ".join(f"{r[0]}: " + ", ".join(f"{v} in {p}" for v, p in zip(r[2:], periods)) for r in rows) + ". Every panel starts at zero.",
-        cite_as=f"operating facilities and capture capacity, {periods[0]}–{periods[-1]}")
+        named=f"Operating facilities and capture capacity, {periods[0]}–{periods[-1]}",
+        detail=f'<details class="how"><summary>How these counts were compared</summary><p>Counted on {ed.join_list([counted(by[p]["operating"]["observation_date"]) for p in periods])}. {restated_note(c, periods)}{gap}</p></details>')
 
 
 def restated_note(c, periods: list[str]) -> str:
@@ -251,132 +227,242 @@ def pipeline_history(c) -> str:
     else:
         course = (f"Stated capacity was lowest in {low}, at {value[low]:g} Mt/year" + (f", and has risen every year since, to {value[last]:g} Mt/year in {last}." if all(x < y for x, y in zip(since, since[1:]))
                   else f". It was {value[last]:g} Mt/year in {last}, " + ("higher than" if value[last] > value[years[-2]] else "lower than" if value[last] < value[years[-2]] else "the same as") + f" the {value[years[-2]]:g} Mt/year of {years[-2]}."))
+    prior = years[-2]
+    verb = "rose" if value[last] > value[prior] else "fell"
+    head = f"Capacity across all stages {verb} from {value[prior]:g} to {value[last]:g} million tonnes per year in the latest year." if value[last] != value[prior] else f"Capacity across all stages was unchanged at {value[last]:g} million tonnes per year in the latest year."
     return figure(
-        c, "history-pipeline", f"Capture capacity at every stage, from early development to operation, {first}–{last}", "Million tonnes of CO₂ a year. Most of this capacity is proposed and does not exist yet.",
-        years_plot(cols, max(value.values()), {first, low, last} | {r["period"] for r in revised}), report_links(rows),
-        course + " The total counts proposals and is not a record of capacity built. " + " ".join(f'The {r["period"]} value was {r["revision"][:1].lower() + r["revision"][1:]}.' for r in revised),
+        c, "history-pipeline", head, f"Capture capacity at every stage worldwide, from early development to operation, {first}–{last}, million tonnes of CO₂ a year.",
+        years_plot(cols, max(value.values()), {first, low, last} | {r["period"] for r in revised}), course + " The series adds proposals to facilities that exist, so it cannot show how much capacity entered operation.",
+        "Most of this capacity is proposed and does not exist yet.", report_links(rows) + "." + (" " + " ".join(f'The {r["period"]} value was {r["revision"][:1].lower() + r["revision"][1:]}.' for r in revised) if revised else ""),
         ["Year of report", "Capacity at every stage (Mt/year)", "Facilities", "Revision"], [[r["period"], f'{value[r["period"]]:g}', r["facilities"] or "Not stated in this source", r["revision"] or "None recorded"] for r in rows],
-        history_sources(c, set(years)), "The institute restates earlier years. Values are those in the newest report that gives them.", numeric=(1, 2),
-        described=f"Columns from zero. {value[first]:g} in {first}, {value[low]:g} in {low} and {value[last]:g} in {last}.", cite_as="capture capacity at every stage", more=windows(len(rows), first))
+        history_sources(c, set(years)), "The institute restates earlier years. Values are those in the newest report that gives them.", numeric=(1, 2), named=f"Capture capacity at every stage, {first}–{last}",
+        described=f"Columns from zero. {value[first]:g} in {first}, {value[low]:g} in {low} and {value[last]:g} in {last}.", more=windows(len(rows), first))
+
+
+CLASSES = ("eor", "dedicated", "associated")
 
 
 def storage_series(c) -> list[dict]:
-    """Every year of the register, by storage type. A blank is unknown, and a recorded zero is a value."""
-    totals, counts = defaultdict(lambda: defaultdict(float)), defaultdict(int)
+    """Every year of the register, by storage type. Each amount is None unless at least one entry gave a figure.
+
+    `counts` says how many figures each amount rests on, and `status` what an absent or zero amount means. The number of
+    entries that should have reported is not known, so no share of expected reports is given.
+    """
+    found: dict = defaultdict(lambda: {k: [] for k in CLASSES})
     for r in c.london_annual:
         value = as_number(r["actual_stored_mt"])
-        counts[r["year"]] += value is not None
+        year = found[r["year"]]  # a year in which nobody reported keeps its place
         if value is not None:
-            totals[r["year"]][r["storage_class"]] += value
+            year[r["storage_class"]].append(value)
     partial = str((c.london["summary"]["incomplete_year"] or {}).get("year", ""))
-    return [{"year": y, "count": counts[y], "provisional": y == partial, **{k: totals[y][k] for k in ("eor", "dedicated", "associated")}, "total": sum(totals[y].values())} for y in sorted(counts)]
+    out = []
+    for y in sorted(found):
+        known, every = found[y], [v for k in CLASSES for v in found[y][k]]
+        amounts = {k: fsum(known[k]) if known[k] else None for k in CLASSES}
+        out.append({"year": y, "count": len(every), "provisional": y == partial, **amounts, "total": fsum(every) if every else None, "counts": {k: len(known[k]) for k in CLASSES},
+                    "status": {k: reported(amounts[k]) for k in CLASSES}, "coverage": "No figure reported" if not every else "Reporting incomplete" if y == partial else "Total of the figures reported",
+                    "basis": "Reported by operators and governments, compiled by the London Register"})
+    return out
+
+
+def reported(value: float | None) -> str:
+    return ed.NO_FIGURE if value is None else "Reported zero" if value == 0 else "Reported"
+
+
+def spans(years: list[str]) -> str:
+    """1996–2018 and 2025."""
+    runs: list = []
+    for y in years:
+        if runs and int(y) == int(runs[-1][1]) + 1:
+            runs[-1][1] = y
+        else:
+            runs.append([y, y])
+    return ed.join_list([a if a == b else f"{a}–{b}" for a, b in runs])
+
+
+def unreported(rows: list[dict]) -> dict[str, list[str]]:
+    """The years in which no entry of a category gave a figure."""
+    return {k: years for k in CLASSES if (years := [r["year"] for r in rows if r["count"] and r[k] is None])}
 
 
 def annual_storage(c) -> str:
     rows, s = storage_series(c), c.london["summary"]
-    top, full = max(r["total"] for r in rows), max(r["count"] for r in rows)
+    known = [r for r in rows if r["total"] is not None]
+    if not known:
+        return ""
+    top, full = max(r["total"] for r in known) or 1, max(r["count"] for r in rows)
     complete = [r for r in rows if not r["provisional"]]
     last, partial = complete[-1], next((r for r in rows if r["provisional"]), None)
     middle = (int(rows[0]["year"]) + int(rows[-1]["year"])) / 2
     marked = {rows[0]["year"], min((r["year"] for r in rows), key=lambda y: (abs(int(y) - middle) + 9 * (int(y) % 5 > 0), y)), last["year"]} | ({partial["year"]} if partial else set())
-    cols = [{"year": r["year"], "text": f'{rounded(r["total"], 1)}', "title": f'{r["year"]}: {rounded(r["total"], 1)} Mt from {r["count"]} entries' + (". Incomplete" if r["provisional"] else ""), "missing": not r["count"],
+    f, blank = find.storage_trend(c, rows), unreported(rows)
+
+    def title(r: dict) -> str:
+        if not r["count"]:
+            return f'{r["year"]}: no figure reported'
+        without = [CLASS[k].lower() for k in CLASSES if r[k] is None]
+        return f'{r["year"]}: {ed.mt(r["total"])} from {r["count"]} {plural(r["count"], "entry", "entries")}' + (f'. No figure for {ed.join_list(without)}' if without else "") + (". Reporting incomplete" if r["provisional"] else "")
+    short = lambda v: ed.mt(v).removesuffix(" Mt")  # noqa: E731
+    cols = [{"year": r["year"], "text": "–" if r["total"] is None else short(r["total"]), "title": title(r), "missing": not r["count"],
              "parts": [("f-part", r["total"])] if r["provisional"] else [(FILL[k], r[k]) for k in ("associated", "dedicated", "eor")]} for r in rows]
     strip = [{"year": r["year"], "text": str(r["count"]), "title": f'{r["year"]}: {r["count"]} entries with a figure', "missing": not r["count"], "parts": [("f-part" if r["provisional"] else "f-mid", r["count"])]} for r in rows]
-    note = (incomplete_reading(last, partial) if partial else f'The register includes {last["year"]} figures for {last["count"]} of its {s["project_count"]} entries.')
-    note += " A blank means that no figure was found. A recorded zero is a value. Not every entry was operating in every year, so the full register is not the number expected to report."
-    plot = (years_plot(cols, top, marked) + '<p class="source-note" style="margin:.75rem 0 0"><b>Entries with a figure for that year</b></p>' + years_plot(strip, full, marked, short=True))
+    main, counts = years_plot(cols, top, marked), years_plot(strip, full, marked, short=True, name="Entries with a figure for that year")
+    plot = Plot(main.html + '<p class="source-note" style="margin:.75rem 0 0"><b>Entries with a figure for that year</b></p>' + counts.html, main.blocks + counts.blocks)
+    legend = [(FILL[k], CLASS[k] + (f" (no figure for {spans(blank[k])})" if k in blank else "")) for k in CLASSES] + ([("f-part", f'{partial["year"]}, all categories, reporting incomplete')] if partial else [])
+    classes = [(k, CLASS[k]) for k in CLASSES]
+    head = ["Year", *(f"{name} (Mt)" for _, name in classes), "Reported total (Mt)", "Entries with a figure", "Status"]
+    raw_head = ["Year", *(x for _, name in classes for x in (f"{name} (Mt)", f"{name}: entries with a figure", f"{name}: status")), "Reported total (Mt)", "Entries with a figure", "Status"]
+    exact = lambda v: "" if v is None else repr(round(v, 9))  # noqa: E731
     return figure(
-        c, "history-storage", f"Annual CO₂ storage recorded by the London Register, {rows[0]['year']}–{rows[-1]['year']}", "Million tonnes of CO₂ a year, by type of storage. The strip below counts the entries that reported.",
-        plot, source_link("London Register of Subsurface CO₂ Storage", url=c.london["source_url"]) + f', {esc(c.london["edition"])} edition', note,
-        ["Year", "Enhanced oil recovery (Mt)", "Dedicated storage (Mt)", "Associated storage (Mt)", "Total (Mt)", "Entries with a figure", "Status"],
-        [[r["year"], *(str(rounded(r[k], 2)) for k in ("eor", "dedicated", "associated", "total")), str(r["count"]), "Incomplete" if r["provisional"] else "As recorded"] for r in rows],
-        [london(c)], "CO2CRC added the entries for each year. The dedicated and associated categories follow the storage type of each project.", numeric=(1, 2, 3, 4, 5),
-        described=f'Stacked columns from zero. {rounded(rows[0]["total"], 1)} million tonnes in {rows[0]["year"]} and {rounded(last["total"], 1)} in {last["year"]} from {last["count"]} entries.'
-        + (f' {partial["year"]} is incomplete.' if partial else ""), cite_as="annual CO₂ storage",
-        raw=[[r["year"], *(repr(round(r[k], 9)) for k in ("eor", "dedicated", "associated", "total")), r["count"], "Incomplete" if r["provisional"] else "As recorded"] for r in rows],
-        more=keys([("f-teal", "Enhanced oil recovery"), ("f-blue", "Dedicated storage"), ("f-coral", "Associated storage")] + ([("f-part", f'{partial["year"]}, incomplete')] if partial else [])) + windows(len(rows), rows[0]["year"]))
+        c, "history-storage", f["headline"], f["subtitle"], plot, f["text"], f["limit"],
+        source_link("London Register of Subsurface CO₂ Storage", url=c.london["source_url"]) + f', {esc(c.london["edition"])} edition. Calculation by CO2CRC.',
+        head, [[r["year"], *(ed.mt_cell(r[k]) for k in (*CLASSES, "total")), str(r["count"]), r["coverage"]] for r in rows],
+        [london(c)], f["calculation"] + " The dedicated and associated categories follow the storage type of each project. An amount without any figure is left empty.", numeric=(1, 2, 3, 4, 5), named=f"Annual CO₂ storage recorded by the London Register, {rows[0]['year']}–{rows[-1]['year']}",
+        described=f'Stacked columns from zero. {title(rows[0])}. {title(last)}. ' + (f'{title(partial)}. ' if partial else "") + " ".join(f"No entry gave a figure for {CLASS[k].lower()} in {spans(v)}." for k, v in blank.items()),
+        raw_head=raw_head, raw=[[r["year"], *(x for k in CLASSES for x in (exact(r[k]), r["counts"][k], r["status"][k])), exact(r["total"]), r["count"], r["coverage"]] for r in rows],
+        legend=legend, more=windows(len(rows), rows[0]["year"])) + how_complete(c, last, partial)
 
 
-def incomplete_reading(last: dict, partial: dict) -> str:
-    """The newest totals beside each other, without saying what happened to storage itself."""
-    a, b, m, n = last["total"], partial["total"], last["count"], partial["count"]
-    seen = "decline" if b < a else "increase" if b > a else ""
-    out = (f'The register currently records {rounded(b, 1)} million tonnes from {n} entries for {partial["year"]}, compared with {rounded(a, 1)} million tonnes from {m} entries for {last["year"]}. '
-           f'Reporting for {partial["year"]} remains incomplete, so ' + (f"the apparent {seen} cannot yet be interpreted as a change in actual storage activity." if seen else "the equal totals do not show that storage activity was unchanged."))
-    if a and m and seen and n != m:
-        word = lambda x, y: f'{rounded(100 * abs(x - y) / y, 0)}% {"lower" if x < y else "higher"}'  # noqa: E731
-        out += f" The reported total was about {word(b, a)} and the number of reporting entries about {word(n, m)}. Neither percentage measures the change in actual global storage."
-    return out
+def how_complete(c, last: dict, partial: dict | None) -> str:
+    """What is and is not behind the two latest totals, and why a figure can be missing."""
+    r = c.compared
+    a, b, every, both, sites = r["earlier_year"], r["later_year"], r["all"], r["both"], r["both_projects"]
+    if not every["earlier_count"] or not every["later_count"]:
+        return ""
+    gap, gone, n = every["earlier_mt"] - every["later_mt"], find.absent(c), both["earlier_count"]
+    lead = next(iter(r["only_earlier_by_country"].items()), None)
+    rows = [["Earlier and later totals", f'{rounded(every["earlier_mt"], 2)} Mt for {a} and {rounded(every["later_mt"], 2)} Mt for {b}. The difference is about {rounded(abs(gap), 1)} Mt.'],
+            [f"Figures for both years", f'{n} entries, comprising {sites["earlier_count"]} projects' + (f' and {count_word(n - sites["earlier_count"])} company {plural(n - sites["earlier_count"], "total", "totals")}.' if n > sites["earlier_count"] else ".")],
+            [f"A figure for {a} only", f'{r["only_earlier"]} entries' + (f', of which {lead[1]} {plural(lead[1], "was", "were")} in the {find.country(lead[0])}.' if lead and lead[0] in find.SHORT_COUNTRY else f", of which {lead[1]} in {lead[0]}." if lead else ".")],
+            [f"A figure for {b} only", f'{r["only_later"]} {plural(r["only_later"], "entry", "entries")}. The net change of {abs(every["later_count"] - every["earlier_count"])} hides this turnover.']]
+    if gone:
+        rows.append([f"The {count_word(len(gone['rows']))} largest with a figure for {a} only", "; ".join(f'{ed.display_name(x["project_name"])}, {rounded(x["earlier_mt"], 2)} Mt' for x in gone["rows"]) + f'. Together {rounded(gone["mt"], 2)} Mt.'])
+    circumstances = [[x["circumstance"], x["meaning"], (waiting(c) if x["example"] == "next release" else x["example"])] for x in c.missing if x["register_doi"] in ("", c.london["doi"])]
+    head = ["Entry number", "Entry", "Country", f"{a} (Mt)", f"{b} (Mt)", "Which years", "Quality note"]
+    listed = [[x["source_project_id"], x["project_name"], x["country"], "" if x["earlier_mt"] is None else repr(x["earlier_mt"]), "" if x["later_mt"] is None else repr(x["later_mt"]), "Both years" if x["in_both_years"] else f"{a} only" if x["later_mt"] is None else f"{b} only",
+               f"{b}: marked unverified by the operator" if x["later_quality"].startswith("Marked") else ""] for x in r["rows"]]
+    return ('<details id="completeness"><summary>How complete are these data?</summary>'
+            + table(["Check", "Result"], [[f"<b>{esc(k)}</b>", esc(v)] for k, v in rows], caption=f"Entries behind the {a} and {b} totals", stack=True)
+            + f'<p class="source-note">A missing figure does not mean that a site closed or that it stored nothing. No missing amount is estimated. These omissions do not account for the whole change, because some entries reported only for {b} and others changed.</p>'
+            + '<div class="norep"><h4 id="why-missing">Why is information missing?</h4>' + table(["Circumstance", "What it means", "Example"], [[f"<b>{esc(x)}</b>", esc(y), esc(z)] for x, y, z in circumstances], caption="Reasons a figure can be missing", stack=True) + "</div>"
+            + '<div class="tools">' + export("reporting-overlap", "Download the entries for both years (CSV)", head, listed) + "</div></details>")
+
+
+def waiting(c) -> str:
+    """A release that its publisher has announced and that has not happened yet."""
+    from dashboard_evidence import next_due
+    return next_due(c, "epa-storage").rstrip(".") or "None documented for this edition"
 
 
 CLASS = {"eor": "Enhanced oil recovery", "dedicated": "Dedicated storage", "associated": "Associated storage"}
 
 
+KIND = {"injected mass": "CO₂ injected", "stored mass, single pass": "CO₂ stored, counted once"}
+UNVERIFIED = "marked unverified by the operator"
+
+
 def storage_comparison(c) -> str:
-    """Two questions kept apart: how much the register holds for each year, and what changed where a comparison is sound."""
+    """How projects that can be compared with themselves changed. Amounts of different measures are never added."""
     r = c.compared
-    a, b, everyone, both, sites, strict = r["earlier_year"], r["later_year"], r["all"], r["both"], r["both_projects"], r["strict"]
+    a, b, everyone, both = r["earlier_year"], r["later_year"], r["all"], r["both"]
     if not everyone["earlier_count"] or not everyone["later_count"]:
         return ""
-    chosen = [x for x in r["rows"] if x["in_strict_comparison"]]
-    n, late = strict["earlier_count"], " (incomplete)" if r["later_year_incomplete"] else ""
-    exact = lambda v: "Not available" if v is None else f"{rounded(v, 2)}"  # noqa: E731
+    chosen, n = [x for x in r["rows"] if x["in_strict_comparison"]], r["compared"]
+    exact = lambda v: ed.NO_FIGURE if v is None else f"{rounded(v, 3)}"  # noqa: E731
     out = ['<h3 class="q" id="storage-comparison">What changed at projects reporting in both years?</h3>']
-    if n and strict["change"] is not None:
-        lead, extra = r["largest"], r["sensitivity"]
-        moved = ed.moved(strict["later_mt"], strict["earlier_mt"], 1)
-        out.append(f'<p>{count_word(n).capitalize()} {ed.plural(n, "project has", "projects have")} evidence of the same measure over two full years. Together {ed.plural(n, "it", "they")} recorded {rounded(strict["earlier_mt"], 2)} million tonnes in {a} and {rounded(strict["later_mt"], 2)} million tonnes in {b}, '
-                   f'so the recorded amount {moved}. {ed.plural(n, "This project accounts", "These projects account")} for {percent(strict["earlier_mt"], everyone["earlier_mt"])} of the total reported for {a} and {percent(strict["later_mt"], everyone["later_mt"])} of the total for {b}. The result does not show how storage changed worldwide.</p>')
-        notes = []
-        if lead and n > 1:
-            rest = lead["without"]
-            notes.append(f'{lead["name"]} provides {rounded(100 * lead["share"], 0)}% of the {b} amount and largely determines the result. Without it, the recorded amount at the other {count_word(n - 1)} {ed.moved(rest["later_mt"], rest["earlier_mt"], 1)}.')
-        if extra and extra["with"]["change"] is not None:
-            w = extra["with"]
-            notes.append(f'The largest project left out is {extra["name"]}, because {left_out(extra["decision"])}. Including it would give {rounded(w["earlier_mt"], 1)} and {rounded(w["later_mt"], 1)} million tonnes, which {ed.moved(w["later_mt"], w["earlier_mt"], 0)}.'.replace("which increased by", "an increase of").replace("which decreased by", "a decrease of").replace("which did not change", "no change"))
-        out.append(f'<p>{esc(" ".join(notes))}</p>' if notes else "")
-    elif n:
-        out.append(f"<p>{count_word(n).capitalize()} comparable {ed.plural(n, 'project', 'projects')} recorded {exact(strict['earlier_mt'])} million tonnes in {a} and {exact(strict['later_mt'])} in {b}. A percentage cannot be calculated from zero.</p>")
+    if not n:
+        out.append(f"<p><b>No defensible comparison is available.</b> Of {both['earlier_count']} entries with figures in both {a} and {b}, none met the checks for tracking the same measure within each project over two full years. The table shows only how far the reporting overlaps.</p>")
     else:
-        out.append(f"<p>No defensible comparison is available. {both['earlier_count']} entries have a figure for both years, but CO2CRC has not confirmed that any of them used the same measure over two full years. The table shows only how much the reporting overlaps.</p>")
-    head = ["Reporting population", f"Entries, {a}", f"{a} (Mt)", f"Entries, {b}{late}", f"{b}{late} (Mt)"]
-    groups = [["<b>All reporting entries</b>"], ["All entries with an annual value", everyone], ["Entries with a value in both years", both], ["The same, without company totals", sites], ["<b>Comparable projects</b>"], ["Same measure, two full years", strict]]
-    out.append(table(head, [g if len(g) == 1 else [g[0], str(g[1]["earlier_count"]), exact(g[1]["earlier_mt"]), str(g[1]["later_count"]), exact(g[1]["later_mt"])] for g in groups],
-                     caption="How much of the register can be compared", numeric=(1, 2, 3, 4)))
-    if chosen:
-        rows = [[f'<b>{esc(x["project_name"])}</b><br><span class="source-note">{esc(x["country"])}. {CLASS[x["storage_class"]]}. {esc(x["later_measure"][:1].upper() + x["later_measure"][1:])}</span>', exact(x["earlier_mt"]), exact(x["later_mt"]), ed.signed_number(x["later_mt"] - x["earlier_mt"], 3),
-                 "; ".join(source_link(name, url=url) for url, name in {x[f"{k}_source_url"]: x[f"{k}_source"] for k in ("later", "earlier") if x[f"{k}_source"]}.items())
-                 + ('<br><span class="source-note">The operator marks the newer figure as unverified</span>' if x["later_verified"] == "no" else "")] for x in sorted(chosen, key=lambda x: -x["later_mt"])]
-        out.append(table(["Comparable project", f"{a} (Mt)", f"{b} (Mt)", "Difference (Mt)", "Evidence of a full year"], rows, ["Total", exact(strict["earlier_mt"]), exact(strict["later_mt"]), ed.signed_number(strict["difference_mt"], 3), ""], caption="Projects in the strict comparison", numeric=(1, 2, 3), stack=True))
+        kinds = list(r["by_measure"].items())
+        said = [reading(x, a, b) for x in chosen] if len(chosen) <= 2 else [reading(x, a, b) for name, g in kinds if len(g["ids"]) == 1 for x in chosen if x["source_project_id"] in g["ids"]]
+        rest = [(name, g) for name, g in kinds if len(g["ids"]) > 1] if len(chosen) > 2 else []
+        for name, g in rest:
+            places = {x["country"] for x in chosen if x["source_project_id"] in g["ids"]}
+            where = f"{find.country(next(iter(places)))} " if len(places) == 1 else ""
+            said.append(f"The {count_word(len(g['ids']))} {where}projects reported a different measure of storage, so we show their results separately." if len(kinds) > 1 else f"The {count_word(len(g['ids']))} {where}projects use one measure and can be added together.")
+        out.append(f"<p><b>Only {count_word(n)} {plural(n, 'project had', 'projects had')} comparable figures over two full years.</b> Of {both['earlier_count']} entries with figures in both {a} and {b}, {count_word(n)} met the checks for tracking the same measure within each project. {esc(' '.join(said))} These records cannot establish the direction of global storage.</p>")
+        rows = []
+        for name, g in kinds:
+            members = [x for x in chosen if x["source_project_id"] in g["ids"]]
+            rows.append([f"{esc(KIND.get(name, name[:1].upper() + name[1:]))} (Mt)"])
+            for x in members:
+                u = compared.used(x)
+                note = "" if x["later_verified"] != "no" else f'<br><span class="source-note">{b} {UNVERIFIED}</span>'
+                rows.append([f'<b>{esc(ed.display_name(x["project_name"]))}</b><br><span class="source-note">{esc(x["country"])}. {CLASS[x["storage_class"]]}</span>', exact(u["earlier_mt"]), exact(u["later_mt"]) + note,
+                             ed.signed_number(u["difference_mt"], 3) + ("" if u["change"] is None else f" ({ed.signed_number(100 * u['change'], 1)}%)"), evidence_links(x)])
+            if len(members) > 1:
+                rows.append([f"<b>These {count_word(len(members))} together</b>", exact(g["earlier_mt"]), exact(g["later_mt"]), ed.signed_number(g["difference_mt"], 3) + ("" if g["change"] is None else f" ({ed.signed_number(100 * g['change'], 1)}%)"),
+                             "The same measure and the same source, so they can be added"])
+        out.append(table(["Project", a, b, "Change", "Evidence"], rows, caption="Projects compared with themselves, by measure", numeric=(1, 2, 3), stack=True))
+        for _, g in kinds:
+            if g["sensitivity"] and g["sensitivity"]["reversed_by"]:
+                out.append(f'<p class="source-note">{esc(depends(g))}</p>')
+        if len(kinds) > 1:
+            out.append("<p class=\"source-note\">Injected and stored amounts are different measures. They are not added, and no combined percentage is given.</p>")
     outside = defaultdict(list)
     for x in r["rows"]:
         if x["in_both_years"] and not x["in_strict_comparison"]:
             outside[x["decision"]].append(x)
-    listed = [[esc(k), str(len(v)), esc(ed.join_list([x["project_name"] for x in v]))] for k, v in sorted(outside.items())]
-    kinds = ed.join_list([f'{CLASS[k].lower()} ({g["earlier_count"]})' for k, g in r["by_class"].items()])
-    explain = (f'<p>{r["only_earlier"]} entries have a value only for {a} and {r["only_later"]} only for {b}. A missing year does not mean that a site closed, and a first value does not mean that a site is new.</p>'
-               + (table(["Why the entry is not compared", "Entries", "Which"], listed, caption=f"Entries with a value in both years that are not compared ({sum(len(v) for v in outside.values())})", numeric=(1,), stack=True) if listed else "")
-               + "<p>An entry is compared only when evidence shows the same measure, unit, scope and source over two full years. Unknown cases are left out and named. No partial year is scaled up. "
-               + (f"Projects compared, by type of storage: {kinds}. " if kinds else "")
-               + "Projects that publish early and in detail are more likely to qualify, so the group is not a representative sample. Growth is calculated from the two totals and is not an average of project growth rates.</p>")
-    out.append(f'<details><summary>Why {sum(len(v) for v in outside.values())} other entries are not compared</summary>{explain}</details>')
-    columns = ("source_project_id", "project_name", "country", "storage_class", "record_type", "earlier_mt", "later_mt", "earlier_coverage", "later_coverage", "earlier_measure", "later_measure", "in_both_years", "in_strict_comparison", "decision", "reason", "earlier_source_url", "later_source_url", "register_doi")
-    titles = ["Register entry", "Project", "Country", "Storage type", "Entry type", f"{a} (Mt)", f"{b} (Mt)", f"Coverage of {a}", f"Coverage of {b}", f"Measure in {a}", f"Measure in {b}", "Value in both years", "In strict comparison", "Decision", "Reason", f"Evidence for {a}", f"Evidence for {b}", "Register DOI"]
+    left = sum(len(v) for v in outside.values())
+    listed = [[esc(ed.display_name(x["project_name"])), esc(k), esc(x["reason"].rstrip(".") + ".")] for k, v in sorted(outside.items()) for x in sorted(v, key=lambda x: -x["later_mt"])]
+    direct = [x for x in chosen if compared.used(x)["direct"]]
+    register = [f'{ed.display_name(x["project_name"])}: {x["earlier_mt"]:g} and {x["later_mt"]:g} Mt' + (f' (the operator marks {b} as unverified)' if "unverified" in x["later_quality"].lower() else "") for x in direct]
+    explain = ("<p>A project is compared only when evidence shows the same measure, unit, scope and method over two full years. That makes it comparable with itself. Projects are added together only when they also share one measure. No partial year is scaled up.</p>"
+               + (f'<p>The table uses each operator’s or regulator’s own series. The London Register gives {"; ".join(esc(x) for x in register)}, partly rounded. The two sources are not mixed, because a rounded amount beside an exact one gives a false difference.</p>' if register else "")
+               + (table(["Entry", "Decision", "Reason"], listed, caption=f"Entries with a figure for both years that are not compared ({left})", stack=True) if listed else "")
+               + "<p>Projects that publish early and in detail are more likely to qualify, so the group does not represent the industry.</p>")
+    out.append(f'<details><summary>Why {left} other {plural(left, "entry is", "entries are")} not compared</summary>{explain}</details>')
+    columns = ("source_project_id", "project_name", "country", "storage_class", "record_type", "earlier_mt", "later_mt", "earlier_direct_mt", "later_direct_mt", "precision", "earlier_quality", "later_quality", "earlier_coverage", "later_coverage", "earlier_measure", "later_measure",
+               "in_both_years", "in_strict_comparison", "decision", "reason", "earlier_locator", "earlier_source_url", "later_locator", "later_source_url", "register_doi")
+    titles = ["Register entry", "Project", "Country", "Storage type", "Entry type", f"Register, {a} (Mt)", f"Register, {b} (Mt)", f"Operator or regulator, {a} (Mt)", f"Operator or regulator, {b} (Mt)", "Precision of the operator or regulator", f"Quality of {a}", f"Quality of {b}", f"Coverage of {a}", f"Coverage of {b}",
+              f"Measure in {a}", f"Measure in {b}", "Figure for both years", "Compared with itself", "Decision", "Reason", f"Place in the {a} source", f"Evidence for {a}", f"Place in the {b} source", f"Evidence for {b}", "Register DOI"]
     show = lambda v: "yes" if v is True else "no" if v is False else "" if v is None else repr(v) if isinstance(v, float) else v  # noqa: E731
     evidence = []
     for x in chosen:
-        evidence += [(x[f"{k}_source"], x[f"{k}_source_url"]) for k in ("earlier", "later") if x[f"{k}_source"]]
-    formula = (f'CO2CRC added the unrounded amounts of the comparable projects for each year: ({strict["later_mt"]:.8g} − {strict["earlier_mt"]:.8g}) ÷ {strict["earlier_mt"]:.8g} = {100 * strict["change"]:.1f}%.'.replace("= -", "= −") if strict["change"] is not None else "No percentage was calculated.")
-    out.append(f'<p class="source-note">Source: {source_link("London Register of Subsurface CO₂ Storage", url=c.london["source_url"])}, {esc(c.london["edition"])} edition. CO2CRC decided which entries are comparable.</p><div class="tools">'
-               + export("storage-comparison", f'Download all {len(r["rows"])} entries with inclusion flags (CSV)', titles, [[show(x[k]) for k in columns] for x in r["rows"]])
-               + cite(c, f"Recorded CO₂ storage at comparable projects, {a} and {b}", [london(c), *dict.fromkeys(evidence)], formula, "Cite the comparison of projects") + "</div>")
+        evidence += [(f'{x[f"{k}_source"]}, {x[f"{k}_locator"]}', x[f"{k}_source_url"]) for k in ("earlier", "later") if x[f"{k}_source"]]
+    formula = " ".join(working(x, b) for x in chosen)
+    out.append(f'<p class="source-note">Eligibility: {source_link("London Register of Subsurface CO₂ Storage", url=c.london["source_url"])}, {esc(c.london["edition"])} edition, reviewed by CO2CRC.</p><div class="tools">'
+               + export("storage-comparison", f'Download all {len(r["rows"])} entries with eligibility and reasons (CSV)', titles, [[show(x[k]) for k in columns] for x in r["rows"]])
+               + cite(c, f"CO₂ injected or stored at projects compared with themselves, {a} and {b}", [london(c), *dict.fromkeys(evidence)], formula or "No project qualified.", "Cite the comparison of projects") + "</div>")
     return "".join(out)
 
 
-def left_out(decision: str) -> str:
-    """The recorded decision as a clause."""
-    return {"Excluded: partial year": "one of its years is partial", "Unknown: measure not stated": "its source does not state how the amount was measured", "Excluded: measure changed": "its measure changed between the two years",
-            "Excluded: method or source changed": "its source or method changed between the two years", "Unknown: period or scope": "its period or scope is not confirmed", "Not reviewed": "it has not been reviewed"}[decision]
+def working(x: dict, year: str) -> str:
+    """The subtraction and percentage behind one row, for a citation."""
+    u = compared.used(x)
+    share = "" if u["change"] is None else f', {ed.signed_number(100 * u["change"], 1)}%'
+    state = f" ({year} {UNVERIFIED})" if x["later_verified"] == "no" else ""
+    return f'{ed.display_name(x["project_name"])}: {u["later_mt"]:g} − {u["earlier_mt"]:g} = {ed.signed_number(u["difference_mt"], 6)} Mt{share}{state}.'
+
+
+def depends(g: dict) -> str:
+    """Says when one project alone decides the direction of a small total."""
+    test = g["sensitivity"]
+    said = []
+    for m in test["members"]:
+        if m["name"] in test["reversed_by"]:
+            left = m["without_difference"]
+            rest = "did not change" if left == 0 else f'{"rose" if left > 0 else "fell"} by {rounded(1000 * abs(left), 1)} thousand tonnes'
+            said.append(f'{ed.display_name(m["name"])} decides the direction of this small total. Without it, the {plural(len(test["members"]) - 1, "remaining project", "remaining projects together")} {rest}.')
+    return " ".join(said)
+
+
+def reading(x: dict, a: str, b: str) -> str:
+    """One project in words, with the state of its evidence."""
+    u = compared.used(x)
+    kind = "injection" if "inject" in x["later_measure"] else "storage"
+    way = "the same" if not u["difference_mt"] else "lower" if u["difference_mt"] < 0 else "higher"
+    return f'{ed.display_name(x["project_name"])} reported {way} {kind} in {find.country(x["country"])}.' + (f" Its {b} figure is {UNVERIFIED}." if x["later_verified"] == "no" else "")
+
+
+def evidence_links(x: dict) -> str:
+    """Each link says what its page supports, so two pages of one report never carry the same words."""
+    seen = {}
+    for k in ("earlier", "later"):
+        if x[f"{k}_source"]:
+            seen.setdefault(x[f"{k}_source_url"], []).append((x[f"{k}_source"], x[f"{k}_locator"], x[f"{k}_supports"]))
+    many = len(seen) > 1
+    return "<br>".join(source_link(f'{rows[0][0]}, {rows[0][1]}' if many and rows[0][1] else rows[0][0], url=url) + f'<br><span class="source-note">{esc("; ".join(dict.fromkeys(r[2] for r in rows if r[2])))}</span>' for url, rows in seen.items())
 
 
 def london(c) -> tuple[str, str]:
@@ -391,57 +477,90 @@ def pipeline(c) -> str:
     g = c.gccsi["global"]
     now = stages(c, c.gccsi["edition"])
     total = float(g["pipeline_capacity_mtpa"])
-    # The stages are used only when they come from the report in use and add up to its own total.
-    if (len(now) != 4 or abs(sum(float(r["capacity_mtpa"]) for r in now.values()) - total) > 0.5 or float(now["operating"]["capacity_mtpa"]) != float(g["operating_capacity_mtpa"])):
+    if not complete_stages(c, now, total):
         return ""
     order = (("operating", "Operating", "f-blue"), ("construction", "Under construction", "f-mid"), ("advanced", "Advanced development", "f-pale"), ("early", "Early development", "f-pale"))
     values = [(label, int(now[k]["facilities"]), float(now[k]["capacity_mtpa"]), fill) for k, label, fill in order]
-    share = values[0][2] / total
-    asof = month_year(c.gccsi["data_asof"])
+    asof, f = month_year(c.gccsi["data_asof"]), find.unbuilt(c, now, total)
+    op = percent(values[0][2], total, 0)
     return figure(
-        c, "pipeline", f"Operating facilities account for about {rounded(100 * share, 0)}% of the capture capacity in the global development pipeline.", f"Million tonnes of CO₂ a year by stage, {asof}. Each facility is in one stage. All stages together: <b>{tonnes(total, True)}</b>.",
-        bars([(label, f"{n:,} facilities", v, f"{v:g} Mt/year", fill) for label, n, v, fill in values], max(v for *_, v, _ in values)),
-        source_link(f'{GCCSI}, {c.gccsi["dataset"]}', url=c.gccsi["source_url"]), f"{values[0][2]:g} divided by {total:g} is the operating share of stated design capacity. Proposed facilities may be delayed, changed or never operate. The share is not a probability of completion and not CO₂ captured.",
+        c, "pipeline", f["headline"], f'{f["subtitle"]} Each facility is in one stage. All stages together: <b>{tonnes(total, True)}</b>.', bars([(label, f"{n:,} facilities", v, f"{v:g} Mt/year", fill) for label, n, v, fill in values], max(v for *_, v, _ in values)),
+        f["text"] + f" Operating facilities account for about {op}.", f["limit"], source_link(f'{GCCSI}, {c.gccsi["dataset"]}', url=c.gccsi["source_url"]) + ". Calculation by CO2CRC.",
         ["Stage", "Facilities", "Design capture capacity (Mt/year)", "Share of all stages"], [[label, f"{n:,}", f"{v:g}", percent(v, total)] for label, n, v, _ in values],
-        history_sources(c, {c.gccsi["edition"]}) + [(f'{GCCSI}, {c.gccsi["dataset"]}', c.gccsi["source_url"])], f"{values[0][2]:g} ÷ {total:g} = {percent(values[0][2], total)}.", numeric=(1, 2, 3), foot=["All stages", f'{g["pipeline_facilities"]:,}', f"{total:g}", "100%"],
-        described="Horizontal bars from zero. " + "; ".join(f"{label}: {v:g} million tonnes a year" for label, _, v, _ in values) + ".", cite_as="the development pipeline by stage")
+        history_sources(c, {c.gccsi["edition"]}) + [(f'{GCCSI}, {c.gccsi["dataset"]}', c.gccsi["source_url"])], f["calculation"], numeric=(1, 2, 3), foot=["All stages", f'{g["pipeline_facilities"]:,}', f"{total:g}", "100%"], named=f"Design capture capacity by development stage, {asof}",
+        described="Horizontal bars from zero. " + "; ".join(f"{label}: {v:g} million tonnes a year" for label, _, v, _ in values) + ".")
 
 
 def emissions(c, rows: list[dict], base: dict, source: tuple) -> str:
-    """Three overlapping scopes on one percentage scale. The table also has construction alone."""
-    asof, total = month_year(c.gccsi["data_asof"]), float(base["fossil_mt"])
-    shown = [r for r in rows if r["scope"] != "Under construction"]
-    fills = ("f-blue", "f-mid", "f-pale")
-    top = max(r["share"] for r in shown)
-    headline = f'Operating CCS capacity was equivalent in scale to about {percent(rows[0]["mt"], total, 2)} of annual global fossil and industrial CO₂ emissions.'
+    """Three nested scopes on one percentage scale. The table and the download hold the same three rows."""
+    asof, total, f = month_year(c.gccsi["data_asof"]), float(base["fossil_mt"]), find.scale(c, rows, base)
+    shown = [{**r, "scope": n} for r, n in zip((r for r in rows if r["scope"] != "Under construction"), ("Operating", "Operating and under construction", "All stages, including proposals"))]
+    head = ["Capture facilities (each row includes the rows above)", f"Design capacity, {asof} (Mt/year)", f'Equivalent share of {base["year"]} emissions']
     return figure(
-        c, "emissions-chart", headline, f'Design capture capacity in {asof} as a percentage of {base["year"]} emissions. Each bar includes the ones above it, so they are never added.',
-        bars([(r["scope"], tonnes(r["mt"], True), r["share"], percent(r["mt"], total, 2), f) for r, f in zip(shown, fills)], top),
-        source_link(source[0], url=source[1]) + "; " + source_link(f'{GCCSI}, {c.gccsi["dataset"]}', url=c.gccsi["source_url"]),
-        f'{rounded(total / 1000, 1)} billion tonnes is {total:,.0f} million tonnes. Some capacity captures CO₂ from biomass or from the air, which these emissions leave out. The last bar includes proposals and is not a forecast.',
-        ["Capture facilities", f"Design capacity, {asof} (Mt/year)", f'Equivalent share of {base["year"]} emissions'], [[r["scope"], f'{float(r["mt"]):g}', percent(r["mt"], total, 2)] for r in rows],
-        [(f'{GCCSI}, {c.gccsi["dataset"]}, {asof} data', c.gccsi["source_url"]), source], f'CO2CRC divided design capture capacity by fossil and industrial emissions of {base["fossil_mt"]} Mt in {base["year"]}. The dates differ.', numeric=(1, 2),
-        described="Horizontal bars from zero. " + "; ".join(f'{r["scope"]}: {percent(r["mt"], total, 2)}' for r in shown) + ".", cite_as="scale of capture capacity",
-        raw=[[r["scope"], r["mt"], repr(100 * r["share"])] for r in rows])
+        c, "emissions-chart", f["headline"], f["subtitle"], bars([(r["scope"], tonnes(r["mt"], True), r["share"], percent(r["mt"], total, 2), x) for r, x in zip(shown, ("f-blue", "f-mid", "f-pale"))], max(r["share"] for r in shown)),
+        f["text"], f["limit"], source_link(source[0], url=source[1]) + "; " + source_link(f'{GCCSI}, {c.gccsi["dataset"]}', url=c.gccsi["source_url"]) + ". Calculation by CO2CRC.",
+        head, [[r["scope"], f'{float(r["mt"]):g}', percent(r["mt"], total, 2)] for r in shown], [(f'{GCCSI}, {c.gccsi["dataset"]}, {asof} data', c.gccsi["source_url"]), source],
+        f'CO2CRC divided design capture capacity by fossil and industrial emissions of {base["fossil_mt"]} Mt in {base["year"]}. {f["calculation"]} The dates differ.', numeric=(1, 2), named=f"Scale of capture capacity against {base['year']} emissions",
+        described="Horizontal bars from zero. " + "; ".join(f'{r["scope"]}: {percent(r["mt"], total, 2)}' for r in shown) + ". Each bar includes the ones above it.", raw=[[r["scope"], r["mt"], repr(100 * r["share"])] for r in shown],
+        detail=f'<details class="how"><summary>What the two quantities cover</summary><p>{rounded(total / 1000, 1)} billion tonnes is {total:,.0f} million tonnes. Some capacity captures CO₂ from biomass or from the air, which these emissions leave out. The bars are nested and are never added. '
+               'No equivalent percentage is given for Australia, because CO2CRC found no emissions total that covers the same sources as its capture capacity.</p></details>')
 
 
 def composition(c) -> str:
-    s = c.london["summary"]
+    s, f = c.london["summary"], find.composition(c)
     total, cls = s["cumulative_all_storage_mt"], s["by_storage_class"]
-    order = [k for k in ("eor", "dedicated", "associated") if k in cls]
-    label = {"eor": "Enhanced oil recovery", "dedicated": "Dedicated geological storage", "associated": "Associated storage"}
-    share = cls["eor"]["cumulative_mt"] / total
-    said = "four-fifths" if 0.78 <= share <= 0.85 else f"{rounded(100 * share, 0)}%"
-    plot = ('<div class="stack">' + "".join(f'<i class="{FILL[k]}" style="flex:{cls[k]["cumulative_mt"] / total:.6f} 1 0"></i>' for k in order) + '</div><ul class="stacklab">'
-            + "".join(f'<li><i class="{FILL[k]}"></i><span><b>{label[k]}</b>{mt(cls[k]["cumulative_mt"])} ({percent(cls[k]["cumulative_mt"], total)})</span></li>' for k in order) + "</ul>")
-    partial = s["incomplete_year"]
+    order = [k for k in CLASSES if k in cls]
+    label = {"eor": "Enhanced oil recovery", "dedicated": "Dedicated geological storage", "associated": "Storage associated with gas processing"}
+    parts = [(label[k], cls[k]["cumulative_mt"] / total, f'{mt(cls[k]["cumulative_mt"])} ({percent(cls[k]["cumulative_mt"], total)})', FILL[k]) for k in order]
+    extra = s["company_aggregates"]
     return figure(
-        c, "composition", f'Cumulative CO₂ volumes recorded by the London Register, {s["year_start"]}–{s["year_end"]}', f'About {said} of the CO₂ volume recorded in the London Register is associated with enhanced oil recovery. Total: <b>{tonnes(total)}</b> in {s["project_count"]} entries, '
-        f'including {count_word(s["company_aggregates"])} company total covering several sites.' if s["company_aggregates"] == 1 else f'Total: {tonnes(total)} in {s["project_count"]} entries.',
-        plot, source_link("London Register of Subsurface CO₂ Storage", url=c.london["source_url"]) + f', {esc(c.london["edition"])} edition',
-        "Volumes for oil recovery may include recycled CO₂, and some are reported net and others gross. " + (f'{partial["year"]} is incomplete. ' if partial else "")
-        + "CO2CRC derived the dedicated and associated categories. The total is not independently verified permanent storage or a net reduction in emissions.",
-        ["Storage category", "Entries", "Cumulative storage (Mt)", "Share"], [[label[k], str(cls[k]["projects"]), str(rounded(cls[k]["cumulative_mt"], 1)), percent(cls[k]["cumulative_mt"], total)] for k in order],
-        [london(c)], "Shares are calculated before rounding. Each figure is rounded once, so rounded parts may not add exactly to the rounded total.", numeric=(1, 2, 3), foot=["Total", str(s["project_count"]), str(rounded(total, 1)), "100%"],
-        described="One bar in three parts. " + "; ".join(f'{label[k]}: {percent(cls[k]["cumulative_mt"], total)}' for k in order) + ".", cite_as="recorded storage by category",
-        raw=[[label[k], cls[k]["projects"], repr(cls[k]["cumulative_mt"]), repr(100 * cls[k]["cumulative_mt"] / total)] for k in order])
+        c, "composition", f["headline"], f["subtitle"], stack(parts), f["text"], f["limit"],
+        source_link("London Register of Subsurface CO₂ Storage", url=c.london["source_url"]) + f', {esc(c.london["edition"])} edition. Calculation by CO2CRC.',
+        ["Storage category", "Entries", "Cumulative volume (Mt)", "Share"], [[label[k], str(cls[k]["projects"]), str(rounded(cls[k]["cumulative_mt"], 1)), percent(cls[k]["cumulative_mt"], total)] for k in order],
+        [london(c)], f["calculation"] + " Shares are calculated before rounding. Each figure is rounded once, so rounded parts may not add exactly to the rounded total.", numeric=(1, 2, 3), foot=["Total", str(s["project_count"]), str(rounded(total, 1)), "100%"],
+        named=f'Recorded CO₂ volumes by storage category, {s["year_start"]}–{s["year_end"]}', described="One bar in three parts. " + "; ".join(f'{label[k]}: {percent(cls[k]["cumulative_mt"], total)}' for k in order) + ".",
+        raw=[[label[k], cls[k]["projects"], repr(cls[k]["cumulative_mt"]), repr(100 * cls[k]["cumulative_mt"] / total)] for k in order],
+        detail=f'<details class="how"><summary>What the categories mean</summary><p>Enhanced oil recovery is the register’s own category. CO2CRC divided the register’s geological storage into two. Dedicated storage puts CO₂ underground only to store it. Storage associated with gas processing returns CO₂ separated from natural gas. '
+               f'The {s["project_count"]} entries include {count_word(extra)} company {plural(extra, "total", "totals")} covering several sites. Volumes for oil recovery may include recycled CO₂, and some are reported net and others gross. The total is not independently verified permanent storage or a net reduction in emissions.</p></details>')
+
+
+# ---------------------------------------------------- Australia and funding
+
+def gorgon_share(c) -> str:
+    """One bar divided into what was injected and the rest of the CO₂ that was available. The rest is never called emitted."""
+    f = find.gorgon(c)
+    if not f:
+        return ""
+    n = f["inputs"]
+    into, rest = n["injected_t"], n["available_t"] - n["injected_t"]
+    share = into / n["available_t"]
+    source = ed.source_link(f'{n["source"]}, {n["locator"]}', url=n["url"]) + ". Calculation by CO2CRC."
+    return figures.figure(
+        c, "gorgon-share", f["headline"], f["subtitle"],
+        figures.stack([("Injected", share, f'{ed.rounded(into / 1e6, 2)} Mt CO₂e, {percent(into, n["available_t"])}', "f-blue"), ("Remainder of available reservoir CO₂", 1 - share, f'{ed.rounded(rest / 1e6, 2)} Mt CO₂e, {percent(rest, n["available_t"])}', "f-pale")]),
+        f["text"], f["limit"] + " CO2CRC has not traced what happened to the remainder.", source, ["Quantity", "Tonnes of CO₂e", "Share"],
+        [["Injected", f"{into:,.0f}", percent(into, n["available_t"])], ["Remainder of available reservoir CO₂", f"{rest:,.0f}", percent(rest, n["available_t"])]], [(f'{n["source"]}, {n["locator"]}', n["url"])],
+        f["calculation"], f'One bar divided in two. Injected: {percent(into, n["available_t"])}. Remainder of the available reservoir CO₂: {percent(rest, n["available_t"])}.', numeric=(1, 2),
+        named=f'Gorgon: share of available reservoir CO₂ injected, {f["period"]}', foot=["Available for injection", f'{n["available_t"]:,.0f}', "100%"], raw=[["Injected", repr(into), repr(100 * share)], ["Remainder of available reservoir CO₂", repr(rest), repr(100 * (1 - share))]],
+        detail=f'<details class="how"><summary>How the share was calculated</summary><p>{esc(f["calculation"])} {esc(n["note"])}</p></details>' if n["note"] else "")
+
+
+def programme_limits(c) -> str:
+    """How the programmes narrow to those whose limits can be added, with the terms of each."""
+    f = find.programmes(c)
+    n = f["inputs"]
+    added = [p for p in c.programmes if p["limit_group"] == "dedicated"]
+    rates = {r["currency"]: r["exchange_rate_to_aud"] for r in c.reconciliation if r["exchange_rate_to_aud"]}
+    steps = [("Programmes and funding measures followed", "", n["monitored"], str(n["monitored"]), "f-pale"), ("Specific to CCS", "Part of the row above", n["specific"], str(n["specific"]), "f-mid"),
+             ("With a separate limit that can be added", "Part of the row above", n["added"], str(n["added"]), "f-blue")]
+    day = ed.long_date(c.model["fx_asof"])
+    terms = table(["Programme", "Published limit", "Period", "Australian dollars", "Basis", "Source"], [[
+        f'<b>{esc(p["programme"])}</b><br><span class="source-note">{esc(p["country"])}</span>', esc(ed.amount_text(p["ccs_amount"] or p["amount"], p["currency"], p["qualifier"])), esc(funding.period_of(p) or "Not stated"),
+        f'{ed.money(p["added_aud"])}<br><span class="source-note">at {esc(rates.get(p["currency"], "1"))} per {esc(p["currency"])}, {day}</span>', esc(p["instrument"]) + ". " + esc(p["limit_reason"]) + "." + (f' {esc(p["public_note"])}' if p["public_note"] else ""),
+        ed.source_link(p["source"] + (f', p. {p["page"]}' if p["page"] else ""), "", p["source_date"], p["source_url"])] for p in added], caption=f"The {ed.count_word(len(added))} limits that are added", stack=True)
+    sources = [ed.source_link(p["source"], url=p["source_url"]) for p in added if p["source_url"]]
+    names = ed.join_list([f'{p["programme"]} ({p["country"]})' for p in added])
+    return figures.figure(
+        c, "programme-limits", f["headline"], f["subtitle"], figures.bars(steps, n["monitored"]), f["text"], f["limit"], "Programme table compiled by CO2CRC from " + "; ".join(dict.fromkeys(sources)) + ".",
+        ["Group", "Programmes"], [[a, t] for a, _, _, t, _ in steps], list(dict.fromkeys((p["source"], p["source_url"]) for p in added if p["source_url"])), f["calculation"],
+        "Three horizontal bars from zero. " + " ".join(f"{a}: {t}." for a, _, _, t, _ in steps), numeric=(1,), named="Government programmes by the kind of limit they publish", detail=f'<details class="keep"><summary>The {ed.count_word(len(added))} limits: {esc(names)}</summary>{terms}</details>')

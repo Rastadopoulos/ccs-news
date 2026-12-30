@@ -52,6 +52,8 @@ Both prompt bodies are version-controlled in this repo:
 - [`docs/routine-prompts/production.md`](docs/routine-prompts/production.md)
 - [`docs/routine-prompts/shadow-sampler.md`](docs/routine-prompts/shadow-sampler.md)
 
+The reviewed wording of the weekly dashboard is prepared with [`docs/routine-prompts/weekly-dashboard-review.md`](docs/routine-prompts/weekly-dashboard-review.md). It is a checklist and not a scheduled routine.
+
 When changing a routine, edit it via the `schedule` skill **and** update the corresponding `.md` file in the same commit, so the repo and the live routine stay in sync. `git log -p docs/routine-prompts/` gives you the prompt revision history.
 
 ## Audit & comprehensiveness pipeline

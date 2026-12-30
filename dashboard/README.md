@@ -8,6 +8,8 @@
 - `scripts/reliability_dashboard.py`: every section except the map.
 - `scripts/dashboard_opening.py`: the figures at the top, the week, the bigger picture, the lead story and the print brief's calculations.
 - `scripts/dashboard_charts.py`: every chart. Each one is drawn, tabled, exported and cited from one list of rows.
+- `scripts/dashboard_figure.py`: the shared frame of a chart: finding, scope, legend, limitation, source and the PNG, SVG and CSV downloads.
+- `scripts/dashboard_findings.py`: the findings behind titles and captions, worked out from the data with a neutral fallback.
 - `scripts/dashboard_explorer.py`: the country profiles below the map.
 - `scripts/dashboard_library.py`: the evidence index, the source library and the citation text.
 - `scripts/evidence_sources.py`: joins reviewed details, details read from the page and the monitoring record for each document, in that order.
@@ -49,11 +51,11 @@ The weekly workflow runs the same commands, so it needs no extra step. Without n
 
 ### Publication checks
 
-Every build checks the finished page and writes `data/model/publication-checks.json`.
+Every build checks the finished page and writes `data/model/publication-checks.json`. If the page is refused, the reasons are in `data/model/publication-refused.json` and the last valid page is kept. See [`../docs/reliability-operations.md`](../docs/reliability-operations.md).
 
 | Result | What it covers |
 |---|---|
-| Error: nothing is published | A report named as the publisher of someone else's page; a link inside the page that leads nowhere; an anchor used twice; a chart and its citation with different years; a change read into a year that is still being reported; a headline value that differs between displays; a direction beside the opposite sign |
+| Error: nothing is published | A report named as the publisher of someone else's page; a link inside the page that leads nowhere; an anchor used twice; a chart and its citation with different years; a change read into a year that is still being reported; a headline value that differs between displays; a direction beside the opposite sign; a reviewed statement that breaks its rule in `data/curation/claim-reviews.csv` |
 | Warning: work for an editor | An undated document; a cited address that was not found when last read; a claim about a place without a country; a link without a reviewed document; a week with unreviewed summaries |
 
 The weekly workflow runs the build before it commits, so an error stops that week's page. The earlier page stays in place.

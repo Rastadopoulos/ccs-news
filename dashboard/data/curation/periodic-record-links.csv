@@ -162,7 +162,7 @@ event_id,report_id,page,section,primary_url,match_score,review,note
 2026-Q3#47,gccsi-quarterly-2026-q3,46,PARTNERSHIP ANNOUNCEMENTS,https://www.jogmec.go.jp/english/news/release/release_00460.html,0.78,matched,
 2026-Q3#48,gccsi-quarterly-2026-q3,47,PARTNERSHIPS – MEA,https://www.gasworld.com/story/gulf-cryo-and-co2minx-to-explore-co2-mineralisation-opportunities/2256041.article/,0.80,matched,
 2026-Q3#49,gccsi-quarterly-2026-q3,47,PARTNERSHIPS – MEA,https://www.wam.ae/en/article/c26yt8n-covestro-fertiglobe-energy-sign-mou-explore,0.80,matched,
-2026-Q3#50,gccsi-quarterly-2026-q3,49,FUNDING ANNOUNCEMENTS,https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z15735&did=2026D35280,0.74,matched,
+2026-Q3#50,gccsi-quarterly-2026-q3,49,FUNDING ANNOUNCEMENTS,,0.74,background only,"The report links to a letter to parliament (2026D35280). The letter gives neither the amount nor a number of CCS projects, so it is not used as the source. It is cited as background in funding-notes.csv."
 2026-Q3#51,gccsi-quarterly-2026-q3,49,FUNDING ANNOUNCEMENTS,https://ted.europa.eu/en/notice/-/detail/509367-2026,0.78,matched,
 2026-Q3#52,gccsi-quarterly-2026-q3,50,FUNDING ANNOUNCEMENTS,https://www.essar.com/inthenews/essar-celebrates-15-years-of-stanlow-ownership/,0.70,matched,
 2026-Q3#53,gccsi-quarterly-2026-q3,50,FUNDING ANNOUNCEMENTS,https://e24.no/energi-og-klima/i/GxRb16/stoetter-nytt-co-mottak,0.83,matched,

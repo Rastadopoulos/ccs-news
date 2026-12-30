@@ -106,7 +106,7 @@ def test_every_stage_in_the_data_has_a_reader_label():
 def test_each_headline_indicator_states_definition_source_and_date(page):
     block = page[page.index('class="about"'):page.index('id="week"')]
     cards = re.split(r"<li><b>", block)[1:]
-    funding = page[page.index('class="fundline"'):page.index('id="assessment"')]
+    funding = page[page.index('class="fundline"'):page.index('id="freshness"')]
     assert len(cards) == 4
     cards.append(funding)
     for card in cards:
@@ -126,7 +126,7 @@ def test_indicator_values_come_from_the_current_metadata(page):
     assert re.findall(r"</span> <b>(.+?)</b>", strip) == [f'{g["operating_facilities"]:,}', ed.mt(g["operating_capacity_mtpa"], 0, True), ed.mt(g["construction_capacity_mtpa"], 0, True), ed.mt(stored)]
     for value in (ed.tonnes(g["operating_capacity_mtpa"], True), ed.tonnes(g["construction_capacity_mtpa"], True), ed.tonnes(stored)):
         assert f": {value}.</b>" in strip, "the full unit is one step away"
-    funding = ed.reader_text(page[page.index('class="fundline"'):page.index('id="assessment"')])
+    funding = ed.reader_text(page[page.index('class="fundline"'):page.index('id="freshness"')])
     assert ed.money(MODEL["funding"]["dedicated_limit_aud"]) in funding
     assert f'Coverage: {MODEL["funding"]["dedicated_limit_programmes"]} of {MODEL["funding"]["ccs_specific_programmes"]} programmes' in funding
 
@@ -315,8 +315,8 @@ def test_comparison_period(when, start, extended, first):
     assert (p["start"], p["extended"], p["first_edition"]) == (start, extended, first)
     said = ed.period_sentence(p)
     assert ed.long_date(start) in said and ed.long_date(when) in said
-    assert ("since the previous archived board briefing" in said) == (not first)
-    assert first or f"covers {(date.fromisoformat(when) - date.fromisoformat(start)).days} days of developments" in said
+    assert ("The last archived board edition is dated" in said) == (not first)
+    assert first or f"This section covers the {(date.fromisoformat(when) - date.fromisoformat(start)).days} days after it" in said
 
 
 def test_records_are_placed_by_the_date_they_were_recorded():
@@ -423,7 +423,7 @@ def test_map_script_has_no_zero_fallback_for_money(page):
 def test_every_map_measure_states_a_source(page):
     modes = page[page.index("var MODES"):page.index("function trim(")]
     names = set(re.findall(r'data-mode="(\w+)"', page))
-    assert names == set(re.findall(r"^    (\w+): \{kind:", modes, re.M))
+    assert names == set(re.findall(r"^    (\w+): \{ask:", modes, re.M))
     assert modes.count("source:") == modes.count("title:") == len(names)
 
 

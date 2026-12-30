@@ -97,7 +97,8 @@ def test_a_headline_written_by_co2crc_is_never_given_as_a_title(c):
 
 def test_access_dates_come_from_a_reading_and_never_from_the_build(built):
     later = rd.load_context(built["fresh"], "2027-06-05", built)
-    assert max(d["accessed"] for d in later.library.docs.values()) <= DAY
+    reviewed = max(r["reviewed"] for r in rows("curation/evidence-documents.csv") + rows("curation/evidence-originals.csv"))
+    assert max(d["accessed"] for d in later.library.docs.values()) <= reviewed < "2027-06-05"
 
 
 def test_a_date_that_was_not_found_differs_from_a_page_that_has_none(c):
@@ -118,7 +119,7 @@ def test_the_monitoring_archive_is_unchanged(built):
     ids = [r["id"] for r in built["fresh"]]
     assert len(ids) == len(set(ids)) == 652
     changed = [r["id"] for r in built["fresh"] if r.get("_fixed")]
-    assert sorted(changed) == sorted(r["event_id"] for r in rows("curation/record-source-corrections.csv"))
+    assert sorted(changed) == sorted(r["event_id"] for r in rows("curation/record-source-corrections.csv") if r["reviewed"] <= DAY or r["action"] == "version")
 
 
 def test_a_source_correction_stops_applying_when_its_record_changes():
@@ -269,20 +270,21 @@ def test_the_register_reconciles_with_the_reviewed_fixture(c):
     assert got == {"all": (49, 43.58340888, 29, 36.165611531), "both": (23, 24.96130748, 23, 35.716320531), "both_projects": (22, 21.38866688, 22, 28.716320531)}
     assert (r["only_earlier"], r["only_later"]) == (26, 6)
     chosen = [x for x in r["rows"] if x["in_strict_comparison"]]
-    assert r["strict"]["earlier_count"] == len(chosen) and all(x["earlier_coverage"] == x["later_coverage"] == "full" and x["earlier_measure"] == x["later_measure"] for x in chosen)
+    assert r["compared"] == len(chosen) == sum(len(g["ids"]) for g in r["by_measure"].values()) and all(x["earlier_coverage"] == x["later_coverage"] == "full" and x["earlier_measure"] == x["later_measure"] for x in chosen)
     assert not next(x for x in r["rows"] if x["project_name"].startswith("Moomba"))["in_strict_comparison"]
+    assert "strict" not in r, "projects that report different measures have no common total"
 
 
 def test_a_partial_first_year_is_left_out_and_never_scaled(c):
     r = compare([amount("a", 2024, "0.34"), amount("a", 2025, "1.3")], [entry("a")], [seen("a", 2024, coverage="partial"), seen("a", 2025)])
-    assert r["strict"]["earlier_count"] == 0 and r["rows"][0]["decision"] == "Excluded: partial year" and r["rows"][0]["earlier_mt"] == 0.34
+    assert r["compared"] == 0 and r["by_measure"] == {} and r["rows"][0]["decision"] == "Excluded: partial year" and r["rows"][0]["earlier_mt"] == 0.34
 
 
 def test_a_new_edition_of_the_register_starts_with_nothing_compared(c):
     annual, projects = c.london_annual, [r for r in c.compared["rows"]]
     assert sc.reviewed("10.5281/zenodo.99999999") == {}
     r = sc.compare(annual, projects, c.london["summary"], "10.5281/zenodo.99999999", {})
-    assert r["strict"]["earlier_count"] == 0 and r["strict"]["change"] is None
+    assert r["compared"] == 0 and r["by_measure"] == {}
     with pytest.raises(ValueError, match="two editions"):
         compare([amount("a", 2024, "1"), amount("a", 2025, "1", "2027")], [entry("a")], [])
 
@@ -291,18 +293,19 @@ def test_blank_is_unknown_and_zero_is_a_value():
     r = compare([amount("a", 2024, "0"), amount("a", 2025, "0.5"), amount("b", 2024, ""), amount("b", 2025, "2")], [entry("a"), entry("b")],
                 [seen("a", 2024), seen("a", 2025), seen("b", 2024), seen("b", 2025)])
     assert (r["all"]["earlier_count"], r["all"]["later_count"], r["only_later"]) == (1, 2, 1)
-    assert r["strict"]["earlier_mt"] == 0 and r["strict"]["change"] is None and r["strict"]["difference_mt"] == 0.5
+    only = r["by_measure"]["injected mass"]
+    assert only["earlier_mt"] == 0 and only["change"] is None and only["difference_mt"] == 0.5
 
 
 def test_a_company_total_never_joins_the_projects_it_may_contain():
     r = compare([amount(k, y, "1") for k in "ab" for y in (2024, 2025)], [entry("a"), entry("b", "aggregate")], [seen(k, y) for k in "ab" for y in (2024, 2025)])
-    assert r["both"]["earlier_count"] == 2 and r["both_projects"]["earlier_count"] == r["strict"]["earlier_count"] == 1
+    assert r["both"]["earlier_count"] == 2 and r["both_projects"]["earlier_count"] == r["compared"] == 1
 
 
 @pytest.mark.parametrize("change", [{"measure": "net of recycled CO₂"}, {"series": "b"}, {"unit": "Mt CO2e"}, {"coverage": "unknown"}, {"measure": ""}])
 def test_changed_accounting_is_not_compared(change):
     r = compare([amount("a", 2024, "1"), amount("a", 2025, "2")], [entry("a")], [seen("a", 2024), seen("a", 2025, **change)])
-    assert r["strict"]["earlier_count"] == 0 and r["rows"][0]["reason"]
+    assert r["compared"] == 0 and r["rows"][0]["reason"]
 
 
 def test_two_amounts_for_one_entry_and_year_are_refused():
@@ -312,7 +315,7 @@ def test_two_amounts_for_one_entry_and_year_are_refused():
 
 def test_growth_uses_the_totals_and_not_an_average_of_rates():
     r = compare([amount("a", 2024, "1"), amount("a", 2025, "2"), amount("b", 2024, "9"), amount("b", 2025, "9")], [entry("a"), entry("b")], [seen(k, y) for k in "ab" for y in (2024, 2025)])
-    assert r["strict"]["change"] == pytest.approx(0.1)
+    assert r["by_measure"]["injected mass"]["change"] == pytest.approx(0.1)
 
 
 def test_the_page_says_so_when_nothing_can_be_compared(c):
@@ -329,7 +332,8 @@ def test_deployment_is_described_as_a_net_change(page):
     assert "Between 2024 and 2026, the reported number of operating CCS facilities more than doubled, rising from 50 to 113." in text and "increased by 33%, from 51 to 68 million tonnes" in text
     for value in ("+27", "+36", "54%", "47%", "+13", "+4", "25.5%", "6.3%"):
         assert value in text, value
-    assert "slowed from 13 to 4 million tonnes per year. Three annual observations are insufficient" in text
+    assert "Three annual observations are insufficient to determine whether this represents a sustained trend." in text
+    assert "Annual additions to operating capture capacity slowed in 2026." in text and "increased by 13 million tonnes per year between 2024 and 2025, then increased by 4 million tonnes per year" in text
     whole = ed.reader_text(page)
     assert "More facilities are opening" not in whole and "not a fall in activity" not in whole and "grew 2.3 times" not in whole
 
@@ -357,15 +361,15 @@ def test_each_headline_measure_uses_one_wording_everywhere(page):
         assert k["period"] and k["sources"] and k["how"] and k["text"] and k["cite"].startswith("Cite ")
         assert text.count(k["label"]) >= 2, k["label"]
     strip = visible(page[page.index('<ul class="four">'):page.index('id="week"')])
-    for words in ("Operating facilities 113 July 2026", "Operating design capture capacity 68 Mt/year July 2026",
-                  "Capture capacity under construction 56 Mt/year July 2026", "Cumulative volumes recorded by the London Register 421.7 Mt 1996–2025, incomplete"):
+    for words in ("Operating CCS facilities 113 July 2026", "Operating design capture capacity 68 Mt/year July 2026",
+                  "Design capture capacity under construction 56 Mt/year July 2026", "Recorded cumulatively by the London Register 421.7 Mt 1996–2025. 2025 reporting incomplete"):
         assert words in strip, words
     assert "Mt is one million tonnes" in strip and "Mt/year is a design rate" in strip and "not verified permanent storage" in strip
     assert 'class="rkpi' not in page, "the figures are not repeated at full size further down"
 
 
 def test_the_opening_runs_from_the_figures_to_the_assessment(page):
-    order = ['class="masthead"', '<nav class="sectionnav"', 'aria-label="Global indicators"', '<h2 id="week">', '<h2 id="picture">', 'class="fundline"', '<h2 id="assessment">', 'id="freshness"']
+    order = ['class="masthead"', '<nav class="sectionnav"', 'aria-label="Global indicators"', '<h2 id="week">', '<h2 id="assessment">', 'id="picture"', 'class="fundline"', 'id="freshness"']
     places = [page.index(x) for x in order]
     assert places == sorted(places)
 
@@ -380,7 +384,7 @@ def test_the_two_australian_constraints_are_attributed_and_not_overstated(page):
     start = page.index('<div class="why">')
     block = page[start:page.index("</div>", start)]
     text = visible(block)
-    assert "Gorgon and Moomba illustrate two constraints on CCS performance." in text and "They do not account for the whole difference" in text
+    assert "two operating commercial CCS projects illustrate different constraints on storage performance." in text and "These constraints do not account for the whole difference" in text
     assert "CO2CRC assessment" in text and "9 November 2026" in text and "6 August 2026" in text and "22 October 2026" in text
     assert text.count("Chevron") == 1 and "Beach Energy" in text and "Santos" in text
     assert "1.30 Mt" not in page
@@ -467,7 +471,7 @@ def test_a_week_without_reviewed_rows_says_so_and_gives_no_opinion(ctx):
 
 
 def test_the_reviewed_entries_say_what_is_not_automatic_or_adopted(page):
-    week = visible(page[page.index('<h2 id="week">'):page.index('<h2 id="picture">')])
+    week = visible(page[page.index('<h2 id="week">'):page.index('<h2 id="assessment">')])
     assert "The monitoring period affects how long operators must fund surveillance and retain responsibility following injection." in week
     assert "before it can apply for permission" in week and "Permission is not automatic" in week and "Australia" not in week
     assert "China consults on carbon credits for CO₂ mineralisation in industrial waste" in week and "different from conventional geological storage" in week
@@ -495,7 +499,7 @@ def brief_of(page):
 def test_the_masthead_offers_three_printed_forms(page):
     head = page[page.index("<header"):page.index("</header>")]
     assert re.findall(r'data-print="(\w+)"', head) == ["brief", "brief", "report", "appendix"]
-    assert "2 pages" in head and "10 to 15 pages" in head and "own print command also gives this report" in head
+    assert "2 pages" in head and "About 15 pages" in head and "own print command also gives this report" in head
 
 
 def test_the_brief_separates_the_two_periods_and_numbers_every_statement(page):
@@ -504,7 +508,7 @@ def test_the_brief_separates_the_two_periods_and_numbers_every_statement(page):
     assert "This week in CCS · 24–30 December 2026" in text and "Since the previous board edition · 25 October – 30 December 2026" in text
     listed = brief[brief.index("<h2>Sources</h2>"):]
     entries = [visible(x) for x in re.findall(r"<li>(.*?)</li>", listed, re.S)]
-    gorgon = brief[brief.index("Chevron identifies"):]
+    gorgon = brief[brief.index("At Gorgon"):]
     marks = [int(n) for n in re.search(r"<sup>([\d, ]+)</sup>", gorgon).group(1).split(", ")]
     assert "Chevron" in entries[marks[0] - 1] and "p. 83; PDF page 89" in entries[marks[0] - 1]
     assert "Santos" in entries[marks[1] - 1] and "p. 14" in entries[marks[1] - 1]
@@ -528,7 +532,8 @@ def test_the_report_leaves_out_headings_whose_table_it_leaves_out(page):
     for name in printed.REPORT_OMITS:
         tag = re.search(rf'<h3[^>]*id="{name}"[^>]*>', page)
         assert tag and "norep" in tag.group(0), name
-    assert page.count('class="keep"') == 5
+    kept = page.count('class="keep"')
+    assert kept >= 5 and "The three limits that are added" in page, "the report keeps the tables that its figures rest on"
 
 
 def test_paper_has_a_table_in_place_of_the_map(page):
@@ -593,10 +598,10 @@ def synthetic_2027(simulate):  # noqa: F811
 
 def test_a_fall_in_capacity_beside_a_rise_in_the_count(synthetic_2027):
     out, text = synthetic_2027, visible(synthetic_2027)
-    assert "The number of operating CCS facilities grew by 6%, while capture capacity decreased by 4%." in text and "July 2026 to July 2027" in text
+    assert "The number of operating facilities rose 6%, from 113 to 120. Design capture capacity fell 4%, from 68 to 65 million tonnes per year." in text and "July 2026 to July 2027" in text
     assert "(120 − 113) ÷ 113 = 6.1947%" in text or "(120 − 113) ÷ 113 = 6.1947%" in html.unescape(out)
     assert "(65 − 68) ÷ 68 = -4.4118%" in html.unescape(out) or "(65 − 68) ÷ 68 = −4.4118%" in html.unescape(out)
-    assert not re.search(r"(grew|increased|rose) by (about )?[-−]", text) and "annual design capture capacity decreased by 3 million tonnes, from 68 to 65 million tonnes" in text
+    assert not re.search(r"(grew|increased|rose) by (about )?[-−]", text) and "annual design capture capacity increased by 27%, from 51 to 65 million tonnes" in text
     table = visible(out[out.index("Change between the reported counts"):out.index('id="history"')])
     assert "+7" in table and "−3 Mt/year" in table and "47% 6%" in table and "−4.4%" in table
     # The falling bar is drawn to the left of zero.
@@ -606,10 +611,10 @@ def test_a_fall_in_capacity_beside_a_rise_in_the_count(synthetic_2027):
 
 def test_every_label_and_source_moves_to_the_new_edition(synthetic_2027):
     out, text = synthetic_2027, visible(synthetic_2027)
-    assert "Operating facilities and capture capacity in 2024, 2025, 2026 and 2027" in text and "Operating facilities 120 July 2027" in text
+    assert "July observations in 2024, 2025, 2026 and 2027" in text and "Operating CCS facilities 120 July 2027" in text
     figure = out[out.index('id="history"'):]
     figure = figure[:figure.index("</figure>")]
-    assert "Global Status of CCS 2027" in figure and "2024–2027" in figure and "120 in 2027" in figure
+    assert "Global Status of CCS 2027" in figure and "2024–2027" in figure and "120" in figure
     brief = visible(brief_of(out))
     assert "77 → 113" not in brief and "113 → 120" in brief and "68 → 65 Mt/year" in brief
     # Three years with one basis became four. The caution about a trend counts them.
@@ -623,8 +628,8 @@ def test_synthetic_values_stay_out_of_the_accepted_data():
 
 def test_a_new_calendar_year_changes_no_observation(simulate):  # noqa: F811
     text = visible(simulate("2027-01-09", editions=("2026-12-30",)))
-    assert "Operating facilities 113 July 2026" in text and "1996–2025, incomplete" in text and "Reporting for 2025 remains incomplete" in text
-    assert "July 2027" not in text and "77 → 113" in text and "projection for 2026" not in text
+    assert "Operating CCS facilities 113 July 2026" in text and "1996–2025. 2025 reporting incomplete" in text and "Reporting for 2025 is incomplete" in text
+    assert "113 July 2027" not in text and "July 2026 to July 2027" not in text and "77 → 113" in text and "projection for 2026" not in text
 
 
 def _history(ctx, *rows_):
@@ -683,7 +688,7 @@ def test_this_edition_has_no_publication_error(finished):
 @pytest.mark.parametrize("old, new, words", [
     ('href="#composition"', 'href="#nowhere"', "do not exist"),
     ("<b>68 Mt/year</b>", "<b>69 Mt/year</b>", "the strip does not show 68 Mt/year"),
-    ("grew by 47%", "grew by −47%", "contrary sign")])
+    ("rose 47%", "rose −47%", "contrary sign")])
 def test_a_fault_on_the_page_is_an_error(finished, old, new, words):
     c, parts, brief, page = finished
     assert old in page

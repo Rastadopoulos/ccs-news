@@ -189,7 +189,7 @@ def test_every_funding_total_can_be_rebuilt_from_the_evidence_on_the_page(page, 
     dedicated_aud = sum(round(float(r["ccs_amount_original_currency"]) * float(r["exchange_rate_to_aud"])) for r in counted)
     whole_aud = sum(round(float(r["original_amount"]) * float(r["exchange_rate_to_aud"])) for r in whole)
     text, funding = ed.reader_text(page), ed.reader_text(section(page, "funding"))
-    assert text.count(f"{ed.money(dedicated_aud)} Published CCS-specific programme limits") >= 2 and f"Together these limits total {ed.money(dedicated_aud)}" in ed.reader_text(rd.programme_statement(rd.load_context(built["fresh"], EDITION, built)))
+    assert f"{ed.money(dedicated_aud)} Published CCS-specific programme limits" in text and f"separate CCS funding limits totalling {ed.money(dedicated_aud)}" in funding and f"Together these limits total {ed.money(dedicated_aud)}" in ed.reader_text(rd.programme_statement(rd.load_context(built["fresh"], EDITION, built)))
     assert f"{_funding.LIMIT_GROUP['dedicated'][0]}: {ed.money(dedicated_aud)} in total" in funding
     assert f"{_funding.LIMIT_GROUP['whole-programme'][0]}: {ed.money(whole_aud)} in total" in funding
     assert all(r["reason"] for r in limits), "a programme left out of a total has no reason"
@@ -268,8 +268,9 @@ def test_gorgon_share_is_not_described_as_use_of_capacity(page, built):
     latest = built["summary"]["australia"]["latest"]["au-gorgon-ccs"]
     share = rd.share_injected(latest["annual_injection"], latest["available_for_injection"])
     au = ed.reader_text(section(page, "australia"))
-    assert share and f"{share}. In the 2025–26 financial year, Gorgon CCS injected 1,456,124 tonnes CO₂e of the 5,545,286 tonnes CO₂e" in au
-    assert "does not measure use of design capacity or compliance" in au
+    assert share == "26.3%" and "Gorgon injected about one-quarter of the reservoir CO₂ available for injection in 2025–26." in au
+    assert all(x in au for x in (share, "1,456,124", "4,089,162", "5,545,286")) and 1456124 + 4089162 == 5545286
+    assert "does not measure compliance with a regulatory condition or use of the design capacity" in au
 
 
 # ----------------------------------------------- 5. rounding and precision
@@ -557,7 +558,7 @@ def test_short_lists_use_reviewed_public_wording(page, built, simulate):
 def test_model_scores_are_explained_and_not_turned_into_accuracy(page):
     technology = ed.reader_text(section(page, "technology"))
     if "R²" in technology:
-        assert "indicates a perfect fit" in technology and "does not establish performance at a real storage site" in technology
+        assert "represents a perfect fit on that measure" in technology and "does not establish performance at a real storage site" in technology
         assert not re.search(r"9[234]% (accura|correct|efficien)", technology)
 
 
@@ -602,7 +603,7 @@ def test_first_saturday_of_2027(simulate):
     new = item(1, "2026-12-31")
     out = simulate(when, [new], [linked(new, "Example Hub")], {"as_of": when, "days": [day("2026-12-24"), HOLIDAY, day("2027-01-01", ("production candidates", "shadow sampler"), "missing")]})
     text = common(out, when)
-    assert "covers 7 days of developments since the previous archived board briefing, from after 26 December 2026 to 2 January 2027" in text
+    assert "The last archived board edition is dated 26 December 2026. This section covers the 7 days after it, from 27 December 2026 to 2 January 2027." in text
     assert "25 December 2026" in text and "1 January 2027" in text and "public holiday" in text
     assert "CO2CRC (2027)" in out and "2 January 2027 edition" in out
     assert "Final investment decision reported: Norway" in ed.reader_text(section(out, "changed"))
@@ -657,9 +658,9 @@ def test_a_new_international_edition(simulate):
     text = common(out, "2027-10-16")
     assert "Operating CCS facilities worldwide: 130." in text and "July 2027" in text
     assert "Global Status of CCS 2027" in out and "10.5281/zenodo.99999999" in out
-    assert "The number of operating CCS facilities grew by 15%, while capture capacity increased by 18%." in text and "July 2026 to July 2027" in text
+    assert "The number of operating facilities rose 15%, from 113 to 130. Design capture capacity rose 18%, from 68 to 80 million tonnes per year." in text and "July 2026 to July 2027" in text
     assert "113 → 130" in text and "68 → 80 Mt/year" in text and "77 → 113" not in text
-    assert text.index("Operating facilities 130 July 2027") < text.index("113 → 130") < text.index("1 · About this edition", text.index("113 → 130"))
+    assert text.index("Operating CCS facilities 130 July 2027") < text.index("113 → 130") < text.index("1 · About the Monitor and this edition", text.index("113 → 130"))
     # Totals for single projects keep the years their own rows cover, so they are not part of this check.
     shown = section(out, "deployment")
     # The annual chart draws the rows themselves, which end in 2025 in this simulation.
