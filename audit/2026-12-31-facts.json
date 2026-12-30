@@ -1,0 +1,128 @@
+[
+  {
+    "id": "2026-12-31#01",
+    "briefing_date": "2026-12-31",
+    "item_status": "radar",
+    "section": "projects",
+    "headline": "NOPSEMA accepts Woodside’s environment plan for Angel CCS seabed surveys off Western Australia",
+    "summary": "The offshore regulator’s register shows the plan was accepted on 23 December 2026, after being submitted on 9 January. We had not reported it before; it appeared in news coverage on 30 December. It covers geophysical and geotechnical surveys from the Commonwealth waters boundary out to the Angel field, in assessment permit G-10-AP. The data will inform pipeline routes, subsea foundations and rig placement. Surveys are expected from about the first quarter of 2027. This is approval for surveys only, not for injection or construction. For CO2CRC, it is a sign that the project’s site work is moving ahead after Woodside lifted its stake to about 40% (briefed 1 December).",
+    "source": "NOPSEMA register",
+    "pub_date": "2026-12-23",
+    "url": "https://info.nopsema.gov.au/environment_plans/739/show_public",
+    "region": "APAC",
+    "countries": [
+      "Australia"
+    ],
+    "organisations": [
+      "Woodside Energy",
+      "NOPSEMA"
+    ],
+    "org_types": [
+      "OG-major",
+      "government"
+    ],
+    "instrument_type": "project-milestone",
+    "value_chain": [
+      "transport",
+      "storage"
+    ],
+    "amount": null,
+    "currency": null,
+    "amount_aud": null,
+    "commitment_status": "na",
+    "target_year": null,
+    "capacity_mtpa": null,
+    "co2crc_relevance": "high",
+    "co2crc_note": "Regulatory clearance for site surveys at a proposed multi-user offshore CCS hub in Australia; surveys only, no injection approval.",
+    "sentiment": null,
+    "tags": [],
+    "amount_period_years": null,
+    "funder_type": "none",
+    "amount_basis": null,
+    "extractor_note": "Read on the NOPSEMA register (RMS ID 8671). Decision date is 8 days before the briefing; carried because press coverage appeared on 30 December."
+  },
+  {
+    "id": "2026-12-31#02",
+    "briefing_date": "2026-12-31",
+    "item_status": "radar",
+    "section": "projects",
+    "headline": "Verbio studies storing up to 400,000 t of CO₂ a year from its Indiana ethanol plant",
+    "summary": "Verbio North America will run seismic surveys in January 2027 across an area reaching about 11 miles (18 km) south-west of its South Bend plant. Good results could lead to a test well before any investment decision. Commercial injection would also need a Class VI permit from the US EPA. The company announced the study on 22 December. A public open house is set for 5 January, with a second in early spring to share the seismic results. For CO2CRC, the early community engagement, before any well is proposed, is the useful comparison.",
+    "source": "Carbon Herald",
+    "pub_date": "2026-12-30",
+    "url": "https://carbonherald.com/verbio-explores-ccs-project-at-south-bend-ethanol-plant/",
+    "region": "North America",
+    "countries": [
+      "United States"
+    ],
+    "organisations": [
+      "Verbio North America"
+    ],
+    "org_types": [
+      "developer"
+    ],
+    "instrument_type": "project-milestone",
+    "value_chain": [
+      "BECCS",
+      "capture",
+      "transport",
+      "storage"
+    ],
+    "amount": null,
+    "currency": null,
+    "amount_aud": null,
+    "commitment_status": "announced",
+    "target_year": null,
+    "capacity_mtpa": 0.4,
+    "co2crc_relevance": "medium",
+    "co2crc_note": "Example of community engagement and seismic screening before any well is proposed.",
+    "sentiment": null,
+    "tags": [],
+    "amount_period_years": null,
+    "funder_type": "private",
+    "amount_basis": null,
+    "extractor_note": "0.4 Mtpa is an upper-end study figure, not a committed capacity. Announced 22 December 2026, before the window."
+  },
+  {
+    "id": "2026-12-31#03",
+    "briefing_date": "2026-12-31",
+    "item_status": "radar",
+    "section": "markets",
+    "headline": "Carbon removal purchases fall to about 7 Mt in 2026 from nearly 31 Mt in 2025, as some developers turn to oil recovery",
+    "summary": "The figures come from the market tracker CDR.fyi, as quoted in reports of a Wired article. They link the fall to large technology companies putting their money into AI, and to US politics. Microsoft, the largest buyer, paused purchases earlier in the year and has resumed at a lower level. Some US removal companies are now selling CO₂ for enhanced oil recovery, helped by a tax credit of US$180 per tonne that now covers that use for direct air capture. For CO2CRC, the point to watch is how removal claims are treated when the CO₂ is used to produce oil. We could not open the Wired article or CDR.fyi’s data.",
+    "source": "Wired, via Matrix News",
+    "pub_date": "2026-12-28",
+    "url": "https://web.matrixnews.in/news/rylpy6dnqzlno/carbon-removal-purchases-fell-sharply-in-2026",
+    "region": "Global",
+    "countries": [
+      "United States"
+    ],
+    "organisations": [
+      "CDR.fyi",
+      "Microsoft"
+    ],
+    "org_types": [
+      "other",
+      "other"
+    ],
+    "instrument_type": "carbon-credit-removal",
+    "value_chain": [
+      "DAC",
+      "utilisation"
+    ],
+    "amount": null,
+    "currency": null,
+    "amount_aud": null,
+    "commitment_status": "na",
+    "target_year": null,
+    "capacity_mtpa": null,
+    "co2crc_relevance": "medium",
+    "co2crc_note": "Weaker voluntary demand and a shift to enhanced oil recovery raise questions about how removal claims are accounted for.",
+    "sentiment": null,
+    "tags": [],
+    "amount_period_years": null,
+    "funder_type": "none",
+    "amount_basis": null,
+    "extractor_note": "Link is to a secondary report (Matrix News); the original Wired article was not opened. Purchase volumes are contracted market totals, not capacity."
+  }
+]
