@@ -79,6 +79,19 @@ def test_load_records_fx_normalisation_and_dedup(monkeypatch):
     assert by_url["https://ex.com/xxx"]["_fx_missing"] == "XXX"
 
 
+def test_earlier_radar_mention_does_not_hide_a_fresh_record(monkeypatch):
+    records = [
+        _rec("Uniper selects SLB Capturi for Connah's Quay", "https://ex.com/a",
+             status="radar", briefing_date="2026-08-03"),
+        _rec("Uniper selects SLB Capturi for Connah's Quay", "https://ex.com/b",
+             briefing_date="2026-09-30"),
+    ]
+    monkeypatch.setattr(bd, "_iter_records", lambda: iter(records))
+    fresh, radar, stats = bd.load_records({})
+    assert [r["url"] for r in fresh] == ["https://ex.com/b"]
+    assert radar == [] and stats["dropped_dupes"] == 1
+
+
 def test_load_records_fuzzy_dedup_respects_org(monkeypatch):
     """Near-identical headlines only merge when the primary organisation
     matches (or one side has none)."""

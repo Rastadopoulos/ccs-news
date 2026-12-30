@@ -232,9 +232,11 @@ def load_records(fx):
             rec["amount_aud"] = None
         kept.append(rec)
 
-    # Dedup: keep earliest fresh occurrence. Sort so fresh<radar and earlier date first.
-    kept.sort(key=lambda r: (r.get("briefing_date", ""),
-                             0 if r.get("item_status") == "fresh" else 1))
+    # Dedup: keep the earliest fresh occurrence. Fresh records go first, so a radar
+    # mention can never push out a fresh record of the same story, even an earlier one.
+    def by_date(r):
+        return (r.get("briefing_date", ""), 0 if r.get("item_status") == "fresh" else 1)
+    kept.sort(key=lambda r: tuple(reversed(by_date(r))))
     deduped = []
     fuzz_index = []  # list of (fuzzy tuple, primary_org)
     for rec in kept:
@@ -259,6 +261,7 @@ def load_records(fx):
         if cu:
             seen_urls[cu] = rec
         deduped.append(rec)
+    deduped.sort(key=by_date)
 
     # Apply the funding re-extraction overlay. Doing it here means every view
     # downstream — KPIs, map, region tables — sees the same corrected money.

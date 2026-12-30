@@ -119,6 +119,16 @@ a government can announce money a company will spend.
 `duplicate_of` links a record to the commitment it re-reports. Its amount is removed from all totals
 while the record itself stays, because the news did happen.
 
+### Four briefing days restored, 2026-12-30
+
+- The facts files for 3 and 7 August and 7 and 16 September 2026 had stayed on routine branches. They are now in
+  `audit/`, unchanged, and add 10 news items. No facts file was ever made for 4 June 2026, so that day is still a gap.
+- `2026-09-16#03` (Dotz Nano, €600,000) is a `supplier-contract`, so it is not counted as CCS funding.
+- `2026-Q3#42` was removed from the Q3 quarterly file: `2026-09-16#01` reports the same Alfa Laval contract, with
+  a date and a link.
+- An earlier `radar` mention no longer hides a later fresh record of the same story. That rule had hidden the June
+  2026 Drax permit consultation (`2026-06-24#01`).
+
 ### Known gaps
 
 - **The overlay only covers records reviewed to date.** Money arriving afterwards is counted in full
