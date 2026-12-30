@@ -6,6 +6,8 @@
 
 - `scripts/dashboard_editorial.py`: labels, number and date formats, definitions, coverage wording, reporting period, citations and the list of internal terms that must not be published.
 - `scripts/reliability_dashboard.py`: every section except the map.
+- `scripts/_funding.py`: how government support is classified and added up.
+- `scripts/build_reliability_model.py`: `compute(day)` works out every table for an edition date. The page uses it directly.
 - `scripts/build_dashboard.py`: loads the data, draws the map and writes the page. Its older numbered views are still in the file but are not published.
 - `data/curation/`: reviewed wording and curated data. See [`data/curation/NOTES.md`](data/curation/NOTES.md).
 
@@ -27,7 +29,8 @@ Key generated datasets:
 - `data/entities/capacities.csv` — the only additive local capacity table; basis-specific and deduplicated.
 - `data/entities/event-crosswalk.csv` — daily/periodic evidence mapped to canonical entities; uncertain mappings remain blank.
 - `data/entities/crosswalk-review.csv` — human mapping queue.
-- `data/model/funding-programmes.csv` and `funding-commitments.csv` — programme stock and unique event categories, kept separate.
+- `data/model/funding-programmes.csv` and `funding-commitments.csv` — programme limits and unique event categories, kept separate.
+- `data/model/funding-reconciliation.csv` — the evidence behind every funding figure, also offered as a download on the page.
 - `data/model/regional-funding-by-category.csv` — announced amounts by region and type of money, shown without a mixed total.
 - `data/model/regional-reconciliation.csv` — one primary physical geography per event, including an explicit EU-bloc bucket.
 - `data/coverage/latest.json` — technical collection health; an impaired day can never become a quiet-day claim.
@@ -52,10 +55,12 @@ PYTHONDONTWRITEBYTECODE=1 .venv/bin/python scripts/build_entity_register.py
 PYTHONDONTWRITEBYTECODE=1 .venv/bin/python scripts/build_baseline_comparison.py
 PYTHONDONTWRITEBYTECODE=1 .venv/bin/python scripts/coverage_report.py --date 2026-08-03 --window 14
 PYTHONDONTWRITEBYTECODE=1 .venv/bin/python scripts/build_reliability_model.py
-BUILD_DATE=2026-08-03 PYTHONDONTWRITEBYTECODE=1 .venv/bin/python scripts/build_dashboard.py
+PYTHONDONTWRITEBYTECODE=1 .venv/bin/python scripts/build_dashboard.py
 ```
 
-The dashboard build fails if required generated layers are missing or if the verified IEA 2026, GCCSI 2026 or London Register 2025 metadata regresses. A newer GCCSI edition is accepted, and a test fails if one is on file but not imported. Use `--snapshot YYYY-MM-DD` on the final command for a board snapshot.
+Run `export BUILD_DATE=YYYY-MM-DD` first, so that the register, the model and the page use the same edition date.
+
+The dashboard build fails if required generated layers are missing or if an international dataset is older than IEA 2026, GCCSI 2026 or London Register 2025. Newer editions are accepted, and a test fails if one is on file but not imported. Use `--snapshot YYYY-MM-DD` on the final command for a board snapshot.
 
 ## Companion baselines
 
@@ -80,9 +85,9 @@ Only 22 of the 46 projects have a figure for 2024; the rest are blank, not zero.
 - Capture, transport, storage injection, utilisation, removal-purchase/offtake, policy-target and cumulative resource values are distinct bases.
 - An event capacity is evidence only. Latest curator-verified project/component values control totals.
 - Project updates replace prior values; Pathways, Morecambe, Carbon TerraVault and Padeswood article repeats cannot add capacity.
-- Programme stock, CCS-eligible pots, published awards, actual spend, private investment, capex, supplier contracts, cancelled capex and withdrawn public funding are separate.
-- Missing drawdown is “not published”, never zero. “Published awards: at least A$12.41bn across five reporting programmes” is a lower bound.
-- “Status-weighted reported value” is an analytical scenario using disclosed weights; it is not committed money.
+- Programme limits, funds open to other technologies, published awards, actual spend, private investment, capex, supplier contracts, cancelled capex and withdrawn public funding are separate.
+- A missing payment is “not published”, never zero. No total of awards is published, because the decisions are at different stages.
+- The status-weighted scenario is internal only (see `METHODOLOGY_APPENDIX.md`).
 - Multi-country tags are useful for discovery but non-additive. Reconciliation uses canonical physical location, not company headquarters. BP Tangguh is Indonesia; EU-wide measures sit in an EU-bloc bucket.
 
 ## Collection, recall and monitoring

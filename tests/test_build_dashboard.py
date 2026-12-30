@@ -274,7 +274,8 @@ def test_real_build_storage_kpis_use_current_london_register(real_build, monkeyp
         meta = json.load(handle)
     summary = meta["summary"]
     assert f'{summary["cumulative_all_storage_mt"]:.1f} million tonnes' in page
-    assert (f'{summary["latest_annual_all_storage_mt"]:.2f} Mt from '
+    assert f'{summary["latest_annual_all_storage_mt"]:.2f} Mt' in page
+    assert (f'{summary["latest_annual_all_storage_mt"]:.1f} Mt from '
             f'{summary["latest_annual_projects_with_value"]}') in page
     for cls in ("dedicated", "associated", "eor"):
         assert f'{summary["by_storage_class"][cls]["cumulative_mt"]:.2f} Mt' in page
@@ -296,9 +297,11 @@ def test_real_build_labels_baseline_vintages_and_legacy_map_subset(real_build, m
     assert "IEA CCUS Projects Database 2026" in page
     assert "Global CCS Institute, Global Status of CCS 2026" in page
     # The map follows the latest report; only what that report omits shows an older one.
-    assert "Global Status of CCS 2024" not in page
+    # An older report may still be the named source of a funding programme, never of a facility figure.
+    facilities = page[page.index('id="deployment"'):page.index('id="funding"')]
+    assert "Global Status of CCS 2024" not in facilities
     assert '"facilities": "2026", "development": "2024", "policy": "2025", "price": "2024"' in page
-    assert "Selected historical storage sites" in page
+    assert "Historical project locations — incomplete coverage" in page
     assert "Its coverage differs from the current London Register, which contains 46 projects" in page
     assert "This is not a worldwide total" in page
 
@@ -429,14 +432,18 @@ def test_map_news_activity_splits_public_from_private_money():
     venture round mean entirely different things."""
     recs = {"Testland": [
         {"amount_aud": 1000, "commitment_status": "committed",
-         "_funder_type": "government", "_basis": "government-funding"},
+         "_funder_type": "government", "_basis": "government-funding", "_ccs_scope": "dedicated"},
+        {"amount_aud": 70, "commitment_status": "committed",
+         "_funder_type": "government", "_basis": "government-funding", "_ccs_scope": "mixed"},
         {"amount_aud": 500, "commitment_status": "committed",
          "_funder_type": "private", "_basis": "private-investment"},
     ]}
-    out = bd.map_news_activity({"Testland": 2}, {"Testland": 1500.0}, recs)
+    out = bd.map_news_activity({"Testland": 3}, {"Testland": 1570.0}, recs)
     assert out["Testland"]["public_aud"] == 1000
+    assert out["Testland"]["mixed_aud"] == 70, "money open to other technologies is not CCS money"
     assert out["Testland"]["private_aud"] == 500
-    assert out["Testland"]["developments"] == 2
+    assert out["Testland"]["capex_aud"] is None, "nothing recorded is not zero"
+    assert out["Testland"]["developments"] == 3
 
 
 def test_non_funding_figures_never_reach_a_funding_total():
@@ -479,47 +486,35 @@ def test_funding_programmes_carry_period_and_scope():
     """A programme total with no period is unreadable, and a broad
     decarbonisation pot must not be presented as CCS-specific money."""
     fprog = bd.load_funding_programmes()
-    assert fprog, "funding-programmes.json missing"
-    uk = [p for p in fprog["programmes"]
-          if p["country"] == "United Kingdom" and "Track-1" in p["programme"]]
-    assert uk, "the UK cluster programme is missing"
-    assert uk[0]["amount"] == 21_700_000_000 and uk[0]["currency"] == "GBP"
-    assert uk[0]["period_years"] == 25
+    uk = next(p for p in fprog["programmes"] if p["programme_id"] == "uk-ccus-track1")
+    assert uk["amount"] == 21_700_000_000 and uk["currency"] == "GBP"
+    assert uk["period_years"] == 25
     for p in fprog["programmes"]:
         assert p.get("scope") in ("ccs-specific", "ccs-eligible"), p["programme"]
         assert p.get("source"), p["programme"]
 
 
-def test_programme_drawdown_is_computed_as_a_ratio():
-    """'£21.7bn committed' only becomes useful next to how much has been awarded."""
+def test_map_programmes_keep_limits_and_decisions_apart():
+    """A limit is never divided by awards at other stages, and no payment is implied."""
     fx, _ = bd.load_fx()
-    layer = bd.map_funding_programmes(bd.load_funding_programmes(), fx)
+    import _curation
+    layer = bd.map_funding_programmes({**bd.load_funding_programmes(), "decisions": _curation.load_funding_decisions()}, fx)
     us = layer["United States"]
-    bil = next(p for p in us["programmes"] if "Bipartisan" in p["programme"])
-    assert bil["awarded_pct"] == 18          # $2.2bn of $12.5bn
-    assert bil["awarded_aud"] < bil["amount_aud"]
-    # Where no drawdown is published, the ratio must be absent, not zero.
-    uk = layer["United Kingdom"]
-    cluster = next(p for p in uk["programmes"] if "Track-1" in p["programme"])
-    assert cluster["awarded_pct"] is None
+    assert us["stage"] == "awarded" and us["dedicated_aud"] == round(11_864_000_000 * fx["USD"])
+    assert set(us) == {"dedicated_aud", "whole_aud", "stage", "programmes"}
+    assert all(set(p) == set(bd.PUBLIC_PROGRAMME) for d in layer.values() for p in d["programmes"])
 
 
 def test_uk_funding_position_is_not_the_news_window():
     """The bug that started this: the UK's funding position read as A$8.8m
-    because its £21.7bn predates the corpus. Programmes must dominate."""
+    because its £21.7bn predates the corpus. The limit also covers hydrogen,
+    so it is shown whole and never as a CCS amount."""
     fx, _ = bd.load_fx()
     merged, _, _ = bd.build_country_map_data(
         {}, {}, {}, None, None, None, bd.load_funding_programmes(), fx)
     uk = merged["United Kingdom"]["funding"]
-    assert uk["total_aud"] > 40_000_000_000, "UK programme total looks wrong"
-
-
-def test_programme_annualisation_is_offered_where_a_period_exists():
-    fx, _ = bd.load_fx()
-    layer = bd.map_funding_programmes(bd.load_funding_programmes(), fx)
-    cluster = next(p for p in layer["United Kingdom"]["programmes"]
-                   if "Track-1" in p["programme"])
-    assert cluster["annual_aud"] == round(cluster["amount_aud"] / 25)
+    assert uk["whole_aud"] > 40_000_000_000, "UK programme total looks wrong"
+    assert uk["dedicated_aud"] is None
 
 
 def test_build_country_map_data_keeps_a_country_present_in_only_one_layer():
@@ -963,6 +958,7 @@ def test_curated_data_passes_integrity_checks():
     maintained programmatically, so the guard belongs in the suite: bad data
     should fail the build, not reach the dashboard."""
     import _curation
+    import _funding
     fx, _ = bd.load_fx()
     problems = []
 
@@ -976,13 +972,12 @@ def test_curated_data_passes_integrity_checks():
             problems.append(f"{where}: currency {p['currency']!r} has no FX rate")
         if p.get("scope") not in ("ccs-specific", "ccs-eligible"):
             problems.append(f"{where}: bad scope {p.get('scope')!r}")
-        if p.get("status") not in ("announced", "committed", "operating"):
+        if p.get("status") not in ("announced", "committed", "operating", "closed"):
             problems.append(f"{where}: bad status {p.get('status')!r}")
         if not p.get("source"):
             problems.append(f"{where}: no source")
-        if p.get("amount") and p.get("awarded_to_date") and \
-                p["awarded_to_date"] > p["amount"]:
-            problems.append(f"{where}: awarded exceeds the programme total")
+    _funding.validate_programmes(progs)
+    _funding.validate_decisions(_curation.load_funding_decisions(), progs)
 
     enrich = _curation.load_funding_enrichment()
     VALID_BASIS = {"government-funding", "private-investment", "project-capex",

@@ -50,9 +50,9 @@ def test_capacity_table_uses_plain_language():
     html = (ROOT / "dashboard" / "index.html").read_text(encoding="utf-8")
     assert "Selected projects only: design capacity by development stage. This is not a worldwide total." in html
     row = re.search(r"<tr><td>Under construction</td>(.*?)</tr>", html).group(1)
-    assert "8.78 Mt/year" in row
+    assert "8.8 Mt/year" in row
     row = re.search(r"<tr><td>Operating</td>(.*?)</tr>", html).group(1)
-    assert "6.46 Mt/year" in row
+    assert "6.5 Mt/year" in row
     assert "Nameplate Mtpa" not in html
 
 

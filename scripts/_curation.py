@@ -1,9 +1,10 @@
 """Read the curated CSV datasets — the source of truth for everything on this
 dashboard that is maintained rather than extracted.
 
-Four datasets live as CSV in dashboard/data/curation/:
+The datasets live as CSV in dashboard/data/curation/. Those read here:
 
-    funding-programmes.csv   standing government CCS funding pots
+    funding-programmes.csv   government funding programmes and how each limit is treated
+    funding-decisions.csv    documented selections, awards, contracts and payments
     funding-enrichment.csv   per-record classification of every money figure
     project-locations.csv    map coordinates for the storage projects
     gccsi-countries.csv      per-country facility counts, capacity, policy
@@ -26,6 +27,7 @@ from __future__ import annotations
 
 import csv
 import os
+from datetime import date
 
 DATA_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                         "dashboard", "data")
@@ -40,12 +42,26 @@ ENCODING = "utf-8-sig"
 # a longitude rendered as -103 instead of -103.0, or a capacity as 4 instead of
 # 4.0, reads as dropped precision.
 NUMERIC = {
-    "amount", "awarded_to_date", "period_start", "period_end", "period_years",
+    "amount", "ccs_amount", "awarded_to_date", "period_start", "period_end", "period_years",
     "page", "policy_page", "carbon_price_page", "govt_share_aud",
     "operating", "construction", "advanced_development", "early_development",
     "pipeline", "total_facilities", "cross_border_participation",
 }
 ALWAYS_FLOAT = {"lat", "lon", "capacity_mtpa", "capacity_all_stages_mtpa"}
+
+
+def as_of():
+    """The edition date every builder works to: BUILD_DATE, else today.
+
+    Records dated after it are left out, so an earlier edition can be rebuilt
+    without evidence that did not exist yet.
+    """
+    return os.environ.get("BUILD_DATE") or date.today().isoformat()
+
+
+def recorded_by(record, day):
+    """True when a record existed on `day`. An undated record is kept."""
+    return (record.get("briefing_date") or "") <= day
 
 
 def _coerce(field, raw):
@@ -98,6 +114,10 @@ def write_rows(name, fieldnames, rows):
 def load_funding_programmes():
     rows = read_rows("funding-programmes.csv")
     return {"programmes": rows} if rows else None
+
+
+def load_funding_decisions():
+    return read_rows("funding-decisions.csv")
 
 
 def load_funding_enrichment():

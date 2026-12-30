@@ -1,0 +1,322 @@
+event_id,scope,country,project_name,register_status,basis,confidence,reviewed
+2026-05-24#01,global,,,,Market commentary on buyers of carbon removal; no site or jurisdiction.,high,2026-12-30
+2026-05-24#02,,,Moomba CCS,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-05-25#01,,,Cliff Head CCS,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-05-25#04,global,,,,UN General Assembly resolution; no single jurisdiction.,high,2026-12-30
+2026-05-25#05,,,El Dorado CCS,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-05-25#06,,,Brevik CCS,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-05-26#03,,,Moomba CCS,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-05-27#01,,,Carbon TerraVault I,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-05-28#01,,,Moomba CCS,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-05-28#02,,,Carbon TerraVault I,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-05-28#07,global,,,,Joint technology development aimed at European mills in general; no site named.,high,2026-12-30
+2026-05-28#08,global,,,,Market commentary on buyers of carbon removal; no site.,high,2026-12-30
+2026-05-29#01,,,Aramis CCS,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-05-29#02,,,HyNet Protos capture plant,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-06-01#01,,,Project Furu DACCS,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-06-03#02,multinational,,,,Reports on cross-border CO₂ flows among six North Sea countries.,high,2026-12-30
+2026-06-03#04,global,,,,Worldwide assessment of carbon removal.,high,2026-12-30
+2026-06-04#04,single,United States,Graphyte Loblolly,outside,The Loblolly facility is in Arkansas; the Japanese companies are an investor and a buyer.,high,2026-12-30
+2026-06-04#05,global,,,,Agreement between two international industry bodies; Madrid was only the meeting place.,high,2026-12-30
+2026-06-05#01,,,Northern Lights,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-06-05#06,global,,,,Joint equipment development; the source gives no location for the pilot or the planned onshore test.,medium,2026-12-30
+2026-06-10#01,,,MNZ / Morecambe Net Zero,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-06-11#01,,,Holcim CaptureLab Cryocap FG pilot,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-06-11#02,,,MNZ / Morecambe Net Zero,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-06-11#03,global,,,,"Joint technology development; no demonstration site named, only the partners' home countries.",medium,2026-12-30
+2026-06-11#04,global,,,,Research roadmap with no location.,high,2026-12-30
+2026-06-12#05,,,Holcim CaptureLab Cryocap FG pilot,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-06-12#06,,,Pathways Alliance CCS network,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-06-12#07,,,MNZ / Morecambe Net Zero,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-06-15#01,,,UnionDAC,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-06-16#01,,,E.ON Norrköping BECCS,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-06-16#04,global,,,,Insurance request for aviation removal credits; no location.,high,2026-12-30
+2026-06-17#01,,,Moomba CCS,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-06-17#02,,,Kasawari CCS,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-06-17#04,multinational,,,,Study of ships and ports needed for a Europe-wide cross-border CO₂ network.,high,2026-12-30
+2026-06-19#01,,,Myrtle carbon refinery,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-06-19#02,multinational,,Blue Point,outside,Shipping chain from the Blue Point plant in Louisiana to Hekinan power station in Japan.,high,2026-12-30
+2026-06-19#05,,,MNZ / Morecambe Net Zero,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-06-22#01,global,,,,UN climate negotiations; Bonn was only the meeting place.,high,2026-12-30
+2026-06-22#04,global,,,,General critique of CCS worldwide.,high,2026-12-30
+2026-06-22#05,,,Northern Lights,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-06-22#06,,,Duyong CCS,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-06-25#01,,,Browse CCS,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-06-25#03,global,,,,Market mechanism for removal credits; London was only the launch venue.,high,2026-12-30
+2026-06-25#05,,,Myrtle carbon refinery,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-06-26#01,,,Summit Carbon Solutions Midwest CO₂ pipeline,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-06-26#02,multinational,,,,Canadian funding for CCS cooperation across ASEAN countries.,high,2026-12-30
+2026-06-26#03,single,Kenya,,,The 100 t a year pilot is to be built in Kenya's Rift Valley; the developer is based in the US.,high,2026-12-30
+2026-06-26#04,unresolved,,,,"The record describes a stake in a Canadian developer, while the linked article describes a partnership for the Japanese market; neither names a site.",low,2026-12-30
+2026-06-29#03,multinational,,,,Forum of national CCUS associations from eight countries.,high,2026-12-30
+2026-06-30#01,,,Deep Sky Alpha,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-07-01#01,,,Air Products Ascension Parish CCS,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-07-01#06,multinational,,,,Forum of national CCUS associations from eight countries.,high,2026-12-30
+2026-07-02#01,,,Strategic Biofuels Louisiana Green Fuels,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-07-02#02,,,BKV Eagle Ford and Cotton Cove CCS,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-07-06#02,,,Ucaneo Berlin DAC plant,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-07-09#01,global,,,,Equipment supply agreement with no site named; the countries are company homes only.,high,2026-12-30
+2026-07-09#02,single,Indonesia,,,The credits come from an agroforestry project on Sulawesi; this is not a CCS project.,high,2026-12-30
+2026-07-09#03,global,,,,Worldwide investment figures.,high,2026-12-30
+2026-07-09#04,global,,,,Worldwide capacity analysis.,high,2026-12-30
+2026-07-13#01,,,Metropolitan CCS,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-07-13#02,,,Northern Endurance Partnership,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-07-13#05,global,,,,Worldwide critique of offshore CCS; Northern Lights is only an example.,high,2026-12-30
+2026-07-14#01,,,Pathways Alliance CCS network,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-07-14#02,,,Tomakomai CCS,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-07-15#02,multinational,,,,"Merger of a UK and a Dutch company, with activity continuing in both countries.",medium,2026-12-30
+2026-07-17#01,,,Earlham & Orwell gas-to-wire,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-07-17#03,single,United States,,,The linked article describes a California developer pouring pilot concrete in the US.,medium,2026-12-30
+2026-07-17#04,single,United States,,,The roadmap is for gas power with CCS in the US; the Japanese company is the technology partner.,high,2026-12-30
+2026-07-20#01,,,HyNet Padeswood capture plant,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-07-20#06,single,Vietnam,,,The talks concern Vietnam's own CCS legal framework; Canada offers technology and training.,medium,2026-12-30
+2026-07-22#03,multinational,,,,Bilateral research agreement between Australian and Indian organisations.,high,2026-12-30
+2026-07-22#04,multinational,,,,Shared CO₂ hub and shipping plan across Northern Europe.,high,2026-12-30
+2026-07-22#06,,,Jatibarang,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-07-27#01,,,Northern Endurance Partnership,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-07-27#02,,,Tangguh UCC,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-07-27#03,,,Connah’s Quay Low Carbon Power,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-07-27#04,single,United Kingdom,Ince Bioenergy with Carbon Capture and Storage (InBECCS),outside,"The plant is at Protos, Cheshire; the Japanese company supplies the technology.",high,2026-12-30
+2026-07-27#05,,,Abeona CCS,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-07-27#06,global,,,,Worldwide market analysis.,high,2026-12-30
+2026-07-27#07,global,,,,General opinion piece on CCS.,high,2026-12-30
+2026-07-30#01,,,Bonaparte CCS,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-07-30#02,,,Northern Lights,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-07-31#02,multinational,,,,Negotiation of a cross-border agreement between Singapore and Australia.,high,2026-12-30
+2026-07-31#03,,,Browse,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-07-31#04,,,PureField Carbon Capture,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-08-03#01,,,Glacier CCS,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-08-03#02,,,HyNet Padeswood capture plant,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-08-03#03,single,United States,,,The analysis is of the US sector and US policy; Canada and Kenya are mentioned as alternatives.,high,2026-12-30
+2026-08-03#04,,,Qilu-Shengli CCUS,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-08-04#01,single,Thailand,Thai cement mobile carbon capture pilot,outside,"The unit will be installed at a cement plant in Saraburi, Thailand.",high,2026-12-30
+2026-08-04#03,,,Glacier CCS,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-08-05#02,single,Hungary,,,National tax law passed by Hungary's parliament.,high,2026-12-30
+2026-08-05#05,,,Qilu-Shengli CCUS,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-08-10#02,single,Denmark,Greensand,outside,The storage site is in the Danish North Sea; the EU is only a comparison.,high,2026-12-30
+2026-08-11#05,,,Drax BECCS,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-08-12#01,,,Cardinal Glass Winlock carbon capture,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-08-12#03,global,,,,General commentary on CCS.,high,2026-12-30
+2026-08-12#04,,,Carbon TerraVault I,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-08-18#01,,,Tomakomai CCS,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-08-19#02,,,Project Tundra,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-08-20#03,,,Western Regional DAC Hub,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-08-24#01,,,Bonaparte CCS,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-08-24#02,multinational,,,,Cross-border storage in Australia of CO₂ from several Asian countries.,high,2026-12-30
+2026-08-24#03,,,HyNet Protos capture plant,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-08-24#04,unresolved,,,,"The source page is blocked. Coverage a week earlier of a similar study concerns Germany, which was not confirmed to be the same study.",low,2026-12-30
+2026-08-24#06,,,Heidelberg Materials Edmonton CCUS,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-08-25#01,,,Mizushima CCS cluster,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-08-26#01,,,Havstjerne,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-08-26#02,,,HyNet North West,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-08-26#04,global,,,,Corporate partnership for projects worldwide; Stavanger was only the signing venue.,high,2026-12-30
+2026-08-27#01,,,Moomba CCS,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-08-28#01,single,United States,Blue Point One,outside,"The plant is in Ascension Parish, Louisiana; the Japanese companies are shareholders.",high,2026-12-30
+2026-08-28#02,,,Kasawari CCS,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-08-31#01,,,Kashiwazaki Hydrogen Park,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-08-31#02,,,Browse CCS,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-08-31#06,global,,,,Worldwide market analysis.,high,2026-12-30
+2026-09-02#01,single,Japan,,,"The pipe tests take place at JFE's laboratory in Chiba, within an international programme.",medium,2026-12-30
+2026-09-02#02,unresolved,,,,"A Texas court ruled on a project in Australia, with arbitration in British Columbia; the project is not named and the source is paywalled.",low,2026-12-30
+2026-09-03#01,,,Northern Endurance Partnership,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-09-07#01,multinational,,,,"Cooperation initiative with participants from several countries, launched in Kazakhstan.",high,2026-12-30
+2026-09-08#01,single,Netherlands,Yara Sluiskil,outside,The event is the opening of the capture plant at Sluiskil; storage in Norway is the next link in the chain.,medium,2026-12-30
+2026-09-09#02,,,Peak Cluster,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-09-10#01,,,Origins CCS Hub,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-09-11#01,single,Iceland,Mammoth,outside,The Mammoth plant is in Iceland; the operator is based in Switzerland.,high,2026-12-30
+2026-09-14#01,single,Saudi Arabia,SABIC Agri-Nutrients Jubail ammonia-urea complex,outside,The complex is in Jubail; the Korean company is the contractor.,high,2026-12-30
+2026-09-14#02,multinational,,,,Purchase of removals from suppliers in the US and Brazil.,high,2026-12-30
+2026-09-16#01,,,Stockholm Exergi BECCS,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-09-16#02,multinational,,,,Concerns cross-border storage agreements between Australia and several Asian countries.,high,2026-12-30
+2026-09-16#04,multinational,,,,Company funding for projects in India and Namibia.,high,2026-12-30
+2026-09-17#01,,,Rose CCS,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-09-17#02,,,Killingholme carbon capture,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-09-17#03,single,Finland,Ren-Gas Tampere,outside,The capture unit is for the Tampere plant; the Italian company is the contractor.,high,2026-12-30
+2026-09-21#01,,,Greensand,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-09-21#02,,,Abadi (Masela) LNG,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-09-21#03,single,Greece,Prinos CO₂ Storage,outside,The headline contract is for the Prinos store offshore Greece; the Brazilian order is separate and is not CCS.,high,2026-12-30
+2026-09-21#04,global,,,,Purchase of removal credits with no project site named; the countries are company homes only.,high,2026-12-30
+2026-09-23#01,single,United States,,,The facility funds the developer's US operations; the lender and arranger are European.,high,2026-12-30
+2026-09-24#02,global,,,,Voluntary quality criteria for use worldwide.,high,2026-12-30
+2026-09-28#05,multinational,,,,"Shipment of Japanese CO₂ for storage off Sarawak, Malaysia.",high,2026-12-30
+2026-09-29#02,,,Tallgrass Southeast Wyoming CO₂ storage,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-09-29#03,global,,,,Approval by an international voluntary carbon market body.,high,2026-12-30
+2026-09-29#04,single,Belgium,Reazn Kruisem carbon capture,outside,"The capture unit is for a plant in Kruisem, Belgium; the French company supplies it.",high,2026-12-30
+2026-09-30#01,single,Netherlands,Porthos,outside,The capture plant and the pipeline are in Rotterdam; the French company owns the plant.,high,2026-12-30
+2026-09-30#02,single,United Kingdom,,,UK government procurement; the supplier is based in Switzerland.,high,2026-12-30
+2026-10-01#01,single,Indonesia,,,The permit is Indonesian and the activity is off Lombok; the developer is based in Sweden.,high,2026-12-30
+2026-10-01#02,single,Norway,Trudvang,outside,The storage licence is in the Norwegian North Sea; the Japanese company buys a share.,high,2026-12-30
+2026-10-01#04,,,Asri Basin CCS hub,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-10-02#01,,,Pathways Alliance CCS network,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-10-02#02,global,,,,Worldwide market analysis.,high,2026-12-30
+2026-10-05#01,,,Parc Adfer carbon capture,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-10-05#02,multinational,,Northern Lights,outside,"CO₂ captured in Helsingborg, Sweden, is to be shipped to Øygarden, Norway.",high,2026-12-30
+2026-10-07#01,global,,,,Laboratory research by an international team; no field site.,high,2026-12-30
+2026-10-07#02,single,Iceland,Skytree Skypark Iceland,outside,The planned plant is in Iceland; the Dutch state-backed body is the lender.,high,2026-12-30
+2026-10-09#01,,,HyNet North West,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-10-12#02,single,United Kingdom,,,UK government purchase; the supplier is based in Switzerland.,high,2026-12-30
+2026-10-12#05,global,,,,Worldwide market analysis.,high,2026-12-30
+2026-10-13#03,,,Dongfang 1-1,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-10-15#04,,,Northern Endurance Partnership,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-10-19#01,,,Bonaparte CCS,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-10-19#02,,,Northern Lights Phase 2,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-10-19#03,,,One Earth Energy CO₂ storage,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-10-19#04,single,United Arab Emirates,,,Coverage of the deal places the capture and injection site in the UAE; Oman is the company's origin.,high,2026-12-30
+2026-10-19#05,global,,,,Worldwide market analysis.,high,2026-12-30
+2026-10-22#01,single,Italy,Ravenna CCS,outside,The project is at Ravenna; the EU supplies the grant.,high,2026-12-30
+2026-10-22#02,multinational,,,,Shipping chain from north-west European emitters to storage on the Norwegian shelf.,high,2026-12-30
+2026-10-22#03,global,,,,Tracking platform for a worldwide field.,high,2026-12-30
+2026-10-26#01,,,Bonaparte CCS,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-10-27#01,single,Australia,CSIRO Banyu Carbon field trial,outside,The trial is at CSIRO's In-Situ Laboratory in Western Australia; the US company supplies the unit.,high,2026-12-30
+2026-10-29#01,,,HyNet Protos capture plant,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-10-30#01,,,Acorn CCS,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-10-30#02,single,United States,Pawnee,outside,"The project is in Bee County, Texas; the Japanese company is a shareholder.",high,2026-12-30
+2026-10-30#04,multinational,,,,Partnership between the UK and Taiwan.,high,2026-12-30
+2026-11-02#01,,,Northern Endurance Partnership,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-11-02#02,,,Parc Adfer carbon capture,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-11-02#03,single,Belgium,ArcelorMittal Gent carbon capture trial,outside,The trial was at the Gent steelworks; the Japanese and Australian companies are partners.,high,2026-12-30
+2026-11-02#06,global,,,,Critique of a UN climate assessment.,high,2026-12-30
+2026-11-04#03,single,United States,,,The captured CO₂ is used at Celanese's Texas plants; the German company makes the finished shapes.,medium,2026-12-30
+2026-11-06#01,,,Parc Adfer carbon capture,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-11-06#02,multinational,,,,"Investment in a company with activity in Oman and the UAE, not in one project.",medium,2026-12-30
+2026-11-09#01,,,Pathways Alliance CCS network,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-11-09#04,global,,,,Worldwide capacity analysis.,high,2026-12-30
+2026-11-11#01,,,Viking CCS,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-11-12#02,global,,,,Conference session on worldwide deployment.,high,2026-12-30
+2026-11-12#03,global,,,,Campaign statements at UN climate talks.,high,2026-12-30
+2026-11-16#02,global,,,,Conference session on a worldwide topic.,high,2026-12-30
+2026-11-16#03,multinational,,,,Regional outlook for the Gulf states.,high,2026-12-30
+2026-11-16#05,global,,,,Conference session on the worldwide removals market.,high,2026-12-30
+2026-11-16#07,multinational,,,,Cooperation between the UK and Norway.,high,2026-12-30
+2026-11-17#01,global,,,,Attendance at UN climate talks.,high,2026-12-30
+2026-11-17#02,global,,,,Statement on a UN draft decision.,high,2026-12-30
+2026-11-18#01,global,,,,UN draft decision; Türkiye was the host.,high,2026-12-30
+2026-11-18#02,,,Jilin CCUS-EOR,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-11-18#03,global,,,,Debate about a UN draft decision.,high,2026-12-30
+2026-11-18#04,global,,,,Event at UN climate talks.,high,2026-12-30
+2026-11-19#01,global,,,,UN negotiations; Türkiye was the host and the EU one party.,high,2026-12-30
+2026-11-20#01,global,,,,UN draft decision; Türkiye and Australia held the presidency roles.,high,2026-12-30
+2026-11-23#02,,,Connah’s Quay Low Carbon Power,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-11-23#03,global,,,,Outcome of UN climate talks.,high,2026-12-30
+2026-11-23#07,global,,,,Commentary on UN climate talks.,high,2026-12-30
+2026-11-23#09,global,,,,Commentary on UN climate talks.,high,2026-12-30
+2026-11-23#10,global,,,,General briefing on storage geology.,high,2026-12-30
+2026-11-23#11,multinational,,,,Commentary on effects across African countries.,medium,2026-12-30
+2026-11-24#01,single,United Kingdom,Acorn CCS,outside,Acorn is in north-east Scotland; the Greek link is the buyer's origin.,high,2026-12-30
+2026-11-24#03,,,CNPC Xinjiang oilfield CCUS-EOR,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-11-25#01,single,United States,Pawnee,outside,"The project is in Bee County, Texas; the Japanese company is a shareholder.",high,2026-12-30
+2026-11-25#03,global,,,,Commentary on UN climate talks.,high,2026-12-30
+2026-11-26#01,multinational,,,,Cross-border CCS agreement between Australia and Singapore.,high,2026-12-30
+2026-11-26#06,,,East Coast Cluster,related,Project named in the recorded title or summary.,high,2026-12-30
+2026-11-27#02,multinational,,,,Energy cooperation agreement between Qatari and Japanese state bodies; no site named.,medium,2026-12-30
+2026-11-27#03,global,,,,Commentary on UN climate talks.,high,2026-12-30
+2026-12-02#03,,,Acorn CCS,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-12-03#01,single,United Kingdom,,,The UK regulator awarded licences for UK waters; Norway is only the home of one winner.,high,2026-12-30
+2026-12-03#04,single,Canada,Kruger Wayagamack mill carbon capture demonstration,outside,"The mill is in Trois-Rivières, Quebec; the technology company is from the US.",high,2026-12-30
+2026-12-03#07,global,,,,General cost comparison.,high,2026-12-30
+2026-12-07#01,,,Connah’s Quay Low Carbon Power,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-12-07#02,single,United Kingdom,Acorn CCS,outside,"Acorn is at St Fergus, Scotland; the Greek link is the buyer's origin.",high,2026-12-30
+2026-12-07#04,global,,,,Worldwide price forecast.,high,2026-12-30
+2026-12-07#07,global,,,,Commentary on UN climate talks.,high,2026-12-30
+2026-12-09#01,global,,,,Commercial partnership for European emitters in general; no site named.,high,2026-12-30
+2026-12-10#01,single,Canada,Federated Co-operatives carbon capture project,outside,The project is in Saskatchewan; the US company is the contractor. Reports do not name the site.,high,2026-12-30
+2026-12-10#07,,,Big Sky Carbon Hub,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-12-11#01,,,Broadwing Energy,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-12-14#01,,,Dongfang 1-1,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-12-14#02,,,ADM Decatur CCS expansion,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-12-14#03,single,European Union,,,EU legislation handled by the Council and Parliament; the member states are participants.,high,2026-12-30
+2026-12-16#01,,,Northern Lights Phase 2,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-12-16#04,global,,,,Laboratory research; no site or institution named.,high,2026-12-30
+2026-12-18#01,,,Papua LNG,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-12-18#03,single,Canada,Deep Sky Alpha,outside,"The credits come from Deep Sky Alpha in Innisfail, Alberta; the buyer is from New Zealand.",high,2026-12-30
+2026-12-18#05,global,,,,Staff appointment; the countries are company or career links only.,high,2026-12-30
+2026-12-21#01,,,L10-CCS,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-12-21#02,,,Humber Carbon Capture Pipeline,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-12-21#03,single,Indonesia,Abadi (Masela) LNG,outside,"The project is in the Masela block, Arafura Sea; Tokyo was only the meeting place.",high,2026-12-30
+2026-12-21#06,single,United Kingdom,,,The article is about UK government funding; Australia is only where the outlet is based.,high,2026-12-30
+2026-12-21#07,global,,,,General explainer on carbon capture.,high,2026-12-30
+2026-12-24#01,multinational,,,,Cross-border CO₂ agreement between the UK and the Netherlands.,high,2026-12-30
+2026-12-24#03,,,Alby PtX and Sundsvall Energi carbon capture,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-12-29#07,,,Northern Lights Phase 2,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-12-30#03,,,Donghae CCS,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-Q2#02,,,AirPlant One,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-Q2#05,,,Marquis Carbon Injection,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-Q2#06,,,One Carbon Partnership,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-Q2#07,,,PureField Carbon Capture,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-Q2#08,,,River Parish Sequestration,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-Q2#09,,,TerraSpark Energy Campus,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-Q2#104,multinational,,,,Carbon market link between two US states and Quebec.,high,2026-12-30
+2026-Q2#12,,,Sunflower Carbon Storage Project,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-Q2#129,multinational,,,,"Coalition launched by China, Brazil and the EU, with Germany and New Zealand.",high,2026-12-30
+2026-Q2#14,,,Meadowbrook Storage Hub,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-Q2#15,,,Mäntsälä biogas CO₂ capture plant,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-Q2#16,,,Delta Rhine Corridor West,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-Q2#19,,,Abeona CCS,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-Q2#22,,,NG Nordic Nyborg capture demonstration,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-Q2#23,,,Bigadan Kalundborg CO₂ facility,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-Q2#25,,,CO-STAR,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-Q2#27,,,Northern Lights,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-Q2#28,multinational,,Northern Lights,outside,Carrier christened in China for the Norwegian storage chain; the event and the project are in different countries.,medium,2026-12-30
+2026-Q2#30,,,Northern Endurance Partnership,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-Q2#32,,,Northern Endurance Partnership,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-Q2#33,,,Ince Bioenergy with Carbon Capture and Storage (InBECCS),outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-Q2#35,,,Northern Endurance Partnership,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-Q2#39,,,Dhulaima CO₂-EOR,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-Q2#40,,,Agogo FPSO carbon capture,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-Q2#41,,,Taweelah C,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-Q2#44,,,Browse CCS,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-Q2#46,,,Dongfang 1-1,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-Q2#47,,,China Resource Power CCUS-to-methanol,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-Q2#48,,,Xinjiang Tianchi Energy CCUS,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-Q2#49,,,Shaanxi Coal and Chemical 150 ktpa CCUS,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-Q2#50,,,Yanchang Xingzichuan CO₂-EOR,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-Q2#51,,,Guangdong Red Bay carbon capture,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-Q2#52,,,China Energy Baotou Chemical capture,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-Q2#53,,,Yanchang Petroleum 1 Mtpa CCUS-EOR,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-Q2#54,,,Ningxia DAC-to-SAF,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-Q2#55,,,Shougang LanzaTech Hebei Phase II,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-Q2#56,,,Shengli Power Plant CCUS,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-Q2#57,,,Metropolitan CCS,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-Q2#58,,,Nagaoka Methanation Demonstration,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-Q2#61,single,South Korea,POSCO Pohang Steelworks carbon capture,outside,The capture work is at Pohang Steelworks; Australia supplies funding.,high,2026-12-30
+2026-Q2#62,single,United Kingdom,East Coast Cluster,related,The pipes are for a project in Teesside; the Korean company is the supplier. Press coverage places it in the East Coast Cluster.,high,2026-12-30
+2026-Q2#65,multinational,,,,Bilateral research agreement between Indian and Canadian organisations.,medium,2026-12-30
+2026-Q2#66,multinational,,,,Agreement between two governments on reusing subsea infrastructure; no site named.,high,2026-12-30
+2026-Q2#67,single,Thailand,Thai cement mobile carbon capture pilot,outside,The pilot unit will be used at a cement plant in Thailand; Canada supplies the technology and funding.,high,2026-12-30
+2026-Q2#68,single,Thailand,Thai cement mobile carbon capture pilot,outside,"The pilot is in the Saraburi Sandbox, Thailand.",high,2026-12-30
+2026-Q2#69,single,India,Ambuja Cement Sanghipuram Leilac demonstration,outside,The demonstration is at the Sanghipuram plant in Gujarat; the UK company supplies the technology.,high,2026-12-30
+2026-Q2#72,multinational,,,,Dialogue on cross-border CCS between Japan and Malaysia.,high,2026-12-30
+2026-Q2#73,multinational,,,,"Hub study covering locations in India, Indonesia, Malaysia and Australia.",high,2026-12-30
+2026-Q2#81,multinational,,,,Services agreement covering cement plants across the EU and UK.,high,2026-12-30
+2026-Q2#88,multinational,,,,Separate policy support for Egypt and Türkiye.,high,2026-12-30
+2026-Q3#01,,,Nucor Convent DRI carbon capture,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-Q3#02,,,Front Range Storage Complex,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-Q3#04,,,Tarim Low Carbon Demonstration Phase II,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-Q3#07,,,Shihezi Dunhua CCUS,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-Q3#08,,,Jinjie CCUS,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-Q3#10,,,Cliff Head CCS,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-Q3#11,,,Abadi (Masela) LNG,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-Q3#13,single,Thailand,,,The survey area is in the northern Gulf of Thailand; the Japanese bodies are partners.,high,2026-12-30
+2026-Q3#17,,,Sakai-Semboku CCS,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-Q3#18,,,SeaSeaS Amsterdam CO₂ terminal,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-Q3#19,,,Aramis CCS,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-Q3#20,,,Bigadan Herning CO₂ plant,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-Q3#21,,,Tønder Biogas carbon removal,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-Q3#23,global,,,,International joint industry project on pipeline safety; no site in the record.,high,2026-12-30
+2026-Q3#25,,,CCBeNETZERO,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-Q3#26,,,HyNet North West,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-Q3#31,unresolved,,,,No site has been published for the pilot; an earlier agreement mentioned possible pilots in Saudi Arabia but does not settle this one.,low,2026-12-30
+2026-Q3#32,,,Dukhan CO₂ export pilot,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-Q3#33,,,Dhulaima CO₂-EOR,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-Q3#37,single,Germany,Essen-Karnap waste-to-energy capture retrofit,outside,The plant is in Essen; the Chinese company is the service provider.,high,2026-12-30
+2026-Q3#39,,,Connah’s Quay Low Carbon Power,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-Q3#40,,,Net Zero Teesside Power,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-Q3#45,global,,,,Membership of an international shipping research centre; no site.,high,2026-12-30
+2026-Q3#47,single,Australia,Browse,outside,Browse is a gas development offshore Western Australia; the Japanese bodies finance or buy a share.,high,2026-12-30
+2026-Q3#49,multinational,,,,Study of ammonia supply from the Middle East to Germany.,high,2026-12-30
+2026-Q3#53,,,CCB Energy CarbonLink Øygarden terminal,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-Q3#64,single,Australia,,,National consultation run by the Australian Government on a proposed agreement with Singapore.,medium,2026-12-30
+2026-Q4#06,,,China Energy Xinjiang Chemicals CCUS,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-Q4#08,,,Shengli Power Plant CCUS,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-Q4#09,,,CNPC Jilin Petrochemicals capture,outside,Project named in the recorded title or summary.,high,2026-12-30
+2026-Q4#10,,,Jinjie CCUS,outside,Project named in the recorded title or summary.,high,2026-12-30

@@ -13,6 +13,7 @@ import csv
 import html
 import re
 from datetime import date
+from decimal import ROUND_HALF_UP, Decimal
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -46,22 +47,46 @@ def as_number(value: object) -> float | None:
         return None
 
 
+def rounded(value: float, places: int) -> Decimal:
+    """Half-up rounding of the decimal value as written, once, for display only.
+
+    1.25 becomes 1.3 and 1.685 becomes 1.7. Calculations and exports keep full precision.
+    """
+    return Decimal(repr(float(value))).quantize(Decimal(1).scaleb(-places), rounding=ROUND_HALF_UP)
+
+
 def _trim(value: float, places: int) -> str:
-    text = f"{value:,.{places}f}"
+    text = f"{rounded(value, places):,}"
     return text.rstrip("0").rstrip(".") if "." in text else text
 
 
 def money(value: object, symbol: str = "A$") -> str:
-    """'A$127.7 billion'. Missing stays missing."""
+    """'A$127.7 billion', 'A$673 million', 'A$10.2 million'. Missing stays missing."""
     amount = as_number(value)
     if amount is None:
         return "No published figure"
-    size = abs(amount)
-    for limit, word in ((999.95e6, "billion"), (999.5e3, "million")):
-        if size >= limit:
-            unit = 1e9 if word == "billion" else 1e6
-            return f"{symbol}{amount / unit:,.1f} {word}"
-    return f"{symbol}{amount:,.0f}"
+    if amount < 0:
+        return "-" + money(-amount, symbol)
+    size = amount
+    if size >= 999.5e6:
+        return f"{symbol}{_trim(amount / 1e9, 1)} billion"
+    if size >= 999.5e3:
+        return f"{symbol}{_trim(amount / 1e6, 0 if size >= 99.95e6 else 1)} million"
+    return f"{symbol}{rounded(amount, 0):,}"
+
+
+CURRENCY = {"AUD": "A$", "USD": "US$", "CAD": "C$", "GBP": "£", "EUR": "€", "JPY": "¥", "INR": "₹"}
+
+
+def amount_text(amount: object, currency: str | None, qualifier: str | None = "", fx: dict | None = None) -> str:
+    """'Up to £21.7 billion (A$42.3 billion)'. Empty when no amount is published."""
+    if as_number(amount) is None:
+        return ""
+    text = money(amount, CURRENCY.get(currency, f"{currency} "))
+    if qualifier:
+        text = f"{qualifier[:1].upper()}{qualifier[1:]} {text}"
+    rate = (fx or {}).get(currency)
+    return text + (f" ({money(as_number(amount) * rate)})" if rate and currency != "AUD" else "")
 
 
 def tonnes(mt: object, per_year: bool = False) -> str:
@@ -72,22 +97,29 @@ def tonnes(mt: object, per_year: bool = False) -> str:
     suffix = " per year" if per_year else ""
     if value == 0 or abs(value) >= 1:
         return f"{_trim(value, 1)} million tonnes{suffix}"
-    return f"{value * 1e6:,.0f} tonnes{suffix}"
+    return f"{rounded(value * 1e6, 0):,} tonnes{suffix}"
 
 
 def mt(value: object, places: int = 1, per_year: bool = False) -> str:
-    """Compact table quantity: '62.5 Mt/year'."""
+    """Compact table quantity: '62.5 Mt/year'. Below 1 Mt a second decimal is kept, so 0.07 stays 0.07.
+
+    A positive value is never shown as zero.
+    """
     number = as_number(value)
     if number is None:
         return "Data unavailable"
-    return f"{number:,.{places}f} Mt{'/year' if per_year else ''}"
+    if 0 < abs(number) < 1:
+        places = max(places, 2)
+        while rounded(number, places) == 0:
+            places += 1
+    return f"{rounded(number, places):,} Mt{'/year' if per_year else ''}"
 
 
 def percent(part: object, whole: object, places: int = 1) -> str:
     a, b = as_number(part), as_number(whole)
     if a is None or not b:
         return "Not calculated"
-    return f"{100 * a / b:.{places}f}%"
+    return f"{rounded(100 * a / b, places)}%"
 
 
 def growth(new: object, old: object) -> str | None:
@@ -95,7 +127,7 @@ def growth(new: object, old: object) -> str | None:
     a, b = as_number(new), as_number(old)
     if a is None or not b:
         return None
-    return f"{100 * (a - b) / b:.0f}%"
+    return f"{rounded(100 * (a - b) / b, 0)}%"
 
 
 NUMBER_WORDS = ("zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine")
@@ -159,6 +191,16 @@ def day_list(isos: list[str]) -> str:
 
 
 # ----------------------------------------------------- reader-facing labels
+
+ALIASES = CURATION / "display-aliases.csv"
+
+
+def display_name(name: str) -> str:
+    """A source's project name as shown to readers. The source file keeps its own spelling."""
+    known = {row["original"].strip(): row["display"] for row in read_csv(ALIASES)} if ALIASES.exists() else {}
+    return known.get((name or "").strip()) or re.sub(r"\s+", " ", name or "").strip()
+
+
 # Internal values on the left stay unchanged in the data and in filters.
 
 SOURCE_TYPE = {"daily_news": "Regular news monitoring", "periodic_report": "Periodic industry report"}
@@ -201,6 +243,8 @@ POLICY_CLASS = {
                                     "An obligation established through legislation or regulation."),
     "government target": ("Government target or proposal",
                           "A stated government objective or proposed measure. Its legal status is shown separately."),
+    "government request": ("Government request",
+                           "A date or action that a government has asked for. It is not a legal obligation and the company may not have agreed to it."),
     "adopted support measure": ("Adopted support measure",
                                 "Financial support or eligibility that a government has put in place."),
     "corporate milestone": ("Corporate milestone",
@@ -210,23 +254,23 @@ POLICY_CLASS = {
 }
 
 FUNDING_CATEGORY = {
-    "ccs_public_funding_event": ("Government funding announcements",
-                                 "Grants, contracts and other public support reported in individual announcements. These may also form part of a programme total."),
-    "private_investment": ("Private investment",
-                           "Company investment, venture funding and loans reported for CCS."),
+    "ccs_public_funding_event": ("Government announcements for CCS",
+                                 "Grants, contracts and other support for CCS. Amounts can be ceilings, and many also form part of a programme listed above."),
+    "mixed_public_funding": ("Government announcements covering several technologies",
+                             "Whole amounts for programmes or projects in which CCS is one part. The CCS share is not published."),
+    "proposed_public_funding": ("Government proposals not yet approved",
+                                "Support that still needed formal approval in the latest source."),
+    "private_investment": ("Private investment and loans",
+                           "Company investment, venture funding and lending reported for CCS."),
     "project_capex": ("Estimated project development costs",
                       "Reported cost of developing whole projects. Some include plant that is not CCS."),
-    "supplier_contract": ("Supplier contracts",
-                          "Payments to contractors. These are already part of a project's cost and are not added to it."),
+    "supplier_contract": ("Reported supplier contract values",
+                          "Contract values and not payments. They are already part of a project's cost and are not added to it."),
     "cancelled_project_capex": ("Cancelled project expenditure",
                                 "Planned cost of projects that were cancelled."),
     "withdrawn_or_redirected_public_funding": ("Withdrawn or redirected public funding",
                                                "Government support that was withdrawn or moved to another purpose."),
 }
-
-STATUS_WEIGHT_LABEL = {"announced": "Announced amounts", "allocated": "Allocated amounts",
-                       "committed": "Committed amounts", "spent": "Spent amounts",
-                       "cancelled": "Cancelled amounts", "na": "Amounts outside the scenario"}
 
 STORAGE_CLASS = {
     "eor": ("Enhanced oil recovery",
@@ -237,7 +281,13 @@ STORAGE_CLASS = {
                    "CO₂ separated during gas production is reinjected as part of that operation."),
 }
 
-REGION = {"EU bloc": "European Union-wide measures", "Global / unallocated": "Global or no single location"}
+REGION = {"EU bloc": "European Union-wide measures", "European Union": "European Union-wide measures"}
+
+MEDIA_SUBJECT = {
+    "general": "CCS in general", "commercial": "Project economics and markets", "policy": "Government policy and support",
+    "project": "An individual project", "community": "Community or environmental effects", "safety": "Storage safety and risk",
+    "unknown": "Subject not established",
+}
 
 # Definitions used in the glossary and the inline term links.
 GLOSSARY = [
@@ -346,6 +396,20 @@ def coverage_note(coverage: dict) -> str:
     return " ".join(parts)
 
 
+def coverage_line(coverage: dict) -> str:
+    """One short sentence beside the date. Holiday names and affected sources stay in section 1."""
+    days = coverage.get("days", [])
+    if not days:
+        return "Monitoring coverage has not been assessed for this edition."
+    found, span = assess_coverage(coverage), f"the {len(days)} weekdays to {long_date(max(d['date'] for d in days))}"
+    if found["gaps"]:
+        n = len(found["gaps"])
+        return f"Monitoring was incomplete on {count_word(n)} of {span}."
+    if found["holidays"]:
+        return f"All scheduled monitoring was completed in {span}, which included public holidays."
+    return f"All scheduled monitoring was completed in {span}."
+
+
 # --------------------------------------------------- reporting period
 
 def comparison_period(editions: list[str], build_date: str, first_record: str) -> dict:
@@ -366,13 +430,14 @@ def published_editions(folder: Path) -> list[str]:
 
 
 def period_sentence(period: dict) -> str:
+    """Archived files prove that an edition was made. They do not prove that it was distributed."""
     start, end = long_date(period["start"]), long_date(period["end"])
     if period["first_edition"]:
-        return f"This is the first edition. It covers developments recorded from {start} to {end}."
+        return f"No earlier board edition is archived. This edition covers developments recorded from {start} to {end}."
     if period["extended"]:
-        return (f"This edition covers an extended reporting period of {period['days']} days, "
-                f"from the previous edition of {start} to {end}.")
-    return f"Developments recorded since the previous edition of {start}, up to {end}."
+        return (f"This edition covers developments recorded since the previous archived board edition of {start}, "
+                f"an extended reporting period of {period['days']} days to {end}.")
+    return f"This edition covers developments recorded since the previous archived board edition of {start}, up to {end}."
 
 
 def in_period(record: dict, period: dict) -> bool:
@@ -387,6 +452,83 @@ def in_period(record: dict, period: dict) -> bool:
 RELATIVE_TIME = re.compile(
     r"\b(today|yesterday|tomorrow|recently|last (?:week|month|year)|this (?:week|month|year|autumn|spring|summer|winter)"
     r"|next (?:week|month|year)|earlier this)\b", re.I)
+
+# Words that carry a judgement. A sentence containing one is not repeated outside the archive.
+LOADED = re.compile(
+    r"\b(limbo|betrayal|boondoggle|con|scam|fairytale|delusion|smoke and mirrors|fig leaf|pulls? the plug|pulls? plug|slams?|slammed|"
+    r"boom|soars?|surges?|crack|barrel+ing|retreat|flagship|landmark|breakthrough|revolutionary|world-first|first-of-its-kind|"
+    r"game.chang\w+|groundbreaking|cutting-edge|next-gen\w*|shopping list|clears? (?:major|key) hurdle|social.licen[cs]e|"
+    r"headwinds?|tailwinds?|pathfinder for|signals?|hailed)\b", re.I)
+
+# Written out in full wherever a line can be read on its own. Names of companies are left alone.
+ABBREVIATIONS = [
+    (r"pre-FID", "before a final investment decision"), (r"FIDs", "final investment decisions"), (r"FID", "final investment decision"),
+    (r"[Pp]re-FEED", "early engineering"), (r"FEED", "front-end engineering and design"), (r"JVs?", "joint venture"),
+    (r"MoUs?|MOUs?", "memorandum of understanding"), (r"LoIs?", "letter of intent"), (r"CCfDs", "carbon contracts for difference"),
+    (r"CCfD", "carbon contract for difference"), (r"CfDs?", "contract for difference"), (r"CO2-EOR|CO₂-EOR|EOR", "enhanced oil recovery"),
+    (r"DACCS", "direct air capture with storage"), (r"DAC", "direct air capture"), (r"BECCS", "bioenergy with CCS"),
+    (r"CDR", "carbon dioxide removal"), (r"MMV", "monitoring, measurement and verification"), (r"MRV", "measurement, reporting and verification"),
+    (r"EIS", "environmental impact statement"), (r"AiP", "approval in principle"), (r"e-SAF|SAF", "sustainable aviation fuel"),
+    (r"LCO2|LCO₂", "liquefied CO₂"), (r"[Cc]apex", "capital cost"), (r"ETS", "emissions trading system"),
+    (r"JOGMEC", "the Japan Organization for Metals and Energy Security (JOGMEC), a government agency"),
+    (r"METI", "Japan’s Ministry of Economy, Trade and Industry"), (r"DESNZ", "the UK Department for Energy Security and Net Zero"),
+    (r"UKRI", "UK Research and Innovation"), (r"DOE", "the US Department of Energy"), (r"NSTA", "the UK North Sea Transition Authority"),
+    (r"NZIA", "Net-Zero Industry Act"), (r"T&S", "transport and storage"), (r"IOGP", "the International Association of Oil & Gas Producers (IOGP)"),
+]
+
+
+def plain_language(text: str) -> str:
+    """Write out units, amounts and abbreviations in a recorded summary. Never changes a figure."""
+    text = re.sub(r"\bCO2\b", "CO₂", re.sub(r"\s+", " ", text or "").strip())
+    for short, full in (("bn", "billion"), ("mln?", "million"), ("tn", "trillion")):
+        text = re.sub(rf"(?<=\d) ?{short}\b", f" {full}", text)
+    text = re.sub(r"([£€$]\s?\d[\d.,]*)\s?m\b", r"\1 million", text)
+    text = re.sub(r"[~≈]\s?(?=[\d£€$A-Z])", "about ", text)
+    text = re.sub(r"(?<=\d) ?[Mm]tpa\b", " million tonnes a year", text)
+    text = re.sub(r"(?<=\d) ?[Kk]tpa\b", ",000 tonnes a year", text)
+    text = re.sub(r"(?<=\d) ?tpa\b", " tonnes a year", text)
+    text = re.sub(r"(?<=\d) ?Mt CO₂\b", " million tonnes of CO₂", text)
+    for pattern, full in ABBREVIATIONS:
+        text = re.sub(rf"(?<![\w-])(?:{pattern})(?![\w-])", full, text)
+    text = re.sub(r"\b([Tt]he) the\b", r"\1", text)
+    return text
+
+
+def reader_summary(record: dict, limit: int = 1) -> str:
+    """The first usable sentences of CO2CRC's recorded summary, or nothing.
+
+    A sentence is skipped when it depends on the day it was read or carries a judgement.
+    """
+    kept = [s for s in re.split(r"(?<=[.!?])\s+(?=[A-ZÀ-Þ0-9€£])", (record.get("summary") or "").strip())
+            if s and not RELATIVE_TIME.search(s) and not LOADED.search(s) and len(s) <= 420]
+    text = plain_language(" ".join(kept[:limit]))
+    return text if not text or text[-1] in ".!?" else text + "."
+
+
+def reader_line(record: dict, reviewed: dict[str, dict]) -> str:
+    """Public wording for a list outside the archive: a reviewed line, else the recorded summary, else nothing.
+
+    The original title is never used here. It stays in the archive.
+    """
+    row = reviewed.get(record.get("id") or "")
+    return row["reader_title"] if row and row["reader_title"] else reader_summary(record)
+
+
+def when_reported(record: dict) -> str:
+    """Never presents CO2CRC's recording date as the publisher's date."""
+    published = record.get("pub_date") or ""
+    if published:
+        return f"published {source_date(published)}"
+    if record.get("_report"):
+        return f'listed in the {record["_report"]["title"]}; item date not recorded'
+    return f'recorded by CO2CRC on {long_date(record["briefing_date"])}'
+
+
+EVENT_HEADING = {
+    "project-FID": "Final investment decision reported", "project-cancellation": "Project withdrawn or cancelled",
+    "permit": "Permit reported", "grant-funding": "Government funding announced", "policy": "Policy development reported",
+    "tax-credit": "Tax credit development reported", "incentive": "Incentive development reported",
+}
 
 # What a type of event means. Definitions only: they never claim a particular
 # project will succeed, so they are safe to print without a person checking.
@@ -444,13 +586,17 @@ def _score(record: dict, stage_ids: set[str]) -> int:
     return 0
 
 
-def select_developments(records: list[dict], period: dict, briefs: list[dict],
-                        stage_changes: list[dict], limit: int = 6) -> tuple[list[dict], list[dict]]:
+def select_developments(records: list[dict], period: dict, briefs: list[dict], stage_changes: list[dict],
+                        limit: int = 6, reviewed: dict[str, dict] | None = None,
+                        places: dict[str, str] | None = None, follows: dict[str, dict] | None = None) -> tuple[list[dict], list[dict]]:
     """(cards, other developments) for the reporting period.
 
     A dated editorial brief is used where one is valid. Any other place is filled
     from structured records, so an unattended build always reflects its own data.
+    An original title is never used as a heading: `reviewed` holds public wording, and
+    otherwise the heading names only the type of event and the place.
     """
+    reviewed, places, follows = reviewed or {}, places or {}, follows or {}
     current = {r["id"]: r for r in records if in_period(r, period)}
     stage_ids = {r["event_id"] for r in stage_changes
                  if r.get("proposal") == "include" and r.get("review_status") == "reviewed"}
@@ -473,18 +619,24 @@ def select_developments(records: list[dict], period: dict, briefs: list[dict],
             continue
         seen.append(r)
         kind = "permit" if r["id"] in stage_ids and "permit" in (r.get("headline") or "").lower() else r.get("instrument_type")
+        row = reviewed.get(r["id"]) or {}
+        place = REGION.get(places.get(r["id"], ""), places.get(r["id"], ""))
+        heading = row.get("reader_title") or EVENT_HEADING.get(kind, "Development reported") + (f": {place}" if place else "")
+        summary = reader_summary(r, 3)
+        if summary and r["id"] in follows:
+            summary += f' {follows[r["id"]]["text"]}.'
         automatic.append({
-            "origin": "record", "event_ids": [r["id"]], "headline": r.get("headline") or "",
-            "summary": clean_sentences(r.get("summary")), "why_it_matters": EVENT_MEANING.get(kind, ""),
+            "origin": "record", "event_ids": [r["id"]], "headline": heading, "line": reader_line(r, reviewed),
+            "summary": summary, "why_it_matters": EVENT_MEANING.get(kind, ""),
             "source_name": r.get("source") or "", "source_type": "", "source_url": r.get("url") or "",
-            "source_date": r.get("pub_date") or r["briefing_date"], "current_status": "",
+            "source_date": r.get("pub_date") or "", "when": when_reported(r), "current_status": "",
         })
     space = max(0, limit - len(cards))
-    # A card needs a summary and must read correctly on any later date.
-    ready = [a for a in automatic if a["summary"] and not RELATIVE_TIME.search(a["headline"])]
+    ready = [a for a in automatic if a["summary"]]
     cards += ready[:space]
     shown = {i for c in cards[:limit] for i in c["event_ids"]}
-    others = [c for c in cards[limit:]] + [a for a in automatic if not shown & set(a["event_ids"]) and a not in cards]
+    others = [{**c, "line": c["headline"], "when": f'published {source_date(c["source_date"])}'} for c in cards[limit:]]
+    others += [a for a in automatic if a["line"] and not shown & set(a["event_ids"]) and a not in cards]
     return cards[:limit], others
 
 
@@ -500,6 +652,28 @@ def progress_label(record: dict, stage_changes: dict[str, dict]) -> str:
     return ""
 
 
+def reversals(records: list[dict], crosswalk: dict[str, dict], stage_changes: dict[str, dict]) -> dict[str, dict]:
+    """A withdrawn project that a later record shows going ahead again, linked both ways.
+
+    Only a reviewed advance or an investment decision counts, for the same named project.
+    Neither record is changed: each one points to the other and its date.
+    """
+    found, withdrawn = {}, {}
+    for r in sorted(records, key=lambda r: (r["briefing_date"], r.get("id") or "")):
+        link = crosswalk.get(r.get("id"), {})
+        project = link.get("project_id") or link.get("project_name")
+        if not project:
+            continue
+        if r.get("instrument_type") == "project-cancellation":
+            withdrawn[project] = r
+        elif project in withdrawn and (stage_changes.get(r["id"], {}).get("direction") == "advancing"
+                                       or progress_label(r, {}) == "Final investment decision reported"):
+            earlier = withdrawn.pop(project)
+            found[r["id"]] = {"other": earlier, "text": f"This follows an earlier report of withdrawal, {when_reported(earlier)}"}
+            found[earlier["id"]] = {"other": r, "text": f"A later record reports that the project is going ahead, {when_reported(r)}"}
+    return found
+
+
 def recorded_in_period(brief: dict, records: list[dict], period: dict) -> bool:
     """True when a record behind a dated brief falls in this edition's period."""
     ids = _ids(brief["event_ids"])
@@ -513,8 +687,14 @@ def milestone_status(row: dict, build_date: str) -> str:
     return row["status"]
 
 
+def due_for_review(rows: list[dict], build_date: str) -> list[dict]:
+    """Facility evidence whose review date has passed. It stays on the page, marked with its own date."""
+    return [r for r in rows if r["next_review"] < build_date]
+
+
 def review_warnings(build_date: str, briefs: list[dict], technology: list[dict], milestones: list[dict],
-                    period: dict, automatic: int) -> list[str]:
+                    period: dict, automatic: int, facilities: list[dict] = (), updates: list[dict] = (),
+                    unreviewed_places: int = 0) -> list[str]:
     """Internal notes for a person to act on. Printed by the build, never on the page."""
     notes = []
     if automatic:
@@ -530,6 +710,13 @@ def review_warnings(build_date: str, briefs: list[dict], technology: list[dict],
            if (date.fromisoformat(build_date) - date.fromisoformat(m["reviewed"])).days > 90]
     if old:
         notes.append(f"{len(old)} policy milestone(s) not reviewed for more than 90 days: {', '.join(old[:6])}")
+    late = due_for_review(facilities, build_date)
+    if late:
+        notes.append("Australian evidence due for its quarterly review: " + ", ".join(r["name"] for r in late))
+    for u in updates:
+        notes.append(f'{u["name"]}: the {u["newer_edition"]} edition is {u["status"]}')
+    if unreviewed_places:
+        notes.append(f"{unreviewed_places} record(s) have no reviewed location; add them to curation/record-geography.csv")
     if period["extended"]:
         notes.append(f'reporting period is {period["days"]} days; check that no edition is missing from dashboard/snapshots')
     return notes
@@ -552,21 +739,20 @@ def source_kind(record: dict, source_type: str) -> str:
 
 
 def source_link(name: str, kind: str = "", when: str = "", url: str = "") -> str:
-    label = esc(name) + (f" ({esc(kind.lower())})" if kind else "")
+    label = esc(name) + (f" ({esc(kind if kind[:2].isupper() else kind.lower())})" if kind else "")
     linked = f'<a href="{esc(url)}" target="_blank" rel="noopener">{label}</a>' if url else label
     return linked + (f", {esc(source_date(when))}" if when else "")
 
 
-def citation(build_date: str, item: str = "", basis: str = "", url: str = "") -> str:
+def citation(build_date: str, item: str = "") -> str:
+    """How to cite this publication, or one indicator in it."""
     text = f"{PUBLISHER} ({build_date[:4]}). {PUBLICATION}. {long_date(build_date)} edition."
-    if item:
-        text += f" {item}."
-        if basis:
-            text += f" Based on {basis}."
-        if url:
-            text += f" {url}"
-        return text
-    return f"{text} {PLACE}."
+    return f"{text} {item}." if item else f"{text} {PLACE}."
+
+
+def evidence_citation(sources: list[tuple[str, str]], note: str = "") -> str:
+    """Every source behind a figure, one to a line, then how a derived figure was calculated."""
+    return "\n".join([f"{text}.{' ' + url if url else ''}" for text, url in sources] + ([note] if note else []))
 
 
 # ------------------------------------------------- checks on the finished page
@@ -575,12 +761,12 @@ def citation(build_date: str, item: str = "", basis: str = "", url: str = "") ->
 PROHIBITED = [
     "canonical", "crosswalk", "corpus", "latest facts file", "retry-candidates", "exact normalised",
     "rule-assisted", "drawdown", "authenticated official workbook", "companion baseline", "daily_news",
-    "periodic_report", "item-link", "report-level provenance", "unmatched / review", "unmapped",
+    "periodic_report", "item-link", "report-level provenance", "unmatched / review", "ring-fenced", "pot", "corpus record", "derived figure", "unmapped",
     "collection is impaired", "collection impaired", "wheelhouse", "core co2crc territory", "decision-grade",
     "programme stock", "newsflow", "signal flow", "deployment momentum", "non-additive", "additive",
     "overlay", "nameplate mtpa", "money committed", "social licence:", "so what for", "never silently",
     "not quiet", "no quiet-day", "game changer", "groundbreaking", "event direction",
-    ".csv", ".json", "dashboard/data", "status-weighted reported value",
+    ".csv", ".json", "dashboard/data", "status-weighted", "weighted total",
 ]
 
 

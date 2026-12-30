@@ -18,16 +18,29 @@ in a news record is evidence and is never added. Policy targets are held separat
 
 ## Funding
 
-- Each amount has one category in `data/model/funding-commitments.csv`. Records with `duplicate_of` set are left out of totals.
-- The illustrative scenario multiplies each announced amount by a weight for its status: announced 25%, allocated 75%,
+- The rules are in `scripts/_funding.py`. `data/model/funding-reconciliation.csv` has one row for each programme, decision and
+  government announcement, with its amount, currency, exchange rate, treatment, reason and source. The page offers it as a download.
+- Only programmes in the `dedicated` group are added. A programme that overlaps another, wholly or in part, gets a `parent_id` and is
+  not added. This can understate the total and never counts money twice.
+- Each announced amount has one category in `data/model/funding-commitments.csv`. Records with `duplicate_of` set are left out of totals.
+- **Internal only.** The illustrative scenario multiplies each announced amount by a weight for its status: announced 25%, allocated 75%,
   committed or spent 100%, cancelled or not applicable 0%. The weights are assumptions, not estimates of probability. They
-  are stored in `summary.json` (`status_weight_assumptions`).
-- Awards are a lower bound because most programmes publish none. Exchange rates are fixed in `data/fx_rates.json`.
+  are in `STATUS_WEIGHT` in `scripts/build_dashboard.py`. Run `build_reliability_model.py --internal-scenario` to print the value. It adds
+  grants, investments and project costs, so it is not a forecast. It is not written to any file and must not be published.
+- No total is made of awards, because published decisions are at different stages. Exchange rates are fixed in `data/fx_rates.json`.
 
 ## Geography
 
 Regional totals give each event one place, the physical location of the project, with separate buckets for EU-wide and
-unallocated items. The map credits every participating country, so its country counts cannot be added.
+items that cover several countries, the whole world or a place still under review. The reviewed place comes from `curation/record-geography.csv`.
+Money is mapped only for announcements in a single country. The map credits every participating country with a source record, so its
+record counts cannot be added.
+
+## Edition dates
+
+Every builder reads `BUILD_DATE` and uses only records, disclosures, programmes and corrections that existed by then. Two limits remain. The
+international datasets and the project stages are always the current ones, and the page says so when it is rebuilt for a date before they were
+added. `build_dashboard.py` refuses to write a snapshot for such a date.
 
 ## Monitoring coverage
 
@@ -48,4 +61,5 @@ unallocated items. The map credits every participating country, so its country c
 
 - The "advancing / slipping" count and the automatic policy direction label. Keyword matching produced false results, such as "EU Commission" read
   as commissioning.
+- The status-weighted funding scenario and the lower bound for awards. Both added unlike amounts.
 - Collection diagnostics, match counts and feed-level failures. They remain in `data/coverage/`, `data/entities/` and `audit/`.

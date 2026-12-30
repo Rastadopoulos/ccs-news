@@ -20,13 +20,16 @@ import re
 from collections import Counter
 from pathlib import Path
 
+from _curation import as_of, recorded_by
+
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "dashboard" / "data"
 SEED = DATA / "curation" / "entity-seed.csv"
+GEOGRAPHY = DATA / "curation" / "record-geography.csv"
+PERIODIC_LINKS = DATA / "curation" / "periodic-record-links.csv"
+PERIODIC_REPORTS = DATA / "curation" / "periodic-reports.csv"
 OUT = DATA / "entities"
-QUARTERLY_REPORT_URL = (
-    "https://www.globalccsinstitute.com/resources/publications-reports-research/"
-)
+GEOGRAPHY_SCOPES = {"single", "multinational", "global", "unresolved", ""}
 
 STAGES = {
     "concept", "feasibility", "in development (pre-FID)", "pre-FEED", "FEED", "permit application",
@@ -48,6 +51,7 @@ BLOCKED_STAGE_SIGNALS = {
     ("ca-pathways", "FID/financial close"): "FID targeted late 2027/early 2028, not taken",
     ("nl-aramis", "commissioning"): "storage permitted; first injection targeted 2030-31",
     ("nl-l10-ccs", "commissioning"): "storage permitted; first injection targeted 2030-31",
+    ("uk-hynet-protos", "commissioning"): "the waste plant is commissioning; capture is targeted for 2029",
 }
 
 # Events whose text names a registered project they are not about. "" = no single project.
@@ -55,6 +59,11 @@ EVENT_PROJECT_OVERRIDES = {
     "2026-12-21#01": "nl-l10-ccs",  # L10-CCS permit; Aramis is mentioned as the transport route
     "2026-05-26#04": "",  # Eni/GIP financing covers a CCS portfolio, not L10 alone
     "2026-05-27#03": "",
+    "2026-06-09#02": "",  # Petronas terminal study; Kasawari is mentioned for context
+    "2026-07-03#01": "",  # Petronas-wide survey contract; Kasawari is mentioned for context
+    "2026-06-22#06": "",  # Duyong store; Kasawari is mentioned for comparison
+    "2026-06-15#01": "",  # UnionDAC; Northern Endurance is the storage provider
+    "2026-08-24#03": "uk-hynet-protos",  # Protos plant, not the HyNet network
 }
 
 
@@ -111,6 +120,20 @@ def load_facts() -> list[dict]:
         if current is None or (not current.get("url") and record.get("url")):
             by_id[key] = record
     return sorted(by_id.values(), key=lambda r: (r.get("briefing_date", ""), r.get("id", "")))
+
+
+def load_geography(seed: list[dict]) -> dict[str, dict]:
+    """Reviewed location and project name for records whose own country list is not enough."""
+    found = {}
+    for row in rows(GEOGRAPHY) if GEOGRAPHY.exists() else []:
+        if row["event_id"] in found:
+            raise ValueError(f"{row['event_id']}: listed twice in record-geography.csv")
+        if row["scope"] not in GEOGRAPHY_SCOPES:
+            raise ValueError(f"{row['event_id']}: unknown geography scope {row['scope']!r}")
+        if (row["scope"] == "single") != bool(row["country"]):
+            raise ValueError(f"{row['event_id']}: a country is given only, and always, for a single location")
+        found[row["event_id"]] = row
+    return found
 
 
 def validate_seed(seed: list[dict]) -> None:
@@ -201,7 +224,11 @@ def main() -> int:
             alias_index.append((norm(alias), project["project_id"]))
     alias_index.sort(key=lambda item: len(item[0]), reverse=True)
 
-    facts = load_facts()
+    facts = [r for r in load_facts() if recorded_by(r, as_of())]
+    geography = load_geography(seed)
+    named = {norm(p["canonical_name"]): p["project_id"] for p in seed}
+    reports = {r["report_id"]: r for r in rows(PERIODIC_REPORTS)}
+    links = {r["event_id"]: r for r in rows(PERIODIC_LINKS)}
     crosswalk, review, histories, policies = [], [], [], []
     matched_ids = set()
     for record in facts:
@@ -214,22 +241,34 @@ def main() -> int:
         if record.get("id") in EVENT_PROJECT_OVERRIDES:
             override = EVENT_PROJECT_OVERRIDES[record["id"]]
             matches = [override] if override else []
+        reviewed = geography.get(record.get("id"), {})
+        project_name = reviewed.get("project_name", "")
+        by_name = named.get(norm(project_name))
+        if by_name:
+            matches = [by_name]
         mapping_status = "matched" if len(matches) == 1 else ("ambiguous" if matches else "unmatched")
         project_id = matches[0] if len(matches) == 1 else ""
         if project_id:
             matched_ids.add(project_id)
         countries = record.get("countries") or []
+        scope = reviewed.get("scope", "")
         if project_id:
             primary = next(p["primary_country"] for p in seed if p["project_id"] == project_id)
-            geography_basis = "canonical physical project location"
+            geography_basis, scope = "canonical physical project location", "single"
+        elif scope:
+            primary = reviewed["country"]
+            geography_basis = "reviewed: " + reviewed["basis"]
         elif len(countries) == 1:
-            primary = countries[0]
+            primary, scope = countries[0], "single"
             geography_basis = "single event geography; entity not mapped"
         else:
-            primary = ""
-            geography_basis = "multi-country or global event; non-additive until adjudicated"
-        item_url = record.get("url") or ""
-        report_url = QUARTERLY_REPORT_URL if record["_source_type"] == "periodic_report" else ""
+            # Never guessed. The record waits for a person and is shown as under review.
+            primary, scope = "", "unreviewed"
+            geography_basis = "several or no countries tagged; location not yet reviewed"
+        periodic = links.get(record.get("id"), {})
+        report = reports.get(periodic.get("report_id"), {})
+        item_url = record.get("url") or periodic.get("primary_url", "")
+        report_url = report.get("index_url", "")
         direction = event_direction(record)
         media_tone = record.get("sentiment") if record.get("section") == "media" else ""
         stage = stage_from_event(record) if project_id else ""
@@ -237,15 +276,20 @@ def main() -> int:
             stage = ""
         crosswalk.append({
             "event_id": record.get("id", ""), "project_id": project_id,
-            "mapping_status": mapping_status, "mapping_method": "curated alias" if project_id else "",
+            "mapping_status": mapping_status, "mapping_method": ("reviewed project name" if by_name else "curated alias") if project_id else "",
             "source_type": record["_source_type"], "source_file": record["_source_file"],
             "briefing_date": record.get("briefing_date", ""), "publication_date": record.get("pub_date") or "",
             "headline": record.get("headline", ""), "primary_geography": primary,
-            "geography_basis": geography_basis, "event_direction": direction,
+            "geography_scope": scope, "geography_basis": geography_basis,
+            "project_name": project_name,
+            "register_status": "" if project_id else reviewed.get("register_status", ""),
+            "event_direction": direction,
             "media_tone": media_tone, "mandate_class": mandate_class(record),
             "capacity_reported_mtpa": record.get("capacity_mtpa") if record.get("capacity_mtpa") is not None else "",
             "capacity_additive": "no — evidence only; canonical capacity register controls totals",
-            "item_url": item_url, "report_url": report_url,
+            "item_url": item_url, "report_id": periodic.get("report_id", ""),
+            "report_page": periodic.get("page", ""), "report_section": periodic.get("section", ""),
+            "report_url": report_url,
             "verification_status": "item-link" if item_url else ("report-level provenance" if report_url else "missing provenance"),
         })
         if stage:
@@ -327,6 +371,7 @@ def main() -> int:
         "unmatched_events": sum(r["mapping_status"] == "unmatched" for r in crosswalk),
         "ambiguous_events": sum(r["mapping_status"] == "ambiguous" for r in crosswalk),
         "capacity_review_queue": len(review), "canonical_capacity_rows": len(capacities),
+        "geography_scope_counts": dict(sorted(Counter(r["geography_scope"] for r in crosswalk).items())),
         "source_type_counts": dict(Counter(r["source_type"] for r in crosswalk)),
         "rules": {
             "capacity": "Only capacities.csv is additive; event capacities are evidence only.",

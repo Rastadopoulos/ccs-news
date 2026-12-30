@@ -8,6 +8,20 @@
 4. Run `scripts/build_dashboard.py`, pytest and Bats. Check regional/global reconciliation in `dashboard/data/model/summary.json`.
 5. Inspect desktop and narrow layouts, console output and internal anchors before publishing a snapshot.
 
+Set `BUILD_DATE` once for all steps. The weekly workflow does this.
+
+## Quarterly evidence review
+
+Do this in the first month of each quarter, and when `monitoring/latest.md` reports a change at one of these sources. The build prints a line for
+each project whose `next_review` has passed.
+
+1. Gorgon, Moomba, Bonaparte, CarbonNet, Angel, Cliff Head, Reindeer, Bayu-Undan and Browse: look for a newer operator, regulator or partner
+   document. Gorgon's yearly report appears in November. Santos and Beach Energy report in February, August and October.
+2. Add new figures to `curation/facility-performance.csv` as new rows. Keep the old rows. Record the period, unit, volume basis, page and source date.
+3. Update the status, evidence date, next milestone, outstanding approvals and `next_review` in `curation/australia-projects.csv`.
+4. If nothing newer is found, keep the last dated figure and move `next_review`. Not finding a document does not show that none exists.
+5. Check `curation/source-updates.csv` for newer editions of the international datasets, and the open items in `curation/NOTES.md`.
+
 ## Baseline refreshes
 
 ### IEA

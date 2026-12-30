@@ -49,9 +49,10 @@ from _canon import canonical_url, fuzzy_key, jaccard  # noqa: E402
 from _countries import (COUNTRY_ISO, NON_COUNTRY_TOKENS, split_compound,  # noqa: E402
                          CONTINENT_GROUPS, GROUP_ORDER)
 import _worldmap as W  # noqa: E402  (generated — see scripts/gen_worldmap.py)
+import _funding  # noqa: E402  (one set of funding rules — see scripts/_funding.py)
 import _curation  # noqa: E402  (curated CSV datasets — see scripts/_curation.py)
 import dashboard_editorial as editorial  # noqa: E402
-from reliability_dashboard import upgrade_body  # noqa: E402
+from reliability_dashboard import datasets_added, upgrade_body  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_DIR = os.path.join(ROOT, "dashboard", "data")
@@ -214,12 +215,16 @@ def _iter_records():
                 yield rec
 
 
-def load_records(fx):
-    """Load, normalise A$, and dedup all records. Returns (fresh, radar, stats)."""
+def load_records(fx, day=None):
+    """Load, normalise A$, and dedup all records. Returns (fresh, radar, stats).
+
+    With `day`, records made after that edition date are left out."""
     seen_urls = {}          # canonical_url -> record
     kept = []
     dropped_dupes = 0
     for rec in _iter_records():
+        if day and not _curation.recorded_by(rec, day):
+            continue
         # Normalise money to A$.
         amt = rec.get("amount")
         cur = rec.get("currency")
@@ -275,6 +280,8 @@ def load_records(fx):
         rec["_basis"] = e.get("basis")
         rec["_period_years"] = e.get("period_years")
         rec["_funding_note"] = e.get("note")
+        for key in ("ccs_scope", "programme_id", "instrument", "decision_stage", "public_note"):
+            rec["_" + key] = e.get(key)
         if e.get("force_status"):
             rec["_status_was"] = rec.get("commitment_status")
             rec["commitment_status"] = e["force_status"]
@@ -319,6 +326,26 @@ def load_records(fx):
     stats = {"total_loaded": len(kept), "deduped": len(deduped),
              "dropped_dupes": dropped_dupes, "fresh": len(fresh), "radar": len(radar)}
     return fresh, radar, stats
+
+
+def attach_places(records, crosswalk):
+    """Add the reviewed location of each record.
+
+    `_places` lists the countries a record is shown under: one physical site or
+    responsible jurisdiction, several for a genuinely multinational item, none for
+    a worldwide or unresolved one. `_place` is set only for a single location, so
+    money is never counted under two countries."""
+    for rec in records:
+        link = crosswalk.get(rec.get("id")) or {}
+        scope, primary = link.get("geography_scope"), link.get("primary_geography")
+        tags = rec.get("countries") or []
+        rec["_place"] = primary if scope == "single" else None
+        rec["_places"] = [primary] if scope == "single" and primary else [] if scope in ("global", "unresolved") else tags
+    return records
+
+
+def places(rec):
+    return rec["_places"] if "_places" in rec else rec.get("countries") or []
 
 
 def committed_aud(rec):
@@ -602,6 +629,31 @@ def _displace_markers(markers, min_gap=11.0):
             markers[i]["moved"] = True
 
 
+# Everything in the published file is public, so the map data is copied field by
+# field. A new column in a curated file never reaches a reader unless it is added here.
+PUBLIC_COUNTRY = {
+    "news": ("developments", "public_aud", "mixed_aud", "private_aud", "capex_aud"),
+    "gccsi": ("operating", "construction", "pipeline", "capacity_mtpa", "policy_status", "carbon_price"),
+    "storage": ("dedicated", "associated", "eor", "measured_total_mt"),
+    "funding": ("dedicated_aud", "whole_aud", "stage"),
+    "register": ("projects", "cumulative_mt", "names"),
+}
+PUBLIC_SITE = ("name", "class", "start_year", "measured_mt", "measured_asof", "reported_mt", "reported_asof")
+PUBLIC_PROGRAMME = ("name", "size", "group", "part_of", "note", "decisions")
+
+
+def public_country(d):
+    """The fields the map needs for one country, and nothing else."""
+    out = {"name": d["name"], "region": d["region"]}
+    for part, fields in PUBLIC_COUNTRY.items():
+        out[part] = {k: d[part][k] for k in fields if d[part].get(k) is not None}
+    if d["storage"].get("projects"):
+        out["storage"]["projects"] = [{k: p[k] for k in PUBLIC_SITE if p.get(k) is not None} for p in d["storage"]["projects"]]
+    if d["funding"].get("programmes"):
+        out["funding"]["programmes"] = [{k: p[k] for k in PUBLIC_PROGRAMME if p.get(k)} for p in d["funding"]["programmes"]]
+    return out
+
+
 def country_contour_map(map_data):
     """Real-geography world map: vendored Natural Earth country outlines
     (scripts/_worldmap.py, Robinson projection) with per-country shading driven
@@ -701,7 +753,7 @@ def country_contour_map(map_data):
     parts.append('</svg>')
 
     payload = json.dumps(
-        {"countries": {d["name"]: d for d in map_data.values()}},
+        {"countries": {d["name"]: public_country(d) for d in map_data.values()}},
         ensure_ascii=True, separators=(",", ":"),
     ).replace("<", "\\u003c")
     return "".join(parts), payload
@@ -721,84 +773,51 @@ def map_news_activity(country_cnt, country_val, country_recs):
     NOTE ON WORDING: these are *news developments* — announcements, milestones,
     funding decisions reported in the press — NOT projects and NOT facilities.
 
-    Money is split by who is paying (public vs private) and filtered to genuine
-    CCS funding flows via the re-extraction overlay, so a whole-economy
-    investment figure, a lawsuit, a merger synergy target or a supplier
-    sub-contract can no longer land in a country's funding total. Amounts are
-    as-stated with no period normalisation, which is why these are labelled as
-    money *reported in this window* and never as a funding position — for that
-    see the standing programmes layer."""
+    Money uses the same classification as the funding table and is counted only
+    under a record's single reviewed location, so the country amounts add up to
+    the table less the items for several countries, the EU or no one place."""
+    kinds = {"ccs_public_funding_event": "public_aud", "mixed_public_funding": "mixed_aud",
+             "private_investment": "private_aud", "project_capex": "capex_aud"}
     out = {}
     for c, recs in country_recs.items():
-        pub = priv = None  # stays None when no amount was recorded: not the same as zero
+        money = dict.fromkeys(kinds.values())  # stays None when no amount was recorded: not the same as zero
         for r in recs:
-            if r.get("commitment_status") not in ("allocated", "committed", "spent"):
-                continue
-            amt = funding_flow(r)
-            if not amt:
-                continue
-            if is_public_money(r):
-                pub = (pub or 0) + amt
-            else:
-                priv = (priv or 0) + amt
-        out[c] = {
-            "developments": country_cnt.get(c, 0),
-            "weighted_aud": round(country_val.get(c, 0)),
-            "public_aud": None if pub is None else round(pub),
-            "private_aud": None if priv is None else round(priv),
-        }
+            key = kinds.get(_funding.funding_category(r))
+            amt = r.get("amount_aud")
+            if key and amt is not None and r.get("_place", c) == c:
+                money[key] = (money[key] or 0) + amt
+        out[c] = {"developments": country_cnt.get(c, 0), **money}
     return out
 
 
 def map_funding_programmes(fprog, fx):
-    """Standing government CCS funding programmes, per country.
+    """Government funding programmes, per country, with limits and decisions kept apart.
 
-    This is the funding measure that means something: a total, the period it
-    runs over, and how much has actually been awarded where a source says so.
-    The news corpus cannot produce it, because a programme announced before the
-    corpus window simply is not in the corpus."""
+    `dedicated_aud` and `whole_aud` use the same rows and rules as the worldwide
+    figures in section 5. `stage` is the most advanced decision documented for the
+    country; amounts at different stages are listed and never added."""
     if not fprog:
         return {}
-    out = defaultdict(lambda: {"total_aud": None, "awarded_aud": None, "ccs_specific_aud": None,
-                                "ccs_eligible_aud": None, "awards_published_for": 0,
-                                "programmes": []})
-
-    def add(entry, key, value):
-        if value is not None:
-            entry[key] = (entry[key] or 0) + value
-
-    for p in fprog.get("programmes", []):
-        rate = fx.get(p.get("currency"), 0)
-        # An undisclosed amount stays None so the map can say "no published figure".
-        amt = None if p.get("amount") is None else p["amount"] * rate
-        awarded = None if p.get("awarded_to_date") is None else p["awarded_to_date"] * rate
-        e = out[p["country"]]
-        add(e, "total_aud", amt)
-        add(e, "awarded_aud", awarded)
-        e["awards_published_for"] += awarded is not None
-        add(e, "ccs_specific_aud" if p.get("scope") == "ccs-specific" else "ccs_eligible_aud", amt)
+    stages, out = list(_funding.DECISION_STAGE), {}
+    rows = _funding.reconcile(fprog["programmes"], fx)["rows"]
+    decisions = defaultdict(list)
+    for d in fprog.get("decisions") or []:
+        decisions[d["programme_id"]].append(d)
+    for p in rows:
+        e = out.setdefault(p["country"], {"dedicated_aud": None, "whole_aud": None, "stage": None, "programmes": []})
+        key = {"dedicated": "dedicated_aud", "whole-programme": "whole_aud"}.get(p["limit_group"])
+        if key and p["added_aud"] is not None:
+            e[key] = (e[key] or 0) + p["added_aud"]
+        listed = []
+        for d in decisions[p["programme_id"]]:
+            if e["stage"] is None or stages.index(d["stage"]) > stages.index(e["stage"]):
+                e["stage"] = d["stage"]
+            listed.append([d["description"], _funding.DECISION_STAGE[d["stage"]],
+                           editorial.amount_text(d.get("amount"), d.get("currency"), d.get("qualifier"), fx) or "Amount not published"])
         e["programmes"].append({
-            "programme": p.get("programme"),
-            "funder": p.get("funder"),
-            "amount": p.get("amount"),
-            "currency": p.get("currency"),
-            "amount_aud": None if amt is None else round(amt),
-            "period_years": p.get("period_years"),
-            "annual_aud": round(amt / p["period_years"]) if p.get("period_years") and amt is not None else None,
-            "awarded_to_date": p.get("awarded_to_date"),
-            "awarded_aud": None if awarded is None else round(awarded),
-            "awarded_pct": (round(100 * p["awarded_to_date"] / p["amount"])
-                             if p.get("awarded_to_date") is not None and p.get("amount") else None),
-            "awarded_note": p.get("awarded_note"),
-            "scope": p.get("scope"),
-            "status": p.get("status"),
-            "note": p.get("note"),
-        })
-    for e in out.values():
-        for key in ("total_aud", "awarded_aud", "ccs_specific_aud", "ccs_eligible_aud"):
-            if e[key] is not None:
-                e[key] = round(e[key])
-    return dict(out)
+            "name": p["programme"], "size": editorial.amount_text(p.get("amount"), p.get("currency"), p.get("qualifier"), fx) or "No overall limit",
+            "group": p["limit_label"], "part_of": p["parent_name"], "note": p.get("public_note"), "decisions": listed})
+    return out
 
 
 def map_storage_register(sref, plocs):
@@ -864,7 +883,7 @@ def map_london_register(rows):
         value = editorial.as_number(r.get("cumulative_stored_mt"))
         if value is not None:
             e["cumulative_mt"] = (e["cumulative_mt"] or 0) + value
-        e["names"].append([r["project_name"].strip(), value])
+        e["names"].append([editorial.display_name(r["project_name"]), value])
     for e in out.values():
         e["names"].sort(key=lambda n: -(n[1] or 0))
     return dict(out)
@@ -1003,9 +1022,6 @@ def build_country_map_data(country_cnt, country_val, country_recs, sref,
         region_totals[grp] = {
             "countries": len(members),
             "developments": sum(d["news"].get("developments", 0) for d in members),
-            "public_aud": sum(d["news"].get("public_aud") or 0 for d in members),
-            "private_aud": sum(d["news"].get("private_aud") or 0 for d in members),
-            "programme_aud": sum(d["funding"].get("total_aud") or 0 for d in members),
             "storage_projects": len(uniq),
             "measured_mt": round(sum(p["measured_mt"] for p in uniq.values()
                                      if isinstance(p.get("measured_mt"), (int, float))), 2),
@@ -1065,7 +1081,7 @@ def render(fresh, radar, stats, fx, fx_asof, build_dt, ref=None, sref=None,
     country_cnt = Counter()
     country_recs = defaultdict(list)
     for r in fresh:
-        for c in (r.get("countries") or []):
+        for c in places(r):
             country_val[c] += committed_aud(r)
             country_cnt[c] += 1
             country_recs[c].append(r)
@@ -1286,9 +1302,9 @@ def render(fresh, radar, stats, fx, fx_asof, build_dt, ref=None, sref=None,
               "measured actual, delivery-factor-adjusted to ~Jun-2025", ("#v2c", "Reconciliation · View 2c")))
         A(kpi("CO₂ stored to date — via EOR", f"~{_eor_mt} Mt",
               "measured actual, ~2020 vintage — most recent reconciled figure", ("#v2c", "Reconciliation · View 2c")))
-    prog_total = sum(d["funding"].get("total_aud") or 0 for d in map_data.values())
-    prog_awarded = sum(d["funding"].get("awarded_aud") or 0 for d in map_data.values())
-    prog_countries = sum(1 for d in map_data.values() if d["funding"].get("total_aud"))
+    prog_total = sum(d["funding"].get("dedicated_aud") or 0 for d in map_data.values())
+    prog_awarded = sum(0 for d in map_data.values())
+    prog_countries = sum(1 for d in map_data.values() if d["funding"].get("dedicated_aud"))
     A(kpi("Government funding committed", fmt_aud(prog_total),
           f"whole-of-life totals across {prog_countries} countries, not annual",
           ("#map", "Funding programmes · map")))
@@ -1319,8 +1335,8 @@ def render(fresh, radar, stats, fx, fx_asof, build_dt, ref=None, sref=None,
     A('<p class="sectionlead">Select an indicator to compare countries. The map uses separate international '
       'datasets for operating facilities, capture capacity, geological storage and government support. The '
       'source and reporting period are shown for each selection.</p>'
-      '<p class="sectionlead">Cross-border developments may appear under several participating countries. '
-      'Regional totals below count each development once.</p>')
+      '<p class="sectionlead">A source record that covers several countries may appear under each of them. '
+      'Regional totals below count each source record once.</p>')
     A('<div class="card mapcard">')
 
     def pills(heading, *buttons):
@@ -1332,15 +1348,17 @@ def render(fresh, radar, stats, fx, fx_asof, build_dt, ref=None, sref=None,
     A(pills(f'Global CCS Institute, {editions["facilities"]} report',
             ("operating", "Operating CCS facilities"), ("capacity", "Annual operating capture capacity"),
             ("policy", f'National CCS policy status ({editions["policy"]})')))
-    A(pills('CO₂ storage', ("register", "CO₂ stored by country"),
-            ("storageclass", "Main storage type at selected sites"),
-            ("stored", "Cumulative storage at selected sites")))
-    A(pills('Government funding programmes', ("programmes", "Announced government programme funding"),
-            ("drawdown", "Publicly disclosed funding awards")))
+    A(pills('CO₂ storage', ("register", "Recorded CO₂ storage by country")))
+    A(pills('Historical project locations — incomplete coverage',
+            ("storageclass", "Main storage type"), ("stored", "Cumulative storage")))
+    A(pills('Government funding programmes', ("limits", "Separate published limits for CCS"),
+            ("eligible", "Limits that also cover other technologies"),
+            ("decisions", "Selections, awards and contracts")))
     A(pills(f'CO2CRC monitoring, {news_period}',
-            ("developments", "Developments recorded during the reporting period"),
-            ("publicnew", "Government funding announcements"),
-            ("privatenew", "Private investment and project cost announcements")))
+            ("developments", "Source records"),
+            ("publicnew", "Government announcements for CCS"),
+            ("privatenew", "Private investment and loans"),
+            ("projectcosts", "Estimated project costs")))
     A('</div>')
     A('<label class="mapselect">Country details <select id="ccs-country-select">'
       '<option value="">Worldwide summary</option></select></label>')
@@ -1360,14 +1378,15 @@ def render(fresh, radar, stats, fx, fx_asof, build_dt, ref=None, sref=None,
           f'{editorial.plural(len(UNREVIEWED), "amount has", "amounts have")} not yet been reviewed. The government '
           'funding and private investment indicators on this map may therefore be overstated.</p>')
     A('<details class="mapnotes"><summary>How to read this map</summary>'
-      '<p>Shading compares the countries in the selected dataset with each other. Hatching means that no figure '
-      'has been published. It does not mean zero.</p>'
-      '<p>Funding programme totals cover the full life of each programme and are not annual budgets. '
-      'Funding announcements cover only amounts reported during the stated period, so the same support can appear '
-      'in both indicators. The two should not be added.</p>'
-      f'<p><b>Selected historical storage sites.</b> The dots mark {len(sites)} individually identified storage sites from '
+      '<p>Shading compares the countries in the selected dataset with each other. The legend below the map explains every colour and pattern for the '
+      'selected measure. A recorded zero, an amount that has not been published, a country outside the dataset and a measure that does not apply are drawn differently.</p>'
+      '<p>Funding limits cover the full life of each programme and are not annual budgets. Limits for CCS alone and limits that also cover other technologies are separate measures. '
+      'They use the same amounts and exchange rates as the funding section. Funding announcements cover only amounts reported during the stated period, so the same support can appear '
+      'in both. They should not be added. Payments are not mapped, because almost no government publishes them.</p>'
+      f'<p><b>Historical project locations — incomplete coverage.</b> The dots mark {len(sites)} storage sites from '
       f'an earlier dataset. Its coverage differs from the current London Register, which contains {len(london_rows or [])} '
       'projects. The dots show indicative project locations and do not cover every CCS facility.</p>'
+      '<p>Country amounts can add up to less than the worldwide figures. European Union-wide funding, and announcements that cover several countries or no single place, are not shown on the map.</p>'
       '<p>European Union-wide measures are not assigned to individual member states. They appear in the regional table below.</p>'
       '</details>')
 
@@ -1980,6 +1999,8 @@ def render(fresh, radar, stats, fx, fx_asof, build_dt, ref=None, sref=None,
   var LONDON = """ + json.dumps(london_vintage()) + """;
   var select = document.getElementById('ccs-country-select');
   var SCALE = ['#dbe8ec','#b3d0da','#83b0c1','#4a8ba3','#1a5f78'];
+  var STAGES = """ + json.dumps({k: {"color": color, "label": label, "def": ""} for (k, label), color in
+                              zip(_funding.DECISION_STAGE.items(), ("#e3d5a8", "#e8a87c", "#83b0c1", "#4a8ba3", "#1a5f78"))}, ensure_ascii=False) + """;
   var CLS = """ + json.dumps(class_labels, ensure_ascii=False) + """;
   var POL = {
     'published':      {color:'#1a5f78', label:'Strategy published',
@@ -2027,64 +2048,76 @@ def render(fresh, radar, stats, fx, fx_asof, build_dt, ref=None, sref=None,
             outside:['Outside the review', 'The review covers European countries only.']},
       source:'Global CCS Institute, Global Status of CCS ' + ED.policy + '.' + (ED.policy === ED.facilities ? '' : ' This is the latest edition containing that review.')},
     register: {kind:'quant', path:'register.cumulative_mt', unit:'mt',
-      title:'CO₂ stored by country', shade:'more CO₂ stored since ' + LONDON.start,
-      missing:function(){ return 'unpublished'; },
-      text:{unpublished:['No project in the register', 'The register contains no storage project in this country. This does not establish that no CO₂ has been stored.']},
+      title:'Recorded CO₂ storage by country', shade:'more recorded storage since ' + LONDON.start,
+      missing:function(){ return 'outside'; },
+      text:{outside:['No project in the register', 'The register contains no storage project in this country. This does not establish that no CO₂ has been stored.']},
       source:'London Register of Subsurface CO₂ Storage, ' + LONDON.edition + ' edition. Cumulative storage from ' + LONDON.start + ' to ' + LONDON.end + ' across ' + N_REGISTER + ' projects, including storage associated with enhanced oil recovery.'},
     storageclass: {kind:'main', fields:['storage.dedicated','storage.associated','storage.eor'],
       keys:['dedicated','associated','eor'], map:CLS,
-      title:'Main storage type at selected sites',
+      title:'Main storage type at historical locations',
       missing:function(){ return 'outside'; },
       text:{outside:['No site in this dataset', 'The earlier dataset contains no site in this country.']},
-      source:'Historical storage data for ' + N_SITES + ' selected sites. The dataset is incomplete and differs from the current London Register.'},
+      source:'Historical project locations — incomplete coverage. ' + N_SITES + ' sites. The dataset is incomplete and differs from the current London Register.'},
     stored: {kind:'quant', path:'storage.measured_total_mt', unit:'mt',
-      title:'Cumulative storage at selected sites', shade:'more CO₂ stored at the selected sites',
+      title:'Storage at historical locations', shade:'more CO₂ stored at these locations',
       missing:function(d){ return sites(d).length ? 'unpublished' : 'outside'; },
       text:{unpublished:['No measured figure', 'The dataset names a site here but gives no measured quantity.'],
             outside:['No site in this dataset', 'The earlier dataset contains no site in this country.']},
-      source:'Historical storage data for ' + N_SITES + ' selected sites, with reporting years that differ by site. This is not a worldwide total. Use CO₂ stored by country for current figures.'},
-    programmes: {kind:'quant', path:'funding.total_aud', unit:'aud',
-      title:'Announced government programme funding', shade:'larger announced programme funding',
+      source:'Historical project locations — incomplete coverage. ' + N_SITES + ' sites, with reporting years that differ by site. This is not a worldwide total. Use “Recorded CO₂ storage by country” for current figures.'},
+    limits: {kind:'quant', path:'funding.dedicated_aud', unit:'aud',
+      title:'Separate published limits for CCS', shade:'larger published limits',
       missing:function(d){ return programmes(d).length ? 'unpublished' : 'outside'; },
-      text:{unpublished:['No published total', 'A programme is tracked, but no overall funding limit is published.'],
-            outside:['No programme tracked', 'CO2CRC does not track a funding programme in this country.']},
-      source:'Published government sources and Global CCS Institute reports, compiled by CO2CRC. Amounts are limits over the full life of each programme, including programmes open to other technologies.'},
-    drawdown: {kind:'quant', path:'funding.awarded_aud', unit:'aud',
-      title:'Publicly disclosed funding awards', shade:'larger disclosed awards',
+      text:{unpublished:['No separate limit for CCS', 'A programme is tracked, but no limit for CCS alone can be added. Select the country to see why.'],
+            outside:['No programme tracked', 'CO2CRC does not track a funding programme in this country. This does not mean that none exists.']},
+      source:'Published government sources compiled by CO2CRC. The amounts are the most that can be paid over the life of each programme, and match the first row of the funding table.'},
+    eligible: {kind:'quant', path:'funding.whole_aud', unit:'aud',
+      title:'Limits that also cover other technologies', shade:'larger published limits',
+      missing:function(d){ return programmes(d).length ? 'inapplicable' : 'outside'; },
+      text:{inapplicable:['Not applicable', 'Programmes are tracked here, but none has a published limit shared with other technologies.'],
+            outside:['No programme tracked', 'CO2CRC does not track a funding programme in this country. This does not mean that none exists.']},
+      source:'Published government sources and Global CCS Institute reports, compiled by CO2CRC. The CCS share is not published, so these are not CCS amounts. European Union-wide programmes are not mapped.'},
+    decisions: {kind:'category', path:'funding.stage', map:STAGES,
+      title:'Most advanced funding decision found',
       missing:function(d){ return programmes(d).length ? 'unpublished' : 'inapplicable'; },
-      text:{unpublished:['No award information published', 'A programme is tracked, but no award total is available. The amount awarded is unknown.'],
+      text:{unpublished:['No decision found', 'A programme is tracked, but no selection, award or contract was found.'],
             inapplicable:['Not applicable', 'CO2CRC does not track a funding programme in this country.']},
-      source:'Published government sources and Global CCS Institute reports, compiled by CO2CRC. Awards are contracts or allocations and may not have been paid.'},
-    developments: {kind:'quant', path:'news.developments', unit:'count', one:'development', many:'developments',
-      title:'Developments recorded during the reporting period', shade:'more recorded developments',
+      source:'Published government sources compiled by CO2CRC. The colour shows a stage and not an amount. Amounts at different stages are listed for each country and are not added.'},
+    developments: {kind:'quant', path:'news.developments', unit:'count', one:'source record', many:'source records',
+      title:'Source records', shade:'more source records',
       missing:function(){ return 'zero'; },
       text:{zero:['None recorded', 'No relevant development was identified in the sources monitored. This does not establish that there was no activity.']},
-      source:'CO2CRC monitoring, ' + PERIOD + '. One project can account for several developments.'},
+      source:'CO2CRC monitoring, ' + PERIOD + '. Several records can describe one event or project. A record covering several countries appears under each of them.'},
     publicnew: {kind:'quant', path:'news.public_aud', unit:'aud',
-      title:'Government funding announcements', shade:'larger amounts in government funding announcements',
+      title:'Government announcements for CCS', shade:'larger announced amounts',
       missing:function(){ return 'unpublished'; },
-      text:{unpublished:['No amount recorded', 'No allocated, committed or paid amount was recorded for this country in the period.']},
-      source:'CO2CRC monitoring, ' + PERIOD + '. Amounts reported as allocated, committed or paid. These may also form part of a programme total.'},
+      text:{unpublished:['No amount recorded', 'No amount was recorded for this country in the period.']},
+      source:'CO2CRC monitoring, ' + PERIOD + '. Amounts for CCS only, from announcements in a single country. They can be ceilings and may also form part of a programme limit.'},
     privatenew: {kind:'quant', path:'news.private_aud', unit:'aud',
-      title:'Private investment and project cost announcements', shade:'larger amounts in private investment and project cost announcements',
+      title:'Private investment and loans', shade:'larger reported amounts',
       missing:function(){ return 'unpublished'; },
-      text:{unpublished:['No amount recorded', 'No allocated, committed or paid amount was recorded for this country in the period.']},
-      source:'CO2CRC monitoring, ' + PERIOD + '. Some project costs include plant that is not CCS.'}
+      text:{unpublished:['No amount recorded', 'No amount was recorded for this country in the period.']},
+      source:'CO2CRC monitoring, ' + PERIOD + '. Company investment, venture funding and lending reported for CCS in a single country.'},
+    projectcosts: {kind:'quant', path:'news.capex_aud', unit:'aud',
+      title:'Estimated project costs', shade:'larger reported costs',
+      missing:function(){ return 'unpublished'; },
+      text:{unpublished:['No amount recorded', 'No amount was recorded for this country in the period.']},
+      source:'CO2CRC monitoring, ' + PERIOD + '. Costs are for whole projects. Some include plant that is not CCS.'}
   };
 
   function trim(v, places){ return v.toLocaleString('en-AU', {maximumFractionDigits: places}); }
   function fmtAud(v){
     if(!known(v)) return 'No published figure';
     var a = Math.abs(v);
-    if(a >= 999.95e6) return 'A$' + (v/1e9).toLocaleString('en-AU',{minimumFractionDigits:1,maximumFractionDigits:1}) + ' billion';
-    if(a >= 999.5e3) return 'A$' + (v/1e6).toLocaleString('en-AU',{minimumFractionDigits:1,maximumFractionDigits:1}) + ' million';
+    if(a >= 999.5e6) return 'A$' + trim(v/1e9, 1) + ' billion';
+    if(a >= 999.5e3) return 'A$' + trim(v/1e6, a >= 99.95e6 ? 0 : 1) + ' million';
     return 'A$' + Math.round(v).toLocaleString('en-AU');
   }
   // Small quantities keep their size instead of rounding to 0.0 Mt.
   function fmtTonnes(v, rate){
     if(!known(v)) return 'No published figure';
-    if(v !== 0 && Math.abs(v) < 0.1) return trim(v*1e6, 0) + ' tonnes' + (rate ? '/year' : '');
-    return trim(v, Math.abs(v) < 1 ? 2 : 1) + ' Mt' + (rate ? '/year' : '');
+    if(v !== 0 && Math.abs(v) < 0.01) return trim(v*1e6, 0) + ' tonnes' + (rate ? '/year' : '');
+    var places = v !== 0 && Math.abs(v) < 1 ? 2 : 1;
+    return v.toLocaleString('en-AU', {minimumFractionDigits: places, maximumFractionDigits: places}) + ' Mt' + (rate ? '/year' : '');
   }
   function fmtVal(v, mode){
     if(mode.unit === 'aud') return fmtAud(v);
@@ -2196,7 +2229,7 @@ def render(fresh, radar, stats, fx, fx_asof, build_dt, ref=None, sref=None,
 
     b = '';
     if(r.projects){
-      b += row('CO₂ stored, ' + LONDON.start + '–' + LONDON.end, fmtTonnes(r.cumulative_mt));
+      b += row('Recorded storage, ' + LONDON.start + '–' + LONDON.end, fmtTonnes(r.cumulative_mt));
       b += row('Projects in the register', r.projects);
       r.names.slice(0, 5).forEach(function(x){
         b += '<div class="cc-proj"><div class="cc-proj-n">'+esc(x[0])+'</div><div class="cc-proj-m">'+esc(fmtTonnes(x[1]))+'</div></div>';
@@ -2207,24 +2240,25 @@ def render(fresh, radar, stats, fx, fx_asof, build_dt, ref=None, sref=None,
 
     b = '';
     if(programmes(d).length){
-      b += row('Announced programme funding', fmtAud(f.total_aud));
-      b += row('Publicly disclosed awards', known(f.awarded_aud) ? fmtAud(f.awarded_aud) : 'Not published');
+      b += row('Separate limits for CCS', known(f.dedicated_aud) ? 'Up to ' + fmtAud(f.dedicated_aud) : 'None that can be added');
+      b += row('Limits covering other technologies too', known(f.whole_aud) ? 'Up to ' + fmtAud(f.whole_aud) : 'None');
       programmes(d).forEach(function(p){
-        var size = !known(p.amount_aud) ? 'No published overall limit'
-          : 'Up to ' + fmtAud(p.amount_aud) + (p.period_years ? ' over ' + p.period_years + ' years' : '');
-        b += '<div class="cc-proj"><div class="cc-proj-n">'+esc(p.programme)+'</div><div class="cc-proj-m">'+esc(size)
-          + (p.scope === 'ccs-eligible' ? '. Open to several technologies; the CCS share is unknown' : '')
-          + '<br>' + esc(known(p.awarded_aud) ? 'Awards disclosed: ' + fmtAud(p.awarded_aud) : 'No award information published')
-          + '</div></div>';
+        b += '<div class="cc-proj"><div class="cc-proj-n">'+esc(p.name)+'</div><div class="cc-proj-m">'+esc(p.size)+'<br>'
+          + esc(p.part_of ? 'Included in ' + p.part_of : p.group) + (p.note ? '<br>' + esc(p.note) : '');
+        (p.decisions || []).forEach(function(x){ b += '<br>' + esc(x[1] + ': ' + x[0] + '. ' + x[2]); });
+        b += '</div></div>';
       });
+      b += none('Payments are not published for most programmes. The funding section gives sources.');
     }
     h += part('Government funding programmes', b || none('CO2CRC does not track a programme in this country.'));
 
     b = '';
     if(known(n.developments) && n.developments > 0){
-      b += row('Developments recorded', n.developments);
-      b += row('Government funding announcements', known(n.public_aud) ? fmtAud(n.public_aud) : 'No amount recorded');
-      b += row('Private investment and project costs', known(n.private_aud) ? fmtAud(n.private_aud) : 'No amount recorded');
+      b += row('Source records', n.developments);
+      b += row('Government announcements for CCS', known(n.public_aud) ? fmtAud(n.public_aud) : 'No amount recorded');
+      if(known(n.mixed_aud)) b += row('Announcements covering several technologies', fmtAud(n.mixed_aud));
+      b += row('Private investment and loans', known(n.private_aud) ? fmtAud(n.private_aud) : 'No amount recorded');
+      b += row('Estimated project costs', known(n.capex_aud) ? fmtAud(n.capex_aud) : 'No amount recorded');
     }
     h += part('CO2CRC monitoring, ' + PERIOD, b || none('No relevant development was identified in the sources monitored.'));
 
@@ -2240,7 +2274,7 @@ def render(fresh, radar, stats, fx, fx_asof, build_dt, ref=None, sref=None,
         b += '<div class="cc-proj"><div class="cc-proj-n">'+esc(p.name.split(' -> ').join(' to '))+'</div>'+
              '<div class="cc-proj-m">'+esc(meta)+'<br>'+esc(t.length ? t.join('. ') : 'No quantity published')+'</div></div>';
       });
-      h += part('Selected historical storage sites', b);
+      h += part('Historical project locations — incomplete coverage', b);
     }
     if(!isPinned){
       h += '<div class="cc-hint">Select the country to keep this summary open.</div>';
@@ -2474,17 +2508,23 @@ def main():
             snapshot = sys.argv[i + 1]
 
     fx, fx_asof = load_fx()
-    fresh, radar, stats = load_records(fx)
+    build_dt = _curation.as_of()
+    # Worked out for this edition date, from evidence that existed on it.
+    from build_reliability_model import compute
+    built = compute(build_dt)
+    if snapshot and build_dt < datasets_added(built["summary"]):
+        raise SystemExit(f"No snapshot written: the edition of {build_dt} is older than the international datasets now in use, "
+                         "so it would not be a true copy of that edition. Build without --snapshot to look at it.")
+    fresh, radar, stats = built["fresh"], built["radar"], built["summary"]["legacy_load_stats"]
     ref = load_reference()
     sref = load_storage_baseline()
     ref_countries = load_reference_countries()
     gccsi_baseline = load_gccsi_baseline()
     plocs = load_project_locations()
-    fprog = load_funding_programmes()
-    build_dt = os.environ.get("BUILD_DATE") or date.today().isoformat()
+    fprog = {"programmes": built["programmes"], "decisions": built["decisions"]}
     body = render(fresh, radar, stats, fx, fx_asof, build_dt, ref, sref,
                   ref_countries, plocs, fprog, gccsi_baseline, load_london_register())
-    body = upgrade_body(body, fresh, build_dt)
+    body = upgrade_body(body, fresh, build_dt, built)
     # `body` is: <title>…<style>…</style> + <div class="wrap">…</div>. Split the head
     # material from the body content at the wrap div to assemble a valid document.
     page = ("<!doctype html><html lang=en><head><meta charset=utf-8>"

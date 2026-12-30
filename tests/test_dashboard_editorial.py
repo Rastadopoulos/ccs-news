@@ -21,7 +21,10 @@ import reliability_dashboard as rd
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "dashboard" / "data"
-MODEL = json.loads((DATA / "model" / "summary.json").read_text(encoding="utf-8"))
+# The page tested here is a fixed earlier edition. test_dashboard_followup.py tests the current one.
+EDITION = "2026-12-29"
+BUILT = build_reliability_model.compute(EDITION)
+MODEL = BUILT["summary"]
 SECTIONS = ("freshness", "changed", "deployment", "australia", "funding", "map",
             "policy", "technology", "social", "evidence", "methodology")
 
@@ -51,7 +54,7 @@ def build(tmp_path_factory):
 
 @pytest.fixture(scope="module")
 def page(build):
-    return build("2026-12-29")
+    return build(EDITION)
 
 
 @pytest.fixture(scope="module")
@@ -110,7 +113,7 @@ def test_each_headline_indicator_states_definition_source_and_date(page):
     assert sum(asof in ed.reader_text(c) for c in cards) >= 3
     assert "Actual annual capture may be lower" in cards[1]
     assert "enhanced oil recovery" in cards[3]
-    assert "may depend on future conditions" in cards[4]
+    assert "not a complete account of government support" in cards[4]
 
 
 def test_indicator_values_come_from_the_current_metadata(page):
@@ -119,7 +122,8 @@ def test_indicator_values_come_from_the_current_metadata(page):
     assert values == [f'{g["operating_facilities"]:,}', ed.tonnes(g["operating_capacity_mtpa"], True),
                       ed.tonnes(g["construction_capacity_mtpa"], True),
                       ed.tonnes(MODEL["london"]["summary"]["cumulative_all_storage_mt"]),
-                      ed.money(MODEL["funding"]["ccs_specific_reported_programme_total_aud"])]
+                      f'{MODEL["funding"]["dedicated_limit_programmes"]} of {MODEL["funding"]["ccs_specific_programmes"]}']
+    assert ed.money(MODEL["funding"]["dedicated_limit_aud"]) in page[page.index('class="rkpis"'):page.index('id="freshness"')]
 
 
 # ------------------------------------------------- C. measurement integrity
@@ -140,7 +144,9 @@ def test_australian_table_keeps_design_actual_and_units_apart(page):
     au = section(page, "australia")
     moomba = ed.reader_text(re.search(r"<tr><td><b>Moomba CCS</b>.*?</tr>", au, re.S).group(0))
     assert "Up to 1.7 Mt CO₂e/year" in moomba
-    assert "Approximately 1 Mt CO₂e" in moomba and "2024–25" in moomba
+    latest = MODEL["australia"]["latest"]["au-moomba-ccs"]["annual_injection"]
+    assert latest["period_end"] == "2026-06-30"
+    assert f'Approximately {float(latest["value"]):g} Mt CO₂e' in moomba and "2025–26" in moomba
     assert "cannot be calculated" in ed.reader_text(au)
     assert "utilisation rate" not in ed.reader_text(au)
 
@@ -165,7 +171,7 @@ def test_missing_register_values_stay_blank():
 def test_policy_targets_never_enter_project_capacity(page):
     assert all(r["capacity_basis"] != "policy_target_capacity" for r in MODEL["capacity_by_basis_and_stage"])
     assert MODEL["policy_targets"]
-    table = page[page.index("Selected projects only"):page.index("How much CO₂ has been stored underground?")]
+    table = page[page.index("Selected projects only"):page.index("How much geological CO₂ storage has been recorded?")]
     assert "NZIA" not in table and "50 Mt" not in table
 
 
@@ -176,7 +182,7 @@ def test_selected_register_is_labelled_partial_beside_the_world_figure(text):
 
 
 def test_capture_and_injection_capacity_are_separate_columns(page):
-    table = page[page.index("Selected projects only"):page.index("How much CO₂ has been stored underground?")]
+    table = page[page.index("Selected projects only"):page.index("How much geological CO₂ storage has been recorded?")]
     assert "Annual capture capacity" in table and "Annual injection capacity" in table
     assert "<tfoot>" not in table
 
@@ -204,35 +210,36 @@ def test_growth_needs_a_usable_base():
 # --------------------------------------------------- D. financial integrity
 
 @pytest.mark.parametrize("value,shown", [
-    (127686053600, "A$127.7 billion"), (999_960_000, "A$1.0 billion"), (47_400_000, "A$47.4 million"),
-    (999_700, "A$1.0 million"), (0, "A$0"), (None, "No published figure"), ("", "No published figure")])
+    (127686053600, "A$127.7 billion"), (999_960_000, "A$1 billion"), (47_400_000, "A$47.4 million"),
+    (999_700, "A$1 million"), (0, "A$0"), (None, "No published figure"), ("", "No published figure")])
 def test_money_format_never_turns_missing_into_zero(value, shown):
     assert ed.money(value) == shown
 
 
-def test_weighted_scenario_appears_once_and_never_as_committed(page, text):
-    scenario = ed.money(MODEL["status_weighted_reported_value_aud"])
-    panel = page[page.index('id="funding-scenario"'):page.index('id="map"')]
-    assert scenario in panel and "analytical assumptions" in panel
-    outside = page.replace(panel, "").replace(section(page, "methodology"), "")
-    assert scenario not in outside
-    assert "money committed" not in text.lower()
-    for status, weight in MODEL["status_weight_assumptions"].items():
-        assert f"{weight:.0%}" in panel, status
+def test_weighted_scenario_is_internal_only(page, text):
+    """It adds unlike amounts and predicts nothing, so no part of it may reach the page or a data file."""
+    value, weights = build_reliability_model.internal_scenario(BUILT["commitments"])
+    assert value > 0 and weights
+    assert ed.money(value) not in page and str(value) not in page
+    # Only the corrections table may still name it, to say that it was withdrawn.
+    corrections = page.index("Revisions and corrections</summary>")
+    assert "weighted" not in ed.reader_text(page[:corrections]).lower()
+    assert not [k for k in json.dumps(MODEL).split('"') if "status_weight" in k]
+    for path in (DATA / "model").iterdir():
+        assert str(value) not in path.read_text(encoding="utf-8"), path.name
 
 
 def test_programmes_awards_and_payments_are_separate(page):
-    funding = section(page, "funding")
-    f = MODEL["funding"]
-    assert ed.money(f["ccs_specific_reported_programme_total_aud"]) in funding
-    assert f'At least {ed.money(f["published_awards_lower_bound_aud"])}' in funding
-    assert "Incomplete data" in funding and "lower bound" in funding
-    assert not re.search(r"\d%[^.]*(awarded|of programme)", ed.reader_text(funding))
+    funding = ed.reader_text(section(page, "funding"))
+    assert ed.money(MODEL["funding"]["dedicated_limit_aud"]) in funding
+    assert "How much has been awarded or contracted? No consistent total" in funding
+    assert "How much has actually been paid? Incomplete data" in funding
+    assert not re.search(r"\d%[^.]*(awarded|of programme)", funding)
 
 
 def test_unpublished_programme_total_is_blank_not_zero():
-    blank = [r for r in rows("model/funding-programmes.csv") if r["reported_total_aud"] == ""]
-    assert {r["programme"] for r in blank} == {p["programme"] for p in MODEL["funding"]["programmes_without_published_total"]}
+    blank = {r["programme_id"] for r in rows("model/funding-programmes.csv") if r["reported_total_aud"] == ""}
+    assert blank == {r["programme_id"] for r in rows("curation/funding-programmes.csv") if r["amount"] == ""}
     assert build_reliability_model.sum_known([None, None]) is None
 
 
@@ -346,9 +353,11 @@ def test_dated_brief_is_used_once_and_expires():
 def test_automatic_cards_skip_repeats_and_ambiguous_dates():
     period = ed.comparison_period(["2026-12-26"], "2027-01-02", "2026-05-25")
     twin = record(id="2027-01-01#02", headline="Approval stage reached at Plant X", summary="Again.")
-    vague = record(id="2027-01-01#03", headline="Different scheme finally sanctioned today")
+    vague = record(id="2027-01-01#03", headline="Different scheme finally sanctioned today", summary="It opened today.")
     cards, others = ed.select_developments([record(), twin, vague], period, [], [])
-    assert len(cards) == 1 and len(others) == 1
+    assert len(cards) == 1
+    # A date that depends on the day it was read never reaches a heading, a line or a card.
+    assert "today" not in json.dumps([cards, others]).lower()
     assert ed.clean_sentences("It opened today. The plant is in Ohio.") == "The plant is in Ohio."
 
 
@@ -379,7 +388,7 @@ def test_map_summary_uses_current_sources_only(page):
     card = page[page.index('id="ccs-country-card"'):page.index('id="ccs-map-data"')]
     shown = ed.reader_text("<p " + card)
     assert ed.mt(MODEL["london"]["summary"]["cumulative_all_storage_mt"]) in shown
-    assert "111.6" not in shown and ed.money(MODEL["status_weighted_reported_value_aud"]) not in shown
+    assert "111.6" not in shown
 
 
 def test_map_country_storage_matches_the_register(page):
@@ -388,11 +397,15 @@ def test_map_country_storage_matches_the_register(page):
     assert total == pytest.approx(MODEL["london"]["summary"]["cumulative_all_storage_mt"])
 
 
+PROGRAMME = {"programme_id": "x", "parent_id": None, "programme": "X", "scope": "ccs-specific", "amount": None, "ccs_amount": None,
+             "limit_group": "no-limit", "limit_reason": "No limit", "amount_basis": "no published limit", "qualifier": "", "public_note": ""}
+
+
 def test_map_values_that_are_unknown_stay_unknown():
     merged, _, _ = bd.build_country_map_data({"Norway": 1}, {}, {"Norway": [{}]}, None, None, None)
     assert merged["Norway"]["news"]["public_aud"] is None
-    funding = bd.map_funding_programmes({"programmes": [{"country": "Norway", "currency": "USD", "amount": None}]}, {"USD": 1.5})
-    assert funding["Norway"]["total_aud"] is None and funding["Norway"]["awarded_aud"] is None
+    funding = bd.map_funding_programmes({"programmes": [PROGRAMME | {"country": "Norway", "currency": "USD"}]}, {"USD": 1.5})
+    assert funding["Norway"]["dedicated_aud"] is None and funding["Norway"]["whole_aud"] is None
 
 
 def test_map_script_has_no_zero_fallback_for_money(page):
@@ -416,16 +429,17 @@ def test_map_distinguishes_zero_missing_and_not_applicable(page):
               "var ED={facilities:'2026',policy:'2025',development:'2024',price:'2024'};" + page[start:end] + """
       var none={gccsi:{operating:0},funding:{},news:{},storage:{},register:{},region:'Asia-Pacific'};
       var storeOnly={gccsi:{operating:2,capacity_mtpa:null}};
-      var undisclosed={funding:{programmes:[{}],total_aud:null,awarded_aud:null}};
+      var undisclosed={funding:{programmes:[{}],dedicated_aud:null,whole_aud:null,stage:null}};
       function s(m,d){var r=reading(MODES[m],d);return r.state||'value';}
-      console.log(JSON.stringify([s('operating',none),s('capacity',storeOnly),s('programmes',undisclosed),
-        s('drawdown',undisclosed),s('drawdown',none),s('policy',none),s('operating',{gccsi:{operating:3}}),
-        s('publicnew',{news:{public_aud:null}}),fmtAud(null),fmtAud(127686053600),fmtTonnes(0.0025),bucket(10,10)]));""")
+      console.log(JSON.stringify([s('operating',none),s('capacity',storeOnly),s('limits',undisclosed),
+        s('decisions',undisclosed),s('decisions',none),s('policy',none),s('operating',{gccsi:{operating:3}}),
+        s('publicnew',{news:{public_aud:null}}),
+        s('eligible',undisclosed),s('limits',none),s('register',none),s('developments',none),fmtAud(null),fmtAud(127686053600),fmtTonnes(0.0025),bucket(10,10)]));""")
     done = subprocess.run(["node", "-e", script], capture_output=True, text=True, timeout=30)
     assert done.returncode == 0, done.stderr
     assert json.loads(done.stdout) == [
         "zero", "unpublished", "unpublished", "unpublished", "inapplicable", "outside", "value", "unpublished",
-        "No published figure", "A$127.7 billion", "2,500 tonnes", 4]
+        "inapplicable", "outside", "outside", "zero", "No published figure", "A$127.7 billion", "2,500 tonnes", 4]
 
 
 # --------------------------------------------- H. media and classifications
@@ -454,7 +468,7 @@ def test_archive_separates_recording_and_publication_dates(page):
     archive = section(page, "evidence")
     assert "Recorded by CO2CRC" in archive and "Published " in archive
     n = archive.count('class="evidence-row"')
-    assert f'<b id="visible-count">{n:,}</b> of {n:,} recorded developments' in archive
+    assert f'<b id="visible-count">{n:,}</b> of {n:,} source records' in archive
     for name in ("time", "region", "lifecycle", "sector", "component", "source"):
         assert f'<select name="{name}">' in archive
 

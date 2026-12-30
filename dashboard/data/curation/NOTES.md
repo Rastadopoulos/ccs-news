@@ -28,8 +28,8 @@ down nothing.
   policy target and cumulative resource bases are incompatible unless explicitly compared.
 - The current London Register workbook is available and has been ingested. The 2025 edition contains
   46 projects and sums to 384.597621 Mt all-storage through 2024. The statement that raw Imperial data
-  is unavailable is obsolete. `storage-baseline.json` now serves only the map's "selected historical
-  storage sites" (pins and two map measures), labelled as an earlier, incomplete dataset; national and
+  is unavailable is obsolete. `storage-baseline.json` now serves only the map's "Historical project locations"
+  layer (pins and two map measures), labelled as an earlier, incomplete dataset; national and
   world totals on the map come from the register.
 - **Only 22 of the 46 London Register projects have a figure for 2024.** They sum to 33.218509 Mt. The
   other 24 cells are blank in the workbook. Until 2026-12-29 the importer turned a missing latest year into 0.0;
@@ -43,54 +43,65 @@ down nothing.
   each labelled with its year (see "GCCSI update" below).
 - Physical project geography controls additive regional totals. Organisation headquarters is not a
   substitute. EU-wide records occupy an explicit bloc bucket.
-- The A$12.41bn award figure is a lower bound across five reporting programmes; all blank drawdown fields
-  mean unpublished, not zero.
+- A blank payment or drawdown means unpublished, not zero. No total of awards is made.
 
 ---
 
 ## funding-programmes.csv
 
-Standing government CCS funding programmes — the total each government has committed, the period it
-runs over, and how much has actually been awarded where a source publishes it.
+Standing government programmes that can support CCS. It exists because the news records are a rolling window, so a commitment made
+earlier is invisible to them. The UK's £21.7bn programme of October 2024 once showed as A$8.8m for that reason.
 
-This exists because the news corpus cannot answer "how much public money is behind CCS in this
-country". The corpus is a rolling window of recent reporting, so a commitment made before the window
-is invisible to it. Before this dataset existed the dashboard showed the UK's committed funding as
-**A$8.8m** — its £21.7bn cluster programme was announced in October 2024, outside the window.
+Rebuilt on 2026-12-30 from primary documents where they could be read. `scripts/_funding.py` checks and adds the rows.
 
 | Column | Meaning |
 |---|---|
-| `amount` | Headline size of the pot, in its own currency. **Not annual** unless `period_years` is 1. |
-| `period_years` | Years the pot is stated to run over. The field whose absence made a 25-year programme look like this year's budget. |
-| `awarded_to_date` | What has actually been awarded, contracted or paid out. Blank = no source states it. |
-| `scope` | `ccs-specific` — the pot exists for CCS, its full value is CCS money. `ccs-eligible` — a broader decarbonisation pot where CCS is one eligible use; **its headline value overstates CCS funding**. |
-| `status` | `announced` (stated intention) / `committed` (legislated or contracted) / `operating` (actively awarding). |
+| `programme_id`, `parent_id` | Permanent identity. A new name keeps its ID. A programme that sits in another, wholly or partly, has a parent and is never added. |
+| `amount`, `qualifier` | The published whole-of-programme amount in its own currency. **Not annual.** |
+| `amount_basis` | `published limit`, `budget estimate`, `indicative estimate`, `proposed` or `no published limit`. |
+| `ccs_amount`, `ccs_share_basis` | The part for CCS, filled in only when a source publishes it. |
+| `limit_group`, `limit_reason` | Whether it is added, and the reason readers see. Only `dedicated` is in the CCS total. |
+| `scope` | `ccs-specific` or `ccs-eligible`. It counts programmes. It does not decide what is added. |
+| `public_note` / `note`, `quote` | The first is printed on the page. The others never leave this folder. |
+
+### What changed on 2026-12-30
+
+The published A$127.7bn (11 programmes) and "at least A$12.4bn" of awards were withdrawn. Old rows in A$ billion:
+
+| Programme | Old limit | Old award | Now |
+|---|---|---|---|
+| UK Track 1 | 42.3 | – | Listed, not in the CCS total: it also covers hydrogen |
+| Japan transition bond | 39.8 | – | Not added: CO2CRC's estimate (20% of US$130bn); the report says no proceeds had gone to CCS |
+| US carbon management | 19.1 | 3.4 | 18.2 in the CCS total, from Public Law 117-58. Awards include projects in negotiation |
+| US air capture hubs | 5.4 | 1.8 | Not added: inside the row above, so it had been counted twice |
+| Sweden | 5.0 | – | 5.0 in the CCS total |
+| Germany | 4.4 | 4.4 | Two award ceilings, now in `funding-decisions.csv`. The €5bn round is a separate, mixed row |
+| Denmark | 3.7 | – | 6.4 in the CCS total: the fund, not the one contract within it |
+| India | 3.6 | – | Not added: no Cabinet approval found |
+| Norway | 2.5 | 2.5 | Not added: a budget estimate. Documented payments are listed separately |
+| Flanders | 2.0 | 0.3 | Not added: an intention that depends on a 2028 call |
+| 45Q | – | – | No overall limit |
 
 ### Known gaps
 
-- **Drawdown is published for only five programmes** (US BIL, US DAC hubs, Norway Longship,
-  Flanders, Germany). Everywhere else `awarded_to_date` is blank because no source states it — including the
-  UK's £21.7bn, the largest commitment here.
-- **The UK's £21.7bn was not cut by the December 2026 10-year plan.** Several outlets said about £20bn
-  was taken out of it. The government describes that £20bn as the expected cost of *future* CCS projects,
-  and Carbon Brief reports the two are different pots. The row stands; its note records the end of new
-  capital funding for further clusters.
-- **Germany carries only the CCS awards (€2.65bn), not the €5bn round.** The 2026 carbon-contract round
-  was open to all technologies and 11 of its 13 winners do not use CCS. `awarded_to_date` equals `amount`
-  because the row *is* the awards; they are ceilings and nothing has been paid. The news record
-  `2026-05-28#03` carries the same amount.
-- **Government programmes only.** Private and corporate CCS investment is substantial and is tracked
-  separately through the news corpus, labelled by funder type.
-- **Coverage follows available sources, not a systematic global survey.** A country absent here may
-  still have public CCS funding. Most entries come from the GCCSI 2024 country chapters, which are
-  selective, plus programmes that surfaced in the news window.
-- **Currency conversion uses fixed reference rates.** For multi-decade programmes the real exchange
-  path will differ substantially; the A$ figures order countries against each other, they are not
-  budgeting figures.
-- **Japan's US$26bn is derived, not stated** — 20% of a US$130bn ten-year bond, the share the report
-  says is *expected* to be earmarked for CCS. The only derived amount in the dataset.
-- **The US 45Q entry has no `amount`** — it is an uncapped per-tonne credit, so it has no headline
-  total. The dashboard renders this as "uncapped per-tonne credit", not as zero.
+- **US**: the appropriations are the 2021 amounts. Later cancellations and redirected money are not published as one figure, so what remains for
+  CCS is unknown. The origin of the earlier US$12.5bn could not be found.
+- **UK**: the £20bn moved to housing in December 2026 was planned future spending and is separate from the £21.7bn. See `funding-notes.csv`.
+- **Norway**: payments for 2022–2025 come from two documents with different accounting bases; 2021 and 2026 are missing.
+- **Sweden**: the national limit is SEK 36bn. There is no fixed rate for the krona, so the €3bn that the Commission published is used.
+- **Germany**: it is not confirmed whether each award needs its own European Commission approval.
+- **Coverage follows available sources, not a survey.** A country absent here may still have public CCS funding.
+- **Exchange rates are fixed** at 2026-06-30. They order amounts against each other and are not budgeting figures.
+
+## funding-decisions.csv
+
+Selections, awards, contracts and payments, one row each. `stage` is `allocated`, `selected or negotiating`, `awarded`, `contracted` or `paid`.
+`amount_type` is `ceiling`, `payment` and so on; the build rejects a ceiling marked as paid. `included_in` points to a wider decision. The rows are
+never added together.
+
+## funding-notes.csv
+
+How the four UK figures relate. Shown under the funding table.
 
 ---
 
@@ -112,6 +123,10 @@ found in the live corpus.
 | `market-aggregate` | An economy-wide or sector-wide total. Not a CCS commitment. |
 | `not-ccs-funding` | A lawsuit value, an emissions budget, a merger synergy target. |
 | `cancelled` | Money withdrawn or redirected. A negative signal, never summed into positive totals. |
+
+`ccs_scope` applies to `government-funding`: `dedicated` (for CCS), `mixed` (open to other uses, whole amount, never in a CCS total) or
+`proposed` (not approved). `programme_id` names the programme it belongs to. `decision_stage` is the latest stage the source supports.
+**`public_note` is printed on the page; `note` never is.**
 
 `funder_type` is `government` / `private` / `mixed` / `none`. **Do not infer it from `org_types`** —
 a government can announce money a company will spend.
@@ -150,7 +165,7 @@ while the record itself stays, because the news did happen.
   Enfinium's £200m Parc Adfer retrofit was reported three times (5 Oct, 2 Nov, 6 Nov 2026).
 - **One duplicate link is a judgement, not a stated fact.** Captura's "over US$20m" (3 Dec 2026) is read
   as including its US$12.5m June round, so up to ~US$7.5m of new money goes uncounted.
-- **German carbon contracts are counted once, at `2026-05-28#03`.** That record now carries the €2.65bn
+- **German carbon contracts are counted once among announcements, at `2026-05-28#03`.** That record now carries the €2.65bn
   awarded to Holcim and Schwenk instead of the €5bn round budget it was reported at, and Holcim's own
   record (17 Dec 2026) is its duplicate. `duplicate_of` also removes the record's capacity, so
   Lägerdorf's 1.2 Mtpa is missing from the news-derived capacity totals.
@@ -343,7 +358,7 @@ read as commercial performance. Entries stop showing after `valid_until`.
 ### policy-milestones.csv
 
 One row per dated commitment. `classification` is `legally binding requirement`, `government target`,
-`adopted support measure`, `corporate milestone` or `commercial deadline`. When `relevant_date` passes, the
+`government request`, `adopted support measure`, `corporate milestone` or `commercial deadline`. `date_type` is the label beside the date. When `relevant_date` passes, the
 page shows `status_after_date`, or "Date passed; outcome unconfirmed" if that is blank. It never assumes the
 milestone was met. The build prints a reminder for each passed date and for rows not reviewed for 90 days.
 
@@ -376,7 +391,65 @@ in an earlier edition changes for a reason other than new data.
 - **Gorgon**: destination changed from "associated reinjection" to "dedicated storage", as the London Register
   classifies it. Its 4.0 Mt/year is the GCCSI figure; no Chevron page stating it was found. The IEA lists 3.4 announced and
   1.6 estimated, and the dashboard says so.
-- **Programme totals**: programmes with no published total are blank in the model, not 0. The
-  45Q tax credit is counted as one of 15 tracked programmes but not in the "11 programmes" total.
+- **Programme totals**: programmes with no published total are blank in the model, not 0. (The totals themselves were
+  replaced on 2026-12-30; see `funding-programmes.csv` above.)
 - **Bonaparte** is still not in the project register. Its move to front-end engineering is published through
   `edition-briefs.csv`.
+
+## Files added on 2026-12-30
+
+### record-geography.csv
+
+The reviewed place of a source record. `scope` is `single`, `multinational`, `global` or `unresolved`. Use the project site, or the responsible country for
+policy and licences. `project_name` is the name the source supports. `register_status` is `outside` only when a person has checked that the project
+is not in the register, and blank when that is unknown. These rows override the automatic place. A blank `scope` keeps the automatic place
+and only adds the project name. Records never reviewed and tagged with several
+countries show as "Location under review". Four records are unresolved: `2026-06-26#04`, `2026-08-24#04`, `2026-09-02#02` and `2026-Q3#31`.
+
+### periodic-reports.csv and periodic-record-links.csv
+
+The three Global CCS Institute reports behind 212 records, and the page of each entry. Page numbers were matched to the PDFs by
+`scripts/link_periodic_reports.py`. `primary_url` is the article the report cites. It is blank for `2026-Q2#50`, `2026-Q2#87` and `2026-Q3#70`, because
+none could be matched. The quarterlies are for members only, so the page links to the publisher's index. 187 entries have no publication date. The
+`briefing_date` of these records is the end of the report period, so the page shows the period and not a recording date.
+
+### reader-headlines.csv
+
+Reviewed public wording for lists outside the archive. A record without a row uses the first sentence of its summary, or is left out of the list.
+
+### media-review.csv
+
+Subjects of the media records (`|` between several). `unknown` is allowed. Judged from the title and summary, not always from the full article.
+
+### assessment-points.csv
+
+Dated conclusions for the CO2CRC assessment below the headline figures. The others there are calculated from the data and appear only while their
+conditions hold.
+
+### australia-projects.csv
+
+Status, evidence date, next milestone and outstanding approvals. `next_review` triggers a build reminder. CarbonNet rests on a conference
+presentation, and its outstanding approvals on a search extract. Browse rests on a republished report.
+
+### facility-performance.csv, second version
+
+Now holds every disclosure as a dated row. The newest reporting period published by the edition date is used.
+
+- **Gorgon**: 1,456,124 t CO2e injected of 5,545,286 t available in 2025–26 (26.3%). This covers July to June. The report summary, with more than 13 Mt since
+  the start, covers a year to 9 August 2026.
+- **Moomba**: about 1.3 Mt CO2e in 2025–26 comes from Beach Energy, a joint venture partner. It does not say whether the volume is gross. Santos states
+  more than 2.5 Mt since September 2024 on a gross basis. The 1 Mt for 2024–25 is a partial first year.
+
+### source-updates.csv
+
+Newer editions of a dataset that are known and not yet used. **The London Register 2026 edition needs downloading, importing and review.**
+
+### display-aliases.csv
+
+Spelling shown for a source name, with the reason. The source files keep the original.
+
+### Corrections to earlier entries
+
+- Two quarterly entries on US coal projects (`2026-Q2#95`, `2026-Q2#09`) describe the same redirected money as `2026-06-05#02` and are counted there.
+- `2026-05-25#03` (a European heat auction) does not cover CCS and is excluded.
+- `2026-11-02#08` and `2026-11-16#08` look like the same story. Both are kept until someone checks them.

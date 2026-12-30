@@ -35,7 +35,7 @@ The published titles are in `scripts/reliability_dashboard.py`; wording rules ar
 - Use physical project geography for additive regional totals; headquarters and multi-country discovery tags are separate.
 - Treat EU-wide programmes as bloc-level, not as a country or invented member-state allocation.
 - Separate event direction from editorial/media tone.
-- Describe article counts as recorded developments, never as a measure of industry activity.
+- Describe article counts as source records, never as a measure of industry activity.
 - Treat collection failure as impaired coverage, not a quiet day.
 - Treat recall as adjudicated diagnostic evidence, not a claim to know all CCS news.
 - Neither IEA nor GCCSI is audited financial data.
@@ -50,8 +50,10 @@ The published titles are in `scripts/reliability_dashboard.py`; wording rules ar
 
 - The IEA workbook contains more entities and components than the 30-entity local canonical seed. Twenty-nine curated names/components match exactly; 1,081 unresolved or candidate rows remain reviewable rather than being guessed into the local register.
 - The canonical seed covers the material entities evidenced in the local corpus, not every global CCS project. Capacity-bearing unmatched events are queued for review.
-- Actual annual project performance is sparse. Moomba (about 1 Mt CO2e, 2024-25) and Gorgon (1.59 Mt CO2, 2023) use different units and periods and are not added.
+- Actual annual project performance is sparse. Moomba (about 1.3 Mt CO2e, from a joint venture partner) and Gorgon (1,456,124 t CO2e) both have figures for 2025-26, but they differ in precision and reporting basis and are not added.
 - GCCSI 2026 does not list projects in development by country, so those counts are still from 2024 and marked as such.
-- Programme drawdown and actual spend are generally unpublished. The awards total is a lower bound.
+- Payments are generally unpublished. No total of awards is given, because published decisions are at different stages.
+- The London Register 2026 edition (15 October 2026) has not been imported. The page says so.
+- The project register has no published selection criteria.
 - Collection remains impaired after the 31 July facts file because scheduled fact files for 1–3 August are missing. The 3 August build does not infer a quiet period from alert-only coverage.
 - Industrial-emissions-relative benchmarking is omitted until a defensible like-for-like denominator is curated.

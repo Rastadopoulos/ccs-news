@@ -1,16 +1,16 @@
-programme_id,geography,region,programme,scope,reported_total_aud,published_awards_aud,drawdown_status,period_years,status,source,source_page
-funding-programme-001,United Kingdom,Europe,CCUS cluster support — Track-1 (Teesside / HyNet),ccs-specific,42315000000,,not published — not zero,25,committed,GCCSI Global Status of CCS 2024,48
-funding-programme-002,United Kingdom,Europe,Green Industry Growth Accelerator,ccs-eligible,1872000000,,not published — not zero,,committed,GCCSI Global Status of CCS 2024,48
-funding-programme-003,United States,Americas,Bipartisan Infrastructure Law — carbon management,ccs-specific,19125000000,3366000000,published,,operating,GCCSI Global Status of CCS 2024,33
-funding-programme-004,United States,Americas,Regional Direct Air Capture Hubs,ccs-specific,5355000000,1836000000,published,,operating,GCCSI Global Status of CCS 2024,21
-funding-programme-005,United States,Americas,45Q tax credit,ccs-specific,,,not published — not zero,,operating,GCCSI Global Status of CCS 2024,33
-funding-programme-006,Canada,Americas,Canada Growth Fund — carbon contracts for difference,ccs-eligible,7840000000,,not published — not zero,,committed,GCCSI Global Status of CCS 2024,34
-funding-programme-007,Norway,Europe,Longship (Langskip) — state share,ccs-specific,2486400000,2486400000,published,,operating,GCCSI Global Status of CCS 2024,26
-funding-programme-008,European Union,EU bloc,Innovation Fund call (2023-24 round),ccs-eligible,6640000000,,not published — not zero,1,operating,GCCSI Global Status of CCS 2024,47
-funding-programme-009,Sweden,Europe,Bioenergy CCS state aid,ccs-specific,4980000000,,not published — not zero,,committed,GCCSI Global Status of CCS 2024,48
-funding-programme-010,Japan,Asia-Pacific,Climate transition bond — CCS share,ccs-specific,39780000000,,not published — not zero,10,committed,GCCSI Global Status of CCS 2024,41
-funding-programme-011,Australia,Asia-Pacific,Geoscience Australia subsurface resource mapping,ccs-eligible,556100000,,not published — not zero,10,committed,GCCSI Global Status of CCS 2024,40
-funding-programme-012,Germany,Europe,Carbon contracts for difference (CO2-Differenzverträge) 2026 — CCS awards,ccs-specific,4393153600,4393153600,published,15,operating,BMWE Projektsteckbriefe GV2026,
-funding-programme-013,Denmark,Europe,ACCSION contract-for-difference (Aalborg Portland),ccs-specific,3679500000,,not published — not zero,15,committed,CO2CRC news tracking,
-funding-programme-014,India,Asia-Pacific,National CCUS scheme,ccs-specific,3580000000,,not published — not zero,5,announced,CO2CRC news tracking,
-funding-programme-015,Belgium,Europe,Flanders industrial decarbonisation — CCS tranche,ccs-specific,1992000000,332000000,published,,committed,CO2CRC news tracking,
+programme_id,parent_id,geography,region,programme,scope,limit_group,reported_total_aud,ccs_amount_aud,added_aud,reason,period_years,status,source,source_page
+uk-ccus-track1,,United Kingdom,Europe,"CCUS cluster support, Track 1 (Teesside and Merseyside)",ccs-specific,whole-programme,42315000000,,,Also covers hydrogen at the clusters and the CCS share is not published,25,operating,UK Government,
+uk-giga,,United Kingdom,Europe,Green Industries Growth Accelerator,ccs-eligible,whole-programme,1872000000,,,Open to several technologies,,announced,UK Government,
+us-bil-carbon-management,,United States,Americas,"Bipartisan Infrastructure Law, carbon management",ccs-specific,dedicated,18626435395,18151920000,18151920000,Enacted appropriations with a published breakdown. Includes the direct air capture hubs once,,operating,"Public Law 117-58, Division J","1373–1377, 1397, 1402"
+us-dac-hubs,us-bil-carbon-management,United States,Americas,Regional Direct Air Capture Hubs,ccs-specific,within-parent,5355000000,5355000000,,Included in the US carbon management allocation,,operating,"Public Law 117-58, Division J",1374
+us-45q,,United States,Americas,45Q tax credit,ccs-specific,no-limit,,,,An uncapped credit paid per tonne. It has no overall limit,,operating,"US Government Accountability Office, GAO-26-107711",
+ca-growth-fund-ccfd,,Canada,Americas,"Canada Growth Fund, carbon contracts for difference",ccs-eligible,whole-programme,7840000000,,,Open to several technologies,,operating,"Global CCS Institute, Global Status of CCS 2024",34
+no-longship,,Norway,Europe,"Longship, state contribution",ccs-specific,estimate,3404000000,3404000000,,A budget estimate of the state share and not a funding limit,,operating,"Norwegian Ministry of Finance, Prop. 1 S (2026–2027), Gul bok (in Norwegian)",38
+eu-innovation-fund-2023,,European Union,EU bloc,"Innovation Fund, 2023 call",ccs-eligible,whole-programme,6640000000,,,Open to several technologies,1,closed,"Global CCS Institute, Global Status of CCS 2024",47
+se-beccs,,Sweden,Europe,State aid for bioenergy with CCS,ccs-specific,dedicated,4980000000,4980000000,4980000000,A maximum approved under European Union state aid rules for bioenergy with CCS only,,operating,"Swedish Energy Agency; Global CCS Institute, Global Status of CCS 2024, p. 48",
+jp-transition-bond,,Japan,Asia-Pacific,"Climate transition bond, possible CCS share",ccs-eligible,estimate,39780000000,,,The allocation is not confirmed,10,announced,"Global CCS Institute, Global Status of CCS 2024",41
+au-geoscience-mapping,,Australia,Asia-Pacific,Geoscience Australia resource mapping,ccs-eligible,whole-programme,566100000,,,"Maps resources generally, including possible CO₂ storage sites",10,operating,Geoscience Australia,
+de-ccfd-2026,,Germany,Europe,"Carbon contracts for difference, 2026 round",ccs-eligible,whole-programme,8300000000,,,Open to several technologies. The two CCS awards are listed separately,15,operating,German Federal Ministry for Economic Affairs and Energy,
+dk-ccs-fund,,Denmark,Europe,CCS Fund,ccs-specific,dedicated,6390957000,6390957000,6390957000,A CCS fund with an overall budget approved under European Union state aid rules,,operating,"European Commission, state aid decision SA.116157",
+in-ccus-scheme,,India,Asia-Pacific,National CCUS scheme,ccs-specific,not-approved,3526300000,,,Cabinet approval was still required in the latest source,5,announced,"Global CCS Institute, CCS Quarterly Update Q2 2026 (members only)",57
+be-flanders-ccs,,Belgium,Europe,"Flanders industrial package, CCS share",ccs-specific,estimate,1992000000,,,An announced intention. About €1 billion depends on a call planned for 2028,,announced,"Voka, Flanders chamber of commerce (in Dutch)",
