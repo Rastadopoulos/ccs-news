@@ -122,7 +122,10 @@ while the record itself stays, because the news did happen.
 ### Four briefing days restored, 2026-12-30
 
 - The facts files for 3 and 7 August and 7 and 16 September 2026 had stayed on routine branches. They are now in
-  `audit/`, unchanged, and add 10 news items. No facts file was ever made for 4 June 2026, so that day is still a gap.
+  `audit/`, unchanged, and add 10 news items.
+- 4 June 2026 never had a facts file. One was written on 2026-12-30 from the published briefing text, with four of
+  its six stories. The other two were already held: the Northern Lights carrier (`2026-06-05#01`) and the State of
+  CDR report (`2026-06-03#04`). Item numbers follow the briefing, so #01 and #03 are missing on purpose.
 - `2026-09-16#03` (Dotz Nano, €600,000) is a `supplier-contract`, so it is not counted as CCS funding.
 - `2026-Q3#42` was removed from the Q3 quarterly file: `2026-09-16#01` reports the same Alfa Laval contract, with
   a date and a link.

@@ -1,0 +1,166 @@
+[
+  {
+    "id": "2026-06-04#02",
+    "briefing_date": "2026-06-04",
+    "item_status": "fresh",
+    "section": "policy",
+    "headline": "US Class VI well approvals accelerate as new applications slow",
+    "summary": "Three final Class VI permits had been issued by early Q2 2026, matching all of 2025, and five draft permits were issued in Q1 across Louisiana, Texas, Kansas and Colorado. The federal queue held 54 applications, with Louisiana reviewing 30 and Texas 18 under newly granted primacy. EIR forecasts that US Class VI injection capacity could exceed 100 Mtpa by end-2027 and 300 Mtpa by 2030.",
+    "source": "World Oil",
+    "pub_date": "2026-06-03",
+    "url": "https://worldoil.com/news/2026/6/3/class-vi-well-approvals-accelerate-as-ccs-permit-applications-slow/",
+    "region": "North America",
+    "countries": [
+      "United States"
+    ],
+    "organisations": [
+      "EIR"
+    ],
+    "org_types": [
+      "other"
+    ],
+    "instrument_type": "policy",
+    "value_chain": [
+      "storage"
+    ],
+    "amount": null,
+    "currency": null,
+    "amount_aud": null,
+    "commitment_status": "na",
+    "target_year": null,
+    "capacity_mtpa": null,
+    "co2crc_relevance": "medium",
+    "co2crc_note": null,
+    "sentiment": null,
+    "tags": [],
+    "amount_period_years": null,
+    "funder_type": null,
+    "amount_basis": null,
+    "extractor_note": "Extracted 2026-12-30 from the published briefing text. capacity_mtpa left null: the 100 and 300 Mtpa figures are a market forecast, not project capacity."
+  },
+  {
+    "id": "2026-06-04#04",
+    "briefing_date": "2026-06-04",
+    "item_status": "fresh",
+    "section": "markets",
+    "headline": "Sumitomo takes equity stake in Graphyte's Loblolly carbon-removal project; NYK signs offtake",
+    "summary": "Sumitomo Corporation is acquiring equity in Graphyte's Carbon Casting facility in Arkansas and underwriting its expansion from 15,000 to 65,000 tCO2 a year, with completion targeted for the end of August. NYK Group separately committed to a carbon-removal credit offtake.",
+    "source": "Carbon Herald",
+    "pub_date": "2026-06-03",
+    "url": "https://carbonherald.com/graphyte-secures-backing-from-sumitomo-and-expands-partnerships/",
+    "region": "North America",
+    "countries": [
+      "United States",
+      "Japan"
+    ],
+    "organisations": [
+      "Sumitomo Corporation",
+      "Graphyte",
+      "NYK Group"
+    ],
+    "org_types": [
+      "financier",
+      "developer",
+      "other"
+    ],
+    "instrument_type": "investment",
+    "value_chain": [
+      "storage"
+    ],
+    "amount": null,
+    "currency": null,
+    "amount_aud": null,
+    "commitment_status": "committed",
+    "target_year": 2026,
+    "capacity_mtpa": 0.065,
+    "co2crc_relevance": "medium",
+    "co2crc_note": "A Japanese trading house taking project-level equity is a signal for Asia Pacific carbon-removal offtake.",
+    "sentiment": null,
+    "tags": [],
+    "amount_period_years": null,
+    "funder_type": null,
+    "amount_basis": null,
+    "extractor_note": "Extracted 2026-12-30 from the published briefing text. Capacity is the expansion target; 15,000 t a year existed before. No amount was stated."
+  },
+  {
+    "id": "2026-06-04#05",
+    "briefing_date": "2026-06-04",
+    "item_status": "fresh",
+    "section": "markets",
+    "headline": "GCCA and Global CCS Institute sign two-year cement-decarbonisation MoU",
+    "summary": "Announced at the GCCA CEO Strategic Dialogue in Madrid, the agreement commits the two bodies to joint policy outreach, capacity-building and a high-level roundtable to accelerate CCS on cement-plant emissions. The briefing counted at least 10 cement CCS projects in FEED globally.",
+    "source": "World Cement",
+    "pub_date": "2026-06-03",
+    "url": "https://www.worldcement.com/europe-cis/03062026/gcca-and-the-gccsi-announce-partnership-to-advance-the-use-of-ccs-across-the-cement-and-concrete-industry/",
+    "region": "Global",
+    "countries": [],
+    "organisations": [
+      "GCCA",
+      "Global CCS Institute"
+    ],
+    "org_types": [
+      "industry-body",
+      "industry-body"
+    ],
+    "instrument_type": "MoU-JV",
+    "value_chain": [
+      "capture"
+    ],
+    "amount": null,
+    "currency": null,
+    "amount_aud": null,
+    "commitment_status": "na",
+    "target_year": null,
+    "capacity_mtpa": null,
+    "co2crc_relevance": "medium",
+    "co2crc_note": null,
+    "sentiment": null,
+    "tags": [],
+    "amount_period_years": null,
+    "funder_type": null,
+    "amount_basis": null,
+    "extractor_note": "Extracted 2026-12-30 from the published briefing text. Also carried as a radar item on 2026-06-10 (2026-06-10#05)."
+  },
+  {
+    "id": "2026-06-04#06",
+    "briefing_date": "2026-06-04",
+    "item_status": "fresh",
+    "section": "markets",
+    "headline": "Enchant Energy and Creekstone sign LoI on CO2 utilisation for behind-the-meter AI data-centre power",
+    "summary": "US carbon-capture developer Enchant signed a letter of intent with AI infrastructure company Creekstone Energy to co-develop a carbon capture and utilisation project alongside behind-the-meter gas-fired generation supplying AI computing.",
+    "source": "Carbon Herald",
+    "pub_date": "2026-06-03",
+    "url": "https://carbonherald.com/enchant-energy-and-creekstone-explore-carbon-utilization-ai-data-centers/",
+    "region": "North America",
+    "countries": [
+      "United States"
+    ],
+    "organisations": [
+      "Enchant Energy",
+      "Creekstone Energy"
+    ],
+    "org_types": [
+      "developer",
+      "other"
+    ],
+    "instrument_type": "MoU-JV",
+    "value_chain": [
+      "capture",
+      "utilisation"
+    ],
+    "amount": null,
+    "currency": null,
+    "amount_aud": null,
+    "commitment_status": "announced",
+    "target_year": null,
+    "capacity_mtpa": null,
+    "co2crc_relevance": "low",
+    "co2crc_note": null,
+    "sentiment": null,
+    "tags": [],
+    "amount_period_years": null,
+    "funder_type": null,
+    "amount_basis": null,
+    "extractor_note": "Extracted 2026-12-30 from the published briefing text. The briefing linked only to the publisher's home page; this link is the article captured the same day in audit/2026-06-04-rss.json."
+  }
+]
