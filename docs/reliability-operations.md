@@ -5,12 +5,34 @@
 1. Run `scripts/coverage_report.py` for the build date. If status is impaired, show that status and start the backfill workflow; do not label the day quiet.
 2. Run `scripts/build_entity_register.py`. Review `dashboard/data/entities/crosswalk-review.csv`; add aliases only when project identity is supported.
 3. Run `scripts/build_baseline_comparison.py` and `scripts/build_reliability_model.py`.
-4. If someone is available to review, add up to three rows for the edition to `dashboard/data/curation/weekly-developments.csv`. Without them the page selects records by rule and says so.
+4. Prepare the reviewed rows with [`routine-prompts/weekly-dashboard-review.md`](routine-prompts/weekly-dashboard-review.md). If someone is available to review, add up to three rows for the edition to `dashboard/data/curation/weekly-developments.csv`. Without them the page selects records by rule and says so.
 5. Run `scripts/build_dashboard.py`, pytest and Bats. Check regional/global reconciliation in `dashboard/data/model/summary.json`.
 6. Read `dashboard/data/model/evidence-report.json`. Add a row to `curation/evidence-documents.csv` for each address under `unresolved_links` or `cited_without_reviewed_entry`. Leave a title or date blank when the source does not give one.
 7. Inspect desktop and narrow layouts, console output and internal anchors before publishing a snapshot.
 
 Set `BUILD_DATE` once for all steps. The weekly workflow does this.
+
+## Refused edition
+
+The build checks each reviewed statement in every place where it appears, including hidden rows, the data inside the page, downloads and print. If one breaks its rule:
+
+1. The build stops. `dashboard/index.html`, the library files and the findings stay as they were in the last valid edition.
+2. `dashboard/data/model/publication-refused.json` lists the claim, the affected records, the evidence, the permitted use and the next action. The next build that passes removes the file.
+3. The weekly workflow commits nothing and sends its failure alert.
+4. Correct the row in `curation/record-statements.csv` or `curation/record-source-corrections.csv`. Do not weaken the rule in `claim-reviews.csv` unless new evidence supports the statement, and record that evidence in the row.
+
+| Result | Meaning |
+|---|---|
+| Error | A statement that must not be published is on the page. Nothing is published |
+| Statement left out | The evidence is missing, so the page shows what can be supported and why |
+| Warning | A disclosed gap, such as an undated document |
+
+## If a source changes
+
+- **New edition, known layout**: import it. Titles, captions, periods, counts and file names follow the data.
+- **Unknown layout**: the importer stops. Keep the last edition with its own period. Never move a date forward on old data.
+- **Fewer entries or a missing year**: the year stays blank. The page states how many entries reported.
+- **Expired wording** (`valid_until`): the fixed wording or a neutral title is used, and the build prints a line.
 
 ## Exchange rates
 

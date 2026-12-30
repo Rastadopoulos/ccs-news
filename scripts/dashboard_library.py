@@ -51,6 +51,14 @@ GROUP = {
 }
 
 
+def dataset_period(key: str, entry: dict) -> str:
+    """The period a dataset covers, in words. The award database keeps no period: its latest date is the start of an award."""
+    if key == "us-awards":
+        return f'Balances on {ed.long_date(entry["accepted"])}' if entry.get("accepted") else ""
+    last = str(entry.get("latest_observation") or "")
+    return f"To {ed.source_date(last)}" if re.fullmatch(r"\d{4}-\d\d(-\d\d)?", last) else last
+
+
 class Ref(str):
     """The name of a source as shown, which also remembers the place in the document."""
 
@@ -152,6 +160,7 @@ def tables(c) -> list[tuple]:
         (c.active_briefs, lambda r: ("australia", "australia-news") if r["placement"] == "australia" else ("changed", "changed"), lambda r: r["headline"], None, lambda r: "", "also_source"),
         (c.week_rows, fixed("week"), lambda r: r["headline"], None, lambda r: r["jurisdiction"], ""),
         (c.week_rows, fixed("week"), lambda r: r["headline"], None, lambda r: r["jurisdiction"], "also_source"),
+        (c.watch, fixed("deployment", "watchlist"), lambda r: f'{r["name"]}: current stage and next milestone', lambda r: r["name"], country, ""),
         (c.capacity_sources, fixed("deployment", "watchlist"), lambda r: f'{names(r)}: design capacity', names, country, ""),
         (c.history, fixed("deployment", "history"), lambda r: f'{r["definition"].split(",")[0]}, {r["period"]}', None, lambda r: "", ""),
         (c.revisions, fixed("methodology", "revisions"), lambda r: f'Correction: {r["subject"]}', None, lambda r: "", ""),
@@ -277,13 +286,13 @@ class Library:
             known = self.docs.get(f"data-{key}") or self.by_key.get(identity(url))
             if known and (known["registered"] or not known["id"].startswith("data-")):
                 if known["id"] == f"data-{key}":  # a reviewed name for the dataset. The download still supplies its edition and dates
-                    known.update(edition=str(d.entry.get("edition") or known["edition"]), published=str(d.entry.get("source_date") or known["published"]), period=str(d.entry.get("latest_observation") or known["period"]),
+                    known.update(edition=str(d.entry.get("edition") or known["edition"]), published=str(d.entry.get("source_date") or known["published"]), period=dataset_period(key, d.entry) or known["period"],
                                  status="Downloaded and checked by CO2CRC", accessed=d.entry.get("last_successful_check") or "")
                 self.by_source[(identity(url), d.source[0])] = known
                 continue
             publisher, _, title = d.source[0].partition(", ")
             doc = self._new(f"data-{key}", type="Dataset", publisher=publisher, title=(title[:1].upper() + title[1:]) or publisher, edition=str(d.entry.get("edition") or ""), url=url,
-                            published=str(d.entry.get("source_date") or ""), period=str(d.entry.get("latest_observation") or ""), rights=str(d.row.get("licence") or ""), language="English",
+                            published=str(d.entry.get("source_date") or ""), period=dataset_period(key, d.entry), rights=str(d.row.get("licence") or ""), language="English",
                             status="Downloaded and checked by CO2CRC", accessed=d.entry.get("last_successful_check") or "")
             # An agency can publish several datasets at one address. The address alone never merges them.
             self.by_key.setdefault(identity(url), doc)

@@ -119,10 +119,11 @@ class Sources:
         if settled:
             out.update(published=row["published"], published_from=row["published_from"])
         elif record.get("pub_date"):
-            out.update(published=record["pub_date"], published_from="monitoring record")
-            gap = apart(record["pub_date"], shown)
-            if gap is None or gap > 1:  # a day either way is a time zone
-                out["conflict"] = f"The record says {record['pub_date']} and the page says {shown}" if shown else ""
+            # The day was settled when the record was loaded. See _curation.reconciled_date.
+            note = record.get("_date_note") or {}
+            out.update(published=record["pub_date"], published_from="reviewed" if record.get("_fixed") else note.get("from") or "monitoring record", revised=out["revised"] or record.get("_revised", ""))
+            if note and note["from"] == "monitoring record" and len(note["page"]) == 10:
+                out["conflict"] = f"The record says {note['recorded']} and the page says {note['page']}. {note['why']}"
         elif shown:
             out.update(published=shown, published_from="publisher metadata")
         out["language"] = out["language"] or LANGUAGE.get((page.get("language") or "")[:2].lower(), "")

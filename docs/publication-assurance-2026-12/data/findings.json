@@ -1,0 +1,110 @@
+[
+ {
+  "id": "growth",
+  "headline": "CCS facility numbers grew much faster than capture capacity.",
+  "state": "calculated",
+  "population": "Commercial CCS facilities listed by the Global CCS Institute",
+  "measure": "Operating facilities and design capture capacity",
+  "period": "July 2025 to July 2026",
+  "calculation": "Operating facilities: (113 − 77) ÷ 77 = 46.7532%. Annual capture capacity: (68 − 64) ÷ 64 = 6.25%.",
+  "limit": "Facilities that transport or store CO₂ can increase the count without adding capture capacity.",
+  "use": "Growth of reported totals. Not a count of openings",
+  "evaluated": "2026-12-31"
+ },
+ {
+  "id": "unbuilt",
+  "headline": "Three-quarters of identified capture capacity had yet to reach construction.",
+  "state": "calculated",
+  "population": "All stages listed by the Global CCS Institute",
+  "measure": "Design capture capacity",
+  "period": "July 2026",
+  "calculation": "(253 + 145) ÷ 522 = 76.2%. Operating share: 68 ÷ 522 = 13.0%.",
+  "limit": "Proposed capacity can change, be delayed or be cancelled. These shares are not probabilities of completion.",
+  "use": "Share of stated design capacity",
+  "evaluated": "2026-12-31"
+ },
+ {
+  "id": "storage",
+  "headline": "Fewer entries reported storage for 2025, obscuring the global trend.",
+  "state": "calculated",
+  "population": "All register entries with a figure",
+  "measure": "Reported CO₂ volume",
+  "period": "1996–2025",
+  "calculation": "CO2CRC added the entries for each year: 43.583409 Mt from 49 entries and 36.165612 Mt from 29.",
+  "limit": "We cannot establish whether global storage rose or fell. Reporting for 2025 is incomplete.",
+  "use": "Reported totals only. No trend may be inferred",
+  "evaluated": "2026-12-31"
+ },
+ {
+  "id": "payments",
+  "headline": "US federal records show payments equal to 8.6% of commitments across 27 selected CCS awards.",
+  "state": "calculated",
+  "population": "27 of 28 selected awards",
+  "measure": "Total outlays ÷ total obligations",
+  "period": "Balances read on 30 December 2026",
+  "calculation": "US$128,498,948.08 ÷ US$1,491,288,176.00 = 8.6%. Leaving out any one award moves the share to between 6.4% and 13.0%. The two largest awards hold 67% of the commitments.",
+  "limit": "The percentage covers only these 27 awards. The balance is not described as unspent or available.",
+  "use": "Ratio of totals for the selected awards",
+  "evaluated": "2026-12-31"
+ },
+ {
+  "id": "additions",
+  "headline": "Annual additions to operating capture capacity slowed in 2026.",
+  "state": "calculated",
+  "population": "Commercial CCS facilities listed by the Global CCS Institute",
+  "measure": "Design capture capacity",
+  "period": "2024–2026",
+  "calculation": "2024–25: 64 − 51 = 13 Mt/year. 2025–26: 68 − 64 = 4 Mt/year.",
+  "limit": "Three observations cannot establish a lasting trend. The changes are net of closures, reclassified facilities and newly recorded sites.",
+  "use": "Net change between reported counts",
+  "evaluated": "2026-12-31"
+ },
+ {
+  "id": "scale",
+  "headline": "Operating CCS capacity remains small relative to global CO₂ emissions.",
+  "state": "calculated",
+  "population": "Capture facilities worldwide, and all fossil and industrial CO₂ emissions",
+  "measure": "Design capture capacity as a share of emissions",
+  "period": "July 2026, against 2025",
+  "calculation": "Operating: 68 ÷ 38995.1 = 0.17%; Under construction: 56 ÷ 38995.1 = 0.14%; Operating and under construction: 124 ÷ 38995.1 = 0.32%; All stages, including operating and under construction: 522 ÷ 38995.1 = 1.34%.",
+  "limit": "The figures illustrate scale. They do not measure actual capture or emissions avoided.",
+  "use": "Scale only",
+  "evaluated": "2026-12-31"
+ },
+ {
+  "id": "composition",
+  "headline": "Enhanced oil recovery accounts for about four-fifths of historical recorded volumes.",
+  "state": "calculated",
+  "population": "70 register entries",
+  "measure": "Reported CO₂ volume",
+  "period": "1996–2025",
+  "calculation": "347.158081 ÷ 421.712714 = 82.3%.",
+  "limit": "Reporting for 2025 is incomplete. The register lists selected projects and is not a census.",
+  "use": "Share of recorded volumes. Not verified permanent storage",
+  "evaluated": "2026-12-31"
+ },
+ {
+  "id": "gorgon",
+  "headline": "Gorgon injected about one-quarter of the reservoir CO₂ available for injection in 2025–26.",
+  "state": "calculated",
+  "population": "Gorgon, whole facility",
+  "measure": "Injected ÷ available for injection, CO₂e",
+  "period": "2025–26 financial year",
+  "calculation": "1,456,124 ÷ 5,545,286 = 26.3%.",
+  "limit": "This is a share of the CO₂ available. It does not measure compliance with a regulatory condition or use of the design capacity.",
+  "use": "Share of available reservoir CO₂",
+  "evaluated": "2026-12-31"
+ },
+ {
+  "id": "programmes",
+  "headline": "Three programmes disclose separate CCS funding limits totalling A$29.4 billion.",
+  "state": "calculated",
+  "population": "15 programmes and funding measures",
+  "measure": "Published programme limits",
+  "period": "Programme lifetimes",
+  "calculation": "Bipartisan Infrastructure Law, carbon management, A$18.2 billion + State aid for bioenergy with CCS, A$4.9 billion + CCS Fund, A$6.3 billion = A$29.4 billion.",
+  "limit": "These are multi-year ceilings. The total cannot establish how much funding remains available or how much has reached projects.",
+  "use": "Ceilings. Never described as spent, remaining or available",
+  "evaluated": "2026-12-31"
+ }
+]

@@ -27,11 +27,12 @@ import urllib.error
 import urllib.request
 import urllib.robotparser
 from concurrent.futures import ThreadPoolExecutor
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import quote, urlsplit
+from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent.parent
 INDEX = ROOT / "dashboard" / "data" / "model" / "evidence-documents.csv"
@@ -111,6 +112,22 @@ def day_of(text: str) -> str:
     return text if re.fullmatch(r"(19|20)\d{2}", text) else ""
 
 
+# Many sites give their publication time in UTC. For a publisher far from Greenwich that can be the day before or after its own date.
+LOCAL = (("spectator.com.au", "Australia/Melbourne"), ("santos.com", "Australia/Adelaide"), ("sg.finance.yahoo.com", "Asia/Singapore"), ("cbc.ca", "America/Toronto"),
+         ("theenergymix.com", "America/Toronto"), ("upstreamonline.com", "Europe/London"), (".au", "Australia/Melbourne"), (".nz", "Pacific/Auckland"), (".jp", "Asia/Tokyo"),
+         (".sg", "Asia/Singapore"), (".my", "Asia/Kuala_Lumpur"), (".kr", "Asia/Seoul"), (".cn", "Asia/Shanghai"), (".in", "Asia/Kolkata"), (".ca", "America/Toronto"))
+
+
+def local_day(text: str, host: str) -> str:
+    """The publisher's own day for a time given in UTC. Any other value is read as written."""
+    found = re.match(r"(\d{4}-\d\d-\d\d)[T ](\d\d:\d\d(?::\d\d)?)(?:\.\d+)?(?:Z|\+00:?00)$", clean(text))
+    host = host.lower().split(":")[0]
+    zone = next((z for end, z in LOCAL if host == end or host.endswith(end if end.startswith(".") else "." + end)), "")
+    if not (found and zone) or found[2].startswith("00:00"):  # midnight stands for a day without a time
+        return day_of(text)
+    return datetime.fromisoformat(f"{found[1]}T{found[2]}").replace(tzinfo=timezone.utc).astimezone(ZoneInfo(zone)).date().isoformat()
+
+
 def objects(page: Page) -> list[dict]:
     """Structured data about the article itself. A list, a breadcrumb or a site description is left out."""
     out = []
@@ -149,7 +166,7 @@ def without_site(title: str, site: str) -> str:
     return title
 
 
-def details(html: str) -> dict:
+def details(html: str, host: str = "") -> dict:
     """What the page says about itself, and where on the page it says so. A missing detail stays blank."""
     page = Page()
     page.feed(html)
@@ -171,10 +188,10 @@ def details(html: str) -> dict:
     agreed = next((h for h in page.heads if any(alike(h, v) for _, v in social)), "")
     first("title", ("page heading", agreed), *social, ("structured data", next((clean(d["headline"]) for d in data if isinstance(d.get("headline"), str)), "")), *trim(meta("dc.title", "dcterms.title", "twitter:title")),
           ("page heading", page.heads[0] if len(page.heads) == 1 else ""), ("title element", without_site(page.titles[0], out["site_name"]) if page.titles else ""))
-    dates = lambda key: next((day_of(d[key]) for d in data if isinstance(d.get(key), str) and day_of(d[key])), "")  # noqa: E731
-    first("published", *[(s, day_of(v)) for s, v in meta("citation_publication_date", "citation_online_date", "article:published_time", "dc.date.issued", "dcterms.issued", "dcterms.date", "dc.date", "date", "publishdate", "publish-date",
+    dates = lambda key: next((local_day(d[key], host) for d in data if isinstance(d.get(key), str) and local_day(d[key], host)), "")  # noqa: E731
+    first("published", *[(s, local_day(v, host)) for s, v in meta("citation_publication_date", "citation_online_date", "article:published_time", "dc.date.issued", "dcterms.issued", "dcterms.date", "dc.date", "date", "publishdate", "publish-date",
                                                           "pubdate", "parsely-pub-date", "sailthru.date", "datepublished")], ("structured data", dates("datePublished")))
-    first("modified", *[(s, day_of(v)) for s, v in meta("article:modified_time", "dcterms.modified", "og:updated_time", "last-modified")], ("structured data", dates("dateModified")))
+    first("modified", *[(s, local_day(v, host)) for s, v in meta("article:modified_time", "dcterms.modified", "og:updated_time", "last-modified")], ("structured data", dates("dateModified")))
     writers = page.meta.get("citation_author") or []
     first("authors", ("citation_author", "|".join(writers)), ("structured data", "|".join(dict.fromkeys(n for d in data for n in named(d.get("author"))))), *meta("author"))
     out["language"] = page.lang.strip()
@@ -247,7 +264,7 @@ class Reader:
                 return {"last_outcome": "not a web page: " + (kind.split(";")[0] or "unknown type")}
             coded = re.search(r"charset=[\"']?([\w-]+)", kind) or re.search(r"charset=[\"']?([\w-]+)", body[:3000].decode("ascii", "replace"))
             text = body.decode(coded[1] if coded else "utf-8", "replace")
-            found = details(text)
+            found = details(text, urlsplit(final).netloc)
             check(found, url, final, text)
             return {**found, "final_url": "" if final.split("#")[0].rstrip("/") == url.split("#")[0].rstrip("/") else final, "last_outcome": "read"}
         except Refused as exc:

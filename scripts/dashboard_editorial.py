@@ -24,6 +24,16 @@ PUBLICATION = "Global Carbon Capture and Storage Monitor"
 SHORT_NAME = "Global CCS Monitor"  # on narrow screens only; citations and print use the full title
 SUBTITLE = "Projects, investment, policy and storage performance worldwide"
 PUBLISHER = "CO2CRC"
+INTRODUCTION = ("A weekly assessment by CO2CRC of global carbon capture and storage deployment, operating performance, investment and policy, drawing on international databases, "
+                "government records, scientific research and project disclosures.")
+# Permanent text for section 1. Change it only when the practice it describes changes.
+ABOUT = (
+    ("What it covers", "The Global CCS Monitor brings together public evidence about the development and performance of carbon capture and storage (CCS) worldwide. It examines how quickly projects are progressing, how much carbon dioxide facilities actually capture and inject, how governments and industry are investing, and what constrains delivery."),
+    ("Why this Monitor exists", "A proposed project, an operating facility and a measured quantity of CO₂ stored underground describe different stages of delivery. The Monitor brings them together so readers can distinguish planned capacity from operating results and assess what the evidence tells us about climate mitigation."),
+    ("How we choose projects", "International datasets provide the global picture. CO2CRC examines selected projects in more detail for the lessons they offer about technology, operations, infrastructure and commercial development. Each featured project explains why it was selected."),
+    ("Why figures may be incomplete", "Reporting requirements and publication schedules differ. Some operators disclose annual performance. Others publish only design capacity or cumulative results. Where a comparable figure is unavailable, we explain what is missing and how that affects interpretation."),
+    ("When information changes", "CO2CRC updates the Monitor weekly. Individual datasets follow their publishers’ release schedules. Each major figure identifies the period it describes and the evidence behind it."),
+)
 PLACE = "Melbourne, Australia"
 
 
@@ -116,6 +126,22 @@ def mt(value: object, places: int = 1, per_year: bool = False) -> str:
         while rounded(number, places) == 0:
             places += 1
     return f"{rounded(number, places):,} Mt{'/year' if per_year else ''}"
+
+
+NO_FIGURE = "No figure reported"
+
+
+def mt_cell(value: object, places: int = 2) -> str:
+    """One amount in a table whose heading gives the unit. Missing, zero and very small amounts stay different from each other."""
+    number = as_number(value)
+    if number is None:
+        return NO_FIGURE
+    if number == 0:
+        return "0 (reported zero)"
+    if abs(number) < 1:
+        while rounded(number, places) == 0 or (abs(number) < 0.01 and abs(float(rounded(number, places)) / number - 1) > 0.05 and places < 9):
+            places += 1
+    return f"{rounded(number, places):,}"
 
 
 def percent(part: object, whole: object, places: int = 1) -> str:
@@ -320,6 +346,10 @@ STORAGE_CLASS = {
 
 REGION = {"EU bloc": "European Union-wide measures", "European Union": "European Union-wide measures"}
 
+# The kind of evidence behind a technology entry. True where something was tried or modelled, False for funding and rules.
+TECHNOLOGY_EVIDENCE = {"Simulation": True, "Laboratory experiment": True, "Pilot demonstration": True, "Field trial": True, "Site appraisal": True, "Commercial operation": True,
+                       "Research funding": False, "Guidance or standard": False}
+
 MEDIA_SUBJECT = {
     "general": "CCS in general", "commercial": "Project economics and markets", "policy": "Government policy and support",
     "project": "An individual project", "community": "Community or environmental effects", "safety": "Storage safety and risk",
@@ -472,7 +502,8 @@ def period_sentence(period: dict) -> str:
     if period["first_edition"]:
         return f"No earlier board edition is archived. This edition covers developments recorded from {start} to {end}."
     days = period["days"]
-    return f"This edition covers {days} {plural(days, 'day')} of developments since the previous archived board briefing, from after {start} to {end}."
+    first = long_date((date.fromisoformat(period["start"]) + timedelta(days=1)).isoformat())
+    return f"The last archived board edition is dated {start}. This section covers the {days} {plural(days, 'day')} after it, from {first} to {end}."
 
 
 def in_period(record: dict, period: dict) -> bool:

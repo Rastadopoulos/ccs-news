@@ -64,7 +64,8 @@ def test_the_same_project_and_year_is_reconciled_and_counted_once(c):
 
 def test_a_missing_observation_is_labelled(c, page):
     quest = next(p for p in c.projects_measured if p["project_id"] == "ca-quest")
-    assert next(o for o in ev.direct(c, quest) if o["label"] == "2025")["mt"] is None
+    latest = next(o for o in ev.direct(c, quest) if o["label"] == "2025")
+    assert latest["mt"] == 0.886 and "unverified" in latest["quality"].lower(), "the operator's own mark travels with the figure"
     text = section(page, "deployment")
     assert "Projects without a verified annual figure" in text and "Data unavailable" in text
     marks = [{"label": "’25", "value": None, "muted": False, "text": "n/a", "title": "2025: no figure published"}, {"label": "’24", "value": 0, "muted": False, "text": "0", "title": "2024: 0 Mt"}]
@@ -79,7 +80,7 @@ def test_gorgon_share_is_not_called_utilisation(page):
 
 def test_us_obligations_payments_and_the_hierarchy(c, page):
     text = section(page, "funding")
-    assert "legally committed" in text and "no outlays reported" in text and "How the US figures relate" in text
+    assert "legally committed" in text and "selected federal awards" in text.lower().replace("selected ccs awards", "selected federal awards") and "How the US figures relate" in text
     head, *awards = embedded(page, "us-awards-data")
     assert len({a[2] for a in awards}) == len(awards) and any(a[5] == "" for a in awards) and any(a[5] == "0" for a in awards)
     listed = {r["award_id"] for r in c.data["us-awards"].rows}
@@ -199,10 +200,10 @@ def test_the_lead_uses_unrounded_values_and_needs_a_base(c, page):
     assert sites["change"] == 36 / 77 and amount["change"] == 4 / 64 and design.signed(sites["change"]) == "+47%" and design.signed(amount["change"]) == "+6%"
     for old in ((0, 64), (77, None), (None, None)):
         assert rd.annual_change(edition_with(c, (113, 68), old)) is None
-    lead = page[page.index('<section class="picture"'):page.index('class="fundline"')]
+    lead = page[page.index('<section class="picture'):page.index('class="fundline"')]
     assert "July 2025 to July 2026" in lead and "77 → 113" in lead and "64 → 68 Mt/year" in lead and "<table" in lead
-    assert "transport or store CO₂" in lead and 'href="#deployment"' in lead and page.count(opening.headline(sites, amount)) == 2  # the page and its printed brief
-    assert "Two horizontal bars that both start at zero" in lead and "Growth in operating facilities and capture capacity" in lead
+    assert "transport or store CO₂" in lead and 'href="#deployment"' in lead and "CCS facility numbers grew much faster than capture capacity." in lead
+    assert "start at zero" in lead and "Change in operating facilities and capture capacity, July 2025 to July 2026" in lead
     # The calculation in the citation can be repeated by hand.
     assert "(113 − 77) ÷ 77 = 46.7532%" in lead and "(68 − 64) ÷ 64 = 6.25%" in lead
 

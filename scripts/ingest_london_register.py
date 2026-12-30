@@ -37,6 +37,7 @@ BASIS = {
     "Injected (gross; no recycle netting stated)": "gross",
     "CO2 received / delivered for injection": "received", "Basis not stated in source": "not_stated",
 }
+NO_FIGURE = "no-figure-reported"
 
 
 def fetch(url: str) -> bytes:
@@ -138,7 +139,7 @@ def parse_workbook(path: Path, record: dict) -> tuple[list[dict], list[dict], di
         raise ValueError(f"unexpected London Register year range: {years[:1]}..{years[-1:]}")
 
     projects, annual = [], []
-    vintage = {"value_status": "reported-actual-standardised", "source_vintage": record["published"], "source_url": record["record_url"]}
+    vintage = {"source_vintage": record["published"], "source_url": record["record_url"]}
     for row in rows[top + 1:]:
         row = list(row) + [None] * (len(header) - len(row))
         country, name, storage = (str(row[i] or "").strip() for i in (1, 2, kind))
@@ -151,7 +152,8 @@ def parse_workbook(path: Path, record: dict) -> tuple[list[dict], list[dict], di
         base = {"source_project_id": f"london-{record['edition']}-{len(projects) + 1:03d}", "project_name": name, "country": country}
         values = {y: number(row[first + i]) for i, y in enumerate(years)}
         known = {y: v for y, v in values.items() if v is not None}
-        annual += [{**base, "storage_class": cls, "year": y, "actual_stored_mt": "" if v is None else round(v, 9), **vintage}
+        annual += [{**base, "storage_class": cls, "year": y, "actual_stored_mt": "" if v is None else round(v, 9),
+                    "value_status": NO_FIGURE if v is None else "reported-actual-standardised", **vintage}
                    for y, v in values.items()]
         latest = values[published["annual_year"]]
         projects.append({
@@ -162,10 +164,12 @@ def parse_workbook(path: Path, record: dict) -> tuple[list[dict], list[dict], di
             "first_reported_year": min(known, default=""), "latest_reported_year": max(known, default=""),
             # For the latest complete year. Blank when the register gives no value, never zero.
             "latest_annual_stored_mt": "" if latest is None else round(latest, 9),
-            "cumulative_stored_mt": round(sum(known.values()), 9),
-            "population_coverage": f"{published['projects']} records in London Register {record['edition']}", **vintage})
+            # An entry without a single figure has no total. It is not an entry that stored nothing.
+            "cumulative_stored_mt": round(sum(known.values()), 9) if known else "",
+            "population_coverage": f"{published['projects']} records in London Register {record['edition']}",
+            "value_status": "reported-actual-standardised" if known else NO_FIGURE, **vintage})
 
-    total, year = sum(p["cumulative_stored_mt"] for p in projects), published["annual_year"]
+    total, year = sum(p["cumulative_stored_mt"] or 0 for p in projects), published["annual_year"]
     now = coverage(annual, year)
     to_year = sum(r["actual_stored_mt"] for r in annual if r["actual_stored_mt"] != "" and r["year"] <= year)
     checks = {"project count": (len(projects), published["projects"]), "cumulative total": (total, published["cumulative"][years[-1]]),
@@ -189,7 +193,7 @@ def parse_workbook(path: Path, record: dict) -> tuple[list[dict], list[dict], di
         "oil_recovery_basis_mt": recovery_basis(path),
         "by_storage_class": {cls: {
             "projects": sum(p["storage_class"] == cls for p in projects),
-            "cumulative_mt": round(sum(p["cumulative_stored_mt"] for p in projects if p["storage_class"] == cls), 6),
+            "cumulative_mt": round(sum(p["cumulative_stored_mt"] or 0 for p in projects if p["storage_class"] == cls), 6),
             **annual_fields(coverage([r for r in annual if r["storage_class"] == cls], year))} for cls in ("dedicated", "associated", "eor")},
     }
     if abs(sum(summary["oil_recovery_basis_mt"].values()) - summary["by_storage_class"]["eor"]["cumulative_mt"]) > 0.001:

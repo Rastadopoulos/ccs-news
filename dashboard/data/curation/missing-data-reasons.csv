@@ -1,0 +1,7 @@
+circumstance,meaning,example,register_doi,evidence_url,reviewed
+Documented reporting delay,"The reporting year has ended, and the publisher has said when results are due",next release,,https://www.epa.gov/ghgreporting/rulemaking-notices-ghg-reporting,2026-12-31
+Limited disclosure,The operator publishes design capacity. No annual operating figure was found for the period,Brevik in Norway and Donaldsonville in the United States,,,2026-12-31
+Different reporting periods,The operator reports by financial year. The register comparison uses calendar years,"Gorgon. The register has no figure for 2025, and the operator reports 2025–26 in CO₂e. The two series are kept apart",10.5281/zenodo.23400216,,2026-12-31
+Different measurements,One source reports capture at the plant. The other reports injection underground,"Boundary Dam reports the CO₂ captured, and the storage register does not list it",10.5281/zenodo.23400216,,2026-12-31
+Partial operation,The first figure covers only part of the year,Moomba. Injection began in September 2024,10.5281/zenodo.23400216,,2026-12-31
+Unknown,No comparable figure was found for the year. The reason is unknown,The three largest entries without a 2025 figure. No published explanation was found,10.5281/zenodo.23400216,,2026-12-31

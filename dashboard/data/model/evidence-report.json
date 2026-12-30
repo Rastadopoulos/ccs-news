@@ -127,6 +127,7 @@
   "us-award-defe0032443",
   "us-award-defe0032444",
   "us-award-defe0032623",
+  "us-award-defe0032624",
   "us-award-defe0032630"
  ],
  "cited_without_reviewed_entry": [],
@@ -142,6 +143,7 @@
   "rec-2026-11-27-03",
   "rec-2026-11-26-04",
   "rec-2026-11-25-02",
+  "rec-2026-11-23-10",
   "rec-2026-11-20-01",
   "rec-2026-11-13-04",
   "rec-2026-11-05-01",
@@ -150,8 +152,11 @@
   "rec-2026-10-27-01",
   "rec-2026-10-27-03",
   "rec-2026-10-26-02",
+  "rec-2026-08-12-03",
+  "rec-2026-07-09-06",
   "rec-2026-07-01-04",
   "rec-2026-06-29-05",
+  "rec-2026-06-26-06",
   "rec-2026-06-15-02",
   "rec-2026-06-03-03",
   "rec-2026-05-28-05",
@@ -161,11 +166,11 @@
   "rec-2026-q2-64",
   "rec-2026-q2-92"
  ],
- "claims": 756,
- "discovered_through_periodic_reports": 208,
- "documents": 832,
+ "claims": 802,
+ "discovered_through_periodic_reports": 207,
+ "documents": 833,
  "documents_by_group": {
-  "Datasets and registers": 52,
+  "Datasets and registers": 53,
   "Government and regulator sources": 142,
   "News and industry sources": 474,
   "Operator and company sources": 79,
@@ -173,9 +178,9 @@
   "Research papers": 4
  },
  "documents_by_type": {
-  "Award record": 27,
-  "Company or organisation release": 8,
-  "Company release": 51,
+  "Award record": 28,
+  "Company or organisation release": 7,
+  "Company release": 52,
   "Conference paper": 1,
   "Dataset": 18,
   "Government announcement": 46,
@@ -183,8 +188,8 @@
   "Government web page": 19,
   "Journal article": 4,
   "Legislation": 7,
-  "Media report or commentary": 63,
-  "News article": 71,
+  "Media report or commentary": 62,
+  "News article": 72,
   "News or industry report": 329,
   "Official publication": 9,
   "Official register": 7,
@@ -200,80 +205,82 @@
   "Technical report": 2,
   "University release": 3
  },
- "documents_cited_in_sections": 309,
- "edition": "2026-12-30",
+ "documents_cited_in_sections": 325,
+ "edition": "2026-12-31",
  "landing_pages_only": [
   "gccsi-publications",
   "gccsi-quarterly-2026-q3",
   "gccsi-quarterly-2026-q2"
  ],
  "levels": {
-  "metadata": 395,
+  "metadata": 392,
   "original": 16,
   "recorded": 134,
-  "registered": 223,
+  "registered": 227,
   "secondary": 64
  },
  "missing": {
   "accessed": {
    "all": 198,
-   "cited": 28,
+   "cited": 32,
    "reasons": {
     "Known only through another publication": 64,
     "The page was not read": 134
    },
    "reasons_cited": {
     "Known only through another publication": 4,
-    "The page was not read": 24
+    "The page was not read": 28
    }
   },
   "countries": {
-   "all": 114,
-   "cited": 29,
+   "all": 112,
+   "cited": 33,
    "reasons": {
     "Country not established": 4,
-    "Not tied to one country": 110
+    "Not tied to one country": 108
    },
    "reasons_cited": {
-    "Not tied to one country": 29
+    "Not tied to one country": 33
    }
   },
   "published": {
-   "all": 207,
-   "cited": 127,
+   "all": 208,
+   "cited": 128,
    "reasons": {
     "Known only through another publication": 64,
     "Read, and no date was found": 24,
-    "Undated: kept up to date, or shows no date": 119
+    "Undated: kept up to date, or shows no date": 120
    },
    "reasons_cited": {
     "Known only through another publication": 4,
     "Read, and no date was found": 11,
-    "Undated: kept up to date, or shows no date": 112
+    "Undated: kept up to date, or shows no date": 113
    }
   },
   "title": {
    "all": 205,
-   "cited": 29,
+   "cited": 33,
    "reasons": {
     "Known only through another publication": 64,
     "Read, and no usable title was found": 7,
-    "The address did not open the document": 9,
+    "The address did not open the document": 8,
     "The page could not be opened": 13,
     "The page heading names a list and not the item": 1,
     "The page needs scripts and returned no title": 1,
     "The page returned a general heading and not the article’s title": 1,
+    "The page was not read": 1,
     "The site does not permit automated reading": 4,
     "The site refused an automated request": 105
    },
    "reasons_cited": {
     "Known only through another publication": 4,
     "Read, and no usable title was found": 1,
-    "The address did not open the document": 2,
+    "The address did not open the document": 1,
     "The page could not be opened": 4,
     "The page needs scripts and returned no title": 1,
+    "The page was not read": 1,
     "The site does not permit automated reading": 1,
-    "The site refused an automated request": 16
+    "The site refused an automated request": 20
    }
   },
   "url": {
@@ -288,6 +295,7 @@
   "csiro-ccmac": "The page could not be read: the site refused an automated request on 30 December 2026. The publisher’s title and date are not recorded.",
   "gccsi-gsr-2025-summary": "The full 2025 report is no longer offered at a direct address. The publisher’s report page leads to the current edition.",
   "london-register-2025": "Superseded by the 2026 edition. Kept for the correction that explains the change.",
+  "nl-letter-2026d35280": "Letter 31 239, no. 461. Read with its annexes. It gives no amount or number of projects for CCS",
   "norwegian-petroleum-ccs": "The page carries no publication date.",
   "rec-2026-05-25-03": "The address opens a list of projects",
   "rec-2026-06-05-05": "The recorded address is a press release",
@@ -328,7 +336,6 @@
   "rec-2026-q3-03": "The page heading names the site and not the article",
   "rec-2026-q3-18": "The page’s metadata carries the title of a different article, so the title is left blank",
   "rec-2026-q3-43": "The page shows when it was last updated, not when it was published",
-  "rec-2026-q3-50": "A letter to parliament on the 2025 SDE++ round. The €1.999 billion for four CCS projects is not in the text read, so that amount rests on the quarterly report",
   "rec-2026-q3-53": "The page gives NOK 63 million, with NOK 63.3 million in the text",
   "rec-2026-q3-55": "The page heading names the event and not the article",
   "rec-2026-q3-71": "The draft reached parliament on 22 September 2026",

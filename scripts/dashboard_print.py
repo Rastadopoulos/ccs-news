@@ -1,4 +1,4 @@
-"""The three printed forms of the page: executive brief, analytical report and full technical appendix.
+"""The three printed forms of the page: executive brief, analytical report and full report with technical appendix.
 
 There is one set of facts. The brief is a short layout built from the same measures and rows as the page. The report and
 the appendix are the page itself, with print rules that leave parts out or open them. This module adds what paper needs:
@@ -14,7 +14,7 @@ from dashboard_design import esc, table
 from dashboard_editorial import as_number, long_date, mt
 
 # Headings whose evidence sits in a closed table. The report leaves out the heading with the table; the appendix prints both.
-REPORT_OMITS = ("watchlist", "funding-reported", "nearby", "regions", "research-evidence", "source-differences")
+REPORT_OMITS = ("watchlist", "funding-reported", "nearby", "regions", "research-evidence", "source-differences", "eu-projects")
 # Parts that are controls, or that repeat a table, and so never carry a reference number.
 UNPRINTED = re.compile(r'\b(?:maplayout|citation-choice|printbrief|uses|downloads|norep)\b')
 VOID = {"area", "base", "br", "col", "hr", "img", "input", "link", "meta", "source", "track", "wbr", "option"}
@@ -22,8 +22,8 @@ TAG = re.compile(r"<script\b.*?</script>|<(/?)([a-zA-Z][\w-]*)([^>]*)>", re.S)
 
 CHOICES = (
     ("brief", "Executive brief", "2 pages. This week, the main figures, CO2CRC assessment and sources."),
-    ("report", "Analytical report", "10 to 15 pages. Charts, Australian projects, funding, policy, methods and references. Your browser’s own print command also gives this report."),
-    ("appendix", "Full technical appendix", "A long document. Every table, calculation and correction, and every source whatever you have searched for."),
+    ("report", "Analytical report", "About 15 pages. Charts, Australian projects, funding, policy, methods and references. Your browser’s own print command also gives this report."),
+    ("appendix", "Full report and technical appendix", "The whole dashboard with every table, calculation, correction and source, whatever you have searched for. It may exceed 170 pages."),
 )
 
 
@@ -39,7 +39,7 @@ def heading(c) -> str:
     day = long_date(c.build_date)
     return (f'<div class="printonly printhead"><p class="in-report"><b>Analytical report, {day}.</b> Numbers in brackets refer to the reference list at the end. '
             'Supporting tables and the full source library are in the technical appendix and the online edition.</p>'
-            f'<p class="in-appendix"><b>Full technical appendix, {day}.</b> Every table is open. The source library is complete and does not depend on any search or filter in use when this copy was printed.</p></div>')
+            f'<p class="in-appendix"><b>Full report and technical appendix, {day}.</b> The whole dashboard, with every table open. The source library is complete and does not depend on any search or filter in use when this copy was printed.</p></div>')
 
 
 def country_table(c, countries: dict, limit: int = 20) -> str:

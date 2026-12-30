@@ -15,12 +15,13 @@ import dashboard_editorial as ed
 import evidence_sources
 
 DATA = Path(__file__).resolve().parent.parent / "dashboard" / "data"
+REFUSED = "publication-refused.json"
 REPORT_HOSTS = ("globalccsinstitute.com",)
 GONE = re.compile(r"\b(404|410|not found|gone)\b", re.I)
 SPAN = re.compile(r"\b((?:19|20)\d\d)–((?:19|20)\d\d)\b")
 DIRECTION = re.compile(r"\b(fell|falls|declined|declines|decreased|dropped|shrank|rose|grew|increased)\b", re.I)
 CAUTION = re.compile(r"incomplete|apparent|cannot|not measure|does not show|so far", re.I)
-WRONG_SIGN = re.compile(r"\b(?:grew|rose|increased?|increases|grows|fell|falls?|decreased?|declined)\b[^.<]{0,20}? by (?:about )?[-−]\d", re.I)
+WRONG_SIGN = re.compile(r"\b(?:grew|rose|increased?|increases|grows|fell|falls?|decreased?|declined)\b(?:[^.<]{0,20}? by)? (?:about )?[-−]\d", re.I)
 
 
 class PublicationError(ValueError):
@@ -49,7 +50,7 @@ def periods(page: str) -> list[str]:
     """The years in the title of a chart are the years in its citation, and the table under it covers them."""
     out = []
     for key, body in re.findall(r'<figure class="fig" id="([^"]+)">(.*?)</figure>', page, re.S):
-        title = ed.reader_text(re.search(r"<figcaption><b>(.*?)</b>", body, re.S).group(1))
+        title = ed.reader_text(re.search(r"<figcaption>(.*?)</figcaption>", body, re.S).group(1))  # the finding and the subtitle
         cited = re.search(r'data-cite="([^"]*)"', body)
         spans = set(SPAN.findall(title))
         if cited and spans and spans != set(SPAN.findall(cited.group(1))):
@@ -68,8 +69,7 @@ def incomplete(c, parts: dict[str, str]) -> list[str]:
         return []
     out = []
     for name, html in parts.items():
-        text = re.sub(r'<h3 class="q" id="storage-comparison">.*?(?=<h3 class="q")', "", html, flags=re.S)  # full years only, by its own rule
-        for block in re.findall(r"<(?:p|li|h3|figcaption)\b[^>]*>(.*?)</(?:p|li|h3|figcaption)>", text, re.S):
+        for block in re.findall(r"<(?:p|li|h3|figcaption)\b[^>]*>(.*?)</(?:p|li|h3|figcaption)>", html, re.S):
             words = ed.reader_text(block)
             for sentence in re.split(r"(?<=[.])\s+", words):
                 if str(partial["year"]) in sentence and re.search(r"register|recorded (?:total|volume|storage)|stored", sentence, re.I) and DIRECTION.search(sentence) and not CAUTION.search(words):
@@ -100,6 +100,83 @@ def displays(c, page: str, brief: str) -> list[str]:
     return out
 
 
+BLOCK = re.compile(r"<(?:p|li|h[1-6]|figcaption|dd|caption|summary|tr)\b[^>]*>(.*?)</(?:p|li|h[1-6]|figcaption|dd|caption|summary|tr)>", re.S)
+ELSEWHERE = re.compile(r'(?:aria-label|data-cite|data-csv|title)="([^"]*)"')
+
+
+def blocks(html: str) -> list[tuple[str, str]]:
+    """(words, markup) of every place where a claim can stand: text, table rows, descriptions, copied references and data for scripts."""
+    data = re.findall(r'<script type="application/json"[^>]*>(.*?)</script>', html, re.S)
+    bare = re.sub(r"<script\b.*?</script>", "", html, flags=re.S)
+    out = [(ed.reader_text(m.group(1)), m.group(0)) for m in BLOCK.finditer(bare)]
+    out += [(ed.reader_text(v), v) for v in ELSEWHERE.findall(bare)]
+
+    def walk(x) -> None:
+        if isinstance(x, dict):
+            if any(isinstance(v, (str, int, float)) for v in x.values()):  # one record is one place
+                text = " ".join(str(v) for v in x.values() if isinstance(v, (str, int, float)))
+                out.append((ed.reader_text(text), text))
+            for v in x.values():
+                if isinstance(v, (dict, list)):
+                    walk(v)
+        elif isinstance(x, list):
+            if x and all(isinstance(v, (str, int, float)) or v is None for v in x):
+                text = " ".join(str(v) for v in x)
+                out.append((ed.reader_text(text), text))
+            else:
+                for v in x:
+                    walk(v)
+    for text in data:
+        walk(json.loads(text.replace("<\\/", "</")))
+    return out
+
+
+LEDGER = re.compile(r'<tr>(?:(?!</tr>).)*?id="rev-.*?</tr>', re.S)
+
+
+def remedy(r: dict) -> str:
+    """The reviewed claim, what it rests on and what an editor must do."""
+    return f'Claim {r["claim_id"]}, records {r["event_ids"] or "none"}. Evidence: {r["sources"] or "none"} ({r["state"]}). Permitted use: {r["permitted_use"]}. Next: {r["next_action"]}'
+
+
+def claims(c, parts: dict[str, str]) -> list[str]:
+    """Statements that were reviewed one by one. Each may stand only with the qualification it needs, wherever it is written.
+
+    The list of corrections quotes the wording that was replaced, so its rows are left out.
+    """
+    rules = ed.read_csv(DATA / "curation" / "claim-reviews.csv")
+    out = []
+    for name, html in parts.items():
+        found = None
+        html = re.sub(r"\\u([0-9a-fA-F]{4})", lambda m: chr(int(m.group(1), 16)), html)  # data for scripts may be escaped
+        for r in rules:
+            pattern = re.compile(r["pattern"], re.I)
+            if not pattern.search(ed.reader_text(html)) and not pattern.search(html):
+                continue
+            found = found or blocks(LEDGER.sub("", html))
+            for words, markup in found:
+                m = pattern.search(words)
+                if not m or (r["about"] and not re.search(r["about"], words, re.I)):
+                    continue
+                if r["needs"] and not re.search(r["needs"], words, re.I):
+                    out.append(f'{name}: "{words[max(0, m.start() - 60):m.end() + 60].strip()}" needs "{r["needs"]}" beside it. {remedy(r)}')
+                elif r["never"] and re.search(r["never"], markup, re.I | re.S):
+                    out.append(f'{name}: "{words[max(0, m.start() - 60):m.end() + 60].strip()}" is not allowed here. {remedy(r)}')
+    return out
+
+
+def compatible(c) -> list[str]:
+    """A subtotal of projects holds one measurement only, and each project in it passed its own check."""
+    out = []
+    for r in c.compared["rows"]:
+        if r["in_strict_comparison"] and (r["record_type"] != "project" or r["earlier_measure"] != r["later_measure"] or not r["later_measure"]):
+            out.append(f'storage comparison: {r["project_name"]} is compared with different measurements in the two years')
+    counted = [i for group in c.compared["by_measure"].values() for i in group["ids"]]
+    if len(counted) != len(set(counted)) or len(counted) != c.compared["compared"]:
+        out.append("storage comparison: a project is in more than one subtotal, or in none")
+    return out
+
+
 def signs(page: str) -> list[str]:
     text = ed.reader_text(re.sub(r"<script\b.*?</script>", "", page, flags=re.S))
     return [f'"{m.group(0)}" gives a direction and a contrary sign' for m in WRONG_SIGN.finditer(text)]
@@ -107,7 +184,7 @@ def signs(page: str) -> list[str]:
 
 def run(c, parts: dict[str, str], brief: str, page: str) -> dict[str, list[str]]:
     import dashboard_opening as opening
-    errors = attribution(c) + anchors(page) + periods(page) + incomplete(c, parts) + displays(c, page, brief) + signs(page)
+    errors = attribution(c) + anchors(page) + periods(page) + incomplete(c, parts) + displays(c, page, brief) + signs(page) + claims(c, {**parts, 'printed brief': brief}) + compatible(c)
     warnings = [f'section {u["section"]}: {u["url"] or "a source"} has {u["problem"]}. Add it to curation/evidence-documents.csv' for u in c.library.unresolved]
     seen = {r["url"]: r["last_outcome"] for r in ed.read_csv(DATA / "evidence" / "page-metadata.csv")} if (DATA / "evidence" / "page-metadata.csv").exists() else {}
     cited = [d for d in c.library.docs.values() if d["claims"]]
@@ -128,12 +205,20 @@ def run(c, parts: dict[str, str], brief: str, page: str) -> dict[str, list[str]]
 
 
 def report(found: dict[str, list[str]], folder: Path | None = None) -> None:
-    """Prints every message, saves them beside the model and stops the build on an error."""
+    """Prints every message, saves them and stops the build on an error.
+
+    A refused edition must not disturb the last valid one. Its messages go to a file of their own, which the next build
+    that passes removes, and the record of the valid edition stays as it was.
+    """
     for w in found["warnings"]:
         print(f"  ! publication check: {w}", file=sys.stderr)
     for e in found["errors"]:
         print(f"  ! PUBLICATION ERROR: {e}", file=sys.stderr)
     if folder:
-        (folder / "publication-checks.json").write_text(json.dumps(found, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        folder.mkdir(parents=True, exist_ok=True)
+        refused = folder / REFUSED
+        (refused if found["errors"] else folder / "publication-checks.json").write_text(json.dumps(found, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        if not found["errors"]:
+            refused.unlink(missing_ok=True)
     if found["errors"]:
-        raise PublicationError(f"{len(found['errors'])} publication error(s): " + "; ".join(found["errors"][:3]))
+        raise PublicationError(f"{len(found['errors'])} publication error(s). The last valid edition was not changed. " + "; ".join(found["errors"][:3]))

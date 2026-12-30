@@ -100,9 +100,27 @@ a signed award or a payment.
 - Facts, company claims and CO2CRC analysis are labelled separately. Analysis appears as "CO2CRC analysis".
 - State only the consequence the evidence supports. Leave "Why it matters" blank rather than fill it with a general remark. The build adds no comment of its own to an unreviewed record.
 - A plan is not a decision, a final investment decision is not construction, and a passed date is not a completed milestone.
+- Say whose statement it is. A source's claim is written “The operator reports…” or “A trade article describes…”. A conclusion of CO2CRC is labelled as its analysis or calculation. A link to a source does not turn a CO2CRC reading into the source's statement.
 - Two countries do not show a worldwide trend, and one criticised project does not show opposition to CCS.
 - Report model scores as the source defines them. An R² of 0.94 is not 94% accuracy.
 - An article count measures what was published and monitored. It does not measure industry activity or public opinion.
+
+### Statements that need confirmation
+
+`dashboard/data/curation/claim-reviews.csv` gives one state to each reviewed statement.
+
+| State | What the page may say |
+|---|---|
+| Directly supported | The statement, with its source |
+| Calculated | The result, with the inputs, population and formula |
+| Reported through another source | Only as a statement of that source, never in a total, a ranking or the opening |
+| Unavailable | That the source could not be read |
+| Conflicting | Nothing, until the conflict is resolved |
+
+- A page that was found, or whose title and date were read, does not support an amount. Somebody must have read the passage.
+- An amount that is not confirmed is withheld from every total, map, table and export. A warning elsewhere on the page does not excuse it.
+- “Approved”, “selected”, “awarded”, “contracted” and “paid” are different stages. Use the one that the source gives.
+- Give the scope of a funding round. A round for several technologies is not CCS funding.
 
 ## 7. Coverage notes
 
@@ -114,6 +132,7 @@ or both. State the dates and the sources affected. An interruption is never evid
 The weekly build runs without a person or a language model, so wording is either fixed, calculated from the data, or
 written in advance in `dashboard/data/curation/` with a source, a review date and an expiry date.
 
+0. Follow `docs/routine-prompts/weekly-dashboard-review.md`, whether a person or an AI assistant prepares the rows.
 1. Write or renew rows in `edition-briefs.csv`, `technology-briefs.csv`, `assessment-points.csv` and `policy-milestones.csv` as events occur.
    Add public wording for short lists in `reader-headlines.csv`. An original title is never used outside the source library.
 2. Without a valid row, a card shows the recorded summary and says that it had no separate review. It gives no opinion.
@@ -183,7 +202,8 @@ All styles, colours and the page script are in `scripts/dashboard_design.py`. Ch
 
 ### The opening
 
-- The order is fixed: four linked figures, the week, the bigger picture, the assessment, the edition's coverage.
+- The order is fixed: one sentence on what the Monitor is, four linked figures, the week, what the evidence tells us, funding limits and the edition's coverage.
+- Each of the four figures states its period and its scope in the box. Definitions and sources follow in one disclosure.
 - Every place that shows a headline figure takes it from `measures()` in `scripts/reliability_dashboard.py`. Never write one of these values or labels anywhere else.
 - The lead story is the first finding. It normally compares two successive GCCSI reports, and its heading and percentages are worked out from the unrounded figures. It is left out when the earlier figure is zero or missing.
 - To lead with a development of the week, give an assessment point `order` 0. It leads only while its event is in the reporting period, and it has no chart.
@@ -195,7 +215,11 @@ All styles, colours and the page script are in `scripts/dashboard_design.py`. Ch
 
 ### Charts
 
-- The title says what the chart shows. The line below gives unit, period and scale. Values are written beside the marks.
+- The title gives the finding, in one sentence that the values support. The line below gives the measure, the population, the period and the unit. Values are written beside the marks.
+- Below the chart, in this order: what the values show, the limitation that matters most, the source. Aim for no more than 45 words before the source.
+- A caption that names a direction, a number or a period is worked out from the rows. When the data no longer support the finding, the neutral title is used.
+- A chart must be understood on its own. Its download contains the finding, unit, period, population, limitation, source and edition.
+- Show the reason for choosing a project beside its chart. A selected project is an example and not a sample of the industry.
 - Bars start at zero and share one scale. Never use two axes, and never fill a gap with an estimate.
 - A period without a figure keeps its place and is labelled. A partial year is striped and is never scaled up.
 - Draw a design rate beside actual figures only when measure, unit and period match.
@@ -212,6 +236,8 @@ All styles, colours and the page script are in `scripts/dashboard_design.py`. Ch
 - Put secondary explanation under “How this is measured”. A qualification that changes the meaning stays visible.
 
 - Describe a fall as a fall. Take the wording from `moved()` and `multiple()`, which never give “increased by −4%”.
+- Injected, stored and captured CO₂ are different measures. Never add or join them, even at one project.
+- For a small group, state what happens without the largest member. Never do this to justify a sum of unlike amounts.
 - Two totals from different sets of projects show a change in reporting. Compare only projects with the same measure, unit and full years, and say how small that group is.
 
 ### Print
@@ -243,3 +269,5 @@ The library shows 25 documents a page, or 10 at 48rem and narrower. The length f
 - Could it be mistaken for a different measure?
 - Does the wording claim more than the evidence supports?
 - Would a non-executive director understand what it means?
+- Crop each main chart with its caption. Can a stranger name the subject, period, unit, population, finding, limitation and source?
+- Has a person at CO2CRC read the reviewed rows? A review date written by an AI assistant is not an approval.

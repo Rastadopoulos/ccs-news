@@ -609,3 +609,67 @@ The London Register 2026 marks 2025 as incomplete. A difference between its tota
 - `gccsi-history.csv`: `basis` separates totals as first published from totals restated later. The 2019 to 2024 reports were read, so earlier published totals are now included.
 - `evidence-documents.csv`: `title_translation` and `revised` were added. Rows with an id that starts with `data-` name a dataset.
 - 2026-Q3#50 gives €1.999 billion for four Dutch projects. The Dutch government letter that was read does not contain that total, so the figure rests on the quarterly report.
+
+## Files added for publication assurance (2026-12-31)
+
+In these files `reviewed` and `evaluated` give the day on which an AI assistant prepared or checked the row. **They do not record a person's approval.** CO2CRC's own review of these rows is outstanding.
+
+### claim-reviews.csv
+
+Statements that need a rule of their own, because an earlier edition had them wrong or because the evidence is weaker than it looks. The build checks every place on the page and in its data against them.
+
+- `assertion`, `population`, `measure`, `period`, `scope`: what the statement would claim.
+- `state`: `directly supported`, `calculated`, `reported through another source`, `unavailable` or `conflicting`.
+- `permitted_use`: the only way in which it can be published.
+- `about` and `pattern` find the statement. `needs` is the wording that must stand beside it, and `never` a source that must not be cited for it. An empty `needs` means that the statement can never appear.
+- A statement that breaks its rule stops the build. See “Refused edition” in `docs/reliability-operations.md`.
+
+### record-statements.csv
+
+Reader wording for a monitoring record whose first description said more than its source. The stored record is not changed. `amount` is `withhold` where the amount was not confirmed: it then leaves every total, ranking, map and export.
+
+- 2026-Q3#50, Netherlands: about €2.0 billion is given only as a statement of the Global CCS Institute. The Dutch government letter that was read does not contain it. An award list by project would settle it.
+- 2026-05-28#03, Germany: €5 billion is the limit of a round for several technologies. It is not CCS funding.
+- 2026-12-17#01, Germany: the two CCS awards are limits of €2.65 billion in total.
+- 2026-Q2#91, Switzerland: the project's notice confirms a positive decision and gives CHF 41.7 million as the amount requested. The contract value was not found, so the page says “approves up to” and not “awards”.
+- 2026-11-13#04, Norway: the lead role is the trade article's description, not a finding of CO2CRC.
+
+### watch-projects.csv
+
+Projects in the watchlist that are not in `performance-projects.csv`. `reason` says why CO2CRC follows them, `change` the latest documented step and `milestone` what comes next. A date that has passed is never shown as completed.
+
+- Northern Endurance Partnership: a release of 21 January 2026 gave 2028 for start-up, and one of 13 October gives 2029. The later one is used. No explanation was found.
+- CarbonNet: its presentation says that two declarations are planned. No evidence was found that the applications were lodged.
+- Stockholm Exergi: two news items of November 2026 on its site were seen in a list and not opened.
+
+### media-concerns.csv
+
+Six concerns raised in the classified media records, each with linked examples. `basis` says that the themes rest on CO2CRC's description of the items and that the articles were not read again. No count is published, because one item can raise several concerns and no second reader has checked the coding.
+
+### missing-data-reasons.csv
+
+Why a figure can be missing, with one verified example for each reason. `Unknown` is used where no explanation was found. A reason is never assumed.
+
+### New columns
+
+- `technology-briefs.csv`: `evidence_label` (such as Simulation or Pilot demonstration), `problem` and `next_needed`. The label describes what was done, not how close it is to commercial use.
+- `performance-projects.csv`: `featured` and `display_order` choose the projects that are drawn, `selection_reason` and `lesson` say why, `evidence_status` and `evidence_period` describe the evidence, and `not_featured_reason` and `next_evidence` explain the others. The number of projects is always counted from the rows.
+- `facility-performance.csv`: `quality` marks a figure that its operator calls unverified. `public_note` is the qualification printed beside the figure, and `note` stays internal.
+- `weekly-developments.csv`: `valid_until` is the last edition date on which the wording may be used. An event joins the week by its own date and is not repeated in the next edition.
+- `record-source-corrections.csv`: `version` in `action` marks a later record of an article that was revised at one address. `version_of` names the first record and `revised` gives the date of the revision. Both records stay in the archive and share one document. Used for the Euronews article first published on 9 September 2026 and revised on 24 November. It is counted once in the media analysis, which now has 62 items: 52 critical, five neutral and five supportive.
+
+### Publication dates
+
+The date of an article is the publisher's own date. The monitoring date is used only when the page gives none, gives a month, or gives a day after the article had already been recorded, which must be a revision. The recorded date is kept internally with the reason for the change.
+
+- 87 records have a date that differs from the publisher's page. In 66 the record has the day after publication.
+- Many pages give their time in UTC. For a publisher in Australia, Asia or Canada that can be the day before or after its own date. `refresh_evidence_metadata.py` now works out the local day. Six pages were corrected on 31 December 2026, among them the Santos release of 20 May 2026. The other pages of this kind were read again and were right.
+- C&EN is unresolved in part: its page shows 12 October 2026 and its data 16 October. The first is used.
+
+### Changes to earlier files
+
+- `storage-comparability.csv`: Quest was compared as stored CO₂, although Shell reports the amount injected. Injected and stored amounts are not added, so the joint result of 1.39 and 1.26 Mt was withdrawn. Quest now stands alone at 1,036 kt in 2024 and 886 kt in 2025, and the operator marks the second figure as unverified.
+- The register leaves 28 combinations of year and storage category empty. They were drawn as zero and are now blank. Zeros stay where the register gives one: Illinois 2015, Petra Nova 2021 and 2022, and Snøhvit 2021.
+- `us-award-scope.csv`: Pelican, `DEFE0032624`, was missing from the accepted snapshot. It was added through `scripts/refresh_sources.py` from the public award record. The 28 awards now all have a match, and 27 have both figures. The Decatur award has no payment figure and is outside the ratio.
+- `funding-enrichment.csv`, `funding-notes.csv`, `assessment-points.csv` and `evidence-documents.csv` follow the statements above. No programme limit changed.
+- Gorgon: the share of 26.3% uses tonnes. The volumes in the same report would give about 23.2%. The tonnes are used throughout, and the reason for the difference was not established.

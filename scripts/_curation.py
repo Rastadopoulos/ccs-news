@@ -121,8 +121,10 @@ def load_funding_decisions():
 
 
 def load_source_corrections(day=None):
-    """Reviewed corrections to the link or date of a record, keyed by its id, as known on `day`."""
-    return {r["event_id"]: r for r in read_rows("record-source-corrections.csv") if not day or r["reviewed"] <= day}
+    """Reviewed corrections to the link or date of a record, keyed by its id, as known on `day`.
+
+    Two versions of one article are one article in every edition, so a `version` row applies whenever a page is built."""
+    return {r["event_id"]: r for r in read_rows("record-source-corrections.csv") if not day or r["reviewed"] <= day or r["action"] == "version"}
 
 
 def corrected_source(record, fix):
@@ -130,17 +132,75 @@ def corrected_source(record, fix):
 
     `replace` gives the address of an article that supports the event, where the recorded address opens another one.
     `older` marks an article published long before it was recorded. It stays in the archive and is never listed as recent.
+    `version` marks a later record of an article that was revised at one address. Both records stay, and they share one document.
     """
     if not fix:
         return record
     if (record.get("url") or "") != fix["recorded_url"]:
         raise ValueError(f"{fix['event_id']}: the record's address has changed since its correction was reviewed")
     out = {**record, "pub_date": fix["published"], "_fixed": fix}
-    if fix["action"] == "replace":
+    if fix["action"] in ("replace", "version"):
         out["url"] = fix["url"]
+        if fix["action"] == "version":
+            out["_revised"] = fix.get("revised") or ""
+            out["_version_of"] = fix.get("version_of") or ""
     else:
         out["_older"] = True
     return out
+
+
+def load_record_statements():
+    """Reviewed reader wording for a record whose first description misstated the source, keyed by its id.
+
+    A correction applies whenever a page is built, also when an earlier edition is built again."""
+    return {r["event_id"]: r for r in read_rows("record-statements.csv")}
+
+
+def corrected_statement(record, fix):
+    """The record with its reviewed headline, source and permitted use. The first wording stays in `_recorded_headline`.
+
+    An amount marked `withhold` was not confirmed. It leaves the record, so no total, ranking, map or export can use it.
+    """
+    if not fix:
+        return record
+    if (record.get("headline") or "") != fix["recorded_headline"]:
+        raise ValueError(f"{fix['event_id']}: the recorded headline has changed since its correction was reviewed")
+    out = {**record, "headline": fix["headline"], "_recorded_headline": record.get("headline"), "_statement": fix}
+    if fix["source_url"]:
+        out.update(url=fix["source_url"], source=fix["source_name"])
+    if fix["amount"] == "withhold":
+        out["_withheld"] = {k: record.get(k) for k in ("amount", "currency", "amount_aud")}
+        out.update(amount=None, amount_aud=None, summary=fix["qualification"])
+    return out
+
+
+def load_page_dates():
+    """The publication date that each page gives about itself, from the last time it was read."""
+    path = os.path.join(DATA_DIR, "evidence", "page-metadata.csv")
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding=ENCODING, newline="") as handle:
+        return {r["url"].split("#")[0].rstrip("/"): r for r in csv.DictReader(handle) if r["last_outcome"] == "read"}
+
+
+def reconciled_date(recorded, seen, page):
+    """(date to use, where it comes from, why the two differ).
+
+    `recorded` is the date noted by the monitoring, `seen` the day of monitoring and `page` the publisher's own date. The
+    publisher's date is used unless it is less exact or falls after the article had already been recorded, because a date
+    after that day cannot be the first publication.
+    """
+    recorded, page = recorded or "", (page or "")[:10]
+    if not page or page == recorded:
+        return recorded, "monitoring record" if recorded else "", ""
+    if len(page) < 10:
+        return recorded or page, "monitoring record" if recorded else "publisher metadata", "The page gives only a month"
+    if seen and page > seen:
+        return recorded, "monitoring record", "The page gives a later date than the day it was recorded, so that date is a revision"
+    if len(recorded) < 10:
+        return page, "publisher metadata", "The record has no exact date"
+    gap = abs((date.fromisoformat(recorded) - date.fromisoformat(page)).days)
+    return page, "publisher metadata", ("One day apart: a time zone or a cut-off between days" if gap == 1 else "The record gave the day the report was found, not the day of publication" if page < recorded else "The record gave an earlier date than the publisher")
 
 
 def load_funding_enrichment():
