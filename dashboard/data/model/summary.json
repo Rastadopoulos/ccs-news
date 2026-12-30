@@ -1,16 +1,16 @@
 {
   "source_counts": {
-    "daily_news": 439,
+    "daily_news": 438,
     "periodic_report": 212,
     "external_iea_rows": 1110,
     "external_gccsi_construction_rows": 59,
     "external_london_storage_projects": 46
   },
   "legacy_load_stats": {
-    "total_loaded": 815,
-    "deduped": 782,
+    "total_loaded": 814,
+    "deduped": 781,
     "dropped_dupes": 33,
-    "fresh": 651,
+    "fresh": 650,
     "radar": 131
   },
   "funding": {
@@ -342,15 +342,15 @@
     "emissions_scale_comparison": "omitted \u2014 no defensible like-for-like industrial-emissions denominator in the local baselines"
   },
   "reconciliation": {
-    "global_events": 651,
-    "regional_events_sum": 651,
+    "global_events": 650,
+    "regional_events_sum": 650,
     "global_additive_reported_value_aud": 69175987011,
     "regional_additive_reported_value_aud": 69175987011,
     "multi_country_rule": "one primary physical geography or Global/unallocated; display tags are non-additive"
   },
   "coverage": {
     "as_of": "2026-12-29",
-    "generated_at": "2026-12-30T12:34:40.750794+11:00",
+    "generated_at": "2026-12-30T12:38:10.509242+11:00",
     "status": "collection impaired",
     "latest_fact_date": "2026-12-29",
     "calendar_days_since_latest_facts": 0,

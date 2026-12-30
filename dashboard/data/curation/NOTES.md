@@ -129,6 +129,9 @@ while the record itself stays, because the news did happen.
 - `2026-09-16#03` (Dotz Nano, €600,000) is a `supplier-contract`, so it is not counted as CCS funding.
 - `2026-Q3#42` was removed from the Q3 quarterly file: `2026-09-16#01` reports the same Alfa Laval contract, with
   a date and a link.
+- `2026-06-25#02` was removed from `facts-backfill.jsonl` by curator decision (2026-12-30). It repeated the State of
+  Carbon Dioxide Removal report, 3rd Edition, already recorded as `2026-06-03#04`. The 25 June briefing keeps the
+  item, including its figures of about US$11.5bn committed and 18.1 Mt CO2e a year of capacity.
 - An earlier `radar` mention no longer hides a later fresh record of the same story. That rule had hidden the June
   2026 Drax permit consultation (`2026-06-24#01`).
 
