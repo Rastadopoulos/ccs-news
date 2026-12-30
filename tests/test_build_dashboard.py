@@ -1072,7 +1072,7 @@ def test_page_is_one_consistent_width(real_build, monkeypatch):
     assert "<svg" not in charts and ".col{flex:1 1 0;max-width:3.25rem;" in page
     assert ".worldmap{display:block;width:100%;" in page, "the map must still fill its column"
 
-    # A wrapped flex row stretches its last items. The key figures use a fixed grid:
-    # three in one band, then two rows of full width.
-    assert ".rkpis{display:grid;grid-template-columns:repeat(3,1fr)" in page
-    assert ".rkpi:nth-of-type(n+4){grid-column:1/-1" in page
+    # A wrapped flex row stretches its last items. The four indicators use a fixed grid:
+    # four in one band, and two by two on a phone.
+    assert ".strip .four{list-style:none;display:grid;grid-template-columns:repeat(4,1fr)" in page
+    assert ".strip .four{grid-template-columns:1fr 1fr}" in page[page.index("@media(max-width:40rem)"):]

@@ -104,11 +104,13 @@ def test_every_stage_in_the_data_has_a_reader_label():
 # ------------------------------------------------- B. source identification
 
 def test_each_headline_indicator_states_definition_source_and_date(page):
-    block = page[page.index('class="rkpis"'):page.index('id="freshness"')]
-    cards = block.split('<article class="rkpi">')[1:]
-    assert len(cards) == 5
+    block = page[page.index('class="about"'):page.index('id="week"')]
+    cards = re.split(r"<li><b>", block)[1:]
+    funding = page[page.index('class="fundline"'):page.index('id="assessment"')]
+    assert len(cards) == 4
+    cards.append(funding)
     for card in cards:
-        assert 'class="rkd"' in card and "Source: " in card and "data-cite=" in card
+        assert "Source: " in card and "data-cite=" in card
         assert re.search(r"\b20\d\d\b", card.split("Source: ")[1])
     asof = ed.month_year(MODEL["gccsi"]["data_asof"])
     assert sum(asof in ed.reader_text(c) for c in cards) >= 3
@@ -119,12 +121,14 @@ def test_each_headline_indicator_states_definition_source_and_date(page):
 
 def test_indicator_values_come_from_the_current_metadata(page):
     g = MODEL["gccsi"]["global"]
-    values = [re.sub("<[^>]+>", "", v) for v in re.findall(r'<span class="rkv">(.+?)</span>', page)]
-    assert values == [f'{g["operating_facilities"]:,}', ed.tonnes(g["operating_capacity_mtpa"], True),
-                      ed.tonnes(g["construction_capacity_mtpa"], True),
-                      ed.tonnes(MODEL["london"]["summary"]["cumulative_all_storage_mt"]),
-                      f'{MODEL["funding"]["dedicated_limit_programmes"]} of {MODEL["funding"]["ccs_specific_programmes"]}']
-    assert ed.money(MODEL["funding"]["dedicated_limit_aud"]) in page[page.index('class="rkpis"'):page.index('id="freshness"')]
+    strip = page[page.index('<ul class="four">'):page.index('id="week"')]
+    stored = MODEL["london"]["summary"]["cumulative_all_storage_mt"]
+    assert re.findall(r"</span> <b>(.+?)</b>", strip) == [f'{g["operating_facilities"]:,}', ed.mt(g["operating_capacity_mtpa"], 0, True), ed.mt(g["construction_capacity_mtpa"], 0, True), ed.mt(stored)]
+    for value in (ed.tonnes(g["operating_capacity_mtpa"], True), ed.tonnes(g["construction_capacity_mtpa"], True), ed.tonnes(stored)):
+        assert f": {value}.</b>" in strip, "the full unit is one step away"
+    funding = ed.reader_text(page[page.index('class="fundline"'):page.index('id="assessment"')])
+    assert ed.money(MODEL["funding"]["dedicated_limit_aud"]) in funding
+    assert f'Coverage: {MODEL["funding"]["dedicated_limit_programmes"]} of {MODEL["funding"]["ccs_specific_programmes"]} programmes' in funding
 
 
 # ------------------------------------------------- C. measurement integrity

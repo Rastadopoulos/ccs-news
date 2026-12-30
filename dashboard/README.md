@@ -10,6 +10,10 @@
 - `scripts/dashboard_charts.py`: every chart. Each one is drawn, tabled, exported and cited from one list of rows.
 - `scripts/dashboard_explorer.py`: the country profiles below the map.
 - `scripts/dashboard_library.py`: the evidence index, the source library and the citation text.
+- `scripts/evidence_sources.py`: joins reviewed details, details read from the page and the monitoring record for each document, in that order.
+- `scripts/storage_comparison.py`: which entries of the London Register can be compared between two years, and the result.
+- `scripts/dashboard_print.py`: the three printed forms and their numbered references.
+- `scripts/publication_checks.py`: checks on the finished page. An error stops the build.
 - `scripts/dashboard_design.py`: colours, type, tables, charts, citations, navigation, printing and the page script.
 - `scripts/dashboard_evidence.py`: operating performance, emissions, storage readiness, US and EU awards, and research.
 - `scripts/_sources.py` and `scripts/refresh_sources.py`: reading, checking and refreshing the additional datasets. The build itself never uses the network.
@@ -33,12 +37,35 @@ While a section is written, every source link and citation in it is recorded as 
 
 - A document is identified by its DOI, or by its address without the page number. Editions stay apart. Documents are never joined because their titles are similar.
 - The files in `data/model/` are written by the build. Correct a title or date in `data/curation/evidence-documents.csv`.
+- `data/curation/evidence-originals.csv` names the publisher of each article found through a periodic report. `data/curation/record-source-corrections.csv` corrects a recorded link or date.
+- `scripts/refresh_evidence_metadata.py` reads titles, dates and publishers from public pages into `data/evidence/page-metadata.csv`. Run it by hand, first with `--dry-run`. The build never does.
+- `data/model/evidence-exceptions.csv` lists every missing or conflicting detail, why it is missing and what would close the gap.
 - The index never feeds a figure. Adding a document cannot change a total, and the archive keeps its own count.
 - After each build read `evidence-report.json`. `unresolved_links` and `cited_without_reviewed_entry` should be empty, and a test fails if they are not.
 
 ## Keeping the design in weekly builds
 
 The weekly workflow runs the same commands, so it needs no extra step. Without new reviewed rows, the week's section uses records that meet the selection rule and says that they had no separate review. A lead story, chart or profile whose data are missing is left out, not filled in.
+
+### Publication checks
+
+Every build checks the finished page and writes `data/model/publication-checks.json`.
+
+| Result | What it covers |
+|---|---|
+| Error: nothing is published | A report named as the publisher of someone else's page; a link inside the page that leads nowhere; an anchor used twice; a chart and its citation with different years; a change read into a year that is still being reported; a headline value that differs between displays; a direction beside the opposite sign |
+| Warning: work for an editor | An undated document; a cited address that was not found when last read; a claim about a place without a country; a link without a reviewed document; a week with unreviewed summaries |
+
+The weekly workflow runs the build before it commits, so an error stops that week's page. The earlier page stays in place.
+
+### Tests
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m pytest -q -p no:cacheprovider tests/test_publication_readiness.py
+PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m pytest -q -p no:cacheprovider tests/
+```
+
+The first file includes a synthetic 2027 report in which the count rises and capacity falls. Its values stay inside the tests. The page is byte for byte the same on Python 3.9 and 3.12.
 
 ## Architecture
 

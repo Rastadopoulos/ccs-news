@@ -266,10 +266,18 @@ def load_records(fx, day=None):
     # downstream — KPIs, map, region tables — sees the same corrected money.
     enrich = load_funding_enrichment()
     dup_dropped = 0
+    fixes = _curation.load_source_corrections(day)
+    deduped = [_curation.corrected_source(r, fixes.get(r.get("id"))) for r in deduped]
     for rec in deduped:
         e = enrich.get(rec.get("id"))
         if not e:
             continue
+        if e.get("corrected_currency"):
+            # The original source gives another amount or currency than the record. The stored record is not changed.
+            rec["_recorded_money"] = (rec.get("amount"), rec.get("currency"))
+            rec["amount"], rec["currency"] = float(e["corrected_amount"]), e["corrected_currency"]
+            rec["amount"] = int(rec["amount"]) if rec["amount"].is_integer() else rec["amount"]
+            rec["amount_aud"] = round(rec["amount"] * fx[rec["currency"]]) if rec["currency"] in fx else None
         rec["_funder_type"] = e.get("funder_type")
         rec["_basis"] = e.get("basis")
         rec["_period_years"] = e.get("period_years")

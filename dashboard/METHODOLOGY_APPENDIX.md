@@ -68,12 +68,14 @@ added. `build_dashboard.py` refuses to write a snapshot for such a date.
 
 | Chart | Included | Excluded, with the reason |
 |---|---|---|
-| Deployment history | GCCSI reports 2024, 2025 and 2026, which use the same four stages | 2020 uses an older definition. 2019, 2021, 2022, 2023 and the full 2024 report could not be read |
+| Deployment history | GCCSI reports 2024, 2025 and 2026, which use the same four stages | 2023, because its total was later revised from 361 to 373 Mt/year without a new split by stage. Earlier reports use other stages or another measure of capacity |
 | Pipeline by stage | Operating, construction, advanced and early capacity from one report. The four must add up to the published total | Suspended and completed projects |
 | Capacity and emissions | GCCSI stages against the unrounded Global Carbon Project total for 2025 | Capacity by industry. Construction and development are never added to operating |
 | Recorded storage by year | London Register entries with a figure for that year, with the number of entries | A year without entries stays blank. 2025 is marked as incomplete |
 | Storage by type | London Register, 1996–2025, with the register's own types | No type is assumed where the register gives none |
 
+- Totals as first published and as restated later are kept apart by `basis` in `gccsi-history.csv`. Years are joined only when their stages add up to the newest published total.
+- Years, labels, captions and citations come from the rows that are used. None is written in the code.
 - 68 ÷ 522 is 13.0%. It is the operating share of listed capture capacity in July 2026, not the share of projects that are completed.
 - Growth of 47% in facilities and 6% in capacity is (113 − 77) ÷ 77 and (68 − 64) ÷ 64, both from published rounded totals.
 
@@ -82,6 +84,18 @@ added. `build_dashboard.py` refuses to write a snapshot for such a date.
 - The week runs from six days before the edition to the edition date, both included. The comparison starts on the day after the previous archived board briefing. The monitoring check covers 14 days. The three are worked out separately.
 - A record joins the week only by its publication or event date. Articles on one event are joined through the event crosswalk and by similar titles in the same country.
 - Weekdays without a briefing because of a public holiday are reported as holidays, not as failures.
+
+## Storage in two successive years
+
+- The London Register lists 49 entries with a figure for 2024 and 29 for 2025, which is still being reported. The totals, 43.6 and 36.2 Mt, are not compared.
+- 23 entries have both years. One is a company total. The rest are compared only when both years are complete and share a unit, an accounting basis and a stage of the operation.
+- Three projects qualify: Quest, Blue Flint and Red Trail. Together they recorded 1.39 Mt in 2024 and 1.26 Mt in 2025 (−9.3%). Quest is 70% of the 2025 amount, and without it the other two rose by 7.1%.
+- They hold 3.2% of the amount reported for 2024. The result says nothing about storage worldwide.
+- The decision and reason for every entry are in `data/curation/storage-comparability.csv` and `data/model/storage-comparison.csv`.
+
+## Rounding
+
+A displayed value is rounded once, with halves rounded up, after binary noise beyond nine decimals is removed. Python 3.12 adds decimals more exactly than earlier versions, and two values once differed between them (20.3 or 20.4, and 1.1 or 1.2 Mt/year).
 
 ## Country profiles
 

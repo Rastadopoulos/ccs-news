@@ -18,7 +18,10 @@
 | Clean Air Task Force | not imported | none | none | All rights reserved. Used only to find projects. |
 | Performance, storage, research and award reviews | reviewed 30 Dec 2026 | `curation/performance-*.csv`, `storage-*.csv`, `research-evidence.csv`, `technical-reports.csv`, `us-award-scope.csv`, `sector-mapping.csv` | dashboard only | Human review; see `curation/NOTES.md`. |
 | Evidence documents | reviewed 30 Dec 2026 | `curation/evidence-documents.csv` | `model/evidence-documents.csv`, `evidence-links.csv`, `evidence-report.json` | Human review of titles, dates and addresses. The three model files are written by the build. |
-| GCCSI report history | GSR 2024 stages as restated in GSR 2025, then GSR 2025 and 2026 | `curation/gccsi-history.csv` | dashboard only | Add a row for each new report. GSR 2019, 2021, 2022, 2023 and the full GSR 2024 could not be read. |
+| GCCSI report history | By stage from GSR 2023 to 2026, as first published and as restated. All-stage capacity 2010 to 2026 | `curation/gccsi-history.csv` | dashboard only | Add rows for each new report, with `basis`, edition and page. |
+| Publishers of articles found through reports | reviewed 30 Dec 2026 | `curation/evidence-originals.csv`, `curation/record-source-corrections.csv` | `model/evidence-documents.csv`, `evidence-exceptions.csv` | Human review. Gaps and next actions are in the exceptions file. |
+| Details read from public pages | read 30 Dec 2026 | `evidence/page-metadata.csv` | `model/evidence-documents.csv` | Run `refresh_evidence_metadata.py` by hand. It keeps to robots.txt and stores titles, dates and publishers, not content. |
+| Storage in 2024 and 2025 | reviewed 30 Dec 2026 | `curation/storage-comparability.csv` | `model/storage-comparison.csv` | Review again with each edition of the London Register. |
 | Developments of the week | edition of 30 Dec 2026 | `curation/weekly-developments.csv` | dashboard only | Human review each week. Used only in the edition it names. |
 | Authoritative monitor | registry v1 | `config/authoritative-sources.yml` | `data/monitoring/` in GitHub Actions | Weekly fingerprints; human review when structured extraction is unsafe. |
 

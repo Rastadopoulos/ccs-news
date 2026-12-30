@@ -23,7 +23,7 @@ OUT = Path(__file__).resolve().parent.parent / "dashboard" / "data" / "fx_rates.
 RBA_URL = "https://www.rba.gov.au/statistics/tables/csv/f11.1-data.csv"
 ECB_URL = "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml"
 RBA = ("USD", "EUR", "GBP", "CAD", "JPY", "CNY", "SGD", "INR")
-ECB = ("NOK", "SEK", "DKK", "BRL")
+ECB = ("NOK", "SEK", "DKK", "BRL", "CHF")
 PEGS = {"AED": 3.6725, "SAR": 3.75}  # units per US dollar
 LARGEST_CHANGE = 0.30  # a bigger move is more likely a reading error than a market one
 

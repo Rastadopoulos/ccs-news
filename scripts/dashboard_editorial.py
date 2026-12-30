@@ -52,8 +52,10 @@ def rounded(value: float, places: int) -> Decimal:
     """Half-up rounding of the decimal value as written, once, for display only.
 
     1.25 becomes 1.3 and 1.685 becomes 1.7. Calculations and exports keep full precision.
+    A total such as 20.349999999999998 is 20.35: noise after nine decimals is removed first, because it depends on the
+    version of Python that added the figures.
     """
-    return Decimal(repr(float(value))).quantize(Decimal(1).scaleb(-places), rounding=ROUND_HALF_UP)
+    return Decimal(repr(round(float(value), 9))).quantize(Decimal(1).scaleb(-places), rounding=ROUND_HALF_UP)
 
 
 def _trim(value: float, places: int) -> str:
@@ -129,6 +131,40 @@ def growth(new: object, old: object) -> str | None:
     if a is None or not b:
         return None
     return f"{rounded(100 * (a - b) / b, 0)}%"
+
+
+def signed_number(value: float, places: int = 0, unit: str = "") -> str:
+    """'+13 Mt/year' or '−3 Mt/year'. No change has no sign."""
+    size = _trim(abs(value), places)
+    return (size if size == "0" else ("+" if value > 0 else "−") + size) + (f" {unit}" if unit else "")
+
+
+def growth_at(new: object, old: object, places: int) -> str:
+    """Percentage change at one precision, with a true minus sign. Halves are rounded up in size."""
+    a, b = as_number(new), as_number(old)
+    if a is None or not b:
+        return "Not calculated"
+    size = f"{rounded(100 * abs(a - b) / b, places)}%"
+    return "−" + size if a < b else size
+
+
+def moved(new: float, old: float, places: int = 0) -> str:
+    """'increased by 33%', 'decreased by 4.4%' or 'did not change'. Never 'increased by −4%'."""
+    if new == old:
+        return "did not change"
+    if not old:
+        return "increased from zero" if new > 0 else "decreased from zero"
+    return f'{"increased" if new > old else "decreased"} by {rounded(100 * abs(new - old) / old, places)}%'
+
+
+def multiple(new: float, old: float) -> str:
+    """'more than doubled, rising from 50 to 113' where that is the plainer description, and otherwise the percentage."""
+    span = f"from {_trim(old, 1)} to {_trim(new, 1)}"
+    if old and new >= 2 * old:
+        times = int(new // old)
+        word = {2: "doubled", 3: "tripled", 4: "quadrupled"}.get(times, f"grew {times}-fold")
+        return f'{"" if new == times * old else "more than "}{word}, rising {span}'
+    return f"{moved(new, old)}" + ("" if new == old else f", {span}")
 
 
 NUMBER_WORDS = ("zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine")
@@ -441,6 +477,8 @@ def period_sentence(period: dict) -> str:
 
 def in_period(record: dict, period: dict) -> bool:
     """By the date CO2CRC recorded it, so a report that arrives late is still covered once."""
+    if record.get("_older"):  # an old article that was recorded as news
+        return False
     day = record.get("briefing_date") or ""
     after = day >= period["start"] if period["first_edition"] else day > period["start"]
     return after and day <= period["end"]
@@ -529,19 +567,6 @@ EVENT_HEADING = {
     "tax-credit": "Tax credit development reported", "incentive": "Incentive development reported",
 }
 
-# What a type of event means. Definitions only: they never claim a particular
-# project will succeed, so they are safe to print without a person checking.
-EVENT_MEANING = {
-    "project-FID": "A final investment decision is the owners' formal approval to invest. It does not establish that the project will enter operation.",
-    "project-cancellation": "Capacity from a cancelled or withdrawn project is no longer expected on the original schedule.",
-    "permit": "A permit authorises the activity it describes. It is not an investment decision.",
-    "grant-funding": "An award sets out support that is usually paid in stages and subject to conditions. It is not the same as money spent.",
-    "policy": "Policy settings affect whether projects can obtain approvals, revenue and finance. A proposal is not yet law.",
-    "tax-credit": "A tax credit supports projects only once they qualify and operate.",
-    "incentive": "An incentive supports projects only once they meet its conditions.",
-}
-
-
 def clean_sentences(text: str, limit: int = 3) -> str:
     """Up to `limit` sentences, dropping any whose meaning depends on the day it was read."""
     kept = [s for s in re.split(r"(?<=[.!?])\s+(?=[A-ZÀ-Þ0-9€£])", (text or "").strip())
@@ -626,8 +651,8 @@ def select_developments(records: list[dict], period: dict, briefs: list[dict], s
             summary += f' {follows[r["id"]]["text"]}.'
         automatic.append({
             "origin": "record", "event_ids": [r["id"]], "headline": heading, "line": reader_line(r, reviewed),
-            "summary": summary, "why_it_matters": EVENT_MEANING.get(kind, ""),
-            "source_name": r.get("source") or "", "source_type": "", "source_url": r.get("url") or "",
+            "summary": summary, "why_it_matters": "",  # a judgement about one event, so it needs a reviewed entry
+            "source_name": r.get("_publisher") or r.get("source") or "", "source_type": "", "source_url": r.get("url") or "",
             "source_date": r.get("pub_date") or "", "when": when_reported(r), "current_status": "",
         })
     space = max(0, limit - len(cards))

@@ -71,8 +71,9 @@ def link(source: tuple[str, str]) -> str:
     return source_link(source[0], url=source[1])
 
 
-def details(title: str, body: str, anchor: str = "") -> str:
-    return f'<details{f" id={chr(34)}{anchor}{chr(34)}" if anchor else ""}><summary>{esc(title)}</summary>{body}</details>'
+def details(title: str, body: str, anchor: str = "", keep: bool = False) -> str:
+    """A closed panel. With `keep`, the printed analytical report opens it; the others appear only in the technical appendix."""
+    return f'<details{f" id={chr(34)}{anchor}{chr(34)}" if anchor else ""}{" class=" + chr(34) + "keep" + chr(34) if keep else ""}><summary>{esc(title)}</summary>{body}</details>'
 
 
 # ------------------------------------------------------- operating performance
@@ -178,7 +179,8 @@ def latest_of(rows: list[dict]) -> dict | None:
 
 
 def quantity(o: dict) -> str:
-    text = mt(o["mt"], 2 if abs(o["mt"]) < 10 else 1)
+    # An approximate figure keeps the precision that its source gives.
+    text = f'{o["mt"]:g} Mt' if o["qualifier"] else mt(o["mt"], 2 if abs(o["mt"]) < 10 else 1)
     return f'{o["qualifier"].capitalize() + " " if o["qualifier"] else ""}{text} {"CO₂e" if o["unit"] == "CO2e" else "CO₂"}'
 
 
@@ -292,7 +294,7 @@ def performance(c) -> str:
         f'<div class="multiples">{charts}</div></figure></details>'
         + cite(c, "Operating performance of selected projects", performance_sources(c), "Figures are shown as published. CO2CRC calculated a share of design rate only where measure, unit and period match.",
                "Cite operating performance of selected projects")
-        + details("Latest annual figure for each project in the chart", table(["Project", "Latest full year, or latest figure", "Share of design rate"], summary, caption="Latest annual figure"), "performance-latest")
+        + details("Latest annual figure for each project", table(["Project", "Latest full year, or latest figure", "Share of design rate"], summary, caption="Latest annual figure"), "performance-latest", keep=True)
         + details(f"All {len(full)} projects: design rates, quantities, limits and sources", table(
             ["Project", "Design capture rate", "Injection rate", "Latest annual quantity", "Cumulative quantity", "Share of design rate", "Limits and notes", "Sources"], full, wide=True,
             caption="Selected projects only. This is not a worldwide total"), "performance-table")
@@ -579,11 +581,11 @@ def eu_projects(c) -> str:
     return ('<h3 class="q" id="eu-projects">Which CCS projects does the EU Innovation Fund support?</h3>'
             f'<p>The Fund lists {len(live)} current projects that capture, move, store or use CO₂. {ed.count_word(len(ended)).capitalize()} others have been terminated or withdrawn and are not counted. '
             'A grant is the most that can be paid if a project meets its conditions. The published lists do not show payments.</p>'
-            + table(["Purpose", "Agreement signed", "Invited to sign", "Maximum grants"], summary, numeric=(1, 2, 3), caption="Current Innovation Fund projects, by purpose")
+            + table(["Purpose", "Agreement signed", "Invited to sign", "Maximum grants"], summary, numeric=(1, 2, 3), caption="Current Innovation Fund projects, by purpose", stack=True)
             + cite(c, "EU Innovation Fund projects for CCS", [data.source], "CO2CRC read the purpose of each project from its sheet.", "Cite EU Innovation Fund projects")
             + '<p class="source-note">The grants come out of the Fund and are not added to its total or to any programme limit. Some projects include work that is not CCS, and their whole grant is shown. '
             "Grants cover only part of a project’s cost. The rest cannot be read as private investment.</p>"
-            + details(f"All {len(data.rows)} projects", table(["Project", "Technology", "Status", "Maximum grant", "Planned start", "Source"], listed, numeric=(3,), wide=True, caption="Innovation Fund projects that involve CO₂ capture, transport, storage or use")
+            + details(f"All {len(data.rows)} projects", table(["Project", "Technology", "Status", "Maximum grant", "Planned start", "Source"], listed, numeric=(3,), wide=True, stack=True, caption="Innovation Fund projects that involve CO₂ capture, transport, storage or use")
                       + export("eu-projects", "Download these projects (CSV)", ["Project number", "Project", "Country", "Sector", "Purpose", "Status", "Maximum grant (€)", "Planned start", "Source link"], sheet), "eu-projects-list"))
 
 
@@ -620,7 +622,7 @@ def research(c) -> str:
             rows.append([f"Evidence type: {esc(label.lower())}"])
             for p in sorted(items, key=lambda p: p["published"], reverse=True):
                 coverage = [r for r in c.fresh if r.get("id") in ed._ids(p["event_ids"])]
-                news = "".join(f'<br>News coverage: {source_link(r.get("source") or "Read the article", url=r.get("url") or c.crosswalk.get(r["id"], {}).get("item_url", ""))}' for r in coverage)
+                news = "".join(f'<br>News coverage: {source_link(c.library.publisher(r) or "Read the article", url=r.get("url") or c.crosswalk.get(r["id"], {}).get("item_url", ""))}' for r in coverage)
                 rows.append([f'<span class="source-title">{esc(p["title"])}</span><br>{NOTE.format(esc(p["authors"]) + ". " + esc(p["affiliations"]))}',
                              f'{esc(p["finding"])}.<br>{NOTE.format("Method: " + esc(p["method"]) + ".")}', f'{esc(p["limitation"])}.' + (f'<br>{NOTE.format("Relevance to CO2CRC: " + esc(p["relevance_to_co2crc"]) + ".")}' if p["relevance_to_co2crc"] else ""),
                              source_link(p["journal"], "", p["published"], p["source_url"]) + f'{NOTE.format("<br>DOI " + esc(p["doi"]) + "<br>Read as: " + esc(p["basis"].lower().replace(". ", "; ")) + ".<br>" + esc(p["status"]) + "." + news)}'])
