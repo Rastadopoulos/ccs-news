@@ -40,6 +40,7 @@ on:
 permissions:
   contents: write      # commit & push to main
   actions: write       # dispatch email-briefing.yml
+  pull-requests: read  # the cleanup keeps a branch whose pull request was discussed
 
 jobs:
   reconcile:
@@ -156,3 +157,22 @@ jobs:
               echo "Dispatched briefing email for $D"
             fi
           done
+
+  # Each routine run leaves a branch behind, and often an open pull request. This removes older ones whose files
+  # are all in main. The branch that was just pushed stays, because its session may still be running. A failure
+  # here never affects the briefing or its email.
+  cleanup:
+    needs: reconcile
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - name: Check out main (full history)
+        uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Delete older routine branches that main fully contains
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/cleanup_routine_branches.sh
