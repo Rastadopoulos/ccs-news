@@ -1,0 +1,22 @@
+[
+  {
+    "canonical_url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPcHpFNEYxUWtMQUc5SW8wY3VoR0NYS0JodGpEWXFBTlVxSDFUbWFyTV9wMTNlcU1VZklNdGFPUG1wVkN0RlZvRkhHbkYwNFFwd3BUeHY2RTRVYmJWeEY1QkVDZVBEalFadVltMjFmdTdOMU14VFlsd0RlR191ODZOY1FyZ0huN1l1R0xTaFE1QjV5WEw1MnNYc04wZFY3UXhobEZWdmd4RlRwdjFYalNlZFFiazZUOUk?oc=5",
+    "raw_url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPcHpFNEYxUWtMQUc5SW8wY3VoR0NYS0JodGpEWXFBTlVxSDFUbWFyTV9wMTNlcU1VZklNdGFPUG1wVkN0RlZvRkhHbkYwNFFwd3BUeHY2RTRVYmJWeEY1QkVDZVBEalFadVltMjFmdTdOMU14VFlsd0RlR191ODZOY1FyZ0huN1l1R0xTaFE1QjV5WEw1MnNYc04wZFY3UXhobEZWdmd4RlRwdjFYalNlZFFiazZUOUk?oc=5",
+    "headline": "Carbon Capture Journal - Carbon Capture Journal",
+    "source_domain": "carboncapturejournal.com",
+    "publication_date": "2026-12-31T14:49:22+00:00",
+    "fuzzy_key": "capture,carbon,journal",
+    "feed_name": "Carbon Capture Journal (Google News)",
+    "feed_tier": "2b"
+  },
+  {
+    "canonical_url": "https://theguardian.com/news/2026/dec/31/enhanced-rock-weathering-co2-carbon-capture",
+    "raw_url": "https://www.theguardian.com/news/2026/dec/31/enhanced-rock-weathering-co2-carbon-capture",
+    "headline": "Rock dust could remove millions of tonnes of CO2 from UK every year",
+    "source_domain": "theguardian.com",
+    "publication_date": "2026-12-31T06:00:44+00:00",
+    "fuzzy_key": "co2,could,dust,every,millions,remove,rock,tonnes,uk,year",
+    "feed_name": "The Guardian — CCS tag",
+    "feed_tier": 5
+  }
+]
